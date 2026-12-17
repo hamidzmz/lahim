@@ -43,12 +43,33 @@ def seed_parts() -> list[str]:
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
 
 
+def alnum_key(text: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", text.upper())
+
+
+def seed_keys() -> list[str]:
+    """Seed part numbers as slug-matchable keys: full key plus the family stem before a suffix.
+
+    "ATMEGA328P-PU" -> ATMEGA328PPU, ATMEGA328P; "L7805CV" -> L7805CV; "Arduino Uno" -> ARDUINOUNO.
+    Keys shorter than 4 characters are dropped (too many false matches).
+    """
+    keys: set[str] = set()
+    for part in seed_parts():
+        keys.add(alnum_key(part))
+        stem = re.split(r"[-\s]", part)[0]
+        if len(alnum_key(stem)) >= 5:
+            keys.add(alnum_key(stem))
+    return sorted(k for k in keys if len(k) >= 4)
+
+
 class ShopSitemapSpider(SitemapSpider):
     """Sitemap crawl with a category denylist and core-first priority.
 
     Subclasses set `name`, `allowed_domains`, `sitemap_urls`, optionally `sitemap_follow`,
     and implement `parse_product(response)` (yield Offers) and `is_product_url(url)`.
-    Pass `-a limit=N` to stop after N product pages (pilot runs).
+    Pass `-a limit=N` to stop after N product pages (pilot runs), and `-a seeds_only=1` to fetch only
+    product URLs whose slug contains a seed part number (data/seeds/parts.txt): a few hundred pages
+    instead of a whole catalog.
     """
 
     # Large catalogs (10k-40k pages): ~2 requests/s per shop. AutoThrottle still backs off when the
@@ -59,10 +80,11 @@ class ShopSitemapSpider(SitemapSpider):
         "AUTOTHROTTLE_TARGET_CONCURRENCY": 2.0,
     }
 
-    def __init__(self, *args, limit: str | int = 0, **kwargs):
+    def __init__(self, *args, limit: str | int = 0, seeds_only: str | int = 0, **kwargs):
         super().__init__(*args, **kwargs)
         self.limit = int(limit or 0)
         self.scheduled = 0
+        self.seed_keys = seed_keys() if str(seeds_only) not in ("", "0", "false") else []
 
     def is_product_url(self, url: str) -> bool:
         raise NotImplementedError
@@ -78,6 +100,10 @@ class ShopSitemapSpider(SitemapSpider):
                 continue
             if not self.is_product_url(loc) or DENY_CATEGORY.search(self.category_of(loc)):
                 continue
+            if self.seed_keys:
+                slug = alnum_key(unquote(loc))
+                if not any(key in slug for key in self.seed_keys):
+                    continue
             if self.limit and self.scheduled >= self.limit:
                 continue
             self.scheduled += 1
