@@ -20,6 +20,7 @@ export interface PartSummary {
   flagged_offers: number;
   confidence: number;
   image_url: string;
+  category: string;
 }
 
 export interface Variant {
@@ -38,8 +39,46 @@ export interface SearchHit extends PartSummary {
 export interface SearchResult {
   query: string;
   total: number;
+  offset: number;
   results: SearchHit[];
-  facets: { form?: Record<string, number>; package?: Record<string, number> };
+  facets: {
+    form?: Record<string, number>;
+    package?: Record<string, number>;
+    category?: Record<string, number>;
+    shop?: Record<string, number>;
+  };
+  category_names: Record<string, string>;
+}
+
+export interface Suggestions {
+  parts: PartSummary[];
+  categories: { slug: string; name: string }[];
+}
+
+export interface Category {
+  slug: string;
+  name: string;
+  parts: number;
+  in_stock: number;
+  top: { part_key: string; name: string; form: Form; image_url: string }[];
+}
+
+export interface ShopStat {
+  shop: string;
+  offers: number;
+  in_stock: number;
+  parts: number;
+  original: number;
+  copy: number;
+  last_crawl: string;
+}
+
+export interface Evidence {
+  torob: { wrong_merges: number; labelled: number; rate: number; lenient_wrong_merges: number; lenient_rate: number };
+  ours: { wrong_merges: number; labelled: number; rate: number; lenient_wrong_merges: number; lenient_rate: number; bcubed_recall: number };
+  offers: number;
+  groups: number;
+  splits: { cards: number; duplicate_cards: number; duplicate_cards_same_pack: number };
 }
 
 export interface PriceBreak {
@@ -73,6 +112,8 @@ export interface Offer {
 /** The part endpoint replaces the summary's offer count with the offers themselves. */
 export interface PartDetail extends Omit<PartSummary, "offers"> {
   variants: Variant[];
+  related: PartSummary[];
+  category_name: string;
   offers: Offer[];
 }
 
@@ -147,17 +188,47 @@ export interface SearchParams {
   q: string;
   form?: string;
   package?: string;
+  category?: string;
+  shop?: string;
+  sort?: string;
+  page?: number;
   in_stock?: boolean;
   original_only?: boolean;
 }
 
+export const PAGE_SIZE = 24;
+
 export function searchParts(params: SearchParams): Promise<SearchResult> {
-  const qs = new URLSearchParams({ q: params.q, limit: "40" });
-  if (params.form) qs.set("form", params.form);
-  if (params.package) qs.set("package", params.package);
+  const qs = new URLSearchParams({ q: params.q, limit: String(PAGE_SIZE) });
+  for (const k of ["form", "package", "category", "shop", "sort"] as const) if (params[k]) qs.set(k, params[k]!);
+  if (params.page && params.page > 1) qs.set("offset", String((params.page - 1) * PAGE_SIZE));
   if (params.in_stock) qs.set("in_stock", "true");
   if (params.original_only) qs.set("original_only", "true");
   return get<SearchResult>(`/api/search?${qs}`);
+}
+
+export function getCategories(): Promise<Category[]> {
+  return get<Category[]>("/api/categories", 3600);
+}
+
+export function getPopular(limit = 12, category = ""): Promise<PartSummary[]> {
+  const qs = new URLSearchParams({ limit: String(limit) });
+  if (category) qs.set("category", category);
+  return get<PartSummary[]>(`/api/popular?${qs}`, 3600);
+}
+
+export function getShopStats(): Promise<ShopStat[]> {
+  return get<ShopStat[]>("/api/shop-stats", 3600);
+}
+
+export function getEvidence(): Promise<Evidence> {
+  return get<Evidence>("/api/evidence", 3600);
+}
+
+export async function suggest(q: string, signal?: AbortSignal): Promise<Suggestions> {
+  const res = await fetch(`/api/suggest?q=${encodeURIComponent(q)}`, { signal });
+  if (!res.ok) throw new ApiError(res.status);
+  return res.json() as Promise<Suggestions>;
 }
 
 export function getPart(key: string): Promise<PartDetail> {
@@ -168,11 +239,15 @@ export function getStats(): Promise<Stats> {
   return get<Stats>("/api/stats", 3600);
 }
 
-export async function optimizeBom(text: string, policy: BomPlan["policy"]): Promise<BomPlan> {
+export async function optimizeBom(
+  text: string,
+  policy: BomPlan["policy"],
+  partKeys: Record<number, string> = {},
+): Promise<BomPlan> {
   const res = await fetch(`${base()}/api/bom`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, policy }),
+    body: JSON.stringify({ text, policy, part_keys: partKeys }),
   });
   if (!res.ok) throw new ApiError(res.status);
   return res.json() as Promise<BomPlan>;

@@ -10,6 +10,7 @@ POST /api/bom {"text": "...", "policy": "any|no_copy|original", "part_keys": {"0
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -47,16 +48,53 @@ def health() -> dict:
 
 @app.get("/api/search")
 def search(
-    q: str = Query(..., min_length=1, max_length=200),
+    q: str = Query("", max_length=200),
     form: str = "",
     package: str = "",
     in_stock: bool = False,
     original_only: bool = False,
     shop: str = "",
+    category: str = "",
+    sort: Literal["relevance", "price", "shops"] = "relevance",
     limit: int = Query(30, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=5000),
 ) -> dict:
-    filters = Filters(form=form, package=package, in_stock=in_stock, original_only=original_only, shop=shop)
-    return engine.search(q, filters, limit)
+    filters = Filters(form=form, package=package, in_stock=in_stock, original_only=original_only, shop=shop,
+                      category=category)
+    return engine.search(q, filters, limit, offset, sort)
+
+
+@app.get("/api/suggest")
+def suggest(q: str = Query("", max_length=100)) -> dict:
+    return engine.suggest(q)
+
+
+@app.get("/api/categories")
+def categories() -> list[dict]:
+    return engine.categories()
+
+
+@app.get("/api/popular")
+def popular(category: str = "", limit: int = Query(12, ge=1, le=48)) -> list[dict]:
+    return engine.popular(limit, category)
+
+
+@app.get("/api/shop-stats")
+def shop_stats() -> list[dict]:
+    return engine.shops()
+
+
+@app.get("/api/evidence")
+def evidence() -> dict:
+    """Grouping quality vs. Torob (data/eval/report.json), for the how-it-works page."""
+    path = Path("data/eval/report.json")
+    if not path.exists():
+        raise HTTPException(404, "no evaluation report")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    clusters = report["torob_clusters"]
+    return {"torob": clusters["torob"], "ours": clusters["ours_on_torob_titles"], "offers": clusters["offers"],
+            "groups": len(clusters["per_cluster"]), "splits": report["torob_search_splits"].get("total", {}),
+            "our_data": report.get("our_data", {})}
 
 
 @app.get("/api/parts/{part_key:path}")

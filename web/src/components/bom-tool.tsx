@@ -9,7 +9,7 @@ import { formatToman, formatTomanShort, toAsciiDigits, toFaDigits } from "@/lib/
 import { AUTH_NAMES, SHOP_NAMES, authBand } from "@/lib/labels";
 import { PartName } from "./part-name";
 
-const EXAMPLES: { label: string; text: string }[] = [
+export const EXAMPLES: { label: string; text: string }[] = [
   {
     label: "تعمیر منبع تغذیه",
     text: "LM2596\nL7805CV\nLM317T\n2x 1N5819\n2 عدد خازن 2200uF 25V\n2x 100nF\nIRFZ44N\nNE555\nLM358",
@@ -24,7 +24,7 @@ const EXAMPLES: { label: string; text: string }[] = [
   },
 ];
 
-const POLICIES: { value: BomPlan["policy"]; label: string; hint: string }[] = [
+export const POLICIES: { value: BomPlan["policy"]; label: string; hint: string }[] = [
   { value: "any", label: "هر کدام ارزان‌تر", hint: "اصل، کپی یا نامشخص" },
   { value: "no_copy", label: "بدون کپی", hint: "اصل یا نامشخص" },
   { value: "original", label: "فقط اصل", hint: "فقط پیشنهادهای اصل" },
@@ -140,7 +140,7 @@ function EmptyPlan() {
   );
 }
 
-function PlanView({ plan }: { plan: BomPlan }) {
+export function PlanView({ plan }: { plan: BomPlan }) {
   const naive = plan.baselines.cheapest_each_item;
   const saved = naive ? naive.total - plan.total : 0;
   const byShop = Object.entries(plan.shops).sort((a, b) => b[1].items - a[1].items);

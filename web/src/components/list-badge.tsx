@@ -1,0 +1,27 @@
+"use client";
+
+import Link from "next/link";
+import { ListChecks } from "lucide-react";
+
+import { toFaDigits } from "@/lib/format";
+import { useMyList } from "@/lib/my-list";
+
+export function ListBadge() {
+  const items = useMyList();
+  const count = items.length;
+  return (
+    <Link
+      href="/list"
+      className="relative flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-sm font-semibold text-shell-ink transition-colors duration-150 hover:bg-shell-2"
+      aria-label={count ? `لیست من، ${toFaDigits(count)} قطعه` : "لیست من"}
+    >
+      <ListChecks className="size-[18px]" aria-hidden />
+      <span className="hidden sm:inline">لیست من</span>
+      {count > 0 && (
+        <span className="num flex min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold leading-5 text-ink">
+          {toFaDigits(count)}
+        </span>
+      )}
+    </Link>
+  );
+}

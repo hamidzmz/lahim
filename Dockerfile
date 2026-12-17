@@ -32,6 +32,7 @@ RUN set -eu; \
 COPY partscan /app/partscan
 COPY data/shops.yaml /app/data/shops.yaml
 COPY data/seeds /app/data/seeds
+COPY data/eval/report.json /app/data/eval/report.json
 
 USER app
 EXPOSE 8000

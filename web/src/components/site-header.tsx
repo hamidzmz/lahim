@@ -1,60 +1,63 @@
 import Link from "next/link";
-import { ListChecks, Search } from "lucide-react";
+import { ChevronDown, Store } from "lucide-react";
 
-/** Slate shell: wordmark, search (the main job), the BOM tool. */
-export function SiteHeader({ query = "", compact = false }: { query?: string; compact?: boolean }) {
+import { getCategories } from "@/lib/api";
+import { toFaDigits } from "@/lib/format";
+import { ListBadge } from "./list-badge";
+import { SearchBox } from "./search-box";
+
+/** Slate shell: wordmark, search (the main job), category menu, shops, my list. */
+export async function SiteHeader({ query = "", compact = false }: { query?: string; compact?: boolean }) {
+  const categories = await getCategories().catch(() => []);
   return (
     <header className="sticky top-0 z-30 bg-shell text-shell-ink shadow-[0_1px_0_rgb(255_255_255/0.06)]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:flex-nowrap">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 lg:flex-nowrap">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md py-1" aria-label="لحیم، صفحهٔ اصلی">
           <Mark />
           <span className="text-xl font-black tracking-tight">لحیم</span>
         </Link>
-        {!compact && <SearchForm query={query} />}
-        <nav className="ms-auto flex shrink-0 items-center sm:ms-0" aria-label="ابزارها">
+
+        {categories.length > 0 && (
+          <details className="group relative hidden lg:block">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-[var(--radius-control)] px-3 text-sm font-semibold hover:bg-shell-2 [&::-webkit-details-marker]:hidden">
+              دسته‌بندی قطعات
+              <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="absolute start-0 top-full z-40 mt-2 grid w-[34rem] grid-cols-2 gap-x-2 rounded-[var(--radius-label)] border border-line bg-label p-2 text-ink shadow-[0_16px_40px_-16px_rgb(17_24_39/0.45)]">
+              {categories
+                .filter((c) => !["other", "accessory"].includes(c.slug))
+                .map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/search?category=${c.slug}`}
+                    className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-ground"
+                  >
+                    <span className="font-semibold">{c.name}</span>
+                    <span className="num text-xs text-ink-3">{toFaDigits(c.in_stock)}</span>
+                  </Link>
+                ))}
+            </div>
+          </details>
+        )}
+
+        {!compact && (
+          <div className="order-last w-full lg:order-none lg:flex-1">
+            <SearchBox query={query} />
+          </div>
+        )}
+
+        <nav className={`flex shrink-0 items-center gap-1 ${compact ? "ms-auto" : "ms-auto lg:ms-0"}`} aria-label="ابزارها">
           <Link
-            href="/bom"
-            className="flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-sm font-semibold text-shell-ink transition-colors duration-150 hover:bg-shell-2"
+            href="/shops"
+            className="hidden min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-sm font-semibold hover:bg-shell-2 md:flex"
           >
-            <ListChecks className="size-[18px]" aria-hidden />
-            لیست قطعات
+            <Store className="size-[18px]" aria-hidden />
+            فروشگاه‌ها
           </Link>
+          <ListBadge />
         </nav>
       </div>
     </header>
-  );
-}
-
-export function SearchForm({ query = "", size = "md" }: { query?: string; size?: "md" | "lg" }) {
-  const big = size === "lg";
-  return (
-    <form action="/search" role="search" className="order-last w-full sm:order-none sm:flex-1">
-      <label htmlFor={big ? "q-hero" : "q"} className="sr-only">
-        شمارهٔ قطعه یا نام آن
-      </label>
-      <div
-        className={`flex items-stretch overflow-hidden rounded-[var(--radius-control)] bg-white ring-1 ring-line-strong focus-within:ring-2 focus-within:ring-link ${big ? "h-14" : "h-11"}`}
-      >
-        <input
-          id={big ? "q-hero" : "q"}
-          name="q"
-          defaultValue={query}
-          required
-          autoComplete="off"
-          spellCheck={false}
-          enterKeyHint="search"
-          placeholder={big ? "شمارهٔ قطعه، مثل IRF3205 یا «مقاومت ۱۰ کیلو»" : "شمارهٔ قطعه، مثل IRF3205"}
-          className={`min-w-0 flex-1 bg-transparent px-3 text-ink outline-none ${big ? "text-lg" : "text-base"}`}
-        />
-        <button
-          type="submit"
-          className="flex items-center gap-1.5 bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 active:bg-black"
-        >
-          <Search className="size-[18px]" aria-hidden />
-          <span className={big ? "" : "sr-only sm:not-sr-only"}>جست‌وجو</span>
-        </button>
-      </div>
-    </form>
   );
 }
 

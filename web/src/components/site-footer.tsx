@@ -1,0 +1,71 @@
+import Link from "next/link";
+
+import { getCategories, getStats } from "@/lib/api";
+import { formatDate, formatNumber, toFaDigits } from "@/lib/format";
+import { SHOP_NAMES } from "@/lib/labels";
+
+export async function SiteFooter() {
+  const [categories, stats] = await Promise.all([
+    getCategories().catch(() => []),
+    getStats().catch(() => null),
+  ]);
+  return (
+    <footer className="mt-16 border-t border-line bg-label">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div className="text-lg font-black text-ink">لحیم</div>
+          <p className="mt-2 text-sm leading-7 text-ink-2">
+            موتور جست‌وجوی قطعات الکترونیکی: یک صفحه برای هر قطعهٔ واقعی، قیمت اصل و کپی جدا، به‌ازای هر عدد.
+          </p>
+          {stats && (
+            <p className="mt-3 text-xs leading-6 text-ink-3">
+              <span className="num">{formatNumber(stats.offers)}</span> پیشنهاد از {toFaDigits(stats.shops)} فروشگاه؛ به‌روز
+              تا {formatDate(stats.last_crawl)}
+            </p>
+          )}
+        </div>
+        <FooterCol title="دسته‌ها">
+          {categories
+            .filter((c) => !["other", "accessory", "ic"].includes(c.slug))
+            .slice(0, 7)
+            .map((c) => (
+              <FooterLink key={c.slug} href={`/search?category=${c.slug}`}>
+                {c.name}
+              </FooterLink>
+            ))}
+        </FooterCol>
+        <FooterCol title="فروشگاه‌ها">
+          {Object.entries(SHOP_NAMES).map(([slug, name]) => (
+            <FooterLink key={slug} href={`/search?shop=${slug}`}>
+              {name}
+            </FooterLink>
+          ))}
+        </FooterCol>
+        <FooterCol title="لحیم">
+          <FooterLink href="/how">روش گروه‌بندی و مقایسه با ترب</FooterLink>
+          <FooterLink href="/list">لیست من و سفارش بهینه</FooterLink>
+          <FooterLink href="/shops">پوشش فروشگاه‌ها</FooterLink>
+        </FooterCol>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <nav aria-label={title}>
+      <div className="text-sm font-bold text-ink">{title}</div>
+      <ul className="mt-2 space-y-1">{children}</ul>
+    </nav>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="text-sm leading-7 text-ink-2 hover:text-ink hover:underline">
+        {children}
+      </Link>
+    </li>
+  );
+}

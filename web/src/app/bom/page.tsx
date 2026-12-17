@@ -1,24 +1,6 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { BackLink } from "@/components/back-link";
-import { BomTool } from "@/components/bom-tool";
-import { SiteHeader } from "@/components/site-header";
-
-export const metadata: Metadata = { title: "ساختن سفارش از لیست قطعات" };
-
+/** The BOM tool now lives in /list (paste tab). Keep old links working. */
 export default function BomPage() {
-  return (
-    <>
-      <SiteHeader />
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-20 pt-3">
-        <BackLink href="/">صفحهٔ اصلی</BackLink>
-        <h1 className="mt-1 text-2xl font-black text-ink">ارزان‌ترین سفارش کامل برای لیست قطعات</h1>
-        <p className="mt-1 max-w-[70ch] text-sm leading-7 text-ink-2">
-          برای هر ردیف همهٔ فروشگاه‌ها را می‌سنجیم و ترکیبی را انتخاب می‌کنیم که جمع قیمت و هزینهٔ ارسال کمترین شود؛ گاهی
-          خرید یک قطعهٔ کمی گران‌تر از همان فروشگاه، یک بستهٔ ارسالی را حذف می‌کند.
-        </p>
-        <BomTool />
-      </main>
-    </>
-  );
+  redirect("/list?mode=paste");
 }

@@ -18,11 +18,13 @@ from dataclasses import dataclass, field
 from partscan.matching.canon import _CHIP_RULES, _PKG_TOKEN, _clean_mpn, chip_identity, passive_identity
 from partscan.normalize import clean_text
 from partscan.normalize import package as detect_package
+from partscan.search.taxonomy import CATEGORIES
+from partscan.search.taxonomy import NAMES as CATEGORY_NAMES
 
 _TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-./+]*")
 _VALUE_TOKEN = re.compile(r"^\d+(\.\d+)?(K|M|R|Ω|OHM|UF|NF|PF|V|W|A|MA|MHZ|KHZ|HZ|MM)$", re.I)
 _STAT_COLS = ("part_key, form, name, family, package, offers, shops, in_stock_offers, in_stock_shops, "
-              "from_original, from_copy, from_unknown, from_any, flagged_offers, confidence, image_url")
+              "from_original, from_copy, from_unknown, from_any, flagged_offers, confidence, image_url, category")
 
 
 @dataclass
@@ -32,6 +34,7 @@ class Filters:
     in_stock: bool = False
     original_only: bool = False
     shop: str = ""
+    category: str = ""
 
 
 @dataclass
@@ -109,9 +112,12 @@ class SearchEngine:
         self.conn.row_factory = sqlite3.Row
 
     # -- search -----------------------------------------------------------------------------
-    def search(self, query: str, filters: Filters | None = None, limit: int = 30) -> dict:
+    def search(self, query: str, filters: Filters | None = None, limit: int = 30, offset: int = 0,
+               sort: str = "relevance") -> dict:
         filters = filters or Filters()
-        query = _expand(query)
+        query = _expand(query.strip())
+        if not query:
+            return self.browse(filters, limit, offset, sort)
         scores: dict[str, tuple[float, str]] = {}
 
         def add(key: str, score: float, how: str) -> None:
@@ -168,7 +174,8 @@ class SearchEngine:
                 add(row["part_key"], 50 - rank * 0.2, "text")
 
         if not scores:
-            return {"query": query, "total": 0, "results": [], "facets": {}}
+            return {"query": query, "total": 0, "offset": offset, "results": [], "facets": {},
+                    "category_names": CATEGORY_NAMES}
 
         # When the query clearly names a part (a part-number/value/model match), loose text matches that are
         # not even recognized components ("fan 5V 5*5" for "ne555") only add noise.
@@ -180,31 +187,130 @@ class SearchEngine:
                 if form in ("unknown", "accessory"):
                     scores.pop(key, None)
 
-        parts = self._stats(list(scores))
-        results = []
-        for part in parts:
-            if not self._passes(part, filters):
-                continue
+        hits = []
+        for part in self._stats(list(scores)):
             score, how = scores[part["part_key"]]
             score += _popularity(part)
             if part["form"] in ("unknown", "accessory"):
                 score *= 0.5  # unrecognized listings and accessories rank below real parts
-            results.append(Hit(part, score, how))
-        results.sort(key=lambda h: (-h.score, -(h.part["in_stock_shops"] or 0), -(h.part["offers"] or 0)))
+            hits.append(Hit(part, score, how))
+        return self._finish(query, hits, filters, limit, offset, sort)
+
+    def browse(self, filters: Filters, limit: int = 30, offset: int = 0, sort: str = "shops") -> dict:
+        """No query: a category (or everything) listed by how many shops have it in stock."""
+        where, args = ["form <> 'unknown'"], []
+        if filters.category:
+            where.append("category = ?")
+            args.append(filters.category)
+        rows = self.conn.execute(
+            f"SELECT part_key FROM part_stats WHERE {' AND '.join(where)} "
+            "ORDER BY in_stock_shops DESC, offers DESC LIMIT 3000", args).fetchall()
+        hits = [Hit(p, _popularity(p), "browse") for p in self._stats([r[0] for r in rows])]
+        return self._finish("", hits, filters, limit, offset, "shops" if sort == "relevance" else sort)
+
+    def _finish(self, query: str, hits: list[Hit], filters: Filters, limit: int, offset: int, sort: str) -> dict:
+        """Count each facet with every other filter applied but its own (a chosen value never hides its
+        siblings), then filter, sort and page."""
+        def keep(h: Hit, skip: str = "") -> bool:
+            f = filters
+            if skip:
+                f = Filters(**{**filters.__dict__, skip: False if skip == "in_stock" else ""})
+            return self._passes(h.part, f)
+
         facets = {
-            "form": _count(h.part["form"] for h in results),
-            "package": _count(h.part["package"] for h in results if h.part["package"]),
+            "category": _count(h.part["category"] for h in hits if keep(h, "category")),
+            "form": _count(h.part["form"] for h in hits if keep(h, "form")),
+            "package": _count(h.part["package"] for h in hits if h.part["package"] and keep(h, "package")),
         }
-        top = results[:limit]
-        for hit in top:
+        results = [h for h in hits if keep(h)]
+        facets["shop"] = self._shop_facet([h.part["part_key"] for h in hits if keep(h, "shop")])
+        if sort == "price":
+            results.sort(key=lambda h: (h.part["from_any"] is None, h.part["from_any"] or 0))
+        elif sort == "shops":
+            results.sort(key=lambda h: (-(h.part["in_stock_shops"] or 0), -(h.part["offers"] or 0)))
+        else:
+            results.sort(key=lambda h: (-h.score, -(h.part["in_stock_shops"] or 0), -(h.part["offers"] or 0)))
+        page = results[offset:offset + limit]
+        for hit in page:
             hit.variants = self._variants(hit.part)
         return {
             "query": query,
             "total": len(results),
+            "offset": offset,
             "results": [{**h.part, "score": round(h.score, 1), "matched_by": h.matched_by, "variants": h.variants}
-                        for h in top],
+                        for h in page],
             "facets": facets,
+            "category_names": CATEGORY_NAMES,
         }
+
+    def _shop_facet(self, keys: list[str]) -> dict:
+        counts: dict[str, int] = {}
+        for i in range(0, len(keys), 500):
+            chunk = keys[i:i + 500]
+            for shop, n in self.conn.execute(
+                "SELECT shop, COUNT(DISTINCT part_key) FROM search_offers WHERE in_stock = 1 AND part_key IN "
+                f"({','.join('?' * len(chunk))}) GROUP BY shop", chunk):
+                counts[shop] = counts.get(shop, 0) + n
+        return dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+
+    # -- discovery ----------------------------------------------------------------------------
+    def suggest(self, query: str, limit: int = 8) -> dict:
+        """As-you-type: part-number prefix matches first, then the full search, plus matching categories."""
+        q = clean_text(query).strip()
+        if len(q) < 2:
+            return {"parts": [], "categories": []}
+        key = _alnum(q)
+        keys: list[str] = []
+        if len(key) >= 2:
+            keys += [r[0] for r in self.conn.execute(
+                "SELECT part_key FROM part_stats WHERE alnum LIKE ? AND form <> 'unknown' "
+                "ORDER BY (alnum = ?) DESC, in_stock_shops DESC, offers DESC LIMIT ?", (key + "%", key, limit))]
+        if len(keys) < limit:
+            for hit in self.search(q, limit=limit)["results"]:
+                if hit["part_key"] not in keys:
+                    keys.append(hit["part_key"])
+        parts = {p["part_key"]: p for p in self._stats(keys[:limit])}
+        cats = [{"slug": s, "name": n} for s, n in CATEGORIES if q in n][:3]
+        return {"parts": [parts[k] for k in keys[:limit] if k in parts], "categories": cats}
+
+    def categories(self) -> list[dict]:
+        out = []
+        for slug, name in CATEGORIES:
+            row = self.conn.execute(
+                "SELECT COUNT(*), SUM(in_stock_offers > 0) FROM part_stats WHERE category = ?", (slug,)).fetchone()
+            if not row[0]:
+                continue
+            top = self.conn.execute(
+                "SELECT part_key, name, form, image_url FROM part_stats WHERE category = ? AND image_url <> '' "
+                "ORDER BY in_stock_shops DESC, offers DESC LIMIT 4", (slug,)).fetchall()
+            out.append({"slug": slug, "name": name, "parts": row[0], "in_stock": row[1] or 0,
+                        "top": [dict(r) for r in top]})
+        return out
+
+    def popular(self, limit: int = 12, category: str = "") -> list[dict]:
+        where = "form IN ('chip', 'module', 'board') AND image_url <> ''" + (" AND category = ?" if category else "")
+        rows = self.conn.execute(
+            f"SELECT part_key FROM part_stats WHERE {where} ORDER BY in_stock_shops DESC, offers DESC LIMIT ?",
+            ([category] if category else []) + [limit]).fetchall()
+        order = [r[0] for r in rows]
+        found = {p["part_key"]: p for p in self._stats(order)}
+        return [found[k] for k in order if k in found]
+
+    def related(self, part: dict, limit: int = 8) -> list[dict]:
+        rows = self.conn.execute(
+            "SELECT part_key FROM part_stats WHERE category = ? AND part_key <> ? AND family <> ? "
+            "AND in_stock_shops > 0 AND image_url <> '' ORDER BY in_stock_shops DESC, offers DESC LIMIT ?",
+            (part["category"], part["part_key"], part["family"] or "", limit)).fetchall()
+        order = [r[0] for r in rows]
+        found = {p["part_key"]: p for p in self._stats(order)}
+        return [found[k] for k in order if k in found]
+
+    def shops(self) -> list[dict]:
+        rows = self.conn.execute(
+            "SELECT shop, COUNT(*) AS offers, SUM(in_stock = 1) AS in_stock, COUNT(DISTINCT part_key) AS parts, "
+            "SUM(authenticity IN ('original', 'genuine')) AS original, SUM(authenticity = 'copy') AS copy, "
+            "MAX(fetched_at) AS last_crawl FROM search_offers GROUP BY shop ORDER BY offers DESC").fetchall()
+        return [dict(r) for r in rows]
 
     def _stats(self, keys: list[str]) -> list[dict]:
         out = []
@@ -223,6 +329,8 @@ class SearchEngine:
         if f.in_stock and not part["in_stock_offers"]:
             return False
         if f.original_only and part["from_original"] is None:
+            return False
+        if f.category and part.get("category") != f.category:
             return False
         if f.shop and not self.conn.execute(
                 "SELECT 1 FROM search_offers WHERE part_key=? AND shop=? LIMIT 1", (part["part_key"], f.shop)).fetchone():
@@ -263,7 +371,8 @@ class SearchEngine:
             row["price_breaks"] = json.loads(row["price_breaks"] or "[]")
             row["attrs"] = json.loads(row["attrs"] or "{}")
             offers.append(row)
-        return {**stats[0], "variants": self._variants(stats[0]), "offers": offers}
+        return {**stats[0], "variants": self._variants(stats[0]), "related": self.related(stats[0]),
+                "category_name": CATEGORY_NAMES.get(stats[0]["category"], ""), "offers": offers}
 
 
 def _count(values) -> dict:

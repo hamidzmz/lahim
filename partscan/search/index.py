@@ -18,6 +18,7 @@ import sqlite3
 import statistics
 
 from partscan.normalize import clean_text
+from partscan.search.taxonomy import category
 
 # An offer whose per-piece price is below median/LOW or above median*HIGH (among in-stock offers of the
 # same part) is a placeholder, a mis-parsed pack, or a different product: flag it, don't hide it.
@@ -101,6 +102,13 @@ def build(db: str) -> dict:
         key_text = "" if form in ("unknown", "accessory") else (family or name)
         conn.execute("UPDATE part_stats SET alnum = ? WHERE part_key = ?", (alnum(key_text), key))
     conn.execute("CREATE INDEX part_stats_alnum ON part_stats (alnum)")
+
+    # Category from the canonical part (one tree for all shops).
+    conn.execute("ALTER TABLE part_stats ADD COLUMN category TEXT DEFAULT 'other'")
+    rows = conn.execute("SELECT part_key, form, family, name FROM part_stats").fetchall()
+    conn.executemany("UPDATE part_stats SET category = ? WHERE part_key = ?",
+                     [(category(form, family or "", name or ""), key) for key, form, family, name in rows])
+    conn.execute("CREATE INDEX part_stats_category ON part_stats (category, in_stock_shops)")
 
     # One representative product photo per part: in-stock first, shops with clean product shots first,
     # never a lazy-load placeholder or an svg.

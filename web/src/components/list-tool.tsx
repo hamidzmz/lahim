@@ -1,0 +1,209 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Download, Minus, Plus, Trash2 } from "lucide-react";
+
+import { optimizeBom, partHref, type BomPlan } from "@/lib/api";
+import { toAsciiDigits, toFaDigits } from "@/lib/format";
+import { SHOP_NAMES, describePart, AUTH_NAMES } from "@/lib/labels";
+import { myList, useMyList } from "@/lib/my-list";
+import { BomTool, PlanView, POLICIES } from "./bom-tool";
+import { PartImage } from "./part-image";
+import { PartName } from "./part-name";
+
+type Mode = "list" | "paste";
+
+/** My list (saved in this browser) or a pasted BOM, both ending in the same optimized plan. */
+export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
+  const items = useMyList();
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [policy, setPolicy] = useState<BomPlan["policy"]>("any");
+  const [plan, setPlan] = useState<BomPlan | null>(null);
+  const [state, setState] = useState<"idle" | "busy" | "error">("idle");
+
+  async function build() {
+    if (!items.length) return;
+    setState("busy");
+    try {
+      // One line per item; the chosen part is pinned by key so the optimizer never re-guesses it.
+      const text = items.map((i) => `${i.qty}x ${describePart(i.name, i.form).code || i.name}`).join("\n");
+      const keys = Object.fromEntries(items.map((i, n) => [n, i.key]));
+      setPlan(await optimizeBom(text, policy, keys));
+      setState("idle");
+    } catch {
+      setState("error");
+    }
+  }
+
+  return (
+    <div className="mt-5">
+      <div className="flex gap-1 border-b border-line" role="tablist" aria-label="روش ساختن لیست">
+        <Tab on={mode === "list"} onClick={() => setMode("list")}>
+          لیست من {items.length > 0 && <span className="num text-xs">({toFaDigits(items.length)})</span>}
+        </Tab>
+        <Tab on={mode === "paste"} onClick={() => setMode("paste")}>
+          چسباندن لیست قطعات
+        </Tab>
+      </div>
+
+      {mode === "paste" ? (
+        <BomTool />
+      ) : (
+        <div className="mt-6 grid gap-6 lg:grid-cols-[24rem_minmax(0,1fr)] lg:items-start">
+          <div className="flex flex-col gap-4 rounded-[var(--radius-label)] border border-line bg-label p-4 lg:sticky lg:top-20">
+            {items.length === 0 ? (
+              <div className="text-sm leading-7 text-ink-2">
+                <p className="font-bold text-ink">لیست شما خالی است.</p>
+                <p>
+                  در صفحهٔ هر قطعه «افزودن به لیست من» را بزنید، یا اگر لیست آماده دارید از تب «چسباندن لیست قطعات»
+                  استفاده کنید.
+                </p>
+                <Link href="/search?sort=shops" className="mt-2 inline-block font-semibold text-ink underline underline-offset-4">
+                  دیدن قطعات پرطرفدار
+                </Link>
+              </div>
+            ) : (
+              <>
+                <ul className="divide-y divide-line">
+                  {items.map((item) => (
+                    <li key={item.key} className="flex items-center gap-3 py-2.5">
+                      <PartImage src={item.image} size="sm" />
+                      <Link href={partHref(item.key)} className="min-w-0 flex-1">
+                        <PartName name={item.name} form={item.form} size="sm" />
+                      </Link>
+                      <Stepper value={item.qty} onChange={(n) => myList.setQty(item.key, n)} />
+                      <button
+                        type="button"
+                        onClick={() => myList.remove(item.key)}
+                        className="flex size-9 items-center justify-center rounded-md text-ink-3 hover:bg-flag-tint hover:text-flag"
+                        aria-label="حذف از لیست"
+                      >
+                        <Trash2 className="size-4" aria-hidden />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <fieldset>
+                  <legend className="text-sm font-bold text-ink">اصالت قطعه‌ها</legend>
+                  <div className="mt-2 grid grid-cols-3 overflow-hidden rounded-[var(--radius-control)] border border-line-strong">
+                    {POLICIES.map((p) => (
+                      <label
+                        key={p.value}
+                        className={`flex min-h-11 cursor-pointer items-center justify-center border-s border-line-strong px-1 text-center text-sm font-bold first:border-s-0 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                          policy === p.value ? "bg-ink text-white" : "bg-label text-ink-2 hover:bg-ground"
+                        }`}
+                      >
+                        <input type="radio" name="list-policy" value={p.value} checked={policy === p.value} onChange={() => setPolicy(p.value)} className="sr-only" />
+                        {p.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <button
+                  type="button"
+                  onClick={build}
+                  disabled={state === "busy"}
+                  className="min-h-12 rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 disabled:bg-line-strong"
+                >
+                  {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
+                </button>
+                <button type="button" onClick={() => myList.clear()} className="text-sm font-semibold text-ink-3 underline underline-offset-4 hover:text-flag">
+                  پاک کردن لیست
+                </button>
+                {state === "error" && (
+                  <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
+                    ساختن سفارش انجام نشد. دوباره امتحان کنید.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+
+          <div aria-live="polite">
+            {plan ? (
+              <>
+                <div className="mb-3 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => downloadCsv(plan)}
+                    className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-ink hover:text-ink"
+                  >
+                    <Download className="size-4" aria-hidden />
+                    خروجی CSV سفارش
+                  </button>
+                </div>
+                <PlanView plan={plan} />
+              </>
+            ) : (
+              <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
+                <p className="font-bold text-ink">سفارش اینجا ساخته می‌شود.</p>
+                <p>برای هر فروشگاه یک بستهٔ ارسالی، قطعه‌هایی که از آن می‌خرید، قیمت هر ردیف و دلیل انتخابش.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Tab({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={on}
+      onClick={onClick}
+      className={`-mb-px flex min-h-11 items-center gap-1.5 border-b-2 px-4 text-sm font-bold ${
+        on ? "border-ink text-ink" : "border-transparent text-ink-3 hover:text-ink"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Stepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  return (
+    <div className="flex h-9 items-stretch overflow-hidden rounded-md border border-line-strong">
+      <button type="button" onClick={() => onChange(value - 1)} className="px-1.5 hover:bg-ground" aria-label="یکی کمتر">
+        <Minus className="size-3.5" aria-hidden />
+      </button>
+      <input
+        inputMode="numeric"
+        aria-label="تعداد"
+        value={toFaDigits(value)}
+        onChange={(e) => onChange(Number(toAsciiDigits(e.target.value).replace(/\D/g, "")) || 1)}
+        className="num w-10 border-x border-line-strong bg-white text-center text-sm font-bold outline-none"
+      />
+      <button type="button" onClick={() => onChange(value + 1)} className="px-1.5 hover:bg-ground" aria-label="یکی بیشتر">
+        <Plus className="size-3.5" aria-hidden />
+      </button>
+    </div>
+  );
+}
+
+function downloadCsv(plan: BomPlan) {
+  const rows = [["qty", "part", "shop", "seller", "authenticity", "unit_price_toman", "total_toman", "url"]];
+  for (const l of plan.lines) {
+    if (!l.choice) continue;
+    rows.push([
+      String(l.line.qty),
+      (l.part_name ?? l.line.query).split(" · ")[0],
+      SHOP_NAMES[l.choice.shop] ?? l.choice.shop,
+      l.choice.seller,
+      AUTH_NAMES[l.choice.authenticity],
+      String(l.choice.unit_price),
+      String(l.choice.total),
+      l.choice.url,
+    ]);
+  }
+  rows.push(["", "", "", "", "", "ارسال", String(plan.shipping_total), ""]);
+  rows.push(["", "", "", "", "", "جمع کل", String(plan.total), ""]);
+  const csv = "﻿" + rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "lahim-order.csv" });
+  a.click();
+  URL.revokeObjectURL(url);
+}
