@@ -1,0 +1,123 @@
+"""Build the search index from matched offers.
+
+    uv run python -m partscan.search.index [--db data/parts.db]
+
+Creates (and replaces):
+- `search_offers`: one denormalized row per offer with its part, per-piece price and a `price_flag`
+  ("" = trusted, "too_low" / "too_high" = outlier vs. the part's median, excluded from "from" prices).
+- `part_stats`: per part, shop/offer/stock counts and separate "from" prices per authenticity class.
+- `part_fts`: FTS5 full-text index over part names, families and all offer titles (Persian + English).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+import statistics
+
+from partscan.normalize import clean_text
+
+# An offer whose per-piece price is below median/LOW or above median*HIGH (among in-stock offers of the
+# same part) is a placeholder, a mis-parsed pack, or a different product: flag it, don't hide it.
+LOW, HIGH, MIN_FOR_OUTLIERS = 4.0, 6.0, 4
+
+SCHEMA = """
+DROP TABLE IF EXISTS search_offers;
+DROP TABLE IF EXISTS part_stats;
+DROP TABLE IF EXISTS part_fts;
+CREATE TABLE search_offers AS
+SELECT o.shop, o.url, o.seller, o.title, o.price_toman, o.unit_price_toman, o.pack_qty, o.in_stock,
+       o.stock_qty, o.min_qty, o.price_breaks, o.authenticity, o.authenticity_raw, o.datasheet_url,
+       o.image_url, o.package AS offer_package, op.part_key, op.confidence, op.reason, op.attrs,
+       '' AS price_flag
+FROM offers o JOIN offer_part op USING (shop, url, seller);
+CREATE INDEX search_offers_part ON search_offers (part_key);
+CREATE TABLE part_stats (
+    part_key TEXT PRIMARY KEY, form TEXT, name TEXT, family TEXT, package TEXT, alnum TEXT,
+    offers INTEGER, shops INTEGER, in_stock_offers INTEGER, in_stock_shops INTEGER,
+    from_original INTEGER, from_copy INTEGER, from_unknown INTEGER, from_any INTEGER,
+    flagged_offers INTEGER, confidence REAL
+);
+CREATE VIRTUAL TABLE part_fts USING fts5(part_key UNINDEXED, name, family, titles,
+                                          tokenize = "unicode61 remove_diacritics 2");
+"""
+
+
+def alnum(text: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", clean_text(text).upper())
+
+
+def build(db: str) -> dict:
+    conn = sqlite3.connect(db, timeout=60)
+    conn.executescript(SCHEMA)
+
+    # Flag price outliers per part.
+    rows = conn.execute("SELECT rowid, part_key, unit_price_toman, in_stock FROM search_offers "
+                        "WHERE unit_price_toman IS NOT NULL").fetchall()
+    by_part: dict[str, list[tuple[int, int, int]]] = {}
+    for rowid, key, price, stock in rows:
+        by_part.setdefault(key, []).append((rowid, price, stock))
+    flags = []
+    for key, items in by_part.items():
+        basis = [p for _, p, s in items if s] or [p for _, p, _ in items]
+        if len(basis) < MIN_FOR_OUTLIERS:
+            continue
+        median = statistics.median(basis)
+        for rowid, price, _ in items:
+            if price < median / LOW:
+                flags.append(("too_low", rowid))
+            elif price > median * HIGH:
+                flags.append(("too_high", rowid))
+    conn.executemany("UPDATE search_offers SET price_flag = ? WHERE rowid = ?", flags)
+
+    # Per-part stats; "from" prices use trusted, in-stock offers only, never mixing authenticity.
+    conn.execute("""
+        INSERT INTO part_stats
+        SELECT p.part_key, p.form, p.name, p.family, p.package, '',
+               COUNT(*), COUNT(DISTINCT s.shop),
+               SUM(s.in_stock = 1), COUNT(DISTINCT CASE WHEN s.in_stock = 1 THEN s.shop END),
+               MIN(CASE WHEN s.in_stock = 1 AND s.price_flag = '' AND s.authenticity IN ('original', 'genuine')
+                        THEN s.unit_price_toman END),
+               MIN(CASE WHEN s.in_stock = 1 AND s.price_flag = '' AND s.authenticity = 'copy'
+                        THEN s.unit_price_toman END),
+               MIN(CASE WHEN s.in_stock = 1 AND s.price_flag = '' AND s.authenticity IN ('unknown', 'refurbished')
+                        THEN s.unit_price_toman END),
+               MIN(CASE WHEN s.in_stock = 1 AND s.price_flag = '' THEN s.unit_price_toman END),
+               SUM(s.price_flag <> ''), AVG(s.confidence)
+        FROM parts p JOIN search_offers s USING (part_key)
+        GROUP BY p.part_key
+    """)
+    for key, name, family in conn.execute("SELECT part_key, name, family FROM part_stats").fetchall():
+        conn.execute("UPDATE part_stats SET alnum = ? WHERE part_key = ?", (alnum(family or name), key))
+    conn.execute("CREATE INDEX part_stats_alnum ON part_stats (alnum)")
+
+    # Full-text index: one document per part, with every offer title (normalized) as searchable text.
+    docs = conn.execute("""
+        SELECT ps.part_key, ps.name, ps.family, GROUP_CONCAT(so.title, ' | ')
+        FROM part_stats ps JOIN search_offers so USING (part_key)
+        WHERE ps.form <> 'unknown' OR ps.offers > 0
+        GROUP BY ps.part_key
+    """).fetchall()
+    conn.executemany("INSERT INTO part_fts VALUES (?,?,?,?)",
+                     [(k, clean_text(n), clean_text(f), clean_text(t)[:4000]) for k, n, f, t in docs])
+    conn.commit()
+    stats = {
+        "offers": conn.execute("SELECT COUNT(*) FROM search_offers").fetchone()[0],
+        "parts": conn.execute("SELECT COUNT(*) FROM part_stats").fetchone()[0],
+        "flagged_offers": len(flags),
+        "parts_in_3plus_shops": conn.execute("SELECT COUNT(*) FROM part_stats WHERE shops >= 3").fetchone()[0],
+    }
+    conn.close()
+    return stats
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", default="data/parts.db")
+    print(json.dumps(build(parser.parse_args().db), indent=1))
+
+
+if __name__ == "__main__":
+    main()

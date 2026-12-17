@@ -129,7 +129,7 @@ _NOT_MPN = re.compile(
     r"|WIFI|BLUETOOTH|HIGH|POWER|DC-DC|AC-DC|BUCK|BOOST|CONVERTER|DEVKIT|VERSION|SERIES|CODE|MODEL|NEW|PACK"
     r"|HTTPS?|WWW|HTML|PHP|ASPX|PNG|JPG|PDF|IR|COM"
     r"|P?DIP-?\d+|SOIC-?\d+|SOP-?\d+|SO-?\d+|T?QFP-?\d+|LQFP-?\d+|QFN-?\d+|TO-?\d+\w?|SOT-?\d+\w*|DPAK"
-    r"|\d+/\d+W?|R\d|\d+X\d+(X\d+)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",
+    r"|\d+/\d+W?|R\d|\d+(\.\d+)?X\d+(\.\d+)?(X\d+(\.\d+)?)?(MM|CM|M)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",
     re.I,
 )
 

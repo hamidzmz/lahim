@@ -333,7 +333,9 @@ def _pick_mpn(title: str, given: str) -> str:
             return cand
     if candidates:
         return candidates[0]
-    bare = _BARE_NUMERIC.search(text)
+    # Bare numbers ("7805", "555", "4017") only count when the title says it is a chip, so
+    # "اینورتر 4000 وات" (a 4000 W inverter) is not CMOS chip 4000.
+    bare = _BARE_NUMERIC.search(text) if _CHIP_WORDS.search(text) else None
     return bare.group(1) if bare else ""
 
 
