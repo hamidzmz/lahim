@@ -51,6 +51,14 @@ class ShopSitemapSpider(SitemapSpider):
     Pass `-a limit=N` to stop after N product pages (pilot runs).
     """
 
+    # Large catalogs (10k-40k pages): ~2 requests/s per shop. AutoThrottle still backs off when the
+    # shop slows down, and BlockDetectionMiddleware stops the spider on repeated block signals.
+    custom_settings = {
+        "DOWNLOAD_DELAY": 0.5,
+        "CONCURRENT_REQUESTS_PER_DOMAIN": 2,
+        "AUTOTHROTTLE_TARGET_CONCURRENCY": 2.0,
+    }
+
     def __init__(self, *args, limit: str | int = 0, **kwargs):
         super().__init__(*args, **kwargs)
         self.limit = int(limit or 0)

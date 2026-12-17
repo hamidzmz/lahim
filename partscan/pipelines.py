@@ -85,7 +85,10 @@ class SQLitePipeline:
 
     def open_spider(self):
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(self.path)
+        # One process per shop writes to the same file: WAL, autocommit (never hold the write lock while
+        # the event loop is busy, e.g. parsing a 15 MB sitemap) and a generous lock timeout.
+        self.conn = sqlite3.connect(self.path, timeout=120, isolation_level=None)
+        self.conn.execute("PRAGMA journal_mode=WAL")
         self.conn.executescript(SCHEMA)
 
     def close_spider(self):

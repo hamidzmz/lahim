@@ -18,14 +18,6 @@ class EcaSpider(ShopSitemapSpider):
     name = "eca"
     allowed_domains = ["eshop.eca.ir"]
     sitemap_urls = ["https://eshop.eca.ir/1_index_sitemap.xml"]
-    # The shared Accept header lists application/json; PrestaShop then answers product pages with
-    # an empty 200 body (its AJAX mode). Ask for HTML only.
-    custom_settings = {
-        "DEFAULT_REQUEST_HEADERS": {
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.8",
-        }
-    }
 
     def is_product_url(self, url: str) -> bool:
         return bool(PRODUCT_URL.match(url))
