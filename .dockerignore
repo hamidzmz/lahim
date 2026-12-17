@@ -1,0 +1,13 @@
+.git
+.venv
+.scrapy
+.pytest_cache
+.impeccable
+**/__pycache__
+web
+logs
+data/parts.db*
+data/jobs
+data/eval
+data/torob_baseline
+tests

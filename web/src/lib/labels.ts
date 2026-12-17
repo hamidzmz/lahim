@@ -1,0 +1,117 @@
+/** Persian labels for API values. One place, so no English leaks into the UI. */
+
+import type { Authenticity, Form } from "./api";
+
+export const SHOP_NAMES: Record<string, string> = {
+  ickala: "آی‌سی‌کالا",
+  eca: "فروشگاه ECA",
+  roboeq: "روبوایکیو",
+  skytech: "اسکای‌تک",
+  voltatech: "ولتاتک",
+  electrohertz: "الکتروهرتز",
+  giga: "گیگا الکترونیک",
+};
+
+export const FORM_NAMES: Record<Form, string> = {
+  chip: "قطعه",
+  module: "ماژول",
+  board: "برد",
+  passive: "پسیو",
+  accessory: "لوازم جانبی",
+  unknown: "سایر",
+};
+
+export const AUTH_NAMES: Record<Authenticity, string> = {
+  original: "اصل",
+  genuine: "اصل (ساخت سازنده)",
+  copy: "کپی",
+  unknown: "نامشخص",
+  refurbished: "استوک",
+};
+
+export type AuthBand = "orig" | "copy" | "unk";
+
+export function authBand(a: Authenticity): AuthBand {
+  if (a === "original" || a === "genuine") return "orig";
+  if (a === "copy") return "copy";
+  return "unk";
+}
+
+/** Package names stay as engineers write them; only "unknown" is translated. */
+export function packageName(pkg: string): string {
+  return pkg || "پکیج نامشخص";
+}
+
+/** Display name of a part: model for boards/modules, family + package for chips. */
+export function partTitle(name: string, form: Form): string {
+  if (form === "chip") return name.split(" · ")[0];
+  return name;
+}
+
+const MODULE_KIND_FA: [RegExp, string][] = [
+  [/(\d+)-channel relay/i, "رلهٔ $1 کاناله"],
+  [/buck converter/i, "کاهندهٔ ولتاژ"],
+  [/boost converter/i, "افزایندهٔ ولتاژ"],
+  [/charger/i, "شارژر"],
+  [/relay/i, "رله"],
+  [/driver/i, "درایور"],
+  [/display/i, "نمایشگر"],
+  [/sensor/i, "سنسور"],
+];
+
+const PASSIVE_FA: [RegExp, string][] = [
+  [/^resistor/i, "مقاومت"],
+  [/^capacitor/i, "خازن"],
+  [/^crystal/i, "کریستال"],
+];
+
+/**
+ * Split a canonical part name into the Latin code (shown in the black part-number block) and a Persian
+ * description, so no English UI words leak: "TP4056 charger" -> {code: "TP4056", text: "ماژول شارژر"}.
+ */
+export function describePart(name: string, form: Form): { code: string; text: string } {
+  const base = name.split(" · ")[0];
+  if (form === "chip") return { code: base, text: "" };
+  if (form === "board") {
+    const pins = base.match(/(\d+)-pin/);
+    const unknownPins = /pin count unknown/i.test(base);
+    const model = base
+      .replace(/\s*\(pin count unknown\)/i, "")
+      .replace(/\s*dev board/i, "")
+      .replace(/\s*\d+-pin/i, "")
+      .trim();
+    const extra = pins ? `${toFa(pins[1])} پایه` : unknownPins ? "تعداد پایه نامشخص" : "";
+    return { code: model, text: ["برد توسعه", extra].filter(Boolean).join("، ") };
+  }
+  if (form === "module") {
+    const unspecified = /unspecified chip/i.test(base);
+    const kind = MODULE_KIND_FA.find(([re]) => re.test(base));
+    const kindFa = kind ? base.match(kind[0])![0].replace(kind[0], kind[1]) : "";
+    const code = unspecified
+      ? ""
+      : base.replace(/\s*(\d+-channel relay|buck converter|boost converter|charger|relay|driver|display|sensor|module).*$/i, "").trim();
+    return { code, text: ["ماژول", kindFa].filter(Boolean).join(" ") };
+  }
+  if (form === "passive") {
+    let text = base;
+    for (const [re, fa] of PASSIVE_FA) text = text.replace(re, fa);
+    text = text
+      .replace(/\belectrolytic\b/i, "الکترولیت")
+      .replace(/\bceramic\b/i, "سرامیکی")
+      .replace(/\btantalum\b/i, "تانتالیوم")
+      .replace(/\bTHT\b/i, "پایه‌دار")
+      .replace(/\baxial\b/i, "پایه‌دار")
+      .replace(/(\d+\/\d+|\d+(?:\.\d+)?)w\b/i, "$1 وات");
+    return { code: "", text };
+  }
+  return { code: "", text: base };
+}
+
+function toFa(s: string): string {
+  return s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
+
+export const PRICE_FLAG_TEXT: Record<string, string> = {
+  too_low: "قیمت غیرعادی پایین؛ احتمالاً قیمت نمایشی یا کالای دیگر",
+  too_high: "قیمت غیرعادی بالا نسبت به بقیهٔ فروشگاه‌ها",
+};

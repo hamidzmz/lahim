@@ -1,0 +1,101 @@
+{
+  "title": "Bolder hand for لحیم",
+  "question": "Bolder re-roll: foreign forms at full commitment. The dice lead with the exposure record; the yellow wayfinding card beat it on both axes.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "catalogId": "operate-b-exposure-record-zone-sheets",
+      "label": "Exposure record — zone sheets",
+      "kicker": "THE ROLL",
+      "lineage": "a darkroom printer's exposure record: an eleven-step zone ramp, hatched regions, translucent overlay sheets",
+      "thesis": "Every price has an exposure: trusted offers print clean, doubtful ones carry hatch density, and a group that mixes original and copy shows two hatches crossing, so conflict reads without a single badge.",
+      "palette": ["#0F0F0F", "#3A3A38", "#8C8C88", "#ECECE8", "#C2187A"],
+      "materials": ["eleven-step neutral zone ramp as the only tones", "hatch layer for price trust", "one dichroic magenta for the chosen offer", "tabular mono figures with fractions"],
+      "viewport": "Search field on a light zone; results as squared sheets; opening a part slides its sheet over the results instead of replacing them (back = slide it away). Offers sit on zones: in-stock trusted on the lightest, out of stock two stops down, flagged prices hatched.",
+      "risk": "Darkroom grammar is far from a repair bench; hatching as a state language needs a legend at first use or it reads as texture.",
+      "raised": [
+        {"from": "challenger-terminal-yellow", "raise": "One next decision: each part leads with a single 'buy here' line before any table."},
+        {"from": "challenger-labanotation", "raise": "Bilateral law: original and copy always mirror each other across one centre line."},
+        {"from": "challenger-video-feed", "raise": "Thumb reach: the three part actions live in one reachable rail on phones."}
+      ]
+    },
+    {
+      "id": "challenger-terminal-yellow",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+      "label": "Terminal yellow wayfinding",
+      "verdict": "wins",
+      "lineage": "airport overhead sign bands: saturated yellow panels, black humanist type, monumental gate numbers",
+      "thesis": "Every part is a junction with one sign: the part number monumental, one yellow band saying where to buy it and for how much, the other choices listed after it with their distance (price gap, shipping, minimum order).",
+      "palette": ["#FFCC00", "#111111", "#FFFFFF", "#2A2A2A", "#D92D20"],
+      "materials": ["yellow sign band reserved for the buy decision", "black ground for the shell bar", "white pictogram squares (in stock, original, copy, datasheet)", "monumental Latin part numbers"],
+      "viewport": "Black top bar: لحیم and the search field. Results as sign rows: part number at monumental size, package pictogram, and a yellow band 'ارزان‌ترین اصل: ۶۳۸٬۷۷۰ تومان · ولتاتک' then quiet grey alternates. Part page: the band sticks while the offers table scrolls under it. BOM: a chain of bands, one per parcel, each re-signing the next decision.",
+      "case": "Beats the leader on both axes: technicians read signage daily, and 'one band = the decision' is exactly the product's job. Fuses cleanly with standard tables and filters underneath.",
+      "risk": "Yellow must stay reserved for the decision band; spread anywhere else it turns into a construction-site theme."
+    },
+    {
+      "id": "challenger-centre-rail",
+      "kind": "challenger",
+      "catalogId": "rw-centre-rail-reference-setting",
+      "label": "Centre-rail reference setting",
+      "verdict": "competitive",
+      "lineage": "wide-margin scholarly editions: twin columns around a keyed centre rail, rubric vermilion on bone",
+      "thesis": "A part page as a twinned comparison: original offers in one column, copies in the other, the shops as keys down a centre rail, notes (why matched, price flags) hung in the margin.",
+      "palette": ["#EFE8DA", "#1C1B19", "#C8341E"],
+      "materials": ["one-pixel ruled hairlines", "small caps apparatus", "vermilion keys"],
+      "viewport": "Search in a narrow block; part pages twin original and copy around a rail of shop keys with margin notes.",
+      "case": "Twin columns map perfectly onto original vs copy, but bone paper and edition typography read as a book, not a tool, at a workbench.",
+      "risk": "Becomes an editorial costume on phones, where the margin collapses."
+    },
+    {
+      "id": "challenger-warm-consumer",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-warm-consumer-app-surface",
+      "label": "Warm consumer app",
+      "verdict": "competitive",
+      "lineage": "friendly consumer apps: soft cards, plain labels, one action colour",
+      "thesis": "Plain-language cards, a thumb-reachable bottom bar (search, BOM, saved), one action colour only where you can press.",
+      "palette": ["#F4EFE8", "#FFFFFF", "#0E7C66", "#1D2420"],
+      "materials": ["soft radii", "white cards", "bottom tab bar"],
+      "viewport": "Search card on a warm ground, result cards with one idea each, bottom bar.",
+      "case": "Clear and familiar, so it holds clarity, but it is the least distinctive card and sits close to the category default.",
+      "risk": "Familiar: looks like many shopping apps, including Torob's own mobile app."
+    },
+    {
+      "id": "challenger-video-feed",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-vertical-video-feed-surface",
+      "label": "Vertical feed",
+      "verdict": "declined",
+      "lineage": "full-screen vertical media feeds",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["full-bleed snap pages"],
+      "case": "One part per screen kills side-by-side comparison, the core task.",
+      "kept": "Thumb-reach action rail on phones."
+    },
+    {
+      "id": "challenger-labanotation",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-labanotation",
+      "label": "Labanotation score",
+      "verdict": "declined",
+      "lineage": "dance notation scores",
+      "palette": ["#FFFFFF", "#111111", "#E5E5E5"],
+      "materials": ["centre staff", "shaded blocks"],
+      "case": "Beautiful symmetry, no tie to buying parts.",
+      "kept": "Original and copy mirrored across one centre line."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard (Torob-style)",
+    "thesis": "A price-comparison engine as Torob and Digikala ship it, executed impeccably.",
+    "palette": ["#FFFFFF", "#1F2937", "#E11D48"],
+    "materials": ["white cards", "product thumbnails", "red accent"],
+    "viewport": "Search bar on white, a grid of product cards with thumbnails and 'from' prices.",
+    "risk": "Indistinguishable from Torob, the product the demo is meant to improve on."
+  }
+}

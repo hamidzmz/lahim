@@ -1,0 +1,122 @@
+{
+  "title": "Choose the visual world for لحیم",
+  "question": "The roll assigned the bazaar rate board. Keep it, take the datasheet alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "تابلوی نرخ — the bazaar rate board",
+      "kicker": "THE ROLL",
+      "lineage": "the rate boards of Tehran's bazaars: Lalehzar parts counters, sarrafi exchange boards, gold-price boards",
+      "thesis": "Every part gets its own rate board: original and copy priced side by side like buy and sell, figures large and tabular, each with when it was last seen, and a price nobody should trust struck through in chalk instead of shown as 'cheapest'.",
+      "palette": ["#0F3D30", "#F3F5F1", "#F2B33D", "#1B1F1D", "#C2410C"],
+      "materials": ["painted board green shell", "white tabular figures", "amber rate headers", "chalk strike for untrusted prices"],
+      "viewport": "Phone first. Board-green top bar with the لحیم wordmark and the search field (part number or Persian). Results as rate-board rows: the part number set large as the row's headline (Latin, LTR inside RTL), package and type chip, then two board columns 'اصل' and 'کپی' with per-piece toman figures and shop count, in-stock shops as a count. Part page opens with the board itself: one row per shop, sortable, quantity tiers in a fold-out, and a struck-through chalk price where we flagged it. BOM is a separate tab that ends in the same board, one row per parcel.",
+      "risk": "Board green plus amber can tip into a costume of an exchange office if it goes beyond the shell and the price columns; it must stay a clean product screen with standard controls.",
+      "raised": [
+        {"from": "challenger-catalog-sleeve", "raise": "The part number is the only headline: every row and page leads with it at display size, nothing else competes."},
+        {"from": "challenger-doujin-catalog", "raise": "Density courage: a results screen shows 8+ parts per phone viewport, packed in whole rows, no card padding theatre."},
+        {"from": "challenger-botanical-folio", "raise": "One shared scale: every price column sits on the same baseline and width so a glance compares rows."},
+        {"from": "challenger-orienteering", "raise": "One reserved colour: amber marks only the chosen/cheapest trusted offer and the BOM's chosen plan; nothing else wears it."},
+        {"from": "challenger-datamatics", "raise": "Tabular discipline: all figures in one tabular numeral style, aligned on the decimal."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Datasheet — the ordering-information table",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "manufacturer datasheets (TI, ST, Microchip): ordering-information tables that decode -PU / -AU suffixes",
+      "thesis": "The site reads like the page every technician already trusts: a datasheet. Results are its ordering-information table: part number, package, decoded suffix, and price per shop in ruled columns.",
+      "palette": ["#FFFFFF", "#111111", "#1F4E9C", "#E9EEF6", "#B42318"],
+      "materials": ["ruled tables", "black text on white", "hyperlink blue", "pinout line drawings"],
+      "viewport": "White page, a slim blue rule header, search field; results as a ruled ordering table with a decoded-suffix column; part page as a datasheet first page with a pinout drawing beside the offers table.",
+      "risk": "Familiar: it is close to what most runs ship for an electronics tool (white, blue, tables), and the pinout drawings need real per-part assets we do not have."
+    },
+    {
+      "id": "challenger-gate-board",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board",
+      "label": "Boarding pass and gate board",
+      "verdict": "competitive",
+      "lineage": "airport departure boards and segmented boarding passes",
+      "thesis": "Offers as a departure board that reranks when price or stock changes; the BOM plan as a segmented boarding pass, one segment per parcel.",
+      "palette": ["#111418", "#F5F5F2", "#FFC62E", "#2F3A45"],
+      "materials": ["split-flap rows", "segmented pass with tabular figures"],
+      "viewport": "Search on top, a board of rows ranked by per-piece price; a changed price holds its alert colour until seen.",
+      "case": "Fuses cleanly and reads instantly as ranked rows; loses on audience identification: a bazaar board is the technician's own world, an airport board is not.",
+      "risk": "Split-flap motion can turn into a gimmick on a working list."
+    },
+    {
+      "id": "challenger-catalog-sleeve",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-saville-catalog-sleeve",
+      "label": "Factory catalog sleeve",
+      "verdict": "declined",
+      "lineage": "Factory Records catalog numbers",
+      "palette": ["#0B0B0B", "#FFFFFF"],
+      "materials": ["matte black", "coded colour strips"],
+      "case": "Part numbers map to fac numbers, but coded labels cut clarity and the audience has no tie to it.",
+      "kept": "The number as the only headline."
+    },
+    {
+      "id": "challenger-doujin-catalog",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-doujin-event-catalog",
+      "label": "Doujin event catalog",
+      "verdict": "declined",
+      "lineage": "convention circle catalogs",
+      "palette": ["#EDEDE8", "#111111"],
+      "materials": ["newsprint", "stamp-size thumbnails"],
+      "case": "Dense and navigable, but thumbnails mean nothing for chips that all look alike; no audience tie.",
+      "kept": "Whole-row density courage."
+    },
+    {
+      "id": "challenger-botanical-folio",
+      "kind": "challenger",
+      "catalogId": "editorial-sequence-montage-botanical-folio-season",
+      "label": "Botanical folio",
+      "verdict": "declined",
+      "lineage": "botanical plates",
+      "palette": ["#F4EEDC", "#3C6E47", "#B3261E"],
+      "materials": ["cream plates", "engraved italics"],
+      "case": "Lovely comparison discipline, but a cream editorial world reads wrong for a parts tool.",
+      "kept": "Fixed shared scale for comparison."
+    },
+    {
+      "id": "challenger-orienteering",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-orienteering-map",
+      "label": "Orienteering map",
+      "verdict": "declined",
+      "lineage": "ISOM orienteering maps",
+      "palette": ["#FFFFFF", "#F7C948", "#8B5A2B", "#A0287A"],
+      "materials": ["contour texture", "purple course"],
+      "case": "A BOM route across shops is a cute fit, but map grammar fights a price list.",
+      "kept": "One reserved colour for the chosen path."
+    },
+    {
+      "id": "challenger-datamatics",
+      "kind": "challenger",
+      "catalogId": "ikeda-datamatics",
+      "label": "Datamatics",
+      "verdict": "declined",
+      "lineage": "Ryoji Ikeda data fields",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["barcode fields", "monospace numerics"],
+      "case": "Pure data aesthetic, unreadable for a technician in a hurry.",
+      "kept": "Tabular numeric discipline."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard (Torob-style)",
+    "thesis": "A price-comparison engine as Torob and Digikala ship it, executed impeccably.",
+    "palette": ["#FFFFFF", "#1F2937", "#E11D48"],
+    "materials": ["white cards", "product thumbnails", "red accent"],
+    "viewport": "Search bar on white, a grid of product cards with thumbnails and 'from' prices.",
+    "risk": "Indistinguishable from Torob, the product the demo is meant to improve on."
+  }
+}

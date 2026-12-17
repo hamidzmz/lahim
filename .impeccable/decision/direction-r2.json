@@ -1,0 +1,61 @@
+{
+  "title": "Safer hand for لحیم",
+  "question": "The familiar end: three of my own grounded directions plus the category standard done properly. Pick one.",
+  "options": [
+    {
+      "id": "grounded-reel-label",
+      "kind": "grounded",
+      "label": "Reel label",
+      "lineage": "the labels on component reels and anti-static bags: part number, quantity, package, maker, a barcode, a coloured stripe",
+      "thesis": "Every part's identity is set like the label on its reel: part number large in a black block, package / maker / pieces as labelled fields, and a coloured edge stripe that says original or copy at a glance.",
+      "palette": ["#FFFFFF", "#111827", "#F1F3F5", "#0F7B5F", "#D97706", "#B42318"],
+      "materials": ["white label stock on a cool grey ground", "black part-number block", "green stripe = original, orange = copy, grey = unknown", "tabular figures"],
+      "viewport": "Dark slate top bar with لحیم, search and the BOM tab. Results as a dense list of label rows: part-number block, package field, original/copy price columns, shop count. Part page: the label at top, then a sortable offers table with stock, quantity tiers and flags.",
+      "risk": "The stripe language must be learned once; a legend sits under the search the first time."
+    },
+    {
+      "id": "grounded-distributor-catalog",
+      "kind": "grounded",
+      "label": "Distributor catalog",
+      "lineage": "printed parametric catalogs and the DigiKey / Mouser web tables every technician has used",
+      "thesis": "Search is a parametric table: results filter by package, type, authenticity and stock with live counts, and every column is sortable.",
+      "palette": ["#FFFFFF", "#0B3B5C", "#E8EEF3", "#1F2933", "#C2410C"],
+      "materials": ["deep blue shell bar", "ruled dense tables", "filter chips with counts"],
+      "viewport": "Blue bar with search; a filter strip (package, type, original only, in stock) with counts; a dense table of parts with original/copy columns; part page as a full offers table.",
+      "risk": "Familiar: close to DigiKey/Mouser, distinctive mostly through data, not look."
+    },
+    {
+      "id": "grounded-drawer-wall",
+      "kind": "grounded",
+      "label": "Parts-drawer wall",
+      "lineage": "the walls of small plastic parts drawers in every repair shop and Lalehzar counter",
+      "thesis": "The catalog is a drawer wall: each part a labelled drawer front, the drawer colour saying what kind of part it is (chip, module, board, passive), stock shown as how full the drawer is.",
+      "palette": ["#E9ECEF", "#FFFFFF", "#1D4ED8", "#DC2626", "#F59E0B", "#111827"],
+      "materials": ["light grey cabinet ground", "drawer fronts in four part-type colours", "printed drawer labels"],
+      "viewport": "Search over a grid of drawer-front cards (two columns on phones), each with the part number label, type colour edge and from-prices; part page lists offers as a table.",
+      "risk": "Grid of cards compares worse than rows; the drawer metaphor can become decoration."
+    },
+    {
+      "id": "canon-standard",
+      "kind": "canon",
+      "label": "The category standard, done properly",
+      "lineage": "Torob, DigiKey, Octopart",
+      "thesis": "A clean price-comparison engine: white ground, one brand colour, search first, result rows with from-prices, a product page with an offers table, executed at the craft level of DigiKey and Octopart.",
+      "palette": ["#FFFFFF", "#111827", "#E11D48", "#F3F4F6"],
+      "materials": ["white surfaces", "one brand colour", "standard tables and chips"],
+      "viewport": "Search bar on white, result rows with from-prices, offers table on the part page.",
+      "risk": "Looks like Torob, the product the demo is meant to improve on."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard, done properly",
+    "thesis": "Executed against Torob, DigiKey and Octopart.",
+    "palette": ["#FFFFFF", "#111827", "#E11D48"],
+    "materials": ["white surfaces", "one brand colour"],
+    "viewport": "Search bar, result rows, offers table.",
+    "risk": "Looks like Torob."
+  }
+}

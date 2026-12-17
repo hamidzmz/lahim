@@ -30,7 +30,7 @@ DROP TABLE IF EXISTS part_fts;
 CREATE TABLE search_offers AS
 SELECT o.shop, o.url, o.seller, o.title, o.price_toman, o.unit_price_toman, o.pack_qty, o.in_stock,
        o.stock_qty, o.min_qty, o.price_breaks, o.authenticity, o.authenticity_raw, o.datasheet_url,
-       o.image_url, o.package AS offer_package, op.part_key, op.confidence, op.reason, op.attrs,
+       o.image_url, o.fetched_at, o.package AS offer_package, op.part_key, op.confidence, op.reason, op.attrs,
        '' AS price_flag
 FROM offers o JOIN offer_part op USING (shop, url, seller);
 CREATE INDEX search_offers_part ON search_offers (part_key);
@@ -89,8 +89,11 @@ def build(db: str) -> dict:
         FROM parts p JOIN search_offers s USING (part_key)
         GROUP BY p.part_key
     """)
-    for key, name, family in conn.execute("SELECT part_key, name, family FROM part_stats").fetchall():
-        conn.execute("UPDATE part_stats SET alnum = ? WHERE part_key = ?", (alnum(family or name), key))
+    for key, name, family, form in conn.execute("SELECT part_key, name, family, form FROM part_stats").fetchall():
+        # Unrecognized listings have no part number; stripping a Persian title down to its digits would turn
+        # "fan 5V 5*5" into "555". They stay findable through full text only.
+        key_text = "" if form in ("unknown", "accessory") else (family or name)
+        conn.execute("UPDATE part_stats SET alnum = ? WHERE part_key = ?", (alnum(key_text), key))
     conn.execute("CREATE INDEX part_stats_alnum ON part_stats (alnum)")
 
     # Full-text index: one document per part, with every offer title (normalized) as searchable text.

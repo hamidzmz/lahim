@@ -44,7 +44,7 @@ class Choice:
     pieces: int
     unit_price: int  # per piece actually paid (after quantity break)
     total: int
-    notes: list[str] = field(default_factory=list)
+    notes: list[dict] = field(default_factory=list)  # [{"kind": "pack"|"break"|"min_order"|"extra", "value": n}]
 
 
 def offer_cost(offer: dict, need: int) -> Choice | None:
@@ -60,17 +60,17 @@ def offer_cost(offer: dict, need: int) -> Choice | None:
         return None
     if pack > 1:
         per_piece = offer["price_toman"] / pack
-        notes.append(f"sold in packs of {pack}")
+        notes.append({"kind": "pack", "value": pack})
     else:
         per_piece = offer["unit_price_toman"]
         for brk in sorted(offer["price_breaks"] or [], key=lambda b: b["min_qty"]):
             if pieces >= brk["min_qty"] and brk["unit_price_toman"] < per_piece:
                 per_piece = brk["unit_price_toman"]
-                notes.append(f"quantity price from {brk['min_qty']} pcs")
+                notes = [n for n in notes if n["kind"] != "break"] + [{"kind": "break", "value": brk["min_qty"]}]
     if units > math.ceil(need / pack) and min_units > 1:
-        notes.append(f"minimum order {min_units}{' packs' if pack > 1 else ' pcs'}")
+        notes.append({"kind": "min_order", "value": min_units, "packs": pack > 1})
     if pieces > need:
-        notes.append(f"{pieces - need} extra pcs")
+        notes.append({"kind": "extra", "value": pieces - need})
     return Choice(offer["shop"], offer["seller"], offer["title"], offer["url"], offer["authenticity"],
                   units, pieces, round(per_piece), round(per_piece * pieces), notes)
 
@@ -152,7 +152,7 @@ class BomOptimizer:
         for i, info in enumerate(resolved):
             choice = best["picks"].get(i) if best else None
             lines_out.append({**info, "choice": choice.__dict__ if choice else None,
-                              "why": self._why(choice, options[i], best) if choice else "no in-stock offer"})
+                              "why": self._why(choice, options[i], best) if choice else None})
         return {
             "policy": policy,
             "lines": lines_out,
@@ -162,6 +162,8 @@ class BomOptimizer:
             "total": best["total"] if best else 0,
             "unavailable": [lines[i].query for i in range(len(lines)) if not options[i]],
             "baselines": baselines,
+            "shipping_default": DEFAULT_SHIPPING,
+            "free_shipping": {s: f["free_shipping_over"] for s, f in SHOPS.items() if f.get("free_shipping_over")},
             "assumptions": [
                 f"shipping {DEFAULT_SHIPPING:,} toman per shop unless data/shops.yaml says otherwise; "
                 "free above the shop's threshold (ickala 5M, ECA 10M)",
@@ -225,15 +227,10 @@ class BomOptimizer:
         }
 
     @staticmethod
-    def _why(choice: Choice, costs: list[Choice], best: dict) -> str:
+    def _why(choice: Choice, costs: list[Choice], best: dict) -> dict:
+        """Structured reason; the UI words it (no English in the Persian interface)."""
         cheapest = costs[0]
-        parts = []
         if cheapest.shop == choice.shop and cheapest.url == choice.url:
-            parts.append("cheapest offer")
-        else:
-            diff = choice.total - cheapest.total
-            parts.append(f"{cheapest.shop} is {diff:,} toman cheaper for this line, but buying here saves "
-                         f"more on shipping ({len(best['shops'])} parcel{'s' if len(best['shops']) > 1 else ''} in total)")
-        if choice.notes:
-            parts.append("; ".join(dict.fromkeys(choice.notes)))
-        return ". ".join(parts)
+            return {"cheapest": True, "offers_compared": len(costs)}
+        return {"cheapest": False, "offers_compared": len(costs), "cheaper_shop": cheapest.shop,
+                "cheaper_by": choice.total - cheapest.total, "parcels": len(best["shops"])}

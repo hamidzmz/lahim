@@ -170,6 +170,16 @@ class SearchEngine:
         if not scores:
             return {"query": query, "total": 0, "results": [], "facets": {}}
 
+        # When the query clearly names a part (a part-number/value/model match), loose text matches that are
+        # not even recognized components ("fan 5V 5*5" for "ne555") only add noise.
+        if any(how != "text" and s >= 90 for s, how in scores.values()):
+            weak = [k for k, (_, how) in scores.items() if how == "text"]
+            for key, form in self.conn.execute(
+                f"SELECT part_key, form FROM part_stats WHERE part_key IN ({','.join('?' * len(weak))})", weak
+            ).fetchall() if weak else []:
+                if form in ("unknown", "accessory"):
+                    scores.pop(key, None)
+
         parts = self._stats(list(scores))
         results = []
         for part in parts:
@@ -228,6 +238,15 @@ class SearchEngine:
             "AND form = 'chip' ORDER BY shops DESC LIMIT 5", (part["family"], part["part_key"])).fetchall()
         return [dict(r) for r in rows]
 
+    # -- coverage ---------------------------------------------------------------------------
+    def stats(self) -> dict:
+        row = self.conn.execute(
+            "SELECT COUNT(*) AS offers, COUNT(DISTINCT shop) AS shops, MAX(fetched_at) AS last_crawl, "
+            "MIN(fetched_at) AS first_crawl FROM search_offers").fetchone()
+        parts = self.conn.execute("SELECT COUNT(*) FROM part_stats WHERE form <> 'unknown'").fetchone()[0]
+        multi = self.conn.execute("SELECT COUNT(*) FROM part_stats WHERE shops >= 3").fetchone()[0]
+        return {**dict(row), "parts": parts, "parts_in_3plus_shops": multi}
+
     # -- part page --------------------------------------------------------------------------
     def part(self, key: str) -> dict | None:
         stats = self._stats([key])
@@ -236,7 +255,7 @@ class SearchEngine:
         offers = []
         for r in self.conn.execute(
             "SELECT shop, seller, title, url, price_toman, unit_price_toman, pack_qty, in_stock, stock_qty, min_qty, "
-            "price_breaks, authenticity, authenticity_raw, datasheet_url, image_url, price_flag, confidence, reason, "
+            "price_breaks, authenticity, authenticity_raw, datasheet_url, image_url, price_flag, confidence, reason, fetched_at, "
             "attrs FROM search_offers WHERE part_key = ? "
             "ORDER BY (in_stock = 1) DESC, (price_flag = '') DESC, unit_price_toman IS NULL, unit_price_toman", (key,)
         ):

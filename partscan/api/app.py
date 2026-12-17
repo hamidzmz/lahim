@@ -65,6 +65,11 @@ def part(part_key: str) -> dict:
     return result
 
 
+@app.get("/api/stats")
+def stats() -> dict:
+    return engine.stats()
+
+
 @app.get("/api/shops")
 def shops() -> dict:
     return SHOPS

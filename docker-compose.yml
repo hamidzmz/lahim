@@ -1,0 +1,37 @@
+name: lahim
+
+services:
+  api:
+    build: {context: .}
+    restart: unless-stopped
+    environment:
+      PARTSCAN_DB: /data/parts.db
+      PARTSCAN_CORS: ${PARTSCAN_CORS:-http://localhost:3000}
+      TZ: UTC
+    volumes:
+      # Built on a workstation by the crawler + `partscan.matching.build` + `partscan.search.index`.
+      - ./data/parts.db:/data/parts.db:ro
+    networks: [lahim]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: ./web
+      args:
+        NPM_REGISTRIES: ${NPM_REGISTRIES:-https://registry.npmjs.org/ https://registry.npmmirror.com/}
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+      TZ: Asia/Tehran
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [lahim]
+
+networks:
+  lahim: {}

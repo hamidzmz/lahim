@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Yekan Bakh, self-hosted, as in the ParsPardaz frontends (no 500 weight exists; 600 is the step up). */
+@font-face { font-family: "YekanBakh"; src: url("/fonts/YekanBakh-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YekanBakh"; src: url("/fonts/YekanBakh-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "YekanBakh"; src: url("/fonts/YekanBakh-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "YekanBakh"; src: url("/fonts/YekanBakh-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "YekanBakh"; src: url("/fonts/YekanBakh-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+@theme {
+  --font-sans: "YekanBakh", Tahoma, ui-sans-serif, sans-serif;
+
+  /* Reel-label world: cool grey ground, white label stock, slate shell. */
+  --color-ground: #eef1f4;
+  --color-label: #ffffff;
+  --color-shell: #111827;
+  --color-shell-2: #1f2937;
+  --color-shell-ink: #f9fafb;
+  --color-shell-muted: #c3cad3;
+  --color-ink: #111827;     /* 17:1 on white */
+  --color-ink-2: #374151;   /* 10:1 on white: secondary text */
+  --color-ink-3: #4b5563;   /* 7.5:1 on white: captions, metadata */
+  --color-line: #d5dbe1;
+  --color-line-strong: #9aa4af;
+
+  /* Authenticity bands: the world's signature. White text on each band is >= 5:1. */
+  --color-orig: #0f7b5f;
+  --color-orig-tint: #e6f3ee;
+  --color-copy: #b45309;
+  --color-copy-tint: #fcf0e2;
+  --color-unk: #4b5563;
+  --color-unk-tint: #eceff2;
+
+  /* State: a price we do not trust. */
+  --color-flag: #b42318;
+  --color-flag-tint: #fdecea;
+
+  /* Interactive only (links, focus). */
+  --color-link: #1d4ed8;
+
+  --radius-label: 6px;
+  --radius-control: 8px;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.7;
+  --text-base: 1rem;
+  --text-base--line-height: 1.8;
+
+  --shadow-label: 0 1px 2px rgb(17 24 39 / 0.06), 0 4px 12px -6px rgb(17 24 39 / 0.12);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base rules live in the base layer so Tailwind utilities always win over them. */
+@layer base {
+  :root {
+    color-scheme: light;
+    accent-color: var(--color-ink);
+  }
+
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  /* Browser surfaces carry the palette too. */
+  ::selection { background: #111827; color: #f9fafb; }
+  :focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; border-radius: 4px; }
+  * { scrollbar-color: var(--color-line-strong) transparent; }
+  input, textarea, select, button { font: inherit; }
+  input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
+  a { text-underline-offset: 0.25em; }
+}
+
+/* Latin codes (part numbers, URLs) stay left-to-right inside RTL text. */
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Figures that get compared line up. */
+.num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

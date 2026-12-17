@@ -1,0 +1,30 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "لحیم | جست‌وجوی قطعات الکترونیکی", template: "%s | لحیم" },
+  description:
+    "قیمت هر قطعهٔ الکترونیکی در فروشگاه‌های ایران، جدا برای اصل و کپی، به‌ازای هر عدد؛ و ارزان‌ترین سفارش کامل برای لیست قطعات.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#111827",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fa" dir="rtl">
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:font-bold"
+        >
+          رفتن به محتوا
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}
