@@ -38,8 +38,8 @@ def rial_to_toman(rial: int | None) -> int | None:
 # --- authenticity -----------------------------------------------------------------------------
 # Order matters: the most specific wording wins.
 _AUTH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("refurbished", re.compile(r"refurb|ریفر|بازسازی|استوک|کارکرده|دست ?دوم", re.I)),
-    ("copy", re.compile(r"غیر ?اصل|غیراورجینال|not ?original|\bcopy\b|-copy\b|کپی|چینی|معمولی|\bclone\b|طرح", re.I)),
+    ("refurbished", re.compile(r"refurb|ریفر|بازسازی|استوک|کارکرده|دست ?دوم|\bused\b", re.I)),
+    ("copy", re.compile(r"غیر ?اصل|غیراورجینال|not ?original|\bcopy\b|-copy\b|کپی|چینی|معمولی|\bclone\b", re.I)),
     ("genuine", re.compile(r"اصل ایتالیا|ساخت ایتالیا|made in italy|\bgenuine\b|arduino\.cc", re.I)),
     ("original", re.compile(r"اورجینال|اورجینا|ارجینال|\borg?inal\b|\boriginal\b|اصلی|\bاصل\b", re.I)),
 ]
@@ -86,8 +86,15 @@ _PACKAGES: list[tuple[str, re.Pattern[str]]] = [
     ("TO-252", re.compile(r"\bTO-?252|\bDPAK", re.I)),
     ("DIP", re.compile(r"\bP?DIP|دیپ", re.I)),
     ("SMD", re.compile(r"\bSMD\b|اس ام دی", re.I)),
+]
+# Checked before chip packages: "UNO R3 (DIP version)" is a board, not a DIP chip.
+_BOARD_PACKAGES: list[tuple[str, re.Pattern[str]]] = [
+    ("BOARD", re.compile(
+        r"(?:^|\s)برد(?:\s|$)|\bboard\b|devkit|dev ?kit|\bkit\b|arduino (uno|nano|mega|pro|leonardo|due)"
+        r"|آردوینو|nodemcu|wemos|raspberry|رزبری",
+        re.I,
+    )),
     ("MODULE", re.compile(r"ماژول|\bmodule\b", re.I)),
-    ("BOARD", re.compile(r"برد|\bboard\b|devkit|dev kit|\bkit\b", re.I)),
 ]
 
 # Suffix rules for common part numbers when the title names no package.
@@ -103,7 +110,7 @@ _SUFFIX_PACKAGE = [
 
 def package(title: str, mpn: str = "") -> str:
     text = clean_text(title)
-    for name, pattern in _PACKAGES:
+    for name, pattern in _BOARD_PACKAGES + _PACKAGES:
         if pattern.search(text):
             return name
     for pattern, name in _SUFFIX_PACKAGE:
@@ -122,13 +129,13 @@ _NOT_MPN = re.compile(
     r"|WIFI|BLUETOOTH|HIGH|POWER|DC-DC|AC-DC|BUCK|BOOST|CONVERTER|DEVKIT|VERSION|SERIES|CODE|MODEL|NEW|PACK"
     r"|HTTPS?|WWW|HTML|PHP|ASPX|PNG|JPG|PDF|IR|COM"
     r"|P?DIP-?\d+|SOIC-?\d+|SOP-?\d+|SO-?\d+|T?QFP-?\d+|LQFP-?\d+|QFN-?\d+|TO-?\d+\w?|SOT-?\d+\w*|DPAK"
-    r"|\d+/\d+W?|R\d)$",
+    r"|\d+/\d+W?|R\d|\d+X\d+(X\d+)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",
     re.I,
 )
 
 
 _UNIT_PREFIX = re.compile(r"^\d+(\.\d+)?(MHZ|KHZ|GHZ|V|A|W)-")
-_SUFFIX_NOISE = re.compile(r"[-_ ]?(COPY|ORIGINAL|ORGINAL|ORG|CHINA|NEW)$")
+_SUFFIX_NOISE = re.compile(r"[-_ ]?(COPY|ORIGINAL|ORGINAL|ORG|CHINA|NEW|USED)$")
 
 
 def mpn_candidates(*texts: str) -> list[str]:

@@ -13,14 +13,16 @@ SEEDS = Path(__file__).resolve().parents[2] / "data" / "seeds" / "parts.txt"
 
 # Category slugs (any language) that are not electronic components. Matched as substrings of the
 # URL's first path segment, after percent-decoding and lower-casing.
-DENY_CATEGORY = re.compile(
+_DENY_WORDS = (
     r"oring|o-ring|screwdriver|پیچ-گوشتی|tool|ابزار|book|کتب|spray|اسپری|varnish|وارنیش|silicon$|سیلیکون"
-    r"|bolt|پیچ-و|nylon|cable-tie|بست-کمری|drill|سوراخ|oscilloscope|اسیلوسکوپ|multimeter|مولتی-متر"
-    r"|solder-sucker|قلع-کش|anti-static|lamp|لامپ|چراغ|light|روشنایی|filament|فیلامنت|پرینتر|3d"
-    r"|battery|باتری|جاباتری|adaptor|آداپتور|شارژر-موبایل|کیس-پاوربانک|tv-box|تی-وی-باکس|car|خودرو"
-    r"|fan|فن|ملخ|میکروسکوپ|ذره-بین|گیره|جعبه|box$|کیف|پنس|انبردست|سشوار|کوره|ساختمان|خورشیدی",
-    re.I,
+    r"|bolt|پیچ|nylon|cable-tie|بست-کمری|drill|سوراخ|oscilloscope|اسیلوسکوپ|multimeter|مولتی-متر"
+    r"|solder-sucker|قلع-کش|anti-static|lamp|لامپ|چراغ|lighting|روشنایی|filament|فیلامنت|پرینتر|3d"
+    r"|battery|باتری|جاباتری|adaptor|آداپتور|شارژر-موبایل|کیس-پاوربانک|tv-box|تی-وی-باکس|car|خودرو|book"
+    r"|fan|فن|ملخ|میکروسکوپ|ذره-بین|گیره|جعبه|کیف|پنس|انبردست|سشوار|کوره|ساختمان|خورشیدی"
 )
+# Match whole hyphen/underscore-separated words of the slug (optional plural "s"), so "فن" does not
+# hit "میکروفن" and "car" does not hit "card-edge".
+DENY_CATEGORY = re.compile(rf"(?:^|[-_])(?:{_DENY_WORDS})s?(?=[-_]|$)", re.I)
 
 # Categories crawled first (core maker/BOM parts); everything else follows at lower priority.
 CORE_CATEGORY = re.compile(
@@ -63,7 +65,7 @@ class ShopSitemapSpider(SitemapSpider):
     def sitemap_filter(self, entries):
         for entry in entries:
             loc = entry["loc"]
-            if loc.endswith(".xml") or "sitemap" in loc:
+            if loc.split("?", 1)[0].endswith((".xml", ".xml.gz")):
                 yield entry  # nested sitemap
                 continue
             if not self.is_product_url(loc) or DENY_CATEGORY.search(self.category_of(loc)):

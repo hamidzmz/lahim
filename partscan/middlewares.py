@@ -30,6 +30,9 @@ class BlockDetectionMiddleware:
     def process_response(self, request, response):
         spider = self.crawler.spider
         head = response.body[:20000].lower()
+        if response.status == 200 and not response.body.strip():
+            spider.logger.warning("Empty body on %s, not caching", request.url)
+            raise IgnoreRequest(f"empty body on {request.url}")
         blocked = response.status == 403 or (
             len(response.body) < 60000 and any(marker in head for marker in CHALLENGE_MARKERS)
         )
