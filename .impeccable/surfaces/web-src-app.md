@@ -38,6 +38,17 @@ fields, two price columns (اصل / کپی) with per-piece toman, in-stock shop 
 the part (whole row). Signature move: the authenticity edge stripe + black part-number block, repeated
 on the part page header and in BOM lines.
 
+AMENDMENTS (user decisions, 2026-12-17):
+- Density: "≥5 rows per phone viewport" is amended to 4 full rows (plus the top of the 5th) at 390x844.
+  The user asked for product photos on every row and accepted 4 rows in their own words ("Accept 4
+  rows") over folding the two price fields into fewer lines.
+- Edge stripe: shipped as a full-width colour band across the top of each price field (craft-floor ban
+  on one-sided bars); copy colour darkened to #b45309 for white-text contrast.
+- Photos: each row and part page carries the shop's product photo (served via /api/img) on white, with
+  a drawn package/part-type outline while loading or when there is none (user request).
+- Scope: the user asked for a more mature product; categories, suggestions, facets, quantity
+  calculator, price spread, "my list", /shops and /how were added inside the same world.
+
 FORM: Reel label, card 1 of 3 in the user-requested safer hand (grounded). seed:ad683a59742c3c42
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
