@@ -11,12 +11,12 @@ export function SortSelect({ state }: { state: SearchState }) {
   const router = useRouter();
   return (
     <label className="flex items-center gap-2 text-sm text-ink-2">
-      <ArrowDownWideNarrow className="size-4" aria-hidden />
-      <span className="hidden sm:inline">مرتب‌سازی</span>
+      <ArrowDownWideNarrow className="hidden size-4 sm:block" aria-hidden />
+      <span className="sr-only sm:not-sr-only">مرتب‌سازی</span>
       <select
         value={state.sort ?? (state.q ? "relevance" : "shops")}
         onChange={(e) => router.push(searchHref(state, { sort: e.target.value }), { scroll: false })}
-        className="min-h-10 max-w-[8.5rem] rounded-[var(--radius-control)] border border-line-strong bg-label px-1.5 text-sm font-semibold text-ink sm:max-w-none sm:px-2"
+        className="min-h-10 max-w-[7.25rem] rounded-[var(--radius-control)] border border-line-strong bg-label px-1.5 text-sm font-semibold text-ink sm:max-w-none sm:px-2"
       >
         {state.q && <option value="relevance">مرتبط‌ترین</option>}
         <option value="shops">بیشترین فروشگاه</option>

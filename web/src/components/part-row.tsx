@@ -28,10 +28,10 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
         <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <PartName name={hit.name} form={hit.form} />
+          <div className="flex min-w-0 flex-nowrap items-center gap-x-2 gap-y-1 sm:flex-wrap">
+            <PartName name={hit.name} form={hit.form} oneLine />
             {hit.form === "chip" && hit.package && (
-              <span className="ltr rounded-[4px] border border-line-strong px-1.5 text-xs font-bold leading-6 text-ink-2">
+              <span className="ltr shrink-0 rounded-[4px] border border-line-strong px-1.5 text-xs font-bold leading-6 text-ink-2">
                 {hit.package}
               </span>
             )}

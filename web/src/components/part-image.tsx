@@ -47,7 +47,7 @@ export function PartImage({
           decoding="async"
           onLoad={() => setState("ok")}
           onError={() => setState("failed")}
-          className={`absolute inset-0 size-full bg-white object-contain p-1 transition-opacity duration-200 ${state === "ok" ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 size-full scale-[1.18] object-contain mix-blend-multiply transition-opacity duration-200 ${state === "ok" ? "opacity-100" : "opacity-0"}`}
         />
       )}
     </div>
