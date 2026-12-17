@@ -4,8 +4,9 @@ import { useState } from "react";
 
 /**
  * A shop's product photo, shown on white like the photo on a parts-bin label. Photos come through our
- * API's cached image proxy (/api/img), never hot-linked. Without a usable photo the frame shows a drawn
- * outline of the package instead (exact geometry, keyed by package), never a blank box.
+ * API's cached image proxy (/api/img), never hot-linked. The package outline is always drawn underneath and
+ * the photo fades in over it once loaded, so a frame is never blank: not while loading, not when the shop's
+ * image fails, not when there is none.
  */
 export function PartImage({
   src,
@@ -16,14 +17,14 @@ export function PartImage({
   fallback?: string;
   size?: "sm" | "md" | "lg";
 }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<"loading" | "ok" | "failed">("loading");
   const box = size === "lg" ? "size-24 sm:size-36" : size === "md" ? "size-12 sm:size-20" : "size-10";
-  const show = src && !failed;
   return (
     <div
-      className={`${box} flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-label)] border border-line bg-white`}
+      className={`${box} relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-label)] border border-line bg-white`}
     >
-      {show ? (
+      {state !== "ok" && <PackageGlyph pkg={fallback ?? ""} />}
+      {src && state !== "failed" && (
         // Remote shop images of unknown size: a plain img keeps them out of the Next image optimizer.
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -31,11 +32,10 @@ export function PartImage({
           alt=""
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
-          className="size-full object-contain p-1"
+          onLoad={() => setState("ok")}
+          onError={() => setState("failed")}
+          className={`absolute inset-0 size-full bg-white object-contain p-1 transition-opacity duration-200 ${state === "ok" ? "opacity-100" : "opacity-0"}`}
         />
-      ) : (
-        <PackageGlyph pkg={fallback ?? ""} />
       )}
     </div>
   );

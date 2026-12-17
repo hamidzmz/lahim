@@ -39,7 +39,13 @@ export default async function ShopsPage() {
                 <Field label="پیشنهاد" value={formatNumber(s.offers)} />
                 <Field label="موجود" value={formatNumber(s.in_stock)} />
                 <Field label="قطعهٔ متمایز" value={formatNumber(s.parts)} />
-                <Field label="اصل / کپی" value={`${formatNumber(s.original)} / ${formatNumber(s.copy)}`} />
+                <div>
+                  <dt className="text-xs text-ink-3">اصل / کپی</dt>
+                  <dd className="flex flex-wrap items-center gap-1">
+                    <span className="num rounded-[4px] bg-orig px-1.5 text-xs font-bold leading-5 text-white">{formatNumber(s.original)}</span>
+                    <span className="num rounded-[4px] bg-copy px-1.5 text-xs font-bold leading-5 text-white">{formatNumber(s.copy)}</span>
+                  </dd>
+                </div>
                 <Field label="ارسال رایگان" value={FREE_SHIPPING[s.shop] ? `از ${formatTomanShort(FREE_SHIPPING[s.shop])}` : "اعلام نشده"} />
                 <Field label="آخرین بررسی" value={formatAgo(s.last_crawl)} />
               </dl>

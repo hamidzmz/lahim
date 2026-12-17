@@ -42,7 +42,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   return (
     <>
       <SiteHeader query={state.q} />
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-10 pt-5">
+      <main id="main" className="mx-auto max-w-7xl px-4 pb-10 pt-3 sm:pt-5">
         <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <aside className="hidden lg:block" aria-label="پالایش نتایج">
             <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pe-1">
@@ -51,12 +51,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           </aside>
 
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-              <div className="min-w-0">
-                <h1 className="truncate text-xl font-extrabold text-ink" dir="auto">
+            <div className="flex items-center justify-between gap-x-3">
+              <div className="flex min-w-0 items-baseline gap-2 sm:block">
+                <h1 className="truncate text-base font-extrabold text-ink sm:text-xl" dir="auto">
                   {title}
                 </h1>
-                <p className="text-sm text-ink-3">
+                <p className="shrink-0 text-xs text-ink-3 sm:text-sm">
                   {result.total ? `${toFaDigits(result.total)} قطعه` : "قطعه‌ای پیدا نشد"}
                 </p>
               </div>
@@ -93,7 +93,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
             {result.results.length > 0 ? (
               <>
-                <ol className="mt-4 flex flex-col gap-2.5" aria-label="قطعه‌ها">
+                <ol className="mt-3 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
                   {result.results.map((hit) => (
                     <PartRow key={hit.part_key} hit={hit} from={searchHref(state)} />
                   ))}

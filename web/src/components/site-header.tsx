@@ -11,10 +11,10 @@ export async function SiteHeader({ query = "", compact = false }: { query?: stri
   const categories = await getCategories().catch(() => []);
   return (
     <header className="sticky top-0 z-30 bg-shell text-shell-ink shadow-[0_1px_0_rgb(255_255_255/0.06)]">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 lg:flex-nowrap">
+      <div className="mx-auto flex max-w-7xl items-center gap-x-2 px-3 py-2 sm:gap-x-3 sm:px-4 sm:py-2.5">
         <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md py-1" aria-label="لحیم، صفحهٔ اصلی">
           <Mark />
-          <span className="text-xl font-black tracking-tight">لحیم</span>
+          <span className={`text-xl font-black tracking-tight ${compact ? "" : "hidden sm:inline"}`}>لحیم</span>
         </Link>
 
         {categories.length > 0 && (
@@ -41,12 +41,12 @@ export async function SiteHeader({ query = "", compact = false }: { query?: stri
         )}
 
         {!compact && (
-          <div className="order-last w-full lg:order-none lg:flex-1">
+          <div className="min-w-0 flex-1">
             <SearchBox query={query} />
           </div>
         )}
 
-        <nav className={`flex shrink-0 items-center gap-1 ${compact ? "ms-auto" : "ms-auto lg:ms-0"}`} aria-label="ابزارها">
+        <nav className={`flex shrink-0 items-center gap-1 ${compact ? "ms-auto" : ""}`} aria-label="ابزارها">
           <Link
             href="/shops"
             className="hidden min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-sm font-semibold hover:bg-shell-2 md:flex"

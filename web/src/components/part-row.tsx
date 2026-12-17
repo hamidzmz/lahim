@@ -39,11 +39,11 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
           {/* Captioned field strip, like the fields on a reel label. */}
           <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 sm:mt-2 sm:divide-x sm:divide-x-reverse sm:divide-line">
             <div className="flex items-baseline gap-1 sm:ps-0">
-              <dt className="sr-only sm:not-sr-only">موجود در</dt>
+              <dt className="sr-only">موجودی</dt>
               <dd className={`text-sm ${hit.in_stock_shops ? "text-ink-2" : "text-ink-3"}`}>
                 {hit.in_stock_shops ? (
                   <>
-                    <b className="num font-bold text-ink">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
+                    موجود در <b className="num font-bold text-ink">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
                   </>
                 ) : (
                   "ناموجود"

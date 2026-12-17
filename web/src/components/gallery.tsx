@@ -22,7 +22,7 @@ export function Gallery({ images, fallback }: { images: string[]; fallback: stri
               aria-label={`عکس ${i + 1}`}
               className={`rounded-[var(--radius-label)] ring-offset-1 ${i === current ? "ring-2 ring-ink" : "opacity-80 hover:opacity-100"}`}
             >
-              <PartImage src={src} size="sm" />
+              <PartImage src={src} fallback={fallback} size="sm" />
             </button>
           ))}
         </div>

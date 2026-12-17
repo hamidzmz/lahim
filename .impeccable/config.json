@@ -38,6 +38,42 @@
         ],
         "createdAt": "2026-12-17T08:37:44.568Z",
         "reason": "Claude: saved third-party skytech.ir page used as a parser test fixture, not our UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "tests/fixtures/sky_s_uno.html"
+        ],
+        "createdAt": "2026-12-17T18:59:40.297Z",
+        "reason": "Claude: saved third-party skytech.ir page used as a parser test fixture, not our UI; its fonts are the shop's"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "tests/fixtures/sky_s_ne555.html"
+        ],
+        "createdAt": "2026-12-17T18:59:40.437Z",
+        "reason": "Claude: saved third-party skytech.ir page used as a parser test fixture, not our UI; its fonts are the shop's"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "tests/fixtures/sky_s_lm2596.html"
+        ],
+        "createdAt": "2026-12-17T18:59:40.576Z",
+        "reason": "Claude: saved third-party skytech.ir page used as a parser test fixture, not our UI; its fonts are the shop's"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "tests/fixtures/sky_s_atmega.html"
+        ],
+        "createdAt": "2026-12-17T18:59:40.715Z",
+        "reason": "Claude: saved third-party skytech.ir page used as a parser test fixture, not our UI; its fonts are the shop's"
       }
     ]
   }
