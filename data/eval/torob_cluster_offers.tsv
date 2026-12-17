@@ -1,0 +1,799 @@
+cluster	cluster_name	idx	title	subtitle	price_toman	shop	gold_key	gold_note
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	0	میکروکنترلر ATMEGA328P AU پکیج TQFP-32 ا ATMEGA328P AU	کالای اصل	560670	الکترونیک ۳۶۶	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	1	میکروکنترلر ATMEGA328P-AU 8 بیتی 20MHz		498	آدلان الکترونیک	chip:ATMEGA328P:TQFP	price 498 implausible (placeholder)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	2	میکروکنترلر ATMEGA328P-AU کپی		330000	گیگا الکترونیک	chip:ATMEGA328P:TQFP	copy / non-original (authenticity attribute, not a split)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	3	میکروکنترلر ATMEGA328A-AU اورجینال	گارانتی اصالت محصولات فروشگاه	390000	میکروالکترونیک	chip:ATMEGA328A:TQFP	different silicon: ATMEGA328A (-AU = TQFP); original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	4	ATMEGA328P-AU		397000	دنیا ای سی	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	5	ATMEGA328P-AU آی سی		400000	رد ای سی الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	6	ATMEGA328P-AU		413000	باماالکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	7	میکروکنترلر ATMEGA328P-AU		453000	بای بست الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	8	میکروکنترلر ATMEGA328P-AU		475130	میکرونور	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	9	میکروکنترلر ATMEGA328P-AU	گارانتی بازگشت	480000	مایکروالکام	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	10	میکروکنترلر ATMEGA328PB-U پکیج SMD TQFP-32		482000	الکترونیک ECA	chip:ATMEGA328PB:TQFP	different silicon: ATMEGA328PB (title says TQFP-32; "-U" suffix garbled)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	11	ATMEGA328P-AU		504000	زاگرس الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	12	میکروکنترلر ATMEGA328P-AU پکیج SMD اورجینال		506672	ولتاتک	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	13	میکرو کنترولر ATMEGA328P-AU SMD	ضمانت کالا	515000	تینو الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	14	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32		526188	میکروپردازش	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	15	میکروکنترلر SMD ATMEGA328P-AU		546000	روبوایکیو	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	16	آی سی میکروکنترلر ATMEGA328P-AU SMD (اورجینال)	ضمانت اصالت و سلامت کالا	559000	الکترونیک کارن	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	17	میکروکنترلر ATMEGA328P AU پکیج TQFP-32 ا ATMEGA328P AU	کالای اصل	560670	الکترونیک ۳۶۶	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	18	ATMEGA328P-AU SMD		569200	ساعی الکتریک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	19	ATMEGA328P-AU SMD		569200	ساعی الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	20	میکروکنترلر ATMEGA328P-AU		575036	الکتروهرتز	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	21	میکروکنترلر ATMEGA328-AU پکیج SMD		577500	پیشرو تلاشگران	chip:ATMEGA328:TQFP	different silicon: ATMEGA328 (no P)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	22	میکروکنترلر ATMEGA328P-AU پکیج SMD - اورجینال		594573	وترا	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	23	میکروکنترلر ATMEGA328P-AU-SMD		605167	مجتمع الکترونیک ایران میکرو	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	24	میکروکنترلر SMD ATMEGA328P-AU		682500	پارس الکترونیک شاپ	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	25	میکروکنترلر ATMEGA328P-AU		807000	ارمغان الکترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	26	میکرو کنترلر ATMEGA328P SMD		896100	الکترونیک گاندو	chip:ATMEGA328P:?	says SMD but no -AU/-MU suffix: TQFP or QFN undecidable
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	27	میکروکنترلر ATMEGA328P-AU پکیج SMD		901000	جم ترونیک	chip:ATMEGA328P:TQFP	
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	28	میکروکنترلر ATMEGA328P-AU پکیج SMD اورجینال		1296000	موبایل اورجینال شاپینگ	chip:ATMEGA328P:TQFP	original claimed (authenticity attribute)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	29	میکروکنترلر ATMEGA328P-AU		0	میکرو مدرن	chip:ATMEGA328P:TQFP	price 0 (no price / unavailable)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	30	میکروکنترلر ATMEGA328P-AU پکیج SMD		0	آوا الکترونیک	chip:ATMEGA328P:TQFP	price 0 (no price / unavailable)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	31	میکروکنترلر ATMEGA328P-AU پکیج TQFP-32	گارانتی اصالت و سلامت فیزیکی کالا	0	کافه ربات	chip:ATMEGA328P:TQFP	price 0 (no price / unavailable)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	32	میکروکنترلر ATMEGA328P-AU پکیج SMD ا ATMEGA328P TQFP-32 MCU Chip		0	ای سی تک من	chip:ATMEGA328P:TQFP	price 0 (no price / unavailable)
+d_0	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	33	میکروکنترلر ATMEGA328A-SMD		0	بازاربرق	chip:ATMEGA328A:?	different silicon: ATMEGA328A; SMD without suffix, TQFP or QFN undecidable; price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	0	ماژول مبدل کاهنده مدل DC-DC LM2596	گارانتی سلامت فیزیکی کالا	210000	اسنپ شاپ	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	1	ماژول تغذیه DC-DC کاهنده LM2596		159831	ایده الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	2	ماژول مبدل DC-DC کاهنده خروجی 3-40 ولت به 1.5-35 ولت 3 آمپر ا LM2596 DC-DC MODULE		146000	نگاه ایمن استور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	3	ماژول کاهنده ولتاژ LM2596 MODULE		147000	بای بست الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	4	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A ا LM2598		155000	کافه الکترونیک استور	module:LM2596 buck converter	English alias says LM2598 (typo; title LM2596)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	5	ماژول مبدل کاهنده ولتاژ DC-DC مدل LM2596		158000	توکان ابزار	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	6	ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S		159000	روبوایکیو	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	7	ماژول کاهنده LM2596 DC-DC		161250	میکرونور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	8	ماژول مبدل DC-DC کاهنده خروجی 3-40 ولت به 1.5-35 ولت 3 آمپر		162300	زاگرس الکترونیک	module:LM2596 buck converter	chip not named; inferred from standard LM2596 module spec 3-40V/3A
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	9	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		164000	جم ترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	10	ماژول مبدل کاهنده مدل DC-DC LM2596		165000	تهران ماژول	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	11	ماژول مبدل DC-DC کاهنده LM2596		165000	الک ملکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	12	ماژول کاهنده ولتاژ LM2596 خروجی 3 آمپر	گارانتی اصالت محصولات فروشگاه	168000	میکروالکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	13	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		169000	آی 47	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	14	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S با خروجی قابل تنظیم		169900	بایترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	15	ماژول کاهنده ولتاژ LM2596		170000	آفتاب نور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	16	ماژول کاهنده DC به DC جریان 3 آمپر LM2596		172486	بروسک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	17	ماژول تغذیه کاهنده LM2596 DC-DC		175000	بیستون الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	18	ماژول رگولاتور کاهنده ولتاژ lm2596 step down		175000	کرج کیت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	19	ماژول مبدل کاهنده LM2596		175000	الکترونیک اس‌ام‌دی ایران	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	20	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		180000	اف ام پارت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	21	ماژول مبدل DC-DC کاهنده خروجی 3-40 ولت به 1.5-35 ولت 3 آمپر lm2596 ا LM2596 DC DC MODULE	کالای اصل	180510	الکترونیک ۳۶۶	module:LM2596 buck converter	original claimed (authenticity attribute)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	22	ماژول کاهنده ولتاژ LM2596 خروجی 1.23V-30V 3A		181000	لدوباتری	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	23	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		181500	ام اس ان الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	24	ماژول تغذیه DC-DC کاهنده LM2596		182000	پارس باتری	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	25	ماژول تغذیه DC-DC کاهنده LM2596 کدکالا260		182000	کافه باتری	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	26	ماژول DC-DC LM2596 کاهنده خروجی 3A		185000	خانه رباتیک 2050	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	27	ماژول کاهنده ولتاژ DC-DC LM2596		185442	الکترونیک مودت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	28	ماژول مبدل کاهنده ولتاژ DC_DC LM2596		186000	ساروباتیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	29	ماژول تغذیه کاهنده LM2596 DC-DC جریان 3A	7 روز ضمانت بازگشت وجه	187990	80 وات	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	30	کاهنده ولتاژ LM2596S 3A		189000	آترین نوین	module:LM2596 buck converter	no "module" word; LM2596S at module price, assumed module
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	31	ماژول کاهنده LM2596 با حداکثر جریان ۳A		189600	آوا الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	32	برد کاهنده ولتاژ LM2596 DC-DC 5V 3A		190400	پدرام الکترونیک	module:LM2596 buck converter	"5V 3A" may mean fixed-5V variant; assumed adjustable module
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	33	ماژول DC به DC کاهنده LM2596		190950	باسلام	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	34	ماژول کاهنده ولتاژ ۳ آمپری مدل LM2596 DC-DC		192500	شادمهر الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	35	ماژول کاهنده ولتاژ DC-DC قابل تنظیم 3 آمپر LM2596	گارانتی اصالت و سلامت فیزیکی کالا	192500	اریا الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	36	ماژول مبدل تغذیه LM2596 ا LM2596 DC-DC Buck Converter Step-Down Module 3A 1.23V-30V	اصل	192938	فرزاد الکترونیک	module:LM2596 buck converter	original claimed (authenticity attribute)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	37	ماژول LM2596 DC-DC MODULE ا LM2596 DC-DC MODULE		193000	پارت الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	38	ماژول کاهنده ولتاژ LM2596	اصالت و سلامت فیزیکی	195000	تعمیرات اسماعیلی	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	39	ماژول مبدل کاهنده مدل LM2596		195000	مو الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	40	ماژول کاهنده ولتاژ DC مدل LM2596		195000	قطعات الکترونیک الکتروشان	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	41	ماژول تغذیه کاهنده 3 آمپر LM2596 ا LM2596 module		196600	الکترونیک 724	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	42	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		196900	الکتروهایپر	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	43	ماژول رگولاتور DC به DC کاهنده 3 آمپر		198010	جوان الکترونیک قم	module:LM2596 buck converter	chip not named; inferred from 3A buck module spec
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	44	ماژول تغذیه کاهنده LM2596 جریان 3A		199000	استار الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	45	ماژول مبدل DC به DC کاهنده LM2596		200000	افرا تک الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	46	ماژول کاهنده LM2596		200170	کالای الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	47	ماژول مبدل کاهنده مدل DC-DC LM2596		200240	دلبای	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	48	ماژول مبدل LM2596 کاهنده DC-DC خروجی 1.23V-30V 3A		200300	تسلا شاپ	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	49	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S	گارانتی اصالت و سلامت فیزیکی کالا	202000	کافه ربات	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	50	ماژول مبدل مدل DC-DC LM2596	گارانتی سلامت فیزیکی کالا	207000	اسنپ شاپ	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	51	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A ا DC-DC converter module LM2596 output step-down 1.23V-30V 3A		210000	آوا الکترونیک استور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	52	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A ا DC-DC LM2596		210000	سامترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	53	ماژول کاهنده ولتاژ DC-DC LM2596 اصلی		211141	مغز الکترونیک	module:LM2596 buck converter	original claimed (authenticity attribute)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	54	ماژول کاهنده ولتاژ LM 2596 DC-DC STEP DOWN		212000	ساعی الکتریک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	55	ماژول کاهنده ولتاژ LM2596 DC-DC STEP DOWN		212000	ساعی الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	56	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		215000	آلفاکیت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	57	ماژول مبدل کاهنده ولتاژ DC-DC مدل LM2596		219115	دلتا الکترونیک و تکنیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	58	ماژول کاهنده ولتاژ 3 آمپر LM2596		220000	دکتر الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	59	ماژول کاهنده ولتاژ DC-DC مدل LM2596 قابل تنظیم ۳ آمپر		220000	امید باتری	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	60	ماژول مبدل کاهنده مدل DC-DC LM2596		220000	جانانتا	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	61	ماژول کاهنده ولتاژ DC مدل LM2596		222840	ارزون استور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	62	ماژول مبدل DC-DC LM2596 کاهنده		224250	الکترونیک بابک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	63	ماژول مبدل کاهنده LM2596 ا LM2596 DC-DC Step-Down		225000	رایاک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	64	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		228100	الکترولب	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	65	ماژول کاهنده ولتاژ مدل DC-DC LM2596		229100	وترا	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	66	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		231000	میکروپردازش	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	67	ماژول مبدل DC-DC LM2596 کاهنده ولتاژ با خروجی 3A		231100	پی الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	68	ماژول کاهنده ولتاژ LM2596		234970	یاس الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	69	ماژول کاهنده ولتاژ LM2596 DC-DC 5V 3A		238000	سان سِوِن	module:LM2596 buck converter	"5V 3A" may mean fixed-5V variant; assumed adjustable module
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	70	ماژول کاهنده ولتاژ DC به DC مدل LM2596 ا ماژول کاهنده ولتاژ DC به DC مدل LM2596، ماژول کاهنده ولتاژ DC-DC مدل LM2596، ماژول کاهنده ولتاژ LM2596، ماژول مبدل کاهنده ولتاژ LM2596، ماژول مبدل DC به DC LM2596، ماژول مبدل DC-DC LM2596، ماژول رگولاتور کاهنده LM2596، ماژول باک کانورتر LM2596، ماژول باک ک		239000	تیمو الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	71	ماژول کاهنده ولتاژ DC-DC مدل LM2596 قابل تنظیم ۳ آمپر		240000	الکترو ویگور دات آی آر	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	72	ماژول تغذیه DC-DC کاهنده LM2596		243800	بازاربرق	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	73	ماژول کاهنده ولتاژ LM2596-ADJ		245000	مکاترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	74	ماژول تغذیه کاهنده LM2596-ADJ (بدون نمایشگر)		247747	مجتمع الکترونیک ایران میکرو	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	75	ماژول مبدل DC-DC کاهنده LM2596		249075	میکرومیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	76	رگولاتور قابل تنظیم 3آمپر 1.23 تا 35 ولت LM2596		250000	 فناوریهای نوین	module:LM2596 buck converter	"regulator" without "module"; adj 1.23-35V at module price, assumed module
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	77	ماژول کاهنده DC-DC LM2596		250000	کرین پارت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	78	ماژول کاهنده ولناژ LM2596		253957	مسعود الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	79	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		255000	فرزین الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	80	ماژول مبدل کاهنده LM2596		258505	جوش و برش مقدم	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	81	ماژول تغذیه کاهنده2596 3A		260000	عرفان الکترونیک یزد	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	82	ماژول تغذیه کاهنده مدل LM2596 DC-DC	اصالت و سلامت فیزیکی	263000	عصرتولز	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	83	ماژول قابل تنظیم DC به DC کاهنده 3 آمپر LM2596S		264000	ارمغان الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	84	ماژول مبدل DC-DC کاهنده LM2596		274000	ایلکوشاپ	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	85	ماژول تغذیه DC/DC کاهنده LM2596 جریان 3A		279100	الکترونیک گاندو	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	86	ماژول کاهنده LM2596 با رنج 1.5 تا 30 ولت با قابلیت تنظیم جریان خروجی	سه روز ضمانت برگشت کالا	280200	داتوس ربو	module:LM2596 buck converter CC-CV	different module type: constant-current adjustable (CC/CV) board
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	87	ماژول کاهنده ولتاژ LM2596 با قابلیت تنظیم نقطه قطع		297800	بهنام رباتیک	module:LM2596 buck converter CC-CV	adjustable cut-off point = CC/CV charger board, different module type
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	88	ماژول کاهنده ولتاژ DC مدل LM2596		324800	استاویتا	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	89	ماژول کاهنده ولتاژ مدل lm2596		357000	تجهیزات قربانی	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	90	ماژول کاهنده ولتاژ به 3 تا 40 ولت قابل تنظیم LM2596		375000	18650 استور	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	91	LM2596 Module		390000	رادین الکت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	92	ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی		420000	ابزار جی اس ام	module:LM2596 buck converter CC-CV	different module type: output-current control (CC/CV) board
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	93	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596(1.23v-30v)		420600	میکروبات مارکت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	94	ماژول مبدل کاهنده ولتاژ(DC به DC) مدل Lm2596		450000	جام جم الکترونیک	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	95	ماژول تغذیه کاهنده LM2596 DC-DC		460000	تبریزسیسکو	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	96	ماژول مبدل DC-DC LM2596 کاهنده		485520	اکسیوت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	97	ماژول تغذیه LM2596 DC-DC		587000	تاپ کیت	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	98	ماژول تغذیه DC-DC کاهنده LM2596		828200	ماژول پلاس	module:LM2596 buck converter	price 828200 outlier (>3x cluster median 204500)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	99	ماژول کاهنده ولتاژ LM2596 | مدل module low voltage LM2596	اصل	1369500	ترند تکنو	module:LM2596 buck converter	original claimed (authenticity attribute); price 1369500 outlier (>3x cluster median 204500)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	100	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S		85000	ایشاپ آی سی	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	101	درایور LM2596		92000	شرکت مهندسی کاوش نیرو	?:LM2596 chip-or-module	"driver LM2596" at 92k: bare chip or module undecidable
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	102	LM2596		105000	باماالکترونیک	?:LM2596 chip-or-module	bare "LM2596" at 105k: chip or module undecidable
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	103	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A - رنگ قرمز		312000	کافه قطعات الکترونیکی	module:LM2596 buck converter	
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	104	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S با قابلیت تنظیم ولتاژ خروجی		0	سمیر الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	105	ماژول LM2596 کاهنده ولتاژ 3 آمپر		0	پیشرو تلاشگران	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	106	ماژول کاهنده ولتاژ LM2596 3A قابل تنظیم (DC-DC Step Down)		0	آلا الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	107	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	الکترونیک ECA	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	108	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	ارکید استور	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	109	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596 با قابلیت تنظیم ولتاژ خروجی		0	بنیان الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	110	ماژول کاهنده DC-DC LM2596		0	پارس الکترونیک شاپ	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	111	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	الکترونیک کارن	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	112	ماژول کاهنده ولتاژ LM2596 3A قابل تنظیم (DC-DC Step Down)		0	آریا باکس	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	113	ماژول کاهنده LM2596 ( DC TO DC)	ضمانت و شرایط مرجوعی کالا	0	آی سی بست	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	114	ماژول کاهنده ولتاژ 3 آمپر LM2596		0	ای اس سی مارکت	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	115	ماژول کاهنده ولتاژ LM2596 DC-DC		0	نیوتک الکترونیک شاپ	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	116	ماژول تغذیه کاهنده LM2596 جریان 3A		0	ولتاتک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	117	ماژول تغذیه DC-DC کاهنده LM2596		0	الکترونیک شرق	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	118	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	لئوتک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	119	ماژول کاهنده ولتاژ 3 آمپر LM2596 DC-DC		0	ولتک الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	120	ماژول مبدل DC-DC LM2596 کاهنده با خروجی 3A آمپر(1.23Vولت تا30Vولت)		0	جهان الکترونیک قم	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	121	ماژول تغذیه DC-DC کاهنده LM2596		0	استوک پارت کو	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	122	ماژول تغذیه کاهنده LM2596 جریان 3A		0	الکمیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	123	ماژول تغذیه کاهنده LM2596 DC-DC ا مبدل DC به DC با تراشه LM2596 کاهنده ولتاژ تا 1.5V جریان خروجی 3A		0	دنیز الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	124	ماژول کاهنده LM2596 حداکثر جریان خروجی 3 آمپر		0	اهم الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	125	ماژول مبدل DC-DC LM2596 کاهنده خروجی 3A		0	اویونیک الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	126	ماژول کاهنده DC-DC LM2596		0	تکگل شاپ	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	127	ماژول مبدل DC-DC کاهنده LM2596 با کنترل جریان ا از ~۳٫۲ تا ۳۵ ولت		0	روبومال استور	module:LM2596 buck converter CC-CV	different module type: current control (CC/CV) board; price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	128	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A ا LM2596s DC-DC step-down power supply module 3A		0	الکترو اکسپرس	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	129	ماژول مبدل DC-DC LM2596 کاهنده ولتاژ با خروجی 3A		0	ای جی شاپ	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	130	ماژول مبدل DC_DCکاهنده LM2596		0	تکامک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	131	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	کارگاه فناوری دراک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	132	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S		0	صفا الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	133	ماژول کاهنده ولتاژ ۳ امپر dc به dc مدل LM2596 -HW411	اصالت و سلامت فیزیکی کالا	0	داریانی	module:LM2596 buck converter	HW-411 board name, standard LM2596 module; price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	134	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S		0	کالاپای	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	135	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	آنیلو	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	136	ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A		0	سیسکو الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	137	ماژول مبدل کاهنده LM2596		0	مگامدار	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	138	ماژول مبدل کاهنده مدل DC-DC LM2596 ا DC-DC voltage converter module model LM2596		0	بهگو	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	139	ماژول رگولاتور کاهنده LM2596HV 4.5-60v خروجی 3V-35V/3A قیمت مناسب		0	صنعت بازار	module:LM2596HV buck converter	different silicon: LM2596HV (60V input); price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	140	ماژول DC به DC کاهنده LM2596 ا LM2596 Step Down DC-DC Buck Adjustable Converter Module		0	ای سی تک من	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	141	ماژول کاهنده ولتاژ LM2596 ا ماژول کاهنده Vاژ LM2596	اصالت و سلامت فیزیکی کالا	0	داتیس الکترونیک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	142	ماژول کاهنده ولتاژ LM2596 3A قابل تنظیم (DC-DC Step Down)		0	میس کوالا	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	143	ماژول مبدل dc-dc LM2596 کاهنده 1.23V-30V 3A		0	تریپل ای تک	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	144	ماژول LM2596: راهنمای جامع برای مهندسان و علاقه‌مندان		0	آسمان الکتریک دات آی آر	other:LM2596 guide article	title is an article ("comprehensive guide for engineers"), not a clear product offer; price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	145	ماژول کاهنده LM2596		0	چیپ کده	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_1	ماژول مبدل کاهنده مدل DC-DC LM2596	146	ماژول کاهنده ولتاژ LM2596 3A قابل تنظیم (DC-DC Step Down)		0	آریا تولز	module:LM2596 buck converter	price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	0	ماژول دارای بلوتوث و وای فای ESP32 WROOM-32		1150000	وسپیدا	board:ESP32 dev board ?-pin	pins unknown; "module" wording could also be bare WROOM-32 module
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	1	ماژول بلوتوث و وایفای NODE MCU - ESP32 WROOM EDITION (هسته WIFI 2.4GHz) - Type-C USB		998000	ایده الکترونیک	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	2	برد توسعه ESP32 دارای Wifi و بلوتوث ا ESP32 MODULE		1020000	نگاه ایمن استور	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	3	برد ESP32 مدل 30 پایه Micro-USB با مبدل CP2102		1060000	گیگا الکترونیک	board:ESP32 dev board 30-pin	micro-USB, CP2102 (attributes)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	4	برد توسعه Development Board-ESP32		1149000	بای بست الکترونیک	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	5	ماژول دارای بلوتوث و وای فای ESP32 WROOM-32		1150000	وسپیدا	board:ESP32 dev board ?-pin	pins unknown; "module" wording could also be bare WROOM-32 module
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	6	ماژول ESP32 وای فای و بلوتوث NodeMCU با رابط CP2102		1150517	یاس الکترونیک	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	7	برد توسعه 38 پایه ESP32 با مبدل CP2102		1180000	کارگاه فناوری دراک	board:ESP32 dev board 38-pin	CP2102 (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	8	برد توسعه Wroom esp32 با مبدل CH340 دارای بلوتوث و WIFI		1220100	آوا الکترونیک	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	9	برد توسعه NodeMCU-32 با هسته ESP-WROOM-32 دارای بلوتوث و وای فای داخلی		1230700	پیشرو تلاشگران	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	10	ماژول وای فای Node MCU - ESP32 WROOM Edition ا Node MCU - ESP32 WROOM Edition		1238600	الکترونیک 724	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	11	ماژول وای فای ESP32-WROOM-32D دارای بلوتوث ESPRESSIF		1240900	بازاربرق	module:ESP32-WROOM-32D wifi module	bare Espressif WROOM-32D module, not a dev board (form split)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	12	ماژول توسعه ESP32-32D DEVKIT V4 با بلوتوث و وایفای داخلی 38 پایه ورژن 4		1278000	ارمغان الکترونیک	board:ESP32 dev board 38-pin	DevKit V4, 38-pin
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	13	ماژول ESP32S-WROOM-32 دارای وای فای و بلوتوث 30 پایه با مبدل CP2102		1300000	روبوایکیو	board:ESP32 dev board 30-pin	CP2102 (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	14	خرید برد توسعه ESP32-WROOM-32 دارای بلوتوث، وای فای داخلی و مبدل CP2102		1310000	صنعت بازار	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	15	برد توسعه ESP32-WROOM-32 دارای بلوتوث، وای فای داخلی و مبدل CP2102 (38 پایه)	گارانتی اصالت و سلامت فیزیکی کالا	1310000	کافه ربات	board:ESP32 dev board 38-pin	CP2102 (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	16	ماژول وای فای ESP32-WROOM-32D-N4 microusb		1350000	وحید کیت	board:ESP32 dev board ?-pin	micro-USB implies dev board; pins unknown
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	17	ماژول ESP32-WROOM دارای وای فای و بلوتوث 30 پایه با مبدل CP2102		1365100	پی الکترونیک	board:ESP32 dev board 30-pin	CP2102 (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	18	ماژول وای فای بلوتوث ESP32-WROOM-32E-N8	اصل	1368330	میکرو مدرن	module:ESP32-WROOM-32E wifi module	bare WROOM-32E-N8 module, not a dev board (form split); original claimed (authenticity attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	19	برد توسعه ESP32 TYPE C 38 PIN (38 پایه)		1394953	لئوتک	board:ESP32 dev board 38-pin	Type-C (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	20	ماژول ESP32-WROOM CP2102 مدل 30 پایه (سوکت TYPE-C)		1408000	جم ترونیک	board:ESP32 dev board 30-pin	CP2102, Type-C (attributes)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	21	برد توسعه ESP32-WROOM-32 دارای بلوتوث، وای فای داخلی و مبدل CP2102 (38 پایه)		1422000	تسلا شاپ	board:ESP32 dev board 38-pin	CP2102 (attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	22	بردNodeMCU ESP32 مبدل CP2102 با 38pin	ضمانت اصالت	1436000	دانشجو کیت	board:ESP32 dev board 38-pin	NodeMCU, CP2102 (attributes)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	23	ماژول وای فای ESP32-WROOM-32D دارای بلوتوث ESPRESSIF		1447298	ماژول پلاس	module:ESP32-WROOM-32D wifi module	bare Espressif WROOM-32D module, not a dev board (form split)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	24	ماژول وای فای 38pin ESP32 WROOM اصلی		1465060	مغز الکترونیک	board:ESP32 dev board 38-pin	"original" claim; original claimed (authenticity attribute)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	25	ESP32 esp-wroom-32 Development Board WiFi Bluetooth Ultra-Low Power Consumption Dual Cores ESP32 Board		1491600	فناوری پروین	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	26	برد توسعه ESP32 WROOM-32D دارای بلوتوث، وای فای داخلی		1573000	ارکید استور	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	27	برد توسعه ESP32 TYPE C با تراشه CP2102 دارای بلوتوث و وای فای 38 پایه		1603100	میکروبات مارکت	board:ESP32 dev board 38-pin	Type-C, CP2102 (attributes)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	28	ماژول وای فای NodeMCU - ESP32 Edition		1636903	مجتمع الکترونیک ایران میکرو	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	29	برد توسعه ESP32 دارای Wifi و بلوتوث 38 پایه		1655122	میکروپردازش	board:ESP32 dev board 38-pin	
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	30	برد توسعه ESP32 با مبدل CP2102 دارای بلوتوث و wifi مدل 30 پایه با کانکتور MICRO USB		2003400	باسلام	board:ESP32 dev board 30-pin	CP2102, micro-USB (attributes)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	31	برد توسعه ESP32-DevkitC با ماژول ESP32-WROOM-32D و مبدل CP2102		2049300	بازرگانی بچه مرشد	board:ESP32 dev board 38-pin	DevKitC (38-pin layout) with WROOM-32D
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	32	برد توسعه ESP32 دارای Wifi و بلوتوث		2209985	کالای الکترونیک	board:ESP32 dev board ?-pin	pins not stated
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	33	برد توسعه NodeMCU ESP32		0	بروسک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	34	برد توسعه ESP32 دارای Wifi و بلوتوث 38 پایه		0	الکترونیک ECA	board:ESP32 dev board 38-pin	price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	35	ESP32 MODULE		0	زاگرس الکترونیک	board:ESP32 dev board ?-pin	only "ESP32 MODULE": dev board vs bare module undecidable; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	36	ماژول ESP-WROOM-32(سوکت میکرو)		0	الکتروهرتز	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	37	ماژول ESP32 MODULE ا ESP32 MODULE	نامشخص	0	الکترونیک ۳۶۶	board:ESP32 dev board ?-pin	only "ESP32 MODULE": dev board vs bare module undecidable; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	38	برد توسعه ESP32 با ماژول ESP32-WROOM-32D و USB Type-C		0	ایکانو	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	39	برد توسعه ESP32 WROOM-32 نسخه 38 پین با تراشه CP2102و پورت Type-C		0	وترا	board:ESP32 dev board 38-pin	CP2102, Type-C (attributes); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	40	ماژول ESP32 DEVELOPMENT BOARD CP2102 TYPE C		0	ساعی الکترونیک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	41	ماژول وای فای بلوتوث ESP-WROOM-32D ورژن ESP32_Devkitc_V4	سه روز ضمانت برگشت کالا	0	داتوس ربو	board:ESP32 dev board 38-pin	DevKitC V4 (38-pin layout); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	42	ماژول ESP32-WROOM دارای وای فای و بلوتوث 30 پایه با مبدل CP2102		0	الک ملکترونیک	board:ESP32 dev board 30-pin	CP2102 (attribute); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	43	ماژول برد توسعه ESP32-WROOM CP2102 دارای Wifi و بلوتوث مدل 30 پایه		0	جهان الکترونیک قم	board:ESP32 dev board 30-pin	CP2102 (attribute); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	44	برد ESP WROOM 32 ا ESP-WROOM-32 Development Kit		0	آی اُ ای نِت	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	45	برد توسعه ESP32-WROOM-32 دارای بلوتوث، وای فای و مبدل CH340	7 روز ضمانت بازگشت وجه	0	80 وات	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	46	برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI مدل micro_USB		0	الکمیک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	47	برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI مدل TYPE-C		0	ولتاتک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	48	ESP32 Development Board CP2102 type C		0	آریا ماژول	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	49	برد توسعه ESP32 دارای بلوتوث، وای فای داخلی و مبدل CP2102		0	اهم الکترونیک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	50	برد توسعه ESP32 دارای Wifi و بلوتوث 30 پایه با ورودی USB Type-C		0	ولتک الکترونیک	board:ESP32 dev board 30-pin	Type-C (attribute); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	51	ماژول ESP32 WROOM-32 دارای بلوتوث و wifi با مبدل CP2102		0	نویکس	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	52	برد توسعه ESP32-WROOM دارای بلوتوث، wifi، مبدل CH340 و رابط type C		0	کالاپای	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	53	ماژول ESP32 WROOM با مبدل CP2102	گارانتی اصالت محصولات فروشگاه	0	میکروالکترونیک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	54	برد توسعه ESP32-WROOM-32 دارای وای فای و بلوتوث داخلی با مبدل CP2102		0	دکتر الکترونیک	board:ESP32 dev board ?-pin	pins not stated; price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	55	برد توسعه ESP32 دارای Wifi و بلوتوث 30 پایه		0	 فناوریهای نوین	board:ESP32 dev board 30-pin	price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	56	برد توسعه ESP32 دارای Wifi و بلوتوث 38 پایه ا ESP32 development board with 38-pin Wifi and Bluetooth		0	آوا الکترونیک استور	board:ESP32 dev board 38-pin	price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	57	ماژول وای فای ESP32-WROOM-32U دارای بلوتوث		0	آی 47	module:ESP32-WROOM-32U wifi module	bare WROOM-32U (external antenna) module, not a dev board (form split); price 0 (no price / unavailable)
+d_2	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	58	برد توسعه ESP32 با مبدل CP2102 دارای بلوتوث و wifi مدل 30 پایه با کانکتور MICRO USB		0	آقای تعمیر	board:ESP32 dev board 30-pin	CP2102, micro-USB (attributes); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	0	آی سی تایمر NE555 پکیج DIP و SMD	ضمانت و شرایط مرجوعی کالا	8500	آی سی بست	chip:555:?	one listing sells both DIP and SMD
+d_3	آی سی NE555 مدل NE555P	1	آی سی NE555P پکیج DIP	ضمانت فیزیکی و اصالت کالا	8000	بازارشکن	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	2	آی سی NE555 پکیج DIP		8165	ولتاتک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	3	NE555P		8200	باماالکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	4	آی سی تایمر NE555 پکیج DIP و SMD	ضمانت و شرایط مرجوعی کالا	8500	آی سی بست	chip:555:?	one listing sells both DIP and SMD
+d_3	آی سی NE555 مدل NE555P	5	آی سی تایمر NE555P پکیج DIP-8	گارانتی اصالت و سلامت فیزیکی کالا	8690	کافه ربات	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	6	آی سی تایمر NE555 پکیج DIP-8		8800	گیگا الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	7	آی سی تایمر NE555P پکیج DIP-8		9900	بایترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	8	آی سی دیپ 8 پایه DIP COPY NE555P		10000	اسپرینت الکترونیک	chip:555:DIP	copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	9	تراشه تایمر NE555 پکیج DIP		10100	الکترونیک ECA	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	10	آی سی LM555 DIP-8 CH BIG CHIP NE555 ا IC LM 555 DIP-8 CH BIG CHIP NE555		10500	اسپیار الکترونیک	chip:555:DIP	LM555 = 555 (maker prefix); "CH BIG CHIP" = Chinese copy; copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	11	آی سی LM555 DIP-8 CH BIG CHIP	گارانتی اصالت و سلامت فیزیکی کالا	10500	اریا الکترونیک	chip:555:DIP	LM555 = 555 (maker prefix); "CH BIG CHIP" = Chinese copy; copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	12	آی سی تایمر LM555		10500	الکترونیک کارن	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	13	آی سی تایمر NE555		10700	روبوایکیو	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	14	تراشه تایمر NE555 پکیج DIP	7 روز ضمانت بازگشت وجه	11230	80 وات	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	15	تراشه تایمر NE555 پکیج DIP		11266	ایده الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	16	آی سی 555 (IC NE555 )		11300	میکروبات مارکت	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	17	آی سی NE555	گارانتی اصالت محصولات فروشگاه	12000	میکروالکترونیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	18	NE555P		12000	پایدار الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	19	آی سی NE555		12600	پی الکترونیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	20	آی سی NE555 پکیج DIP	سه روز ضمانت برگشت کالا	12900	داتوس ربو	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	21	آی سی NE555P ORIGINAL	اصل	13000	راینو الکترونیک شاپ	chip:555:DIP	original claimed (authenticity attribute)
+d_3	آی سی NE555 مدل NE555P	22	تراشه تایمر NE555 پکیج DIP		13000	جم ترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	23	آی سی تایمر NE555 DIP		13900	آوا الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	24	ای سی IC NE555		14200	راین الکترونیک استور	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	25	آی سی NE555P پکیج DIP-8 ا NE555P	کالای مشابه اصل ©	14300	الکترونیک ۳۶۶	chip:555:DIP	copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	26	آی سی NE555 DIP		14500	شهرآیفون	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	27	آی سی NE555N-DIP		14700	الکترونیک تام کار	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	28	آی سی NE555P		15000	اویونیک الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	29	آی سی ساعت NE555P کپی		15013	کالای الکترونیک	chip:555:DIP	copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	30	تراشه تایمر NE555 پکیج DIP		15300	باسلام	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	31	آی سی NE555 DIP کپی	ضمانت اصالت کالا	15634	دکتر الکترونیک	chip:555:DIP	copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	32	تراشه تامیر NE555P پکیج DIP		16500	الکترونیک سیستم	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	33	آی سی تایمر NE555P		16510	فرازشاپ	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	34	NE555P		17240	افرانیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	35	آیسی 555 ا آیسی 555، آیسی555، آی سی 555، آی سی555، ایسی 555، ایسی555، ای سی 555، ای سی555، IC 555، IC555، 555 IC، آیسی NE555، آیسیNE555، آی سی NE555، آی سیNE555، ایسی NE555، ایسیNE555، ای سی NE555، ای سیNE555، IC NE555، ICNE555، NE555 IC، آیسی تایمر 555، آیسی تایمر N		19970	تیمو الکترونیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	36	NE555 معمولی		20374	آقای تعمیر	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); copy / non-original (authenticity attribute, not a split)
+d_3	آی سی NE555 مدل NE555P	37	NE555		24000	نیکو الکترونیک شاپ	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	38	آی سی LM555		24700	سی آر الکترونیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	39	NE555P ا Texas Instruments		25000	پایا الکترونیک 2	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	40	آیسی IC NE555		26750	میکرومیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	41	تراشه تایمر NE555 پکیج DIP		27500	آوا الکترونیک استور	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	42	آی سی NE555		27500	الکترونیک کوثر	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	43	آی سی NE555P		31000	الکترونیک پردازش سبلان	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	44	تراشه تایمر NE555 پکیج DIP		31000	الکترونیک گاندو	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	45	NE 555P/TIMER/18V		33222	مسعود الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	46	NE555P		34000	الکترونیک اس‌ام‌دی ایران	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	47	NE555		35000	کیوتک الکترونیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	48	آی سی LM555 DIP-8		39500	پدرام الکترونیک	chip:555:DIP	LM555 = 555 (maker prefix)
+d_3	آی سی NE555 مدل NE555P	49	NE555P		39900	دنیا ای سی	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	50	آی سی NE555 DIP		40000	میلانی	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	51	آی سی NE555		45000	پی سی بی سنتر	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC)
+d_3	آی سی NE555 مدل NE555P	52	NE555P - DIP		47000	آیفون تصویری پارسه	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	53	آی ‎سی NE555P		48000	اهم الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	54	NE555P		49400	زاگرس الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	55	NE555P		49971	قطعات الکترونیک ام تری الک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	56	NE555P		50000	دی سی ای سی	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	57	آی سی NE555N DIP-8PIN ST		52800	بتاالکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	58	آی سی تایمر NE555 پکیج DIP		52890	دلتا الکترونیک و تکنیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	59	NE555p آی سی ORG		53100	مدارستان	chip:555:DIP	original claimed (authenticity attribute)
+d_3	آی سی NE555 مدل NE555P	60	ایسی NE555P		54000	میکرونور	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	61	آی سی تایمر NE555 پکیج DIP		57670	فیبرونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	62	آیسی تایمر NE555P		60536	الکتروهرتز	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	63	آی سی NE555P		61100	بازاربرق	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	64	NE555P - DIP اصلی		64762	پارس الکترونیک شاپ	chip:555:DIP	original claimed (authenticity attribute)
+d_3	آی سی NE555 مدل NE555P	65	آی سی NE555P		66000	نیما الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	66	NE555P		70900	ساعی الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	67	NE555P		70900	ساعی الکتریک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	68	آی سی مدل NE555 DIP کد 01	گارانتی اصالت و سلامت فیزیکی کالا	122000	وحید کیت	chip:555:DIP	price 122000 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	69	آی سی مایکروالکترونیکس اس‌تی‌ مدل NE-555N بسته 10 عددی		179980	تجهیزات قربانی	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); pack of 10 (not a split); price 179980 outlier (>3x cluster median 24850); pack price
+d_3	آی سی NE555 مدل NE555P	70	تایمر NE555P		185000	قطعه بازار | ghetebazar	chip:555:DIP	price 185000 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	71	تایمر NE555P		185000	قطعه‌یدک	chip:555:DIP	price 185000 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	72	تایمر NE555P		185000	کالا یاب	chip:555:DIP	price 185000 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	73	آی سی مدل NE555 DIP بسته 10 عددی		241530	دلبای	chip:555:DIP	pack of 10 (not a split); price 241530 outlier (>3x cluster median 24850); pack price
+d_3	آی سی NE555 مدل NE555P	74	آی سی تایمر NE555P پکیج DIP-8		314300	پیشرو تلاشگران	chip:555:DIP	price 314300 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	75	آی سی سوئیچ قدرت High-Side خودرو BTS555 ا BTS555		980000	وسپیدا	chip:BTS555:?	different silicon: BTS555 high-side switch, unrelated to 555 timer; price 980000 outlier (>3x cluster median 24850)
+d_3	آی سی NE555 مدل NE555P	76	NE555P آی سی DIP		50000	سیگما الکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	77	ای سی تایمر TI 8PIN,DIP,Precision Timers NE555P		53021	رفاءالکترونیک	chip:555:DIP	
+d_3	آی سی NE555 مدل NE555P	78	آی سی LM555 DIP-8 ORG		0	وترا	chip:555:DIP	LM555 = 555 (maker prefix); "ORG" original claim; original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	79	آی سی تایمر NE555 پکیج DIP		0	مجتمع فنی ترونیکال	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	80	تراشه تایمر NE555		0	ساروباتیک	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	81	آی سی NE555P ا NE555P IC		0	پارت الکترونیک	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	82	آی سی تایمر NE555 پکیج DIP		0	سمیر الکترونیک	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	83	NE555 DIP		0	فرزین الکترونیک	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	84	آی سی ا NE555P		0	پایاریان	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	85	آی سی NE555P		0	صفا الکترونیک	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	86	آی سی تایمر 555 - NE555		0	مگامدار	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	87	آی سی NE555N ST	ضمانت کالا	0	فرا کوشان	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	88	آیسی NE555		0	الکترونیک افشار	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	89	آی سی NE555 ا NE555		0	کافه الکترونیک استور	chip:555:?	package not stated (plain NE555/LM555 could be DIP or SOIC); price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	90	آی سی تایمر NE555P		0	ارمغان الکترونیک	chip:555:DIP	price 0 (no price / unavailable)
+d_3	آی سی NE555 مدل NE555P	91	آی سی تایمر NE555 - DIP معمولی		0	مجتمع الکترونیک ایران میکرو	chip:555:DIP	copy / non-original (authenticity attribute, not a split); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	0	ماسفت N,55V,110A-IRF3205		98000	جم ترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	1	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر		111	آدلان الکترونیک	chip:IRF3205:TO-220	price 111 implausible (<10% of cluster median 99700)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	2	IRF3205PBF		40000	باماالکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	3	ماسفت IRF3205 نوع N-channel پکیج TO-220		52000	الکترونیک ECA	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	4	ماسفت منفی IRF3205 (کپی)		52277	ایده الکترونیک	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	5	ماسفت (IRF3205) MOSFET		54000	الکترونیک اس‌ام‌دی ایران	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	6	ترانزیسور ماسفت IRF3205 copy		56100	جهان الکترونیک قم	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	7	ماسفت IRF3205	گارانتی اصالت محصولات فروشگاه	58000	میکروالکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	8	ماسفت IRF3205 پکیج TO-220		60000	الکترونیک سیستم	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	9	ترانزیستور ماسفت IRF3205 - معمولی ا TERANSISTOR MOSFET IRF3205 TO-220		60000	الکترونیک اترک	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	10	ماسفت IRF3205 های کپی ا IRF3205 International Rectifier High Copy		61026	تسلا الکترونیک شاپ	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	11	ترانزیستور ماسفت IRF3205		61952	دکتر الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	12	ترانزیستور ماسفت IRF3205		62000	کاشان الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	13	IRF3205 ا Infineon		70000	پایا الکترونیک 2	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	14	ترانزیستور irf3205 مدل to220		70550	دلبای	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	15	ماسفت IRF3205PBF نوع N-channel پکیج TO-220		74679	میکرومیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	16	ماسفت IRF3205PBF کپی		78818	کالای الکترونیک	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	17	ماسفت IRF3205 پکیج TO-220	7 روز ضمانت بازگشت وجه	80000	80 وات	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	18	ماسفت IRF3205		84840	فیبرونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	19	IRF3205		85000	بایاس الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	20	ماسفت MOSFET IRF3205PBF ORIGINAL		91130	میکرونور	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	21	IRF3205 ا ترانزیستور MOSFET قدرت کانال N با مقاومت روشن بسیار پایین (N-Channel Power MOSFET) مدل IRF3205		92000	کیت الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	22	ماسفت IRF3205		92281	استوک پارت کو	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	23	ماسفت IRF3205 Original		93400	هگزا الکترونیک	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	24	ماسفت IRF3205PBF	گارانتی معتبر یکساله	93600	بای بست الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	25	ترانزیستور ماسفت IRF3205PBF ا ترانزیستور ماسفت IRF3205PBF، ترانزیستور ماسفتIRF3205PBF، ترانزیستور MOSFET IRF3205PBF، ترانزیستور MOSFETIRF3205PBF، ماسفت IRF3205PBF، ماسفتIRF3205PBF، ترانزیستور IRF3205PBF، ترانزیستورIRF3205PBF، ماسفت قدرت IRF3205PBF، ماسفت قدرتIRF3205PBF، ترانزیستور قدرت		95590	تیمو الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	26	ماسفت IRF3205 پکیج TO-220		97600	باسلام	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	27	ماسفت N,55V,110A-IRF3205		98000	جم ترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	28	ماسفت IRF3205		98800	راین الکترونیک استور	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	29	ماسفت IRF3205PbF		99363	میکرو مدرن	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	30	IRF3205PBF-INFINEON --- Mosfet TO220 INFINEON		99593	صبا الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	31	IRF3205		99700	دنیا ای سی	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	32	ترانزیستور ماسفت IRF3205 درجه دو		101000	مکاترونیک	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	33	ماسفت IRF3205PBF نوع N-channel پکیج TO-220		101548	دلتا الکترونیک و تکنیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	34	IRF3205PBF		103000	زاگرس الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	35	IRF3205 TO-220		104500	پدرام الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	36	ترانزیستور IRF3205 TO-220 ORG	گارانتی اصالت و سلامت فیزیکی کالا	107300	اریا الکترونیک	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	37	ترانزیستور IRF3205 ORG ا TR IRF 3205 ORG		107300	اسپیار الکترونیک	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	38	ماسفت IRF3205PBF پکیج TO-220AB ا IRF3205PBF	کالای اصل	113740	الکترونیک ۳۶۶	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	39	ماسفت IRF3205		114700	میکروبات مارکت	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	40	ترانزیستور IRF3205		118100	بازاربرق	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	41	IRF3205/POWER MOSFET		119028	مسعود الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	42	ماسفت IRF3205 اورجینال ا IRF3205 N-Channel Power MOSFET 55V 110A Original	اصل	125160	فرزاد الکترونیک	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	43	ماسفت قدرت IRF3205 N-Channel		128000	روبوایکیو	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	44	ماسفت IRF3205 پکیج TO-220 اورجینال		131890	ارکید استور	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	45	IRF3205PBF		136900	ساعی الکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	46	IRF3205PBF		136900	ساعی الکتریک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	47	ماسفت IRF3205 org		139000	الکترونیک کوثر	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	48	ماسفت IRF3205PBF		142831	الکتروهرتز	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	49	ترانزیستور IRF3205 اورجینال		145000	الکتروهایپر	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	50	ماسفت قدرت IRF3205 N-Channel		145000	پارس الکترونیک شاپ	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	51	ترانزیستور IRF3205 اصلی(B2)		145550	تعمیر بلندگو	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	52	ماسفت IRF3205		168200	الکترونیک گاندو	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	53	ترانزیستور IRF3205 ORG TO-220		172500	الکترونیک بابک	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	54	ماسفت IRF3205		175000	قطعه‌یدک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	55	ماسفت IRF3205		175000	قطعه بازار | ghetebazar	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	56	ماسفت IRF3205		175000	کالا یاب	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	57	ماسفت IRF3205 نوع N CHANNEL پکیج TO-220		184591	جوش و برش مقدم	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	58	ماسفت قدرت IRF3205PBF اورجینال 110 آمپر 55 ولت | MOSFET N-Channel TO-220 ا ماسفت IRF3205PBF کانال N با جریان 110 آمپر، ولتاژ 55 ولت و مقاومت 8 میلی‌اهم		185000	صنایع الکترونیک جوشن	chip:IRF3205:TO-220	original claimed (authenticity attribute)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	59	ترانزیستور ماسفت IRF3205PBF 55V-110A-200W N-CH MOSFET TO220 INFINEON		198000	بتاالکترونیک	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	60	ترانزیستور ماسفت N کانال IRF3205		230000	وسپیدا	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	61	ماسفت کد irf3205		240000	تجهیزات قربانی	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	62	ماسفت کد irf3205		240000	راماوند	chip:IRF3205:TO-220	
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	63	ماسفت IRF3205 پکیج TO-220		531000	تاپ کیت	chip:IRF3205:TO-220	price 531000 outlier (>3x cluster median 99700)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	64	ترانزیستور ماسفت IRF3205 درجه دو		50000	پی سی بی سنتر	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	65	IRF3205 ماسفت DIP		80000	سیگما الکترونیک	chip:IRF3205:TO-220	"DIP" is seller slang for through-hole; IRF3205 = TO-220
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	66	ترانزیستور ماسفت قدرت ST N - Channel Power MOSFET & 55V , 80A , 0.08ohm , (IRF3205) STP80NF55-08		282938	رفاءالکترونیک	chip:STP80NF55-08:TO-220	different silicon: ST STP80NF55-08 sold as IRF3205 substitute
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	67	ماسفت N-Channel مدل IRF3205 پکیج TO-220		0	ایکانو	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	68	ماسفت IRF3205 پکیج TO-220		0	یاس الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	69	ترانزیستور ماسفت IRF3205 TO-220 - اورجینال		0	وترا	chip:IRF3205:TO-220	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	70	ترانزیستور پاور ماسفت IRF3205PBF (اورجینال)		0	الکترونیک کارن	chip:IRF3205:TO-220	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	71	ماسفت IRF3205		0	مانستر الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	72	MOSFET IRF3205PBF		0	ولت الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	73	ماسفت IRF3205 نوع N-channel پکیج TO-220	گارانتی اصالت و سلامت فیزیکی کالا	0	کافه ربات	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	74	ترانزیستور ماسفت IRF3205PBF پکیج TO-220		0	ولتاتک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	75	ترانزیستور ماسفت IRF3205	۷ روز ضمانت بازگشت وجه	0	پرینتینگ لب	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	76	ماسفت IRF3205 پکیج TO-220		0	آوا الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	77	ماسفت IRF3205		0	سمیر الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	78	IRF3205 ترانزیستور ماسفت 55 ولت، 110 آمپر، 200 وات برند اینفینیون اورجینال	7 روز گارانتی بازگشت وجه	0	کهربا الکترونیک	chip:IRF3205:TO-220	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	79	ماسفت IRF32055 نوع N-channel پکیج TO-220		0	دنکس الکترونیک	chip:IRF3205:TO-220	"IRF32055" typo; price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	80	ماسفت IRF3205		0	اهم الکترونیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	81	ماسفت IRF3205		0	بهنام رباتیک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	82	ماسفت IRF3205 اورجینال		0	ساروباتیک	chip:IRF3205:TO-220	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	83	ماسفت IRF3205		0	ایران ماساژور	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	84	ترانزیستور ماسفت IRF3205 اورجینال - 55 ولت، 110 آمپر		0	مگامدار	chip:IRF3205:TO-220	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	85	ترانزیستور پاور ماسفت IRF3205PBF (کپی)		0	الکترونیک هایپر	chip:IRF3205:TO-220	copy / non-original (authenticity attribute, not a split); price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	86	ماسفت IRF3205 پکيج TO-220		0	آی 47	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	87	IRF3205 MOSFET		0	قطعات الکترونیک ام تری الک	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_4	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	88	ماسفت IRF3205		0	چیپ کده	chip:IRF3205:TO-220	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	0	Arduino UNO R3 dip		1373000	آلا الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	1	برد آردوینو Arduino UNO R3	گارانتی اصالت و سلامت فیزیکی کالا	979000	کافه ربات	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	2	برد آردوینو Uno R3 دارای پردازنده ATmega328P		925000	باماالکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	3	برد آردوینو Arduino UNO R3 | بهترین قیمت بازار | به همراه کابل رایگان		979000	صنعت بازار	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	4	برد آردوینو Arduino UNO R3		1000000	بایترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	5	برد آردوینو UNO R3 اورجینال با پردازنده ATmega328P		1000000	گیگا الکترونیک	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	6	برد آردوینو Uno R3 با پردازنده ATmega328P		1007841	ولتاتک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	7	برد آموزش آردوینو UNO-R3 ا Arduino Uno-R3		1013000	روبونیک شاپ	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	8	آردوینو UNO R3	کنترل سلامت و اصالت قبل از ارسال	1050000	میکروآرت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	9	آردوینو ARDUINO UNO R3 DIP	اصل	1063950	راینو الکترونیک شاپ	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	10	آردوینو ARDUINO UNO R3 DIP		1065015	ایده الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	11	برد آردوینو با تراشه Arduino UNO R3 DIP		1071000	دانش گستر	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	12	برد آردوینو Arduino UNO R3		1091475	بروسک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	13	برد آردوینو Arduino Uno R3 ا Arduino Uno R3 Board		1126700	آی اُ ای نِت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	14	آردوینو UNO R3 اصلیDIP با پردازنده ATMEGA328P		1138259	مغز الکترونیک	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	15	برد آردوینو Uno R3 با پردازنده ATmega328P		1148750	بازرگانی بچه مرشد	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	16	برد آردوینو مدل UNO R3 Atmega328 - DIP		1150000	دلبای	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	17	برد آردوینو Uno R3		1150000	بهنام رباتیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	18	آردوینو ARDUINO UNO R3 DIP		1150000	خانه رباتیک 2050	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	19	برد آردوینو Arduino UNO R3		1164000	ابزار جی اس ام	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	20	ARDUINO UNO R3 DIP ماژول		1168400	ساعی الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	21	برد آردوینو Arduino UNO R3		1170000	روبوایکیو	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	22	برد آردوینو Arduino UNO R3 | اصل | ایتالیایی		1172500	تسلا شاپ	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	23	برد آردوینو مدل Arduino UNO R3		1180000	مبین الکترونیک دات کام	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	24	برد ARDUINO UNO R3 ATMEGA328-DIP	گارانتی اصالت و سلامت فیزیکی کالا	1188000	اریا الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	25	ماژول آردوینو مدل UNO R3 با تراشه ATMEGA 328 DIP ا BOARD ARDUINO UNO R3 ATMEGA 328 DIP		1188000	اسپیار الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	26	برد آردوینو به همراه کابل یو اس بی Arduino UNO R3+ USB Cable		1195000	فناوری پروین	board:Arduino Uno R3	with USB cable
+d_5	برد آردوینو مدل UNO R3	27	آردوینو یونو Arduino UNO R3		1195600	بهرام کیت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	28	آردوینو Arduino UNO R3		1200000	دکتر الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	29	برد آردوینو Uno R3 Arduino		1200000	لانداالکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	30	ماژول آردوینو دیپ UNO R3		1201725	مسعود الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	31	برد آردوینو Uno R3		1206300	زاگرس الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	32	آردوینو uno r3 ا ARDUINO UNO R3	کالای اصل	1207270	الکترونیک ۳۶۶	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	33	برد آردوینو Arduino UNO R3		1210000	ارمغان الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	34	برد آردوینو Arduino UNO DIP R3		1243000	شادمهر الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	35	ماژول آردیونو مدل UNO DIP		1250000	ایران دیجی مارکت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	36	برد آردوینو Uno R3 دارای پردازنده ATmega328P		1250000	الکترونیک کارن	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	37	برد آردوینو Uno R3 دارای پردازنده ATmega328P		1250000	جم ترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	38	برد آردوینو Arduino UNO R3		1250000	کالاپای	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	39	برد آردوینو Arduino Uno R3	سه روز ضمانت برگشت کالا	1284100	داتوس ربو	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	40	برد آردوینو ARDUINO UNO R3 - مدل DIP		1300500	مجتمع الکترونیک ایران میکرو	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	41	آردوینو UNO R3		1310236	یاس الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	42	ماژول برد آردوینو UNO R3 اورجنال		1312088	الکترونیک مودت	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	43	برد آردوینو مدل R3-UNO		1323000	جانانتا	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	44	برد آردوینو ARDUINO UNO R3		1329990	فیبرونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	45	برد آردوینو Arduino UNO R3		1340000	الکترونیک عصر جوان	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	46	برد آردوینو Arduino UNO R3 با میکروکنترلر ATmega328P		1340000	الکترونیک ECA	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	47	بردUno Arduino با تراشه R3		1344198	الکمیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	48	ماژول آردوینو UNO R3	ضمانت کالا	1344625	تینو الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	49	برد آردوینو Arduino Uno R3 با تراشه R3 اورجینال	ضمانت اصالت	1348000	دانشجو کیت	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	50	آردوینو یونو (arduino uno R3)		1348100	میکروبات مارکت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	51	برد آردوینو مدل R3-UNO		1350000	قطعات الکترونیک الکتروشان	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	52	Arduino UNO R3 dip		1373000	آلا الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	53	آردوینو Uno R3 مدل deep		1390000	جم رباتیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	54	برد آردوینو Uno R3 دارای پردازنده ATmega328P		1405900	آوا الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	55	برد آردوینو Uno R3 با پردازنده مرکزی ATmega328P		1407000	بنیان الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	56	ماژول آردوینو UNO مدل DIP ا Arduino UNO R3 DIP Compatible Board - ATmega328P		1420000	سبزفراز	board:Arduino Uno R3	"compatible board" = clone; copy / non-original (authenticity attribute, not a split)
+d_5	برد آردوینو مدل UNO R3	57	برد آردوینو Arduino UNO R3		1450000	میکروپردازش	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	58	برد آردوینو UNO DIP R3		1452000	مکاترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	59	آردوینو مدل UNO R3		1455000	وحید کیت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	60	برد آردوینو UNO DIP R3		1466105	آقای تعمیر	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	61	بردآردوینو ARDUINO UNO R3 DIP		1469000	امیدتک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	62	آردوینو UNO DIP R3		1469200	باسلام	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	63	ماژول آردوینو UNO مدل DIP		1480000	فرازشاپ	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	64	برد آردوینو Uno R3		1481220	ویدور	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	65	برد آردوینو UNO R3 (Arduino UNO R3)		1491580	میکرومیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	66	ماژول آردوینو ARDUINO UNO R3 DIP		1500000	افرا تک الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	67	برد آردوینو UNO DIP R3		1500000	پارس الکترونیک شاپ	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	68	برد آردوینو Arduino UNO R3 ا Arduino UNO R3 Development Board with ATmega328P	اصل	1518944	فرزاد الکترونیک	board:Arduino Uno R3	original claimed (authenticity attribute)
+d_5	برد آردوینو مدل UNO R3	69	برد آردوینو Arduino UNO R3		1527700	الکترولب	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	70	برد آردوینو Arduino UNO R3 ا Arduino UNO R3 Development Board	ضمانت اصالت و سلامت فیزیکی کالا	1591590	سیلیکون الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	71	برد آردوینو Arduino UNO R3		1623430	موبولند	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	72	برد آردوینو Uno R3 دارای پردازنده ATmega328P		1633000	اکسیوت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	73	برد آردوینو مدل R3-UNO		1700000	زرتکنو	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	74	برد آردوینو UNO مدل R3	گارانتی اصالت و سلامت فیزیکی کالا	1815663	آذین مارکت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	75	برد آردوینو Uno R3 دارای پردازنده ATmega328P		1861400	الکترونیک گاندو	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	76	برد آردوینو Arduino UNO R3(DIP)		1882300	پیشرو تلاشگران	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	77	برد آردوینو با تراشه Arduino UNO R3 DIP		1947600	کالای الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	78	برد آردوینو مدل R3-UNO		1984000	ام جی استایل	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	79	ماژول آردوینو ARDUINO UNO R3 DIP		2113600	ماژول پلاس	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	80	ماژول آردوینو ARDUINO UNO R3 DIP		2113600	بازاربرق	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	81	برد آردوینو Arduino UNO R3 ا Arduino UNO R3		2229000	پارتینه	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	82	برد آردوینو SMD UNO R3 با پردازنده ATmega328P همراه پین هدر و کابل	ضمانت اصل بودن کالا	2500000	پیتاپ لند	board:Arduino Uno R3	SMD-MCU variant of Uno R3 (same pinout, attribute); with headers + cable
+d_5	برد آردوینو مدل UNO R3	83	برد آردوینو Uno R3 دارای پردازنده ATmega328P		2724100	آلفاکیت	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	84	برد آردوینو مدل UNO R3		2990000	فلاورالکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	85	ماژول آردوینو اونو مدل Arduino UNO به همراه کابل و فایل آموزشی راه اندازی 70 ماژول مهندسیکا		4459000	مهندسیکا	board:Arduino Uno R3	bundle with cable and tutorial files; price 4459000 outlier (>3x cluster median 1317544)
+d_5	برد آردوینو مدل UNO R3	86	برد اردوینو uno r3		745000	سامو ماشین	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	87	ARDUINO UNO R3 (DIP VERSION ATMEGA328P)		1138484	سیگما الکترونیک	board:Arduino Uno R3	
+d_5	برد آردوینو مدل UNO R3	88	برد آردوینو UNO R3		0	الکترونیک اس‌ام‌دی ایران	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	89	برد آردوینو Arduino UNO R3		0	رد ای سی الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	90	برد آردوینو Arduino UNO R3 بدون کابل		0	آریا ماژول	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	91	برد آردوینو Arduino UNO R3 بدون کابل ا Arduino UNO R3 Board		0	الکترونیک 724	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	92	برد توسعه آردوینو ARDUINO UNO R3		0	بای بست الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	93	برد آردوینو UNO R3 DIP ا Arduino UNO R3 Board		0	رایاک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	94	برد آردوینو UNO R3 مدل DIP		0	آریا باکس	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	95	ماژول برد آردوینو یونو Arduino Uno R3 DIP		0	جهان الکترونیک قم	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	96	برد آردوینو Arduino Uno R3 با تراشه ATMega328P ا Arduino Uno R3		0	پارت الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	97	برد آردوینو ARDUINO UNO R3		0	ولتک الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	98	برد آردوینو UNO نسخه R3		0	آرمان افزار الکترونیک آسیا	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	99	برد آردوینو Arduino UNO R3		0	الک ملکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	100	برد آردوینو UNO R3	ضمانت اصالت کالا	0	پرمان شاپ	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	101	برد آردوینو Arduino Uno R3 Dip	گارانتی اصالت محصولات فروشگاه	0	میکروالکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	102	برد آردوینو Arduino UNO R3 ا Arduino UNO R3 board		0	بازرنیا	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	103	برد آردوینو Uno R3 با پردازنده ATmega328P		0	روباتی مال	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	104	برد آردوینو Arduino UNO R3		0	کارگاه فناوری دراک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	105	برد arduino uno r3		0	تکامک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	106	برد آردوینو Arduino UNO R3		0	کپس ماشین	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	107	برد آردوینو UNO مدل R3		0	اینترنت اشیا استور	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	108	برد آردوینو Arduino UNO R3		0	فرزین الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	109	برد آردوینو Arduino UNO R3		0	اهم الکترونیک	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	110	برد آردوینو UNO R3 با پردازنده ATmega328P کیفیت مرغوب		0	نمونه ساز	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	111	برد آردوینو Uno R3 دارای پردازنده ATmega328P		0	آنیلو	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	112	برد آردوینو UNO R3 دارای پردازنده ATmega328P مدل اصلی		0	ای جی شاپ	board:Arduino Uno R3	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	113	برد آردوینو ARDUINO UNO R3 DIP ا ARDUINO UNO R3		0	نگاه ایمن استور	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	114	برد آردوینو Arduino UNO R3 ا Arduino UNO R3 Board		0	الکترو اکسپرس	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	115	آردوینو یونو Arduino UNO R3 ATmega328P DIP	گارانتی بازگشت	0	مایکروالکام	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	116	آردوینو UNO R3		0	جوان الکترونیک قم	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	117	ماژول آردوینو ARDUINO UNO DIP R3		0	الکترونیک کوثر	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	118	برد آردوینو Arduino UNO R3		0	ارکید استور	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	119	برد آردوینو یونو Arduino Uno R3 DIP ا UNO R3 ATmega16U2 AVR Module Board For Arduino		0	ای سی تک من	board:Arduino Uno R3	ATmega16U2 USB chip (attribute); price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	120	برد آردوینو UNO مدل R3 کد B21006		0	بازار بزرگ ته انباری	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	121	برد آردوینو UNO مدل R3	امکان بازگشت هنگام نارضایتی	0	فری پاور	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_5	برد آردوینو مدل UNO R3	122	برد آردوینو ARDUINO UNO R3 DIP		0	سوشیما صنعت	board:Arduino Uno R3	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	0	ماژول شارژر باتری لیتیوم 4056 تایپ سی (C) سه چیپ	ضمانت و شرایط مرجوعی کالا	49800	آی سی بست	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	1	ماژول شارژر باتری لیتیومی TP4056 Type C با محافظ ا TC4056 MODULE+ TYPE-C		38500	نگاه ایمن استور	module:TP4056 charger with protection	TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	2	شارژر باتری TP4056 سه چیپ با TYPE-C		35000	باماالکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	3	ماژول شارژر باتری لیتیومی Tp4056 با رابط USB TYPE-		38700	پیشرو تلاشگران	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	4	ماژول شارژ باتری لیتیومی سه چیپ محافظ‌دار تایپ C ا ماژول شارژ باتری لیتیومی محافظ دار تایپ C، ماژول شارژ باتری لیتیومی محافظ‌دار تایپ C، ماژول شارژ باتری لیتیومی محافظ دار Type-C، ماژول شارژ باتری لیتیومی Type-C، ماژول شارژ باتری لیتیومی تایپ سی، ماژول شارژر باتری لیتیومی تایپ C، ماژول شارژر باتری لیتیومی		39000	تیمو الکترونیک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	5	ماژول شارژر باتری لیتیوم بامحافظ TP4056 1A TYPE-C اصلی		40504	مغز الکترونیک	module:TP4056 charger with protection	original claimed (authenticity attribute)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	6	ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با mini USB		41300	روبوایکیو	module:TP4056 charger with protection	TC4056 = pin-compatible TP4056 clone, treated as same; mini-USB connector (attribute)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	7	ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Type-C		41500	ولتاتک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	8	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با رابط USB Type-C دارای محافظ		42000	سما موتور	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	9	ماژول شارژ باتری تکی 18650 مدل TP4056 با سوکت Type-c		42500	آریا باکس	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	10	ماژول شارژر باتری لیتیوم سه چیپ TYPE C TP4056		43000	الکترونیک اس‌ام‌دی ایران	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	11	محافظ شارژ و دشارژ TP-4056 ورودی TYPE-C	گارانتی اصالت محصولات فروشگاه	43000	میکروالکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	12	ماژول شارژ باتری لیتیوم TP 4056 سوکت Type C دارای محافظ شارژ		43000	دکتر الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	13	ماژول شارژ باتری type C		43000	تهران ماژول	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	14	ماژول شارژر باتری لیتیوم (سه چیپ: دارای محافظ تخلیه باتری) یک آمپر TYPE C TP4056	اصل	43252	راینو الکترونیک شاپ	module:TP4056 charger with protection	original claimed (authenticity attribute)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	15	ماژول شارژر باتری لیتیوم (سه چیپ: دارای محافظ تخلیه باتری) یک آمپر TYPE C TP4056		43295	ایده الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	16	ماژول شارژر باتری لیتیومی تایپ سی 3.7 ولت با تراشه TP4056 ا ماژول شارژر TP4056 دارای نشانگر شارژ قرمز و ابی و ورودی USB Type C		43350	المان پارتس	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	17	ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C سه چیپ اورجینال		44000	گیگا الکترونیک	module:TP4056 charger with protection	original claimed (authenticity attribute)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	18	ماژول شارژر باتری لیتیومی تک‌سل TP4056 با مدار محافظ و کانکتور USB Type C		44000	بروسک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	19	شارژر باتری لیتیوم TP4056 1A Type-C ا TP4056 1A Type-C		44000	الکترونیک 724	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	20	ماژول شارژر باتری لیتیومی 18650 سه چیپ TP4056 با رابط TYPE-C		44000	ارمغان الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	21	ماژول شارژر باتری لیتیومی TP4056 با USB TYPE C همراه با مدار محافظ ا TP4056 Lithium Battery Charger Module with USB Type-C and Protection Circuit	اصل	44100	فرزاد الکترونیک	module:TP4056 charger with protection	original claimed (authenticity attribute)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	22	ماژول شارژر باطری لیتیومی TP4056 تایپ سی | Charger module Type C 4056		44880	ترند تکنو	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	23	ماژول شارژ TP4056 3.7v		45000	ولتا پلاس	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	24	ماژول شارژ باتری لیتیومی tp4056 1 آمپر		45000	اچ بی باطری	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	25	ماژول شارژ باتری لیتیوم TP4056 TYPE-C		45000	کرج کیت	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	26	ماژول شارژر و محافظ باتری لیتیومی TP4056 پورت تایپ سی (Type-C) 1 آمپر		45000	الکترونیما	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	27	ماژول شارژر باتری لیتیومی TP4056 با سوکت تایپ سی		46000	رایاک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	28	ماژول شارژر باتری لیتیومی TP4056 با سوکت تایپ سی type C		46000	ویدور	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	29	ماژول شارژر باتری لیتیومtp4056		46000	باسلام	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	30	ماژول شارژر باتری لیتیوم تک چیپ TP4056 تایپ سی	ضمانت و شرایط مرجوعی کالا	46100	آی سی بست	module:TP4056 charger without protection	single-chip board without protection IC (cluster claims protection)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	31	ماژول شارژر باطری لیتیومی مدل TP4056 TYPE C		46200	شادمهر الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	32	ماژول شارژر و محافظ باتری لیتیومی TP4056پورت Type-C		47000	دیجی الکترو مارکت	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	33	ماژول شارژر باتری لیتیومی TP4056 با USB TYPE C و مدار محافظ		47000	پارس باتری	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	34	ماژول شارژر باتری لیتیومی 1 سل TP4056 TYPE C		47000	لدوباتری	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	35	ماژول شارژر باتری لیتیومی TP4056 با USB TYPE C و مدار محافظ کدکالا254		47000	کافه باتری	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	36	ماژول شارژ باتری تکی 18650 مدل TP4056 با سوکت Type-c		47150	میس کوالا	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	37	ماژول شارژر باتری لیتیوم ۱ آمپر Tp4056 با رابط USB TYPE-C		47200	آوا الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	38	ماژول شارژر باتری های لیتیومی TP4056 دارای پورت TYPE-C USB	7 روز ضمانت بازگشت وجه	47500	80 وات	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	39	ماژول شارژر باتری لیتیومی TP4056 / TC4056 با USB Type-C و مدار محافظ ا ماژول شارژ باتری لیتیومی 3.7 ولت TP4056 با درگاه Type-C، مدار محافظ DW01 و جریان 1 آمپر		47500	صنایع الکترونیک جوشن	module:TP4056 charger with protection	TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	40	شارژر باتری TP4056 سه چیپ 1A با TYPE-C		48200	ام اس ان الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	41	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C		48300	الکترونیک ECA	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	42	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		48300	ارکید استور	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	43	ماژول شارژ باتری لیتیومی مدل TP4056 با پورت TYPE C		48500	تعمیرات اسماعیلی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	44	ماژول شارژ باتری لیتیومی مدل: TP-4056TYPE C		49000	توکان ابزار	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	45	ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C		49000	بازرگانی فراذهن	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	46	ماژول شارژر باتری لیتیومی سه چیپ TYPE C مدل TP4056		49500	دانش گستر	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	47	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با رابط USB Type C دارای محافظ		49800	فرازشاپ	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	48	ماژول شارژر باتری لیتیومی ۱ آمپر TP4056 با رابط USB Type-C دارای محافظ ا TP4056 1A Lithium Battery Charger Module with Protection - USB Type-C		49800	سبزفراز	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	49	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با رابط USB Type C دارای محافظ		49800	الکترو تک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	50	ماژول شارژ TP-4056 5V 1A TYPE-C	تضمین بهترین قیمت بازار	49900	کادولیم	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	51	ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C ا Module Charge Battery -Lithium 1A TP4056 TYPE-C		50000	الکتروماژول شاپ	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	52	ماژول شارژ باتری لیتیومی TP4056 سه چیپ با TYPE C		50000	بیستون الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	53	ماژول شارژر باتری لیتیومی TYPE-Cسه چیپ با مدار محافظ		50000	جام جم الکترونیک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	54	ماژول شارژر باتری لیتیوم ( دارای محافظ تخلیه باتری) یک آمپر TYPE C TP4056		50000	استار الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	55	ماژول شارژر باتری لیتیوم TP4056 با محافظ باتری و سوکت تایپ C USB-C		50000	امید باتری	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	56	برد ماژل شارژ TP4056		50000	پیکا الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	57	ماژول پاور بانک تایپ سی 4056		50000	بهرام کیت	module:TP4056 charger ?protection	"power bank module": may include a boost stage (different module); protection not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	58	ماژول شارژر باتری لیتیومی TP4056 با USB TYPE C سه چیپ	گارانتی اصالت و سلامت فیزیکی	50000	سپهرتابان	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	59	ماژول محافظ شارژ باتری تک سل محافظ دار TP4056 تایپ سی‎		50000	برتر شاپ الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	60	ماژول شارژ باتری لیتیومی TP4056 سه چیپ با TYPE C		50500	تکنو فراهان	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	61	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C		50600	میکروپردازش	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	62	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		50611	الکترونیک مودت	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	63	ماژول TC4056 با ورودی Type-C		51039	آدلان الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated; TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	64	ماژول شارژر باتری لیتیومی TP4056 Type-C		52000	مو الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	65	ماژول شارژر USB TYPE-C باتری های لیتیومی به همراه محافظ		52000	سان سِوِن	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	66	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ		52000	همراز الکترونیک شاپ	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	67	شارژر باتری TP4056 سه چیپ با TYPE-C		52000	جم ترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	68	ماژول شارژر باتری لیتیومی ۱A آمپر typeC تک چیپ TP4056		52100	جهان الکترونیک قم	module:TP4056 charger without protection	single-chip board without protection IC (cluster claims protection)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	69	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB Type-C		52311	موبولند	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	70	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		52600	تسلا شاپ	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	71	ماژول شارژ باتری Type-C 5V 1A مدل TP4056	گارانتی اصالت و سلامت فیزیکی کالا	52800	اریا الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	72	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 ا TP4056 1A Lithium Battery Charger Module		54000	الکترومرادی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	73	ماژول شارژر باتری لیتیوم با محافظ TP4056 1A TYPE-C		54142	یاس الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	74	ماژول محافظ شارژ باتری لیتیومی با ورودی tp4056 type c		54480	تکامک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	75	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 Type C دارای محافظ		54800	زاگرس الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	76	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C ا با تراشه TP4056 مناسب برای شارژر باتری های لیتیومی ، دارای دو نشانگر LED درحال شارژ (LED قرمز) و نشانگر شارژ کامل (LED سبز)		55000	اف ام پارت	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	77	ماژول شارژر باتری لیتیومtp4056		55000	تکنو لند 1001	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	78	ماژول برد شارژ تایپ سی-CHARGER BATTERY 3IC TP4056 USB TYPE C		55000	پدرام الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	79	ماژول شارژر باتری لیتیومی Tp4056 با رابط USB TYPE-C		55000	یزد الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	80	TP4056 TYPE-C		55125	پارس الکترونیک شاپ	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	81	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		56000	ای ای کالا	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	82	ماژول شارژ باتری تکی 18650 مدل TP4056 با سوکت Type-c		56000	آلا الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	83	ماژول شارژ باتری لیتیومی ا TP4056		56925	فرآ پی ال سی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	84	ماژول شارژر TYPE C TP4056		57000	میکرونور	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	85	ماژول شارژر باطری لیتیوم سه چیپ TYPE C		57000	ساعی الکترونیک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	86	ماژول شارژ باتری تکی 18650 مدل TP4056 با سوکت Type-c		58000	آریا تولز	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	87	ماژول شارژر باطری لیتیومی TP4056 TYPE-C 1A همراه با مدار حفاظت		59000	شهرآیفون	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	88	ماژول شارژ باتری لیتیوم یونی سه چیپ یوکسل مدل 4056/3Chip USB-C	با گارانتی اصالت و سلامت فیزیکی	59000	مهران تل	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	89	TC4056 MODULE+ TYPE-C		59420	دلبای	module:TP4056 charger ?protection	protection / chip count not stated; TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	90	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ مدل TP-4056		60000	کالای برق بستان چی	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	91	ماژول شارژ باتری لیتیومی مدل TP-4056TYPEC		60000	لیدوکالا	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	92	شارژر USB TYPE-C باتری های لیتیومی به همراه محافظ		61200	فرزین الکترونیک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	93	ماژول شارژ باتری لیتیومی TP4056+PROTECTION با درگاه شارژر TYPE-C		62100	الکترونیک کوثر	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	94	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		62400	ابزار جی اس ام	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	95	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C	گارانتی اصالت و سلامت فیزیکی کالا	62436	آیپاور	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	96	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با رابط USB Type-C (دارای محافظ)		63000	بنیان الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	97	ماژول شارژر باتری لیتیوم تایپC, مدل TP4056		63100	پی الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	98	ماژول شارژر باتری لیتیومی با سوکت تایپ سی		64000	آنی شاپ	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	99	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		64900	وصالتک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	100	ماژول شارژ باتری دارای پورت TYPE-C		65000	ساروباتیک	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	101	شارژر باتری TP4056 سه چیپ با TYPE-C		65337	الکتروهرتز	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	102	شارژر USB TYPE-C باتری های لیتیومی به همراه محافظ		66000	میکرومیک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	103	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB Type-C		66780	60 وات	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	104	ماژول شارژ تایپ سی محافظ دار tp4056		67500	تکگل شاپ	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	105	شارژر باتری TP4056 سه چیپ Type-C | شارژ و حفاظت لیتیومی		68000	اکسیوت	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	106	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 Type C دارای محافظ ا TC4056 MODULE+ TYPE-C	نامشخص	68200	الکترونیک ۳۶۶	module:TP4056 charger with protection	TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	107	شارژر باتری لیتیوم تک چیپ یک آمپر TYPE C TP4056		68200	بازاربرق	module:TP4056 charger without protection	single-chip board without protection IC (cluster claims protection)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	108	ماژول شارژر باتری لیتیومی تک سل TYPE C		69000	الکترونیک بابک	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	109	ماژول شارژر باطری لیتیومی TP4056 - سه چیپ (با پورت USB Type-C)		69723	مجتمع الکترونیک ایران میکرو	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	110	ماژول شارژ سه چیپ با قطع کنTYPE-C 4056		72765	مسعود الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	111	شارژر باتری لیتیوم سه چیپ TP4056-Type C با مدار محافظ		74000	اویونیک الکترونیک	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	112	شارژر باتری لیتیوم تک چیپ یک آمپر TYPE C TP4056		76700	ماژول پلاس	module:TP4056 charger without protection	single-chip board without protection IC (cluster claims protection)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	113	ماژول شارژ باطری لیتیومی سوکت تایپ سی کد۲		77000	قطعه مارکت ایمان	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	114	ماژول شارژ باتری لیتیومی مدل TP-4056TYPEC		79800	جانبی و گجت عزیزی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	115	ماژول شارژر باتری لیتیومی TC4056/TP4056 با TYPE-C و مدار محافظ		80000	الکترونیک گاندو	module:TP4056 charger with protection	TC4056 = pin-compatible TP4056 clone, treated as same
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	116	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	سرویس ویژه دیجی کالا: 7 روز تضمین بازگشت کالا	80000	آلمارتا	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	117	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		81000	الکتریکی نورآرا	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	118	ماژول شارژر باتری مدل TP- 4056 Micro USB TypeC		83000	وحید کیت	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	119	ماژول شارژر باتری لیتیومیTP4056 TYPE-C 1A		85000	عرفان الکترونیک یزد	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	120	ماژول شارژ باتری لیتیومی مدل: TP-4056TYPE C		85000	دلتا الکترونیک و تکنیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	121	ماژول شارژ TP4056تایپ سی		87000	فرهنگ الکترونیک شاپ	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	122	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		89000	نویکس	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	123	ماژول شارژر باتری لیتیومی تک سل 1 آمپر مدل TP4056-Type-C	تحویل زیر 2 ساعت در تهران | ارسال به سراسر کشور | کد تخفیف ویژه خرید اول: TS200	90000	تپسی شاپ	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	124	ماژول شارژ باتری لیتیومی مدل TP-4056TYPEC	گارانتی سلامت فیزیکی کالا	90000	اسنپ شاپ	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	125	ماژول شارژ باتری لیتیومی مدل TP-4056TYPEC		90000	بروج کالا	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	126	ماژول شارژر باتری لیتیومی مدل TP-4056 TYPEC		95142	الکترا الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	127	ماژول شارژر باتری لیتیومی TP4056 با USB Type C و محافظ	اصالت و سلامت فیزیکی	97000	اروند	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	128	ماژول شارژ باتری لیتیوم مدل TP4056-TYPE C		100800	استاویتا	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	129	ماژول شارژر باتری مدل TP- 4056 Micro USB TypeC		103000	تجهیزات قربانی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	130	ماژول شارژ باتری لیتیوم-یون 1 سل TP4056 سه چیپ Type-C		120000	18650 استور	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	131	ماژول شارژ TP4056باتری لیتیومی تایپC ا TP4056 Type-C Lithium Battery Charging Module		130000	الکترو وان 110	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	132	شارژر باتری های لیتیومی USB TYPE-C به همراه محافظ		140000	آلفاکیت	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	133	ماژول شارژر باتری لیتیومی 18650 سه چیپ TP4056 با مدار محافظ و رابط TYPE-C		155500	میکروبات مارکت	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	134	ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Type-C		170500	الکتروهایپر	module:TP4056 charger with protection	price 170500 outlier (>3x cluster median 52311)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	135	ماژول شارژ تایپ سی/برد شارژ tape c		250000	لوازم جانبی موبایل کوپاس	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred; price 250000 outlier (>3x cluster median 52311)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	136	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C سه چیپ		616000	ویستن شاپ	module:TP4056 charger with protection	price 616000 outlier (>3x cluster median 52311)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	137	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C سه چیپ		643000	اونیکسیا	module:TP4056 charger with protection	price 643000 outlier (>3x cluster median 52311)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	138	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ برند مکسل		50000	آینده الکتریک	module:TP4056 charger with protection	chip not named; TP4056 inferred
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	139	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C ا TP4056 1A Lithium Battery Charger Module with Protection and USB TYPE-C Input		60000	آوا الکترونیک استور	module:TP4056 charger with protection	
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	140	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی تایپ C		70030	کافه قطعات الکترونیکی	module:TP4056 charger ?protection	protection / chip count not stated
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	141	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C سه چیپ		0	لئوتک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	142	ماژول شارژر باتری لیتیومی تایپ سی 3.7 ولت با تراشه TP4056		0	ولتک الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	143	ماژول شارژر باتری لیتیومی تایپ سی 3.7 ولت با تراشه TP4056		0	الک تری شاپ	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	144	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		0	آی 47	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	145	ماژول شارژر باتری لیتیومی TP4056 با سوکت تایپ سی - TYPE-C		0	وترا	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	146	ماژول محافظ شارژ 5 ولت با جک تایپ سی مدل TP4056 ا BOARD MODULE TP 4056 5V 1A TYPE-C		0	اسپیار الکترونیک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	147	آی سی باتری شارژر TP4056	گارانتی معتبر یکساله	0	بای بست الکترونیک	chip:TP4056:SOIC	bare IC, not a module (form split); package inferred: TP4056 only made in (E)SOP-8; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	148	ماژول شارژر باتری لیتیوم یون تک باتری USB-C		0	جی لایت	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	149	ماژول شارژر باتری لیتیومی تایپ سی 3.7 ولت با تراشه TP4056		0	قطعات الکترونیک الکتروشان	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	150	ماژول شارژر باتری لیتیومی 1 آمپر Type-C مینی مدل TP4056		0	الکمیک	module:TP4056 charger ?protection	"mini" variant; protection not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	151	ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C		0	سی ال الکترونیک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	152	ماژول شارژ باتری لیتیوم ۱ آمپر TP4056 Type-C		0	بازرگانی بچه مرشد	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	153	ماژول شارژر باتری لیتیومی TP4056 Type-C دارای محافظ		0	الک ملکترونیک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	154	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		0	موبی رد	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	155	ماژول شارژر باطری لیتیومی TP4056 TYPE-C 1A ا با استفاده از تراشه TP4056 به همراه قطع کن و جریان خروجی 1A		0	دنیز الکترونیک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	156	ماژول شارژر باتری لیتیوم TP4056 با TYPE C و مدار محافظ	ضمانت اصالت کالا	0	الکترونیک صلیبی	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	157	ماژول شارژر باتری لیتیومی TP4056 با سوکت تایپ سی	گارانتی اصالت و سلامت فیزیکی کالا	0	پالس الکترو	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	158	ماژول شارژ باتری لیتیومی مدل TP-4056TYPEC		0	مجتمع فنی ترونیکال	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	159	ماژول شارژر باطری لیتیومی TP4056 TYPE-C 1A		0	ماشین سافت	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	160	ماژول شارژر باتری لیتیومی 1 آمپر Tp4056 دارای محافظ با ورودی Type-c		0	اهم الکترونیک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	161	ماژول شارژر باتری لیتیوم tp4056 با ماکزیمم جریان 1 آمپر و رابط Type C	سه روز ضمانت برگشت کالا	0	داتوس ربو	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	162	ماژول شارژر باتری لیتیومی 1 سل		0	سیسکو الکترونیک	module:TP4056 charger ?protection	protection / chip count not stated; chip not named; TP4056 inferred; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	163	ماژول شارژر باتری لیتیومی Tp4056 TYPE C با مدار محافظ شارژ		0	مگامدار	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	164	شارژر USB TYPE-C باتری های لیتیومی تکی به همراه محافظ		0	ای جی شاپ	module:TP4056 charger with protection	chip not named; TP4056 inferred; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	165	ماژول شارژر باتری های لیتیومی TP4056 دارای پورت TYPE-C USB		0	 فناوریهای نوین	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	166	ماژول شارژر باتری لیتیومی 1 آمپر Tp4056 با رابط USB TYPE-C		0	صنعت بازار	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	167	ماژول شارژر باتری لیتیومی TP4056 TYPE C		0	جوان الکترونیک قم	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	168	ماژول شارژر باتری لیتیومی Tp4056 با رابط USB TYPE-C ا Lithium Battery TP4056 1A USB-C Charger with Protection		0	ای سی تک من	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	169	ماژول شارژر باتری لیتیومی TP4056 با ورودی TYPE-C		0	تریپل ای تک	module:TP4056 charger ?protection	protection / chip count not stated; price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	170	ماژول محافظ شارژ باتری تک سل محافظ دار TP4056 تایپ سی		0	مدار شمال	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	171	ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C		0	قطعات الکترونیک ام تری الک	module:TP4056 charger with protection	price 0 (no price / unavailable)
+d_6	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	172	ماژول شارژر باتری مدل TP4056-TYPEC بسته 5 عددی ا Battery Charger Module - TP4056-TYPEC - Pack of 5	گارانتی اصالت و سلامت فیزیکی کالا	0	گوشی شاپ	module:TP4056 charger ?protection	protection / chip count not stated; pack of 5 (not a split); price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	0	دیود 1N4007 برند MIC پکیج دیپ	ضمانت و شرایط مرجوعی کالا	1750	آی سی بست	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	1	Diode 1N4007 BULK (فله ای)		1800	ولت الکترونیک	chip:1N4007:DO-41	bulk/loose
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	2	دیود 1N4007 یکسوکننده DO-41		1586	میکرو مدرن	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	3	دیود 1N4007 ا DIODE 1N4007	0	1694	ایران سیلیکون	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	4	دیود 1N4007		1700	هگزا الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	5	دیود 1N4007		1700	زیرو وان الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	6	دیود 1N4007 برند MIC پکیج دیپ	ضمانت و شرایط مرجوعی کالا	1750	آی سی بست	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	7	1N4007		1857	قطعات الکترونیک ام تری الک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	8	1N4007		1890	آیفون تصویری پارسه	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	9	1N4007		1890	دنیا ای سی	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	10	دیود 1n4007		1970	تکگل شاپ	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	11	دیود 1N4007		1980	پیشرو تلاشگران	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	12	دیود 1N4007		2000	الکتروهایپر	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	13	دیود 1N4007		2000	اویونیک الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	14	دیود 1N4007		2000	الکترونیک افشار	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	15	ديود DIODE 1N 4007		2016	گروه بازرگانی نصیری	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	16	دیود یکسوساز 1000 ولت 1 آمپر مدل 1N4007 پکیج DO-41		2143	ایکانو	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	17	دیود 1N4007 اورجینال 1 آمپر		2200	مگامدار	chip:1N4007:DO-41	original claimed (authenticity attribute)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	18	دیود 1N4007 اورجینال / قطر پایه 0.8mm		2250	تتا چیپ	chip:1N4007:DO-41	original claimed (authenticity attribute)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	19	دیود 1N4007 0.6MM		2259	پژواک الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	20	دیود 1N4007 ا دیود 1N4007، دیود1N4007، دیود 1N 4007، دیود1N 4007، دیود یکسوساز 1N4007، دیود یکسوساز1N4007، دیود یکسوساز 1N 4007، دیود یکسوساز1N 4007، دیود 1 آمپر 1000 ولت، دیود1 آمپر 1000 ولت		2390	تیمو الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	21	دیود استاندارد IN4007 CH	گارانتی اصالت و سلامت فیزیکی کالا	2400	اریا الکترونیک	chip:1N4007:DO-41	copy / non-original (authenticity attribute, not a split)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	22	دیود 1N 4007 CH ا DIODE 1N 4007 CH		2400	اسپیار الکترونیک	chip:1N4007:DO-41	copy / non-original (authenticity attribute, not a split)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	23	دیود 1N4007		2500	الکترونیک سیستم	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	24	دیود 1N4007		2600	الکترونیک کوثر	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	25	دیود یکسو ساز 1N4007 copy		2700	جهان الکترونیک قم	chip:1N4007:DO-41	copy / non-original (authenticity attribute, not a split)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	26	دیود 1N4007		2700	اسپرینت الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	27	دیود 1N4007 DIP		2700	راین الکترونیک استور	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	28	دیود DIODE 1N4007 DIP		3000	میکرونور	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	29	دیود 1N4007		3000	الکترونیک کارن	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	30	دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm		3000	گیگا الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	31	دیود 1N4007		3100	فرزین الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	32	دیود 1N4007		3100	شهرآیفون	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	33	دیود 1N4007		3150	روبوایکیو	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	34	دیود یک آمپر 7۰۰ ولتی 1n4007 کیفیت معمولی		3200	پی الکترونیک	chip:1N4007:DO-41	"700V" spec in title is wrong (1N4007 = 1000V); ordinary quality; copy / non-original (authenticity attribute, not a split)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	35	دیود 1N4007-DIP		3246	کالای الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	36	دیود 1N4007 1000V 1A		3300	بتاالکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	37	دیود 1N4007 پکیج DIP اورجینال		3525	ولتاتک	chip:1N4007:DO-41	original claimed (authenticity attribute)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	38	دیود 1N4007		3750	تکنولوژی مدرن ایران	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	39	دیود یکسوساز 1N4007		3895	جوش و برش مقدم	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	40	دیود سیلیسیومی1N4007 ا دیود سیلیسیومی1N4007		4000	پرندبات بانک باطری	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	41	دیود 1n4007org ضخامت پایه 0.8MM برند MAC	گارانتی اصالت محصولات فروشگاه	4000	میکروالکترونیک	chip:1N4007:DO-41	original claimed (authenticity attribute)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	42	دیود یکسوساز 1N4007	سه روز ضمانت برگشت کالا	4000	داتوس ربو	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	43	دیود مدل 1N4007		4500	آواکس	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	44	دیود 1N4007		4600	بهنام رباتیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	45	دیود DIODE 1N4007 1A 1000V		4900	پدرام الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	46	دیود 4007	اصالت کالا	5000	اکتیوآلارم	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	47	دیود ۱N4007		5100	آوا الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	48	دیود 1n4007		5720	سی آر الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	49	دیود 1N4007 پکیج DIP اورجینال		5732	الکمیک	chip:1N4007:DO-41	original claimed (authenticity attribute)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	50	دیود1N4007		6000	عرفان الکترونیک یزد	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	51	دیود 1N4007 (1000V-1A) - DIP ا DIODE 1N4007 1000V 1A		7000	الکترونیک اترک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	52	دیود 1N4007 DIP محافظ رله و یکسو ساز ایسیو ساژم و زیمنس و والئو ماشین پژو 206 و پژو 405 و سمند و رانا و پراید		10000	الکارو	chip:1N4007:DO-41	price 10000 outlier (>3x cluster median 2600)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	53	دیود 1N4007 orginal		11300	میکروبات مارکت	chip:1N4007:DO-41	original claimed (authenticity attribute); price 11300 outlier (>3x cluster median 2600)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	54	دیود 1N4007		1500	نگاه الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	55	دیود DI 1N4007 MIC 0/6	ضمانت کالا	1764	فرا کوشان	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	56	دیود 1N4007		1790	کافه قطعات الکترونیکی	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	57	دیود REFACO DIP,A-405 Package,1A 1000V Diode,32mm 1N4007S		2176	رفاءالکترونیک	chip:1N4007:A-405	different package: 1N4007S in A-405 axial (not DO-41)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	58	دیود 1N4007		2200	سیگما الکترونیک	chip:1N4007:DO-41	
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	59	دیود 1n4007	گارانتی معتبر یکساله	0	بای بست الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	60	DIODE 1N4007		0	ساعی الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	61	1N4007 دیود 1A 1000V برند MIC	7 روز گارانتی بازگشت وجه	0	کهربا الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	62	دیود 1N4007 - دیود یکسوکننده 1000V 1A		0	صفا الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	63	دیود 1N4007		0	پیکا الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	64	دیود 1N4007		0	اهم الکترونیک	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	65	ديود original 1N4007		0	به یار الکترونیک	chip:1N4007:DO-41	original claimed (authenticity attribute); price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	66	دیود 1N4007-DIP		0	الکترونیک پردازش سبلان	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	67	دیود تکی اِم آی سی ا 1N4007 SINGLE DIODE MIC		0	پایاریان	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	68	دیود 1N4007		0	ماتا	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	69	دیود 1N4007		0	بازاربرق	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_7	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	70	دیود Rectifiers ۱۰۰۰V DIP - ۱N۴۰۰۷		0	لبخند الکترونیک جهان	chip:1N4007:DO-41	price 0 (no price / unavailable)
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	0	مقاومت 1 وات 10K اهم	گارانتی اصالت محصولات فروشگاه	1950	میکروالکترونیک	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	1	RESISTOR 1W 10K %5 - مقاومت 1 وات 10 کیلواهم ۵% کربنی		2000	بهامد	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	2	مقاومت 10 کیلو اهم 1 وات		2424	یاس الکترونیک	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	3	مقاومت 10 کیلو اهم 1 وات 5 درصد ا RESISTOR DIP 10K 1W		3610	ایران سیلیکون	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	4	مقاومت 10K 1W	7 روز ضمانت بازگشت وجه	3810	80 وات	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	5	مقاومت 10K اهم 1وات		4000	آسیا کیت	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	6	مقاومت RES 10K 1W		4000	پدرام الکترونیک	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	7	مقاومت 10K 1W		4600	باسلام	passive:resistor 10k 1W THT	
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	8	مقاومت کربنی 1 وات (بسته 10 عددی) - 10 کیلو اهم ا RESISTOR 1W		27000	الکترونیک اترک	passive:resistor 10k 1W THT	pack of 10 (not a split); price 27000 outlier (>3x cluster median 3810); pack price
+d_8	مقاومت 10 کیلو اهم 1 وات 5 درصد	9	مقاومت 10K اهم (±۵%) 1W (بسته 95 عددی)		0	الک ملکترونیک	passive:resistor 10k 1W THT	pack of 95 (not a split); price 0 (no price / unavailable)

@@ -1,0 +1,410 @@
+"""Rule-based canonical identity for component offers (see docs/MATCHING.md).
+
+`identify(title, mpn, package, category)` returns an Identity: form, canonical key, display name and
+a human-readable reason. Rules cover the common families exactly; everything else falls back to the
+cleaned part number, flagged with lower confidence so the LLM pass can revisit it.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from partscan.normalize import best_mpn, clean_text
+from partscan.normalize import package as detect_package
+
+
+@dataclass
+class Identity:
+    form: str  # chip | module | board | passive | accessory | unknown
+    key: str  # canonical key, e.g. "chip:ATMEGA328P:DIP"
+    name: str  # display name, e.g. "ATMEGA328P · DIP"
+    family: str  # family for search grouping, e.g. "ATMEGA328P"
+    package: str
+    confidence: float  # 0..1
+    reason: str
+    attrs: dict
+
+
+# --- form --------------------------------------------------------------------------------------
+# Strong accessory words: the product IS the accessory ("Uno proto shield", "case for Uno").
+_ACCESSORY = re.compile(
+    r"شیلد|shield|کیس|\bcase\b|جعبه|تستر|tester|هیت ?سینک|heatsink|heat sink"
+    r"|پروگرامر|programmer|کیت آموزشی|مجموعه آموزشی|starter kit|کتاب|holder|براکت",
+    re.I,
+)
+# Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
+_ACCESSORY_WEAK = re.compile(r"کابل|cable|سوکت|socket|آداپتور|adapter", re.I)
+_BOARD = re.compile(
+    r"(?:^|\s)برد(?:\s|$)|بردآردوینو|آردوینو|آردیونو|arduino|\buno\b|devkit|dev ?kit|dev board|nodemcu|wemos|"
+    r"raspberry|رزبری|\bpico\b|blue ?pill|black ?pill|esp32[- ]?(cam|s3|c3)? ?(dev|board)|برد توسعه"
+    r"|esp32.{0,30}(30|38)\s*(pin|پایه|پین)|(30|38)\s*(pin|پایه|پین).{0,30}esp32",
+    re.I,
+)
+# A charger / converter product is a module even when the title omits the word "ماژول".
+_MODULE = re.compile(
+    r"ماژول|\bmodule\b|بریک ?اوت|breakout|(?:^|\s)(شارژر|کاهنده|افزاینده|مبدل)(?:\s|$)|step[- ]?(down|up)|\bbuck\b|\bboost\b",
+    re.I,
+)
+_CHIP_WORDS = re.compile(r"آی ?سی|تراشه|\bIC\b|میکروکنترلر|ترانزیستور|ماسفت|دیود|رگولاتور", re.I)
+_PASSIVE = re.compile(
+    r"مقاومت|resistor|خازن|capacitor|سلف|inductor|\bLED\b|ال ای دی|کریستال|crystal|اسیلاتور|oscillator"
+    r"|پتانسیومتر|ولوم|potentiometer|trimmer|وریستور|varistor|فیوز|fuse|ترمیستور|ntc|ptc",
+    re.I,
+)
+
+
+def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
+    text = clean_text(title)
+    cat = clean_text(category)
+    if _ACCESSORY.search(text):
+        return "accessory", "title names an accessory (shield/case/tester/programmer/kit)"
+    if package == "BOARD" or _BOARD.search(text):
+        return "board", "title names a dev board"
+    if package == "MODULE" or (_MODULE.search(text) and not _CHIP_WORDS.match(text)):
+        return "module", "title names a module"
+    if _PASSIVE.search(text) or _PASSIVE.search(cat):
+        return "passive", "title or category names a passive part"
+    if _ACCESSORY_WEAK.search(text) and not best_mpn(text)[0]:
+        return "accessory", "title names a cable/socket/adapter"
+    return "chip", "default: discrete part or IC"
+
+
+# --- chip part-number families ----------------------------------------------------------------
+# Each rule: regex on the cleaned MPN -> (family, package implied by suffix or None).
+_PKG_SUFFIX_AVR = {"PU": "DIP", "PI": "DIP", "PN": "DIP", "AU": "TQFP", "AN": "TQFP", "AI": "TQFP",
+                   "MU": "QFN", "MN": "QFN", "MI": "QFN", "SU": "SOIC", "SH": "SOIC", "SSU": "SOIC"}
+_PKG_SUFFIX_TI = {"N": "DIP", "P": "DIP", "BE": "DIP", "BCN": "DIP", "D": "SOIC", "DR": "SOIC",
+                  "DT": "SOIC", "M": "SOIC", "PW": "TSSOP"}
+
+
+def _avr(m: re.Match) -> tuple[str, str | None]:
+    pkg = _PKG_SUFFIX_AVR.get(re.sub(r"^\d+", "", m.group(2) or ""))
+    return m.group(1), pkg
+
+
+def _regulator(m: re.Match) -> tuple[str, str | None]:
+    # L7805CV, LM7805, MC7805CT, KA7805, 7805 -> "7805"; L7805CD2T / CDT are D2PAK/DPAK (SMD)
+    suffix = m.group(3) or ""
+    pkg = "TO-220" if suffix in ("CV", "CT", "ACV", "T", "ACT", "CP", "") else ("SMD" if "D" in suffix else None)
+    return f"{m.group(2)}", pkg if suffix else None
+
+
+def _logic(m: re.Match) -> tuple[str, str | None]:
+    # SN74HC595N, 74HC595D, MM74HC14MX, CD74HC04E, 74LS47 -> "74HC595"
+    pkg = {"N": "DIP", "E": "DIP", "P": "DIP", "D": "SOIC", "DR": "SOIC", "M": "SOIC", "MX": "SOIC",
+           "PW": "TSSOP", "DW": "SOIC"}.get(m.group(3) or "")
+    return f"74{m.group(2)}", pkg
+
+
+def _cmos(m: re.Match) -> tuple[str, str | None]:
+    # CD4017BE, HEF4017BP, CD4011 -> "4017"
+    return f"4{m.group(1)}", {"BE": "DIP", "E": "DIP", "BCN": "DIP", "BP": "DIP", "N": "DIP", "BF": "DIP",
+                              "BM": "SOIC", "D": "SOIC"}.get(m.group(2) or "")
+
+
+def _ti_style(m: re.Match) -> tuple[str, str | None]:
+    # NE555P, NA555, SE555, LM358N, LM358DR, LM324, TL072CP, NE5532P -> family without maker suffix
+    return m.group(1) + m.group(2), _PKG_SUFFIX_TI.get(re.sub(r"^C", "", m.group(3) or "")) if m.group(3) else None
+
+
+_CHIP_RULES: list[tuple[re.Pattern[str], callable]] = [
+    (re.compile(r"^(AT(?:MEGA|TINY|XMEGA)\d+[A-Z]*?)(?:-(\d*[A-Z]{2,3}))?$"), _avr),
+    (re.compile(r"^(L|LM|MC|KA|UA|LA)?(7[89]\d\d)(CV|CT|ACV|ACT|CD2T|CDT|DT|T|CP)?$"), _regulator),
+    (re.compile(r"^(?:SN|MM|CD|HD|M)?74(HC|HCT|LS|AC|ACT|F|ALS|LVC)(\d{2,3}[A-Z]??)(N|E|P|D|DR|M|MX|PW|DW)?$"),
+     lambda m: (f"74{m.group(1)}{m.group(2)}", {"N": "DIP", "E": "DIP", "P": "DIP", "D": "SOIC", "DR": "SOIC",
+                                                "M": "SOIC", "MX": "SOIC", "PW": "TSSOP", "DW": "SOIC"}.get(m.group(3) or ""))),
+    (re.compile(r"^(?:CD|HEF|MC1?)4(\d{3})(BE|BCN|BP|BM|BF|B|E|N|D)?$"), _cmos),
+    (re.compile(r"^(NE|NA|SE|LM|TL|LF|OP|UA|MC|KA)(555|556|358|324|393|339|741|072|074|071|082|084|386|5532|5534|07|27)"
+                r"(C?(?:N|P|D|DR|DT|M|PW))?$"),
+     lambda m: ("555" if m.group(2) == "555" else m.group(1) + m.group(2),
+                _PKG_SUFFIX_TI.get(re.sub(r"^C", "", m.group(3) or "")) if m.group(3) else None)),
+    (re.compile(r"^(STM32[FGLH]\d{3}[A-Z]\d)([A-Z]\d)?$"),
+     lambda m: (m.group(1), {"T6": "LQFP", "T7": "LQFP", "U6": "QFN", "H6": "BGA"}.get(m.group(2) or ""))),
+    (re.compile(r"^(PIC\d{2}[A-Z]{1,2}\d{2,4}[A-Z]?)(?:-(I|E)/(P|SP|SO|ML|PT))?$"),
+     lambda m: (m.group(1), {"P": "DIP", "SP": "DIP", "SO": "SOIC", "ML": "QFN", "PT": "TQFP"}.get(m.group(3) or ""))),
+    (re.compile(r"^(IR[FL][A-Z]?\d{3,4}[A-Z]?)(PBF|SPBF|STRLPBF)?$"), lambda m: (m.group(1), None)),
+    (re.compile(r"^(ULN200[34]|ULN280[34])(A|AN|AG|APG|AFWG|D)?$"),
+     lambda m: (m.group(1), {"A": "DIP", "AN": "DIP", "APG": "DIP", "AG": "SOIC", "D": "SOIC", "AFWG": "SOIC"}.get(m.group(2) or ""))),
+    (re.compile(r"^(1N\d{3,4}[A-Z]?)(-T|-TP|RLG|G)?$"), lambda m: (m.group(1), None)),
+    (re.compile(r"^(2N\d{3,4}A?|BC\d{3}[A-C]?|BD\d{3}|TIP\d{2,3}[A-C]?|MJE\d{3,5}[A-Z]?)$"), lambda m: (m.group(1), None)),
+    (re.compile(r"^(LM317|LM337|LM1117|AMS1117)(T|-3\.3|-5\.0|-ADJ)?$"),
+     lambda m: (m.group(1) + (m.group(2) if m.group(2) and m.group(2).startswith("-") else ""),
+                "TO-220" if m.group(2) == "T" else None)),
+]
+
+_PKG_ALIASES = {"PDIP": "DIP", "DIP": "DIP", "SOIC": "SOIC", "SMD": "SMD", "TQFP": "TQFP", "QFN": "QFN",
+                "TO-220": "TO-220", "TO-92": "TO-92", "SOT-23": "SOT-23", "TO-247": "TO-247", "TO-252": "TO-252"}
+# Package groups that are physically compatible for BOM purposes.
+_SMD_FAMILY = {"SOIC", "TQFP", "QFN", "SOT-23", "TO-252", "TSSOP", "SMD"}
+
+
+# Trailing noise after a part number: package words, makers, authenticity, packing.
+_MPN_TAIL = re.compile(
+    r"(-(DIP|SMD|SOIC|SOP|TQFP|QFN|TO220|TO-220|DIP8|DIP-8|PDIP|INFINEON|ST|STM|TI|ON|NXP|IR|FAIRCHILD|VISHAY"
+    r"|MIC|HTC|CJ|BULK|TR|REEL)|(-?(COPY|ORIGINAL|ORGINAL|ORG|USED|NEW|CHINA)))+$"
+)
+# Common typos/spacings: "IN4007" (letter I), "1N 4007", "NE 555P".
+_MPN_FIXES = [(re.compile(r"^IN(4\d{3}|5\d{3}|914|4148)"), r"1N\1"), (re.compile(r"^MOSFET(?=IRF)"), "")]
+
+
+def _clean_mpn(mpn: str) -> str:
+    mpn = mpn.upper().replace(" ", "")
+    for _ in range(3):
+        mpn = _MPN_TAIL.sub("", mpn).strip("-/.")
+    for pattern, repl in _MPN_FIXES:
+        mpn = pattern.sub(repl, mpn)
+    return mpn
+
+
+# A generic package word in the title ("SMD", "DIP" on a diode) is weaker than a specific package
+# implied by the part-number suffix ("-AU" = TQFP).
+_GENERIC_PACKAGES = {"SMD", ""}
+
+
+def chip_identity(mpn: str, title_package: str) -> tuple[str, str, float, str]:
+    """-> (family, package, confidence, reason)"""
+    clean = _clean_mpn(mpn)
+    for pattern, rule in _CHIP_RULES:
+        m = pattern.match(clean)
+        if m:
+            family, suffix_pkg = rule(m)
+            if suffix_pkg and title_package in _GENERIC_PACKAGES:
+                pkg = suffix_pkg
+            else:
+                pkg = title_package if title_package in _PKG_ALIASES else (suffix_pkg or "")
+            reason = f"family rule: {clean} -> {family}"
+            if suffix_pkg and title_package and title_package != suffix_pkg:
+                reason += f" (title says {title_package}, suffix says {suffix_pkg}; title wins)"
+            return family, pkg, (0.95 if pkg else 0.8), reason
+    return clean, title_package if title_package in _PKG_ALIASES else "", 0.6, f"no family rule; exact part number {clean}"
+
+
+# --- boards and modules -----------------------------------------------------------------------
+_BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"uno\s*r4\s*wifi", re.I), "Arduino Uno R4 WiFi"),
+    (re.compile(r"uno\s*r4", re.I), "Arduino Uno R4 Minima"),
+    (re.compile(r"uno.{0,15}wi-?fi", re.I), "Arduino Uno WiFi (ESP8266)"),
+    (re.compile(r"\buno\b", re.I), "Arduino Uno"),
+    (re.compile(r"\bnano\b.{0,20}every", re.I), "Arduino Nano Every"),
+    (re.compile(r"\bnano\b.{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
+    (re.compile(r"\bnano\b", re.I), "Arduino Nano"),
+    (re.compile(r"mega\s*2560|\bmega\b", re.I), "Arduino Mega 2560"),
+    (re.compile(r"pro\s*mini", re.I), "Arduino Pro Mini"),
+    (re.compile(r"leonardo", re.I), "Arduino Leonardo"),
+    (re.compile(r"esp32[- ]?cam", re.I), "ESP32-CAM"),
+    (re.compile(r"esp32[- ]?s3", re.I), "ESP32-S3 dev board"),
+    (re.compile(r"esp32[- ]?c3", re.I), "ESP32-C3 dev board"),
+    (re.compile(r"esp32", re.I), "ESP32 dev board"),
+    (re.compile(r"nodemcu|esp8266.{0,20}(board|برد)|esp-?12e.{0,10}(board|برد)", re.I), "NodeMCU ESP8266"),
+    (re.compile(r"wemos|d1\s*mini", re.I), "Wemos D1 Mini"),
+    (re.compile(r"pico\s*w", re.I), "Raspberry Pi Pico W"),
+    (re.compile(r"\bpico\b", re.I), "Raspberry Pi Pico"),
+    (re.compile(r"blue\s*pill|stm32f103c8.{0,20}(board|برد)", re.I), "STM32 Blue Pill"),
+]
+
+
+def board_identity(title: str) -> tuple[str, dict, float, str]:
+    text = clean_text(title)
+    attrs: dict = {}
+    for usb in ("CH340", "CP2102", "FT232", "16U2", "CH9102"):
+        if usb.lower() in text.lower():
+            attrs["usb_chip"] = usb
+    if re.search(r"type[- ]?c|تایپ ?سی", text, re.I):
+        attrs["connector"] = "USB-C"
+    if re.search(r"\bsmd\b", text, re.I):
+        attrs["mcu_package"] = "SMD"
+    elif re.search(r"\bdip\b", text, re.I):
+        attrs["mcu_package"] = "DIP"
+    pins = re.search(r"(30|32|36|38)\s*(?:pin|پایه|پین)", text, re.I)
+    if not pins and re.search(r"devkit\s*-?c|devkitc|dev kit c", text, re.I):
+        pins = re.match(r"(38)", "38")  # Espressif DevKitC is the 38-pin layout
+    for pattern, model in _BOARD_MODELS:
+        if pattern.search(text):
+            if model == "ESP32 dev board":
+                if not pins:  # 30- vs 38-pin boards are not interchangeable; unknown pin count is unresolved
+                    return f"{model} (pin count unknown)", attrs, 0.45, "ESP32 board without a pin count"
+                model = f"ESP32 dev board {pins.group(1)}-pin"
+            return model, attrs, 0.9, f"board model rule: {model}"
+    return "", attrs, 0.3, "board model not recognized"
+
+
+_MODULE_TYPES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"کاهنده|step[- ]?down|\bbuck\b", re.I), "buck converter"),
+    (re.compile(r"افزاینده|step[- ]?up|\bboost\b", re.I), "boost converter"),
+    (re.compile(r"شارژ|charger|charge", re.I), "charger"),
+    (re.compile(r"رله|relay", re.I), "relay"),
+    (re.compile(r"درایور|driver", re.I), "driver"),
+    (re.compile(r"نمایشگر|display|oled|lcd", re.I), "display"),
+    (re.compile(r"سنسور|sensor|حسگر", re.I), "sensor"),
+]
+
+
+# Chips that are sold as clones under other names, or written with package/variant letters that do not
+# change the module ("LM2596S", "LM2596-ADJ" modules are the same adjustable buck board).
+_MODULE_CORE_ALIASES = [
+    (re.compile(r"^(TC|HX)?4056[A-Z]?$"), "TP4056"),
+    (re.compile(r"^TP4056[A-Z]?$"), "TP4056"),
+    (re.compile(r"^(LM25\d\d)(S)?(-ADJ)?$"), r"\1"),
+    (re.compile(r"^(XL\d{4})(E1)?$"), r"\1"),
+]
+# Default module type for well-known module chips (titles often omit it).
+_MODULE_CORE_TYPE = {"LM2596": "buck converter", "LM2577": "boost converter", "XL6009": "boost converter",
+                     "MT3608": "boost converter", "XL4015": "buck converter", "MP1584": "buck converter",
+                     "TP4056": "charger"}
+
+
+def module_core(mpn: str) -> str:
+    core = _clean_mpn(mpn)
+    for pattern, repl in _MODULE_CORE_ALIASES:
+        if pattern.match(core):
+            return pattern.sub(repl, core)
+    return core
+
+
+def module_identity(title: str, mpn: str) -> tuple[str, float, str]:
+    text = clean_text(title)
+    core = module_core(mpn) if mpn else ""
+    kind = next((name for pattern, name in _MODULE_TYPES if pattern.search(text)), "")
+    channels = re.search(r"(\d)\s*(?:کانال|channel|ch)\b", text, re.I)
+    if kind == "relay" and channels:
+        kind = f"{channels.group(1)}-channel relay"
+    if core:
+        kind = _MODULE_CORE_TYPE.get(core, kind)
+        return f"{core} {kind or 'module'}".strip(), (0.85 if kind else 0.75), f"module on {core}"
+    if kind:
+        return f"{kind} module (unspecified chip)", 0.4, "module type only, no chip named"
+    return "", 0.2, "module not recognized"
+
+
+# --- passives ---------------------------------------------------------------------------------
+_RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
+
+
+def passive_identity(title: str, package: str) -> tuple[str, float, str]:
+    text = clean_text(title)
+    low = text.lower()
+    if re.search(r"مقاومت|resistor", low) and not re.search(r"متغیر|پتانسیومتر|ولوم|trim", low):
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(k|m|r|کیلو|مگا)?\s*(?:اهم|ohm|Ω)", low) or re.search(
+            r"\b(\d+(?:\.\d+)?)(k|m|r)\b", low)
+        watt = re.search(r"(\d+/\d+|\d+(?:\.\d+)?)\s*(?:w|وات)", low)
+        if m:
+            mult = {"k": "k", "کیلو": "k", "m": "M", "مگا": "M", "r": "", None: ""}[m.group(2)]
+            pkg = package or ("SMD" if re.search(r"smd|0805|0603|1206|0402", low) else "THT")
+            size = re.search(r"\b(0402|0603|0805|1206|2512|2010)\b", low)
+            return (f"resistor {m.group(1)}{mult}Ω {watt.group(1) + 'W' if watt else ''} {size.group(1) if size else pkg}".replace("  ", " "),
+                    0.8 if watt or size else 0.65, "resistor value parsed")
+    if re.search(r"خازن|capacitor", low):
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(uf|nf|pf|میکرو|نانو|پیکو)", low)
+        volt = re.search(r"(\d+(?:\.\d+)?)\s*(?:v|ولت)", low)
+        kind = "electrolytic" if re.search(r"الکترولیت|electrolytic", low) else (
+            "ceramic" if re.search(r"سرامیک|عدسی|ceramic|mlcc|مولتی", low) else (
+                "tantalum" if "تانتال" in low or "tantal" in low else ""))
+        if m:
+            unit = {"uf": "µF", "میکرو": "µF", "nf": "nF", "نانو": "nF", "pf": "pF", "پیکو": "pF"}[m.group(2)]
+            return (f"capacitor {kind} {m.group(1)}{unit} {volt.group(1) + 'V' if volt else ''}".replace("  ", " ").strip(),
+                    0.8 if kind and volt else 0.6, "capacitor value parsed")
+    if re.search(r"کریستال|crystal", low):
+        m = re.search(r"(\d+(?:\.\d+)?)\s*(mhz|مگا ?هرتز|khz|کیلو ?هرتز)", low)
+        if m:
+            unit = "MHz" if m.group(2).startswith(("m", "م")) else "kHz"
+            return f"crystal {m.group(1)}{unit}", 0.75, "crystal frequency parsed"
+    return "", 0.2, "passive not parsed"
+
+
+# Well-known parts often written without any letters ("رگولاتور 5 ولت 7805").
+_BARE_NUMERIC = re.compile(r"(?<![\d.])(78\d\d|79\d\d|555|556|4\d{3}|74\d{2,3})(?![\d.])")
+
+
+# Part numbers split by a space in titles: "NE 555P", "1N 4007", "LM 7805".
+_SPLIT_MPN = re.compile(r"\b(NE|LM|1N|IN|TL|IRF|L|BC|2N|TIP|UA|KA|MC|SN|CD)\s+(\d{3,4}[A-Z]{0,3})\b", re.I)
+# Package/spec tokens that look like part numbers.
+_PKG_TOKEN = re.compile(r"^(TO-?\d+[A-Z]*|DO-?\d+[A-Z]*|SOD-?\d+\w*|P?DIP-?\d*(PIN)?|SOP-?\d*|SMA|SMB|SMC|MELF|A-?405)$")
+
+
+def _pick_mpn(title: str, given: str) -> str:
+    """Best part-number candidate, preferring one a family rule recognizes."""
+    text = _SPLIT_MPN.sub(lambda m: m.group(1) + m.group(2), clean_text(title))
+    _, candidates = best_mpn(text)
+    candidates = [c for c in ([given] if given else []) + candidates if c and not _PKG_TOKEN.match(c.upper())]
+    for cand in candidates:
+        clean = _clean_mpn(cand)
+        if any(pattern.match(clean) for pattern, _ in _CHIP_RULES):
+            return cand
+    if candidates:
+        return candidates[0]
+    bare = _BARE_NUMERIC.search(text)
+    return bare.group(1) if bare else ""
+
+
+def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> None:
+    """Give package-less chips their family's package when that is unambiguous (in place).
+
+    One known package for the family -> use it. Several -> use the dominant one only when it covers at
+    least `dominant_share` of the family's packaged offers (e.g. hobby-shop "NE555" listings are DIP),
+    with lowered confidence. Otherwise leave it unresolved for the LLM pass.
+    """
+    import collections
+
+    by_family: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for ident in idents:
+        if ident.form == "chip" and ident.package:
+            by_family[ident.family][ident.key] += 1
+    for ident in idents:
+        if ident.form != "chip" or ident.package:
+            continue
+        groups = by_family.get(ident.family)
+        if not groups:
+            continue
+        key, top = groups.most_common(1)[0]
+        share = top / sum(groups.values())
+        if len(groups) == 1 or share >= dominant_share:
+            ident.key = key
+            ident.package = key.rsplit(":", 1)[1]
+            ident.name = f"{ident.family} · {ident.package}"
+            if len(groups) == 1:
+                ident.reason += f"; package taken from the only known package of {ident.family}"
+            else:
+                ident.confidence = min(ident.confidence, 0.6)
+                ident.reason += f"; package assumed {ident.package} ({share:.0%} of {ident.family} offers)"
+        else:
+            ident.confidence = min(ident.confidence, 0.35)
+            ident.reason += f"; ambiguous: {ident.family} exists in {len(groups)} packages"
+
+
+# --- entry point ------------------------------------------------------------------------------
+def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
+    mpn = _pick_mpn(title, mpn)
+    title_pkg = package or detect_package(title, mpn)
+    form, form_reason = detect_form(title, category, title_pkg)
+
+    if form == "board":
+        model, attrs, conf, reason = board_identity(title)
+        if model:
+            return Identity("board", f"board:{model}", model, model, "", conf, f"{form_reason}; {reason}", attrs)
+        if _MODULE.search(clean_text(title)):  # "برد کاهنده ولتاژ LM2596": a converter board is a module
+            form, form_reason = "module", "converter/charger board without a dev-board model"
+    if form == "accessory":
+        name = re.sub(r"\s+", " ", clean_text(title))[:60]
+        return Identity("accessory", f"accessory:{name.lower()}", name, "", "", 0.5, form_reason, {})
+    if form == "module":
+        name, conf, reason = module_identity(title, mpn)
+        if name:
+            key = f"module:{name.upper()}"
+            if not mpn:  # no chip named: never merge with other unnamed modules of the same kind
+                key += ":" + re.sub(r"\s+", " ", clean_text(title)).lower()[:60]
+            return Identity("module", key, name, _clean_mpn(mpn) if mpn else "", "", conf,
+                            f"{form_reason}; {reason}", {})
+    if form == "passive":
+        name, conf, reason = passive_identity(title, title_pkg)
+        if name:
+            return Identity("passive", f"passive:{name.lower()}", name, name.split(" ")[0], title_pkg, conf,
+                            f"{form_reason}; {reason}", {})
+    if mpn:
+        family, pkg, conf, reason = chip_identity(mpn, title_pkg)
+        pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN") else pkg
+        name = f"{family} · {pkg}" if pkg else family
+        return Identity("chip", f"chip:{family}:{pkg_key}", name, family, pkg, conf if pkg else conf - 0.15,
+                        f"{form_reason}; {reason}", {})
+    name = re.sub(r"\s+", " ", clean_text(title))[:60]
+    return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.1, "no part number and no rule matched", {})

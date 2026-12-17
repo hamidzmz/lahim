@@ -1,0 +1,488 @@
+id	split	shop	title	category	price_toman	gold_key	gold_note
+0	heldout	roboeq	برد توسعه WeMos D1 Mini دارای هسته ESP8266 WiFi	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	620000	board:WeMos D1 Mini ESP8266	
+1	dev	roboeq	ماژول ESP32-C6-WROOM-1 برند Espressif	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1840000	module:ESP32-C6-WROOM-1 wifi module	Espressif
+2	heldout	roboeq	آی سی ایزولاتور دیجیتال SMD ADM2483BRWZ	نیمه هادی > رابط و اینترفیس > ایزولاتور دیجیتال	820000	chip:ADM2483:SOIC	BRWZ = SOIC-16 wide
+3	dev	eca	سون سگمنت تکی 0.36 اینچ قرمز آند مشترک	قطعات و تجهیزات الکترونیکی > سگمنت و ماتریس > سون سگمنت	19700	passive:7-segment display 0.36in red common-anode	
+4	dev	roboeq	سنسور تاچ خازنی SMD BS816A-1	سنسور > سنسور تاچ خازنی	92900	chip:BS816A-1:SMD	
+5	dev	ickala	LMC555	مدارات مجتمع (آی سی ، IC) > آی سی تایمر و اسیلاتورهای قابل برنامه ریزی - کلاک/تایمر	318780	chip:LMC555:?	CMOS, not 555
+6	dev	roboeq	تسمه حلقه بسته مدل 336-2GT با عرض 6 میلی متر	ابزارآلات و تجهیزات > اتصالات و قطعات مکانیکی > انتقال توان مکانیکی > تسمه و پولی	534000	accessory:GT2 timing belt 336mm 6mm closed	
+7	dev	roboeq	شیلد نمایشگر 3.5 اینچی TFT لمسی به همراه قلم مناسب برای ARDUINO UNO و MEGA2560 با درایور RM68140	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	2950000	accessory:Arduino 3.5in TFT touch shield RM68140	with stylus
+8	dev	roboeq	ال ای دی 5 میلی متر سفید شفاف OVAL HI	روشنایی، نمایشگر و LED > دیود LED	4290	passive:LED 5mm white clear oval	
+9	dev	roboeq	کانکتور مادگی USB مدل A عمودی	کانکتور > کانکتور ورودی / خروجی > کانکتور USB	19800	other:USB-A female connector vertical	
+10	dev	roboeq	مقاومت 2.2 کیلو اهم 1/4 وات 1 درصد	المان پسیو > مقاومت > مقاومت ثابت	909	passive:resistor 2.2k 1/4W THT	1%
+11	heldout	roboeq	برد آردوینو Arduino UNO WIFI با پردازنده ATmega328P و ESP8266	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1810000	board:Arduino Uno WiFi ATmega328P+ESP8266	
+12	heldout	voltatech	رله پکیجی 12 ولت 5 آمپر مدل G5NB برند Omron	قطعات الکترونیک > انواع رله	123162	other:relay Omron G5NB 12V 5A	
+13	heldout	roboeq	خازن الکترولیت 1000 میکرو فاراد 6.3 ولت پایه کوتاه	المان پسیو > خازن > خازن ثابت	8920	passive:capacitor electrolytic 1000uF 6.3V THT	short leads
+14	dev	roboeq	پین هدر 40*2 رایت مادگی	کانکتور > کانکتور PCB > هدر و کانکتور روبردی	98200	other:pin header 2x40 female right-angle	
+15	dev	roboeq	بردآردوینو SMD Arduino UNO CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	980000	board:Arduino Uno R3	SMD, CH340G
+16	heldout	eca	تراشه ترنسیور MCP2551 پکیج SO-8	قطعات و تجهیزات الکترونیکی > آی سی - تراشه > تراشه واسط	124000	chip:MCP2551:SOIC	
+17	dev	skytech	ماژول چند پروتکلی ESP32-S3-WROOM-1-N16R8	ماژول چند پروتکلی	1565370	module:ESP32-S3-WROOM-1-N16R8 wifi module	
+18	dev	roboeq	برد آردوینو Arduino MWC MEGA2560	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	46400000	board:Arduino MWC MEGA2560 MultiWii	
+19	dev	ickala	LM118H Metal CAN-8	مدارات مجتمع (آی سی ، IC) > تقویت کننده خطی - آپ امپ ها	1863400	chip:LM118:CAN-8	metal can
+20	heldout	roboeq	خازن 2.2 میکرو فاراد SMD 1206	المان پسیو > خازن > خازن ثابت	51500	passive:capacitor 2.2uF ? 1206	dielectric/voltage not stated
+21	heldout	eca	پروگرامر و دیباگر PICKIT3.5	پروگرامر و بردهای آموزشی، کاربردی	4920000	accessory:PICKIT3.5 programmer	
+22	dev	eca	مقاومت 360 اهم 1/2W بسته200 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت 1/2 وات	91800	passive:resistor 360R 1/2W THT	pack of 200
+23	dev	roboeq	برد توسعه WeMos D1 دارای هسته ESP-WROOM-32 WiFi	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1610000	board:WeMos D1 R32 ESP32	WeMos D1 with ESP-WROOM-32
+24	heldout	eca	سرسیم دوشاخ روکش دار قرمز مدل SV1-3 بسته100 تایی	قطعات و تجهیزات الکترونیکی > سوکت، کانکتور، فیش > سرسیم و وایرشو	500000	other:wire ferrule SV1-3 red	pack of 100
+25	dev	roboeq	ماژول سیگنال ژنراتور PWM تک کانال با نمایشگر مدل XY-LPWM	الکترومکانیکال > موتور > ماژول درایور و کنترلر موتور	524000	module:XY-LPWM PWM signal generator	
+26	dev	voltatech	خازن الکترولیتی 10 میکروفاراد 400 ولت – 10UF/400V	قطعات الکترونیک > انواع خازن > خازن الکترولیتی	25300	passive:capacitor electrolytic 10uF 400V THT	
+27	dev	roboeq	برد آردوینو مگا Arduino MEGA2560 CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	4660000	board:Arduino Mega 2560 R3	CH340G
+28	dev	roboeq	ترانزیستور 2SA1943 PNP	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	606000	chip:2SA1943:?	
+29	heldout	roboeq	رگولاتور 5 ولت L7805CV	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	94300	chip:7805:TO-220	L7805CV
+30	dev	ickala	LM2596T-12	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور سوییچینگ	1433410	chip:LM2596-12:TO-220	LM2596T-12
+31	heldout	giga	برد ESP32 Devkitc V4 وای فای NodeMCU بدون هسته ESP	esp32 > development-boards	836000	accessory:ESP32 DevKitC V4 carrier board without module	no ESP module fitted
+32	heldout	eca	ماژول PN532 NFC RFID V3	سنسور و ماژول ها > ماژول و تگ RFID > ماژول های RFID	945000	module:PN532 NFC RFID V3	
+33	dev	roboeq	خازن الکترولیت 1 میکرو فاراد 50 ولت SMD	المان پسیو > خازن > خازن ثابت	9120	passive:capacitor electrolytic 1uF 50V SMD	
+34	dev	roboeq	ال ای دی 5 میلی متر شفاف نارنجی	روشنایی، نمایشگر و LED > دیود LED	2680	passive:LED 5mm orange clear	
+35	dev	giga	برد ESP32 مدل 30 پایه Type-C با مبدل CP2102 - بسته 1 عددی (تکی)	برد های ESP و لوازم جانبی > برد های توسعه و هوشمند	1300000	board:ESP32 dev board 30-pin	CP2102 Type-C; single
+36	dev	ickala	BT169D	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	46640	chip:BT169D:?	thyristor
+37	dev	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	4390	chip:1N4007:DO-41	
+38	dev	roboeq	هویه 100 وات RESA مدل RE-100R	ابزارآلات و تجهیزات > تجهیزات لحیم کاری و مونتاژ > هویه، هیتر و وان قلع	3770000	other:soldering iron RESA RE-100R 100W	
+39	dev	ickala	irf840pfb-copy	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET	95370	chip:IRF840:TO-220	copy; "pfb" typo for PBF
+40	dev	electrohertz	میکروکنترلر ATMEGA328P-PU		726118	chip:ATMEGA328P:DIP	PU
+41	dev	roboeq	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	43800	chip:LM2596-ADJ:TO-263	LM2596S-ADJ; copy
+42	dev	ickala	IRF540N	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	144100	chip:IRF540N:TO-220	
+43	heldout	roboeq	فاز متر القایی ولت آلرت مدل 1AC-D	ابزارآلات و تجهیزات > ابزارآلات > ابزارآلات دستی > پیچ گوشتی	492000	other:induction voltage tester 1AC-D	
+44	dev	eca	تراشه تایمر ICM7555 پکیج DIP	قطعات و تجهیزات الکترونیکی > آی سی - تراشه > تراشه تایمر و پالس	50800	chip:ICM7555:DIP	CMOS, not 555
+45	dev	voltatech	محافظ فن پلاستیکی 5×5	قطعات الکترونیک > انواع فن و تجهیزات مرتبط > فن	75304	other:fan guard plastic 5x5	
+46	dev	ickala	MCWI03-48D12-Copy	تغذیه و باتری > مبدل DC به DC	5188590	module:MCWI03-48D12 DC-DC converter	copy
+47	heldout	roboeq	رگولاتور 5 ولت 7805 با هیت سینک نازک کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	32100	chip:7805:TO-220	with thin heatsink; copy
+48	dev	roboeq	آی سی تایمر SMD NE555	نیمه هادی > کلاک و زمان بندی > تایمر	24900	chip:555:SOIC	SMD -> SOIC
+49	dev	eca	ماژول رله 12 ولت شش کاناله	سنسور و ماژول ها > ماژول رله و سوئیچ	1070000	module:? relay 6-channel 12V	
+50	dev	ickala	ARDUINO MEGA 2560 ADK	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	5881040	board:Arduino Mega ADK	
+51	dev	roboeq	برد آردوینو Arduino UNO R4 Minima کپی	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1740000	board:Arduino Uno R4 Minima	copy
+52	dev	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	5060	chip:1N4007:DO-41	
+53	dev	ickala	IRF540N-copy	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	83600	chip:IRF540N:TO-220	copy
+54	dev	eca	خازن الکترولیتی امپدانس پایین 10uF / 50V تایوانی مارک TAICON سری HG	قطعات و تجهیزات الکترونیکی > خازن > خازن الکترولیتی > خازن های الکترولیت 50V	4480	passive:capacitor electrolytic 10uF 50V THT	low-ESR Taicon HG
+55	dev	giga	برد ESP32 مدل 30 پایه Micro-USB با مبدل CP2102 - بسته 5 عددی	برد های ESP و لوازم جانبی > برد های توسعه و هوشمند	5100000	board:ESP32 dev board 30-pin	CP2102 micro-USB; pack of 5
+56	dev	ickala	1N4007 SMD	ترانزیستور، دیود، زنر، تایریستور، پل دیود > دیود، زنر و پل دیود > دیود ها	2431	chip:1N4007:SMA	SMD -> M7/SMA assumed
+57	dev	roboeq	شیلد نمایشگر 3.5 اینچی TFT 320*480 لمسی به همراه قلم مناسب برای ARDUINO UNO و MEGA2560 با درایور ILI9481B	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	3500000	accessory:Arduino 3.5in TFT touch shield ILI9481	ILI9481B, with stylus
+58	heldout	roboeq	بردآردوینو SMD Arduino UNO CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1220000	board:Arduino Uno R3	SMD, CH340G
+59	heldout	eca	ماژول SHT30 با ارتباط سریال RS485 و پروتکل Mod Bus مدل DS-HT02	سنسور و ماژول ها > ماژول دما و رطوبت	2440000	module:SHT30 RS485 temp/humidity DS-HT02	
+60	dev	voltatech	ماژول سوئیچ ماسفت 4 کاناله ایزوله IRF540	ماژولها و سنسورها > ماژول رله و سوئیچ	748316	module:IRF540 MOSFET switch 4-channel isolated	
+61	dev	ickala	ARDUINO UNO SMD	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	1416910	board:Arduino Uno R3	SMD
+62	heldout	ickala	MA01-05S12-Copy	تغذیه و باتری > مبدل DC به DC	1969990	module:MA01-05S12 DC-DC converter	copy
+63	dev	giga	آی سی رگولاتور LM7805 پکیج TO-220 - بسته 50 عددی	آی سی > رگولاتور > قطعات الکترونیکی	1457500	chip:7805:TO-220	pack of 50
+64	dev	roboeq	ترانس 12 ولت 500 میلی آمپر تک	تغذیه، توان و قدرت > ترانسفورمر > ترانس قدرت	742000	other:transformer 12V 500mA	
+65	dev	roboeq	ماژول سنسور گاز MQ-5	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور گاز	398000	module:MQ-5 gas sensor	
+66	heldout	ickala	IRF540NPBF	مدارات مجتمع (آی سی ، IC)	147400	chip:IRF540N:TO-220	PBF
+67	heldout	roboeq	ماژول قطب نما CMPS11	سنسور > ماژول و برد توسعه سنسور > ماژول قطب نما و زاویه سنج	17000000	module:CMPS11 compass	
+68	dev	roboeq	سلف 330 میکرو هانری SMD سایز 12x12x7	المان پسیو > سلف، سیم پیچ و چوک > سلف ثابت	53600	passive:inductor 330uH SMD 12x12x7	
+69	dev	roboeq	ماژول مبدل DC به DC کاهنده 1.8-0.55 ولت 15 آمپر PTH05010YAH	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	5630000	module:PTH05010 buck converter 15A	
+70	dev	roboeq	مقاومت 330 اهم 1/2 وات 5 درصد	المان پسیو > مقاومت > مقاومت ثابت	1740	passive:resistor 330R 1/2W THT	5%
+71	dev	voltatech	مقاومت30 اهم 1/2 وات	انواع مقاومت > قطعات الکترونیک > مقاومت 1/2 وات	481	passive:resistor 30R 1/2W THT	
+72	heldout	roboeq	ترانزیستور BD137 کپی	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	12100	chip:BD137:TO-126	copy
+73	dev	roboeq	تستر ولتاژ غیر تماسی	ابزارآلات و تجهیزات > تجهیزات اندازه گیری و آزمایشگاهی > تجهیزات اندازه گیری > تستر	6860000	other:non-contact voltage tester	
+74	heldout	roboeq	آی سی انکودر EV1527 کپی	نیمه هادی > آی سی منطقی > انکودر منطقی	22700	chip:EV1527:?	copy
+75	heldout	roboeq	رگولاتور LM2596T ADJ کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	89800	chip:LM2596-ADJ:TO-220	LM2596T-ADJ; copy
+76	heldout	eca	سرسیم گرد روکش دار زرد مدل RV5.5-5 بسته100 تایی	قطعات و تجهیزات الکترونیکی > سوکت، کانکتور، فیش > سرسیم و وایرشو	1210000	other:ring terminal RV5.5-5 yellow	pack of 100
+77	dev	roboeq	رگولاتور 5 ولت L7805CV	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	40500	chip:7805:TO-220	L7805CV
+78	heldout	roboeq	میکروکنترلر ATMEGA328P-PU کپی DIP	نیمه هادی > پردازنده Embedded > میکروکنترلر	487000	chip:ATMEGA328P:DIP	PU; copy
+79	heldout	ickala	ATMEGA328P-U	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > سری AVR > سری atmega	1455300	chip:ATMEGA328P:?	"-U" suffix ambiguous
+80	dev	electrohertz	آیسی سوییچینگ UC3843BN		70221	chip:UC3843:DIP	UC3843BN
+81	dev	eca	ماژول مبدل USB Type-C به TTL با تراشه CH340N	سنسور و ماژول ها > ماژول مبدل و واسط	291000	module:CH340N USB Type-C to TTL	
+82	dev	roboeq	مقاومت 1.47 اهم SMD 1206	المان پسیو > مقاومت > مقاومت ثابت	1280	passive:resistor 1.47R SMD 1206	
+83	heldout	roboeq	سوکت 6 پین	کانکتور > سایر کانکتورها > سوکت	3210	other:IC socket 6-pin	
+84	heldout	roboeq	میکروکنترلر ATMEGA328P-AU کپی SMD	نیمه هادی > پردازنده Embedded > میکروکنترلر	381000	chip:ATMEGA328P:TQFP	AU; copy
+85	dev	roboeq	آی سی تایمر NE555 کپی	نیمه هادی > کلاک و زمان بندی > تایمر	9930	chip:555:?	copy; package not stated
+86	dev	roboeq	آی سی آپ امپ SMD TL074C کپی	نیمه هادی > تقویت کننده و مقایسه کننده > آپ امپ	91900	chip:TL074:SOIC	SMD; copy
+87	heldout	roboeq	دیود 1N4007 SMD پکیج M7 DO-214AC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	1050	chip:1N4007:SMA	M7 DO-214AC
+88	heldout	roboeq	خازن 3.3 میکرو فاراد 25 ولت	المان پسیو > خازن > خازن ثابت	3700	passive:capacitor 3.3uF 25V ?	type not stated
+89	dev	eca	دیود 1S2339 بسته200 تایی	قطعات و تجهیزات الکترونیکی > دیود > سایر دیودها	332000	chip:1S2339:?	pack of 200
+90	dev	electrohertz	ولتاژ رگولاتور L7805CD2T/SMD		105328	chip:7805:TO-263	L7805CD2T
+91	dev	voltatech	دیود 1N4007 پکیج DIP اورجینال	قطعات الکترونیک > انواع دیود > دیودهای معمولی	3525	chip:1N4007:DO-41	original; "DIP" = axial
+92	dev	roboeq	کیت توسعه ARM9 میکروپرسسور ATMEL SAM9XE-EK اصل محصول ATMEL	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و ماژول بر پایه ARM	48900000	board:Atmel SAM9XE-EK ARM9 kit	original
+93	dev	eca	موتور 12VDC دور بالا 395SA	رباتیک و مکاترونیک > موتور > موتور DC	426870	other:DC motor 12V 395SA	
+94	heldout	roboeq	سنسور دما و رطوبت SHT75	سنسور > سنسور دما و رطوبت > سنسور رطوبت	40300000	chip:SHT75:?	sensor
+95	dev	roboeq	کانکتور پاور 2 پین مادگی ATX	کانکتور > کانکتور ورودی / خروجی > کانکتور پاور	22200	other:ATX 2-pin female power connector	
+96	heldout	roboeq	ماژول مولد پالس NE555	نیمه هادی > کلاک و زمان بندی > ماژول کلاک و زمان بندی	210000	module:NE555 pulse generator	
+97	dev	roboeq	دیود 1N4148 SMD پکیج SOD-323	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	11700	chip:1N4148:SOD-323	
+98	dev	eca	رگولاتور LM2596S-5V 3A پکیج TO-263-5	قطعات و تجهیزات الکترونیکی > رگولاتور	46800	chip:LM2596-5.0:TO-263	LM2596S-5V TO-263-5
+99	dev	roboeq	ماژول درایور موتور دو کانال 7 آمپر جایگزین آمپر بالا برای L298	الکترومکانیکال > موتور > ماژول درایور و کنترلر موتور	1970000	module:? dual motor driver 7A	L298 replacement
+100	dev	roboeq	آی سی HT9032D SMD کپی	نیمه هادی > کلاک و زمان بندی > تایمر	114000	chip:HT9032D:SMD	copy
+101	heldout	ickala	MEW1036-Copy	تغذیه و باتری > مبدل DC به DC	6723090	module:MEW1036 DC-DC converter	copy
+102	dev	ickala	ESP32-PICO-D4	مدارات مجتمع (آی سی ، IC)	640420	chip:ESP32-PICO-D4:SMD	LGA SiP
+103	heldout	roboeq	ماژول گیرنده ASK NT R03C فرکانس 315 مگاهرتز	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	1140000	module:NT R03C ASK receiver 315MHz	
+104	heldout	roboeq	رگولاتور 5 ولت L7805C2T SMD	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	84000	chip:7805:TO-263	L7805C2T
+105	dev	roboeq	رگولاتور 5 ولت L7805CV	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	162000	chip:7805:TO-220	L7805CV
+106	dev	roboeq	ست تیغه فرز اره ای 6 عددی همراه با تبدیل سر دریلی	ابزارآلات و تجهیزات > ابزارآلات > ابزارآلات دستی > ابزار برش و سوراخکاری	418000	other:saw blade set 6pc	
+107	dev	ickala	رگولاتور 7805 پکیج TO-92	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور	29260	chip:78L05:TO-92	titled 7805; TO-92 7805 is 78L05
+108	dev	electrohertz	ماسفت IRF540NPBF	مجموعه نیمه هادی ها	115627	chip:IRF540N:TO-220	PBF
+109	dev	roboeq	شاسی آلومینیومی 30*30 با ضخامت 2	رباتیک > شاسی و بدنه ربات > شاسی مستطیلی	986000	other:aluminium profile 30x30	
+110	dev	roboeq	آی سی تایمر SMD NE555	نیمه هادی > کلاک و زمان بندی > تایمر	58300	chip:555:SOIC	SMD -> SOIC
+111	heldout	ickala	PRMA1A05	رله، کلید و سوییچ و کیپد > انواع رله > رله reed relay	220000	other:reed relay PRMA1A05	
+112	dev	eca	مقاومت 88.7K اهم SMD 0603 بسته200 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (0603	50100	passive:resistor 88.7k SMD 0603	pack of 200
+113	dev	ickala	IRF540NP	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	199430	chip:IRF540N:TO-220	"NP" read as N PBF
+114	heldout	roboeq	فرستنده مادون قرمز 5 میلی متر	سنسور > سنسور نوری > فرستنده و گیرنده مادون قرمز	9000	passive:IR LED 5mm	
+115	heldout	roboeq	آهن ربا 2*15*15 مربعی MAGNET	ابزارآلات و تجهیزات > ابزارآلات > ابزار مکانیکی > آهن ربا	162000	other:magnet 15x15x2	
+116	heldout	roboeq	ماژول مبدل DC به DC کاهنده 30-3 ولت 3 آمپر LM2596HVS	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	333000	module:LM2596HV buck converter	
+117	dev	roboeq	فتوسل 5 میلی متر	سنسور > سنسور نوری > آشکارساز نوری	11000	passive:photocell LDR 5mm	
+118	dev	voltatech	دیود 1N4007 مدل M7 پکیج SMD	قطعات الکترونیک > انواع دیود > دیودهای معمولی	1150	chip:1N4007:SMA	M7
+119	heldout	roboeq	آی سی تایمر NE555 کپی	نیمه هادی > کلاک و زمان بندی > تایمر	18400	chip:555:?	copy; package not stated
+120	dev	roboeq	ماژول مولد پالس NE555	نیمه هادی > کلاک و زمان بندی > ماژول کلاک و زمان بندی	184000	module:NE555 pulse generator	
+121	dev	roboeq	شیلد توسعه آردوینو Arduino DUEMILANOVE Nano UNO	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	669000	accessory:Arduino Nano/Uno expansion shield Duemilanove	
+122	dev	ickala	NE555D-SMD	مدارات مجتمع (آی سی ، IC) > آی سی تایمر و اسیلاتورهای قابل برنامه ریزی - کلاک/تایمر	8250	chip:555:SOIC	NE555D
+123	dev	electrohertz	ترانزیستور MMBT5551/SMD	فروش ویژه > مجموعه نیمه هادی ها	920	chip:MMBT5551:SOT-23	
+124	heldout	roboeq	مقاومت 340 اهم 1/4 وات 1 درصد	المان پسیو > مقاومت > مقاومت ثابت	1560	passive:resistor 340R 1/4W THT	1%
+125	dev	roboeq	رگولاتور 3.3 ولت LM2596T کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	65800	chip:LM2596-3.3:TO-220	LM2596T-3.3; copy
+126	heldout	roboeq	دیود TVS مدل SMBJ3.3A کپی	حفاظت از مدار > حفاظت از تخلیه الکترواستاتیک (ESD) > TVS	7330	chip:SMBJ3.3A:SMB	TVS; copy
+127	dev	roboeq	برد پروگرامر و تستر ماژول های ESP8266	ماژول و ابزار توسعه > پروگرامر، دیباگر و شبیه ساز	1600000	accessory:ESP8266 programmer/tester board	
+128	dev	roboeq	برد توسعه ESP32 WROOM-32D دارای وای فای و بلوتوث با مبدل CP2102	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	1400000	board:ESP32 dev board ?-pin	WROOM-32D, CP2102
+129	heldout	roboeq	آی سی AN7418S SMD	نیمه هادی > RFID و RF/IF > آی سی RF و IR > مدولاتور و دمدولاتور RF و IR	70200	chip:AN7418S:SMD	
+130	dev	roboeq	مقاومت 510 کیلو اهم 1/4 وات 1 درصد	المان پسیو > مقاومت > مقاومت ثابت	1470	passive:resistor 510k 1/4W THT	1%
+131	heldout	ickala	LM2596S-5.0	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور سوییچینگ	223300	chip:LM2596-5.0:TO-263	LM2596S-5.0
+132	dev	eca	مقاومت سیمی غیرسلفی 0.6 اهم 2W کره ای مارک ABCO سری WNPS	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت های تخصصی	7460	passive:resistor 0.6R 2W THT	wirewound non-inductive
+133	dev	roboeq	رگولاتور 5 ولت 7805 کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	76500	chip:7805:?	copy
+134	dev	eca	ماسفت IRF540 نوع N-channel پکیج TO-220	قطعات و تجهیزات الکترونیکی > ترانزیستور > ترانزیستور ماسفت MOSFET	58400	chip:IRF540:TO-220	IRF540 (no N)
+135	dev	roboeq	رگولاتور 5 ولت LM2596T کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	77100	chip:LM2596-5.0:TO-220	LM2596T 5V; copy
+136	dev	roboeq	خازن 4.7 نانو فاراد عدسی	المان پسیو > خازن > خازن ثابت	3000	passive:capacitor ceramic 4.7nF ? THT	disc
+137	dev	roboeq	کلید ولوم دار تشک برقی BAN2011	سیم و کابل > کابل > کابل پاور	1260000	other:electric blanket switch BAN2011	
+138	dev	roboeq	ماژول آمپلی فایر 50 وات دو کانال استریو مدل XH-M189	نیمه هادی > تقویت کننده و مقایسه کننده > ماژول آمپلی فایر	794000	module:XH-M189 amplifier 50W stereo	
+139	dev	roboeq	رگولاتور قابلمه ای 12 ولت LM78H12K	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	245000	chip:78H12:TO-3	LM78H12K, 5A, different silicon from 7812
+140	dev	roboeq	نوار چسب نسوز - ضد حرارت عرض 1 سانتی متر	ابزارآلات و تجهیزات > چسب و مواد شیمیایی > چسب > نوارچسب	392000	other:heat-resistant tape 1cm	
+141	dev	roboeq	رگولاتور 5 ولت L7805ABV	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	97600	chip:7805:TO-220	L7805ABV (AB grade)
+142	dev	roboeq	برد پروگرامر و تستر ماژول های ESP32-WROOM	ماژول و ابزار توسعه > پروگرامر، دیباگر و شبیه ساز	1850000	accessory:ESP32-WROOM programmer/tester board	
+143	dev	roboeq	برد آردوینو نانو Arduino Nano CH340 با پورت mini USB	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	881000	board:Arduino Nano V3	CH340 mini-USB
+144	dev	roboeq	تستر آپ امپ و آی سی NE555 و اپتوکوپلر PC817	ابزارآلات و تجهیزات > تجهیزات اندازه گیری و آزمایشگاهی > تجهیزات اندازه گیری > تستر	900000	accessory:op-amp NE555 PC817 tester	
+145	heldout	roboeq	دیود MUR860 کپی	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	52600	chip:MUR860:TO-220	copy
+146	heldout	voltatech	مقاومت 20 اهم SMD 1206	انواع مقاومت > قطعات الکترونیک > مقاومت SMD 1206	557	passive:resistor 20R SMD 1206	
+147	dev	eca	میکروکنترلر ATMEGA328PB-U پکیج SMD TQFP-32	قطعات و تجهیزات الکترونیکی > میکروکنترلر و پروسسور > ATMEL	482000	chip:ATMEGA328PB:TQFP	title says PB-U but TQFP-32
+148	dev	roboeq	شاسی آلومینیومی 10*10 با ضخامت 1.5	رباتیک > شاسی و بدنه ربات > شاسی مستطیلی	128000	other:aluminium profile 10x10	
+149	dev	roboeq	کیس پاور بانک 4 باتری دو خروجی	تغذیه، توان و قدرت > باتری > پاوربانک و لوازم جانبی	736000	accessory:power bank case 4-cell dual output	
+150	heldout	giga	دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm - بسته 1 عددی (تکی)	دیود و پل دیود > قطعات الکترونیکی	3000	chip:1N4007:DO-41	single
+151	heldout	roboeq	اسپیسر پلاستیکی قطر 3 میلی متر طول 25 میلیمتر MM	ابزارآلات و تجهیزات > اتصالات و قطعات مکانیکی > بست و اتصالات مکانیکی > اسپیسر	11700	other:plastic spacer M3 25mm	
+152	dev	voltatech	سرسوکت نری گوشی تلفن 4P4C	سوکت،کانکتور،فیش > سوکت های برق	2768	other:RJ11 4P4C plug	
+153	heldout	eca	برد آردوینو نانو Arduino Nano V3.0 مبتنی بر ATmega328P با پورت Mini USB	بردهای خانواده آردوینو Arduino	874800	board:Arduino Nano V3	mini-USB
+154	dev	roboeq	ماژول موقعیت یاب GPS/GNSS LC86L مدل PM-GPS-005 برند PROMAKE	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور حرکت و موقعیت	4880000	module:LC86L GPS/GNSS PM-GPS-005	
+155	dev	voltatech	برد توسعه ESP32-S3-LCD-1.28 با نمایشگر گرد 1.28 اینچ	ماژولها و سنسورها > ماژولهای بلوتوث، شبکه و WIFI > ماژولهای نمایشگر	6658078	board:ESP32-S3-LCD-1.28 round display	
+156	heldout	eca	تستر USB TESTER و مانیتورینگ شارژ مارک HiDANCE مدل HDC-085C	سنسور و ماژول ها > ماژول تغذیه - ولتاژ و شارژ	2650000	other:USB tester HDC-085C	
+157	dev	roboeq	ماژول ال ای دی RGB 5050 مربعی 25 تایی برنامه پذیر WS2812B	روشنایی، نمایشگر و LED > روشنایی > ماژول LED	308000	module:WS2812B 5x5 RGB LED matrix	
+158	dev	eca	سرکلید تک سوئیچ 12x12 گرد مدل A105 رنگ سبز	قطعات و تجهیزات الکترونیکی > کلید، سوئیچ، کیپد > تک سوئیچ	5470	other:tactile switch cap 12x12 round green	
+159	heldout	roboeq	ماژول رله تایمر دار NE555	الکترومکانیکال > رله > ماژول رله	262000	module:NE555 relay timer ?V	
+160	heldout	roboeq	برد توسعه ESP32-CAM با بلوتوث و هسته وای فای ESP32-S دارای دوربین OV2640	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1840000	board:ESP32-CAM	OV2640
+161	dev	roboeq	آی سی فلیپ فلاپ CD4013BE	نیمه هادی > آی سی منطقی > فلیپ فلاپ	83800	chip:4013:DIP	CD4013BE
+162	dev	eca	هیت سینک مخصوص پردازنده و تراشه های SMD رنگ سیاه سایز 20x14x6mm	قطعات و تجهیزات الکترونیکی > هیت سینک و المان حرارتی > هیت سینک	108000	other:heatsink 20x14x6mm	
+163	dev	voltatech	مقاومت 6.8K اهم SMD 1206	مقاومت SMD 1206 > انواع مقاومت > قطعات الکترونیک	557	passive:resistor 6.8k SMD 1206	
+164	dev	ickala	ARDUINO NANO WITH IC CH340	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	1123540	board:Arduino Nano V3	CH340
+165	dev	roboeq	قاب محافظ برد ESP32 چاپ سه بعدی	ابزارآلات و تجهیزات > جعبه و نظم دهنده > جعبه مدار	95000	accessory:ESP32 3D-printed case	
+166	dev	ickala	HT66F018-ssop20	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > میکروکنترلرهای متفرقه	277200	chip:HT66F018:SSOP	
+167	dev	ickala	ATMEGA328P-AU	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > سری AVR > سری atmega	957990	chip:ATMEGA328P:TQFP	AU
+168	heldout	skytech	ماژول فرستنده و گیرنده (Wi-Fi + Bluetooth) ESP32-S3-DEVKITC-1-N16R8 V1.0	ماژول فرستنده و گیرنده (Wi-Fi + Bluetooth)	4176270	board:ESP32-S3-DevKitC-1 N16R8	
+169	dev	giga	برد توسعه NodeMCU با ماژول WiFi ESP8266 و مبدل CP2102 - بسته 10 عددی	برد های ESP و لوازم جانبی > برد های توسعه و هوشمند	8200000	board:NodeMCU ESP8266	CP2102; pack of 10
+170	dev	eca	مقاومت متال اکسید 120K اهم 1W کره ای مارک ABCO سری MORS	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت های تخصصی	4270	passive:resistor 120k 1W THT	metal oxide
+171	dev	roboeq	خازن 560 نانو فاراد 100 ولت 5 درصد پلی استر	المان پسیو > خازن > خازن ثابت	5000	passive:capacitor polyester 560nF 100V THT	5%
+172	dev	roboeq	خازن الکترولیت 6800 میکرو فاراد 25 ولت JWCO	المان پسیو > خازن > خازن ثابت	98500	passive:capacitor electrolytic 6800uF 25V THT	
+173	heldout	roboeq	اسپیسر فلزی 5 میلی متر FF	ابزارآلات و تجهیزات > اتصالات و قطعات مکانیکی > بست و اتصالات مکانیکی > اسپیسر	8840	other:metal spacer 5mm FF	
+174	heldout	giga	آی سی تایمر NE555 پکیج DIP-8 - بسته 1 عددی (تکی)	آی سی > قطعات الکترونیکی	8800	chip:555:DIP	single
+175	dev	ickala	MSP430F5438AIZQW	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > میکروکنترلرهای متفرقه	5170000	chip:MSP430F5438A:BGA	ZQW
+176	heldout	roboeq	فیوز شیشه ای 8 آمپر 6x30	حفاظت از مدار > حفاظت از اضافه جریان > فیوز	70400	other:glass fuse 8A 6x30	
+177	dev	roboeq	ماژول ترموکوپل نوع K مدل XH-B310	ابزارآلات و تجهیزات > تجهیزات اندازه گیری و آزمایشگاهی > تجهیزات اندازه گیری > ترمومتر و دماسنج	3650000	module:XH-B310 K-type thermocouple thermometer	
+178	dev	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	86200	chip:IRF540:TO-220	IRF540 (no N)
+179	heldout	skytech	Raspberry Pi Raspberry Pi Pico W	Raspberry Pi	6796260	board:Raspberry Pi Pico W	
+180	dev	roboeq	برد آردوینو UNO مدل Arduino 328 PLUS برند KEYSTUDIO	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1150000	board:Keyestudio 328 PLUS	Uno-compatible with extra headers
+181	heldout	voltatech	دیود شاتکی G3S06506A پکیج TO-220	انواع دیود > دیودهای معمولی > قطعات الکترونیک	234173	chip:G3S06506A:TO-220	
+182	dev	roboeq	رگولاتور 5 ولت 7805	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	155000	chip:7805:?	
+183	dev	voltatech	کف چین طرح EXSO مدل TR-25	ابزار آلات و تجهیزات اندازه گیری > سیم چین ، کف چین و انبردست	590861	other:flush cutter EXSO TR-25	
+184	dev	ickala	IRF540N	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	152900	chip:IRF540N:TO-220	
+185	dev	ickala	IRF540N	ترانزیستور، دیود، زنر، تایریستور، پل دیود	57750	chip:IRF540N:TO-220	
+186	heldout	roboeq	فایل دو باند جعبه قطعات	ابزارآلات و تجهیزات > جعبه و نظم دهنده > نظم دهنده > لوازم جانبی نظم دهنده ها	331000	other:component storage box	
+187	dev	roboeq	هویه گازی DT100	ابزارآلات و تجهیزات > تجهیزات لحیم کاری و مونتاژ > لوازم جانبی لحیم کاری و مونتاژ	2540000	other:gas soldering iron DT100	
+188	dev	roboeq	ماژول ESP32 دارای وای فای و بلوتوث با مبدل CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1480000	board:ESP32 dev board ?-pin	CH340G
+189	dev	eca	برد توسعه میکروپایتون RP2040 منطبق بر Raspberry Pi Pico	مینی کامپیوتر Mini PC > رزبری پای Raspberry Pi	849000	board:RP2040 Pico-compatible	
+190	heldout	roboeq	آی سی کنترلر PFC FAN4800IN	نیمه هادی > مدیریت و کنترل توان > آی سی تصحیح ضریب توان	416000	chip:FAN4800:DIP	FAN4800IN
+191	dev	ickala	L7805CV TO-220 STM	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > رگولاتورهای خطی	45540	chip:7805:TO-220	L7805CV ST
+192	dev	voltatech	کیس پلاستیکی برد آردوینو UNO R3	بردهای آردوینو Arduino > پروگرامر و بردهای آموزشی > لوازم جانبی آردوینو	194916	accessory:Arduino Uno R3 case plastic	
+193	dev	eca	تراشه سوئیچینگ TNY279P پکیج DIP-7	قطعات و تجهیزات الکترونیکی > آی سی - تراشه > تراشه سوئیچینگ	116000	chip:TNY279:DIP	DIP-7
+194	dev	eca	ماژول PD Decoy Trigger ولتاژ 5V/9V/12V پروتکل QC2.0/QC3.0 مدل LX-QC-AAS	سنسور و ماژول ها > ماژول تغذیه - ولتاژ و شارژ	937000	module:LX-QC-AAS PD/QC decoy trigger	
+195	dev	roboeq	قاب بازکن پلاستیکی سانشاین مدل SUNSHINE SS-040	ابزارآلات و تجهیزات > تجهیزات لحیم کاری و مونتاژ > ابزار مونتاژ	268000	other:plastic opening tool SS-040	
+196	dev	roboeq	ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	292000	module:LM2596 buck converter	
+197	dev	roboeq	فیبر مدار چاپی 6*6 فایبرگلاس یک رو	تجهیزات نمونه سازی و ساخت > لوازم چاپ PCB > فیبر مدار چاپی	120000	other:PCB fiberglass 6x6 single-sided	
+198	dev	eca	کنترلر برنامه پذیر شبکه LAN دارای 6 خروجی 10A مدل E610	تجهیزات حفاظتی و کنترلی	12200000	other:LAN programmable controller E610	
+199	heldout	ickala	1N4007	ترانزیستور، دیود، زنر، تایریستور، پل دیود > دیود، زنر و پل دیود > دیود ها > دیود استاندارد	1782	chip:1N4007:DO-41	
+200	dev	roboeq	ترانزیستور BC337 40 کپی	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	3830	chip:BC337:TO-92	BC337-40; copy
+201	dev	eca	خازن پلی استر 120nF / 200V / 5%	قطعات و تجهیزات الکترونیکی > خازن > خازن پلی استر	5690	passive:capacitor polyester 120nF 200V THT	5%
+202	heldout	skytech	نمایشگر لمسی 3.5 اینج مناسب آردینو 3.5INCH TFT FOR ARDUINO UNO	نمایشگر لمسی 3.5 اینج مناسب آردینو	3047400	accessory:Arduino 3.5in TFT touch shield ?	driver not stated
+203	dev	roboeq	رگولاتور 5 ولت 7805	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	69100	chip:7805:?	
+204	dev	giga	برد توسعه ESP32 WROOM-32D با بلوتوث و وای فای 38 پایه دارای مبدل CP2102 فروش عمده (بسته 10 عددی)	new	11200000	board:ESP32 dev board 38-pin	WROOM-32D CP2102; pack of 10
+205	dev	eca	برد آردوینو Arduino UNO R3 با میکروکنترلر ATmega328P	بردهای خانواده آردوینو Arduino	1340000	board:Arduino Uno R3	
+206	dev	roboeq	آی سی شارژ USB و AC باتری لیتیومی MAX1555	نیمه هادی > مدیریت و کنترل توان > آی سی مدیریت باتری	333000	chip:MAX1555:SOT-23	
+207	heldout	roboeq	میکروکنترلر SMD ATMEGA328P-AU	نیمه هادی > پردازنده Embedded > میکروکنترلر	610000	chip:ATMEGA328P:TQFP	AU
+208	dev	roboeq	آی سی مبدل سوئیچینگ LNK364PN	نیمه هادی > مدیریت و کنترل توان > آی سی مبدل سوئیچینگ AC به DC	161000	chip:LNK364:DIP	LNK364PN
+209	dev	voltatech	برد آردوینو Uno R3 با پردازنده ATmega328P	پروگرامر و بردهای آموزشی > بردهای آردوینو Arduino	1007841	board:Arduino Uno R3	
+210	dev	roboeq	مقاومت 560 کیلو اهم 1/8 وات 5 درصد	المان پسیو > مقاومت > مقاومت ثابت	612	passive:resistor 560k 1/8W THT	5%
+211	heldout	voltatech	برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI مدل TYPE-C	ماژولها و سنسورها > ماژولهای بلوتوث، شبکه و WIFI	1081766	board:ESP32 dev board ?-pin	CH340 Type-C
+212	dev	roboeq	رله 12 ولت تک کنتاکت 12 آمپر OMRON	الکترومکانیکال > رله > رله پاور	562000	other:relay Omron 12V 12A single-contact	
+213	dev	roboeq	سلف مقاومتی 4.7 میکرو هانری 1/4 وات	المان پسیو > سلف، سیم پیچ و چوک > سلف ثابت	6230	passive:inductor 4.7uH 1/4W axial	
+214	heldout	skytech	ماژول تنظیم کننده کاهنده HW-316E XL4015E	ماژول تنظیم کننده کاهنده	1206960	module:XL4015 buck converter HW-316E	
+215	dev	roboeq	ترانزیستور MPSA44 کپی	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	12300	chip:MPSA44:TO-92	copy
+216	dev	roboeq	ماژول گیرنده ASK فرکانس 433 مگاهرتز مدل RXH22	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	300000	module:RXH22 ASK receiver 433MHz	
+217	dev	ickala	STM32F103C8T6-simple board	برد و ماژول آماده ( آردوینو، رسپبری و ...) > بردهای کاربردی و آموزشی	1196470	board:STM32F103C8T6 minimum system board	
+218	heldout	roboeq	ترانزیستور TIP35	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	420000	chip:TIP35:TO-247	
+219	heldout	roboeq	ماسفت قدرت IRFP150MPBF N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	440000	chip:IRFP150M:TO-247	
+220	dev	voltatech	میکروکنترلر ATMEGA328P-AU پکیج SMD اورجینال	AVR > قطعات الکترونیک > میکروکنترولر و پردازنده	506672	chip:ATMEGA328P:TQFP	AU; original
+221	dev	electrohertz	وریستور 07D180	مجموعه وریستورها	5421	passive:varistor 07D180	
+222	dev	ickala	1n4007	ترانزیستور، دیود، زنر، تایریستور، پل دیود	3025	chip:1N4007:DO-41	
+223	dev	roboeq	دیود 1N4007 برند MIC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	4620	chip:1N4007:DO-41	MIC
+224	dev	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	95400	chip:IRF540:TO-220	IRF540 (no N)
+225	dev	roboeq	رگولاتور 5 ولت 7805 کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	27200	chip:7805:?	copy
+226	heldout	eca	مایع فلاکس 500ml بدون نیاز به شستشو F.L.D	ابزارآلات و تجهیزات > ابزار مونتاژ، تعمیر و لحیم کاری > روغن و فلاکس لحیم کاری	490000	other:flux liquid 500ml	
+227	dev	skytech	ماژول WIFI NODEMCU-ESP-32S-KIT	ماژول WIFI	3013020	board:ESP32 dev board 38-pin	NodeMCU-32S
+228	heldout	eca	مقاومت متال اکسید 30 اهم 1W	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت های تخصصی	2810	passive:resistor 30R 1W THT	metal oxide
+229	dev	roboeq	ترانسفورماتور ولتاژ مدل ZMPT101B	سنسور > سنسور جریان	744000	module:ZMPT101B voltage sensor	
+230	dev	roboeq	خازن 5.9 نانو فاراد 1600 ولت MKP برند WIMA	المان پسیو > خازن > خازن ثابت	142000	passive:capacitor MKP 5.9nF 1600V THT	WIMA
+231	heldout	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	3950	chip:1N4007:DO-41	
+232	dev	roboeq	آی سی مبدل RS232 شماره +SMD MAX3232ESE کپی	نیمه هادی > رابط و اینترفیس > فرستنده و گیرنده خط باس	44600	chip:MAX3232:SOIC	MAX3232ESE; copy
+233	dev	ickala	CD54HC00F3A	مدارات مجتمع (آی سی ، IC) > آی سی های منطقی (Logic IC) > آی سی های گیت های منطقی و اینورتر (Logic Gates and Inverters)	1171720	chip:54HC00:CDIP	CD54HC00F3A mil-grade
+234	dev	voltatech	برد توسعه ESP32 با مبدل CP2102 و نمایشگر 0.96 اینچ	ماژولها و سنسورها > ماژولهای بلوتوث، شبکه و WIFI	2182588	board:ESP32 dev board with 0.96in OLED	CP2102
+235	dev	ickala	LM2596S-5.0 اصلی	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور سوییچینگ	515350	chip:LM2596-5.0:TO-263	LM2596S-5.0; original
+236	heldout	voltatech	ماژول تولید بخار سرد WG3166A قطر 20mm	ماژول اولتراسونیک - فاصله سنج > ماژولها و سنسورها	1384353	module:WG3166A mist maker 20mm	
+237	dev	eca	ماژول وای فای و بلوتوث ESP32-CAM با دوربین 2 مگاپیکسل RHYX-M21	سنسور و ماژول ها > ماژول پردازش تصویر و دوربین	2500000	board:ESP32-CAM	2MP RHYX-M21
+238	dev	roboeq	میکروکنترلر SMD ATMEGA328P-AU	نیمه هادی > پردازنده Embedded > میکروکنترلر	546000	chip:ATMEGA328P:TQFP	AU
+239	heldout	ickala	NE555 SOIC-8 STM	مدارات مجتمع (آی سی ، IC) > آی سی تایمر و اسیلاتورهای قابل برنامه ریزی - کلاک/تایمر	23650	chip:555:SOIC	ST
+240	dev	roboeq	ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	528000	module:LM2596 buck converter with display	
+241	dev	roboeq	ماژول سوئیچ ماسفت 4 کاناله ایزوله IRF540	ماژول و ابزار توسعه > ماژول > سایر ماژول های کاربردی	765000	module:IRF540 MOSFET switch 4-channel isolated	
+242	dev	roboeq	برد آردوینو UNO R3 اصل ایتالیا	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	13200000	board:Arduino Uno R3	original Italy
+243	heldout	roboeq	ماژول ساعت دقیق DS3231	نیمه هادی > کلاک و زمان بندی > ماژول کلاک و زمان بندی	428000	module:DS3231 RTC	
+244	dev	eca	پک 60 تایی پولی و چرخ دنده به همراه تسمه	رباتیک و مکاترونیک > چرخ دنده	553000	accessory:pulley and gear pack 60pc with belt	
+245	dev	roboeq	شیلد نمایشگر 2.4 اینچی TFT لمسی به همراه قلم مناسب برای ARDUINO UNO و MEGA2560	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1600000	accessory:Arduino 2.4in TFT touch shield	with stylus
+246	dev	ickala	Arduino UNO R3	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	935000	board:Arduino Uno R3	
+247	dev	roboeq	برد توسعه ESP32 WROOM-32D دارای وای فای و بلوتوث با مبدل CP2102	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	1720000	board:ESP32 dev board ?-pin	WROOM-32D, CP2102
+248	heldout	eca	مقاومت 280K اهم %1 پکیج 0805 SMD	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (0805	1820	passive:resistor 280k SMD 0805	1%
+249	dev	roboeq	ماژول صفحه کلید لمسی خازنی 1 کلید TTP223	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور لمسی	24900	module:TTP223 touch sensor	1 key
+250	dev	roboeq	مقاومت 18 کیلو اهم 3 وات	المان پسیو > مقاومت > مقاومت ثابت	6920	passive:resistor 18k 3W THT	
+251	dev	roboeq	ماژول مبدل DC به DC افزاینده 28-5 ولت 2 آمپر مدل MT3608 دارای ورودی میکرو USB	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	119000	module:MT3608 boost converter	micro-USB input
+252	dev	voltatech	المنت هویه گات 40 وات مدل KS/KX-40H	ابزار آلات و تجهیزات اندازه گیری > ابزار مونتاژ و لحیم کاری > نوک هویه و المنت	158883	other:soldering iron element 40W KS/KX-40H	
+253	dev	ickala	ARDUINO UNO WITH ESP8266 32MB	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	4812500	board:Arduino Uno WiFi ATmega328P+ESP8266	32MB flash
+254	dev	eca	پک 225 عددی کاربردی اتصالات و سازه پلاستیکی رباتیک	رباتیک و مکاترونیک > اتصالات مکانیکی	926000	accessory:robotics plastic connector pack 225pc	
+255	heldout	eca	LED تخت سرگرد سبز 2x4 مارک K-Bright بسته1000 تایی	قطعات و تجهیزات الکترونیکی > LED و تجهیزات مرتبط > LED مات و خودرنگ	764000	passive:LED flat-top green 2x4	K-Bright; pack of 1000
+256	heldout	ickala	ARDUINO Pro Mini-5v	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	883190	board:Arduino Pro Mini 5V	
+257	dev	roboeq	پریز روکار ارت دار دو خانه	اتوماسیون و برق صنعتی و ساختمان > روشنایی و برق ساختمان > چند شاخه، کلید و پریز خانگی	436000	other:surface socket 2-gang earthed	
+258	dev	voltatech	ماژول محافظ شارژ باتری لیتیومی 3 سل 20A مناسب دریل شارژی	ماژولهای شارژ باتری و پاور بانک > ماژولها و سنسورها	309578	module:? BMS 3S 20A	for drill
+259	dev	eca	خازن پلی استر 560pF / 2000V / 5%	قطعات و تجهیزات الکترونیکی > خازن > خازن پلی استر	8200	passive:capacitor polyester 560pF 2000V THT	5%
+260	heldout	roboeq	دیود 1N4007 SMD پکیج M7 DO-214AC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	1200	chip:1N4007:SMA	M7 DO-214AC
+261	dev	eca	مقاومت 3.60K اهم خیلی دقیق 0.1% پکیج 1206 SMD	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (1206	10200	passive:resistor 3.6k SMD 1206	0.1% precision
+262	heldout	voltatech	ماژول WeMos D1 Mini دارای هسته وایفای ESP8266	ماژولهای بلوتوث، شبکه و WIFI > ماژولها و سنسورها	545682	board:WeMos D1 Mini ESP8266	
+263	dev	ickala	XL6009E1	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور سوییچینگ	415800	chip:XL6009:TO-263	XL6009E1
+264	heldout	ickala	CD40106BE	مدارات مجتمع (آی سی ، IC) > آی سی های منطقی (Logic IC) > آی سی های گیت های منطقی و اینورتر (Logic Gates and Inverters)	65340	chip:40106:DIP	CD40106BE
+265	dev	roboeq	درایور ULN2804A	نیمه هادی > مدیریت و کنترل توان > آی سی درایور و کنترلر موتور	500000	chip:ULN2804:DIP	ULN2804A
+266	dev	roboeq	آی سی تایمر NE555	نیمه هادی > کلاک و زمان بندی > تایمر	116000	chip:555:?	package not stated
+267	dev	roboeq	ماژول نمایشگر رنگی 1.8 اینچ TFT LCD دارای ارتباط SPI و درایور ST7735R	روشنایی، نمایشگر و LED > نمایشگر > ماژول نمایشگر	745000	module:ST7735R 1.8in TFT SPI	
+268	heldout	voltatech	برد توسعه ESP32-S3 با نمایشگر لمسی LCD 1.47 اینچی	ماژولها و سنسورها > ماژولهای بلوتوث، شبکه و WIFI	6478212	board:ESP32-S3 1.47in touch LCD	
+269	dev	ickala	GCA325	سنسورها > سنسورهای نوری	440000	chip:GCA325:?	optical sensor
+270	dev	giga	میکروکنترلر ATMEGA328P-AU کپی - بسته 20 عددی	قطعات الکترونیکی > میکروکنترلر و پروسسور	6380000	chip:ATMEGA328P:TQFP	AU; copy; pack of 20
+271	dev	eca	ترانزیستور BC557 نوع PNP پکیج TO-92	قطعات و تجهیزات الکترونیکی > ترانزیستور > ترانزیستور BJT	2110	chip:BC557:TO-92	
+272	heldout	roboeq	دیود 1N4007 برند MIC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	8200	chip:1N4007:DO-41	MIC
+273	heldout	eca	LED نواری RGB درشت 5050 بدون ژله 60PCS رول 5متری	قطعات و تجهیزات الکترونیکی > LED و تجهیزات مرتبط > LED نواری و بلوکی	1260000	passive:LED strip RGB 5050 60/m 5m	
+274	dev	roboeq	ماژول مبدل DC به DC کاهنده 30-3 ولت 3 آمپر LM2596HVS	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	220000	module:LM2596HV buck converter	
+275	heldout	roboeq	خازن 47 پیکو فاراد SMD 1206	المان پسیو > خازن > خازن ثابت	4520	passive:capacitor ceramic 47pF ? 1206	
+276	heldout	roboeq	مجموعه تبدیل فیش آداپتوری 5.5 میلی متری به انواع مختلف	کانکتور > سایر کانکتورها	422000	accessory:5.5mm DC jack adapter set	
+277	dev	roboeq	کابل کواکسیال RG59 ترکیبی	سیم و کابل > کابل > کابل کواکسیال	98900	other:coax cable RG59 combo	
+278	heldout	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	3560	chip:1N4007:DO-41	
+279	dev	roboeq	باکس هدر 15*2 BOX HEADER صاف	کانکتور > کانکتور PCB > هدر و کانکتور روبردی	25700	other:box header 2x15 straight	
+280	dev	roboeq	برد آردوینو Arduino UNO برند KeeYees	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	864000	board:Arduino Uno R3	KeeYees
+281	dev	skytech	Arduino WiFi R3 ATmega328P+ESP8266		2449872	board:Arduino Uno WiFi ATmega328P+ESP8266	skytech "Arduino WiFi R3"
+282	heldout	eca	برد توسعه LuatOS ESP32-C3 دارای Wifi و بلوتوث	سنسور و ماژول ها > ماژول های ESP و اینترنت اشیا	731000	board:LuatOS ESP32-C3 Core	
+283	dev	roboeq	برد توسعه ESP32-C3 دارای وای فای و بلوتوث با مبدل CH340	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	3270000	board:ESP32-C3 dev board CH340	
+284	heldout	skytech	یکسوکننده 1N4007	یکسوکننده	2754	chip:1N4007:DO-41	
+285	dev	eca	برد آردوینو Arduino Uno R4 WiFi	بردهای خانواده آردوینو Arduino	4630000	board:Arduino Uno R4 WiFi	
+286	dev	ickala	ARDUINO Pro Mini-3.3v	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	1371810	board:Arduino Pro Mini 3.3V	
+287	dev	ickala	NE555P	مدارات مجتمع (آی سی ، IC) > آی سی تایمر و اسیلاتورهای قابل برنامه ریزی - کلاک/تایمر	9900	chip:555:DIP	NE555P
+288	dev	voltatech	خازن 6.8 نانوفاراد 630 ولت MKP تلرانس %2.5 برند ARCOTRONICS ایتالیا	قطعات الکترونیک > انواع خازن > خازن پلی استر - MKT	1502	passive:capacitor MKP 6.8nF 630V THT	2.5%; Arcotronics
+289	dev	skytech	برد توسعه ی Arduino Arduino Pro Mini 3.3V/8MHz	برد توسعه ی Arduino	846900	board:Arduino Pro Mini 3.3V	8MHz
+290	dev	eca	دیود فوق سریع ES1G پکیج SMA	قطعات و تجهیزات الکترونیکی > دیود > دیود سریع Fast	4690	chip:ES1G:SMA	
+291	dev	voltatech	دیود سریع A4-BAV70 پکیج SMD-SOT23	انواع دیود > قطعات الکترونیک	4206	chip:BAV70:SOT-23	
+292	dev	roboeq	رگولاتور 5 ولت 7805	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	48500	chip:7805:?	
+293	dev	roboeq	میکروکنترلر AT89C51	نیمه هادی > پردازنده Embedded > میکروکنترلر	1600000	chip:AT89C51:?	
+294	heldout	voltatech	کیس پلکسی گلس برد آردوینو UNO R3	بردهای آردوینو Arduino > پروگرامر و بردهای آموزشی > لوازم جانبی آردوینو	161413	accessory:Arduino Uno R3 case acrylic	plexiglass
+295	dev	roboeq	برد توسعه WeMos D1 Mini دارای هسته ESP8266 WiFi	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	550000	board:WeMos D1 Mini ESP8266	
+296	dev	voltatech	برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI	ماژولها و سنسورها > ماژولهای بلوتوث، شبکه و WIFI	1169318	board:ESP32 dev board ?-pin	CH340
+297	dev	eca	برد آردوینو Arduino UNO CH340 مدل UNO R3 مناسب پروژه های آموزشی، رباتیک و IoT	بردهای خانواده آردوینو Arduino	970000	board:Arduino Uno R3	CH340
+298	dev	roboeq	برد آردوینو Arduino UNO WIFI با پردازنده ATmega328P و ESP8266	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1300000	board:Arduino Uno WiFi ATmega328P+ESP8266	
+299	heldout	roboeq	ماژول سنسور گاز الکل MQ-3	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور گاز	395000	module:MQ-3 alcohol gas sensor	
+300	dev	eca	SMD LED پکیج 2835 سفید آفتابی 3V 0.2W 28LM کد E2835US28 مارک MLS بسته 1000 تایی	قطعات و تجهیزات الکترونیکی > LED و تجهیزات مرتبط > LED SMD	899000	passive:LED SMD 2835 warm white 0.2W	MLS; pack of 1000
+301	dev	roboeq	هویه 130 وات SOMO SM-119	ابزارآلات و تجهیزات > تجهیزات لحیم کاری و مونتاژ > هویه، هیتر و وان قلع	2380000	other:soldering iron SOMO SM-119 130W	
+302	dev	roboeq	خازن الکترولیت 330 میکرو فاراد 25 ولت SMD	المان پسیو > خازن > خازن ثابت	15900	passive:capacitor electrolytic 330uF 25V SMD	
+303	heldout	eca	خازن پلی استر %5 / 9.1nF / 1600V تایوانی مارک EUROPTRONIC بسته200 تایی	قطعات و تجهیزات الکترونیکی > خازن > خازن پلی استر	1530000	passive:capacitor polyester 9.1nF 1600V THT	5%; pack of 200
+304	dev	roboeq	رگولاتور قابلمه ای 5 ولت 7805K	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	202000	chip:7805:TO-3	7805K metal can
+305	dev	eca	مقاومت 110K اهم %5 SMD 0603 رول5000 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (0603	882000	passive:resistor 110k SMD 0603	5%; reel of 5000
+306	heldout	skytech	تنظیم کننده LDO LM7805R	تنظیم کننده LDO	149220	chip:7805:?	LM7805R; package suffix unclear
+307	dev	roboeq	نمایشگر آبی گرافیکی 128*240 LCD مدل DS240128A	روشنایی، نمایشگر و LED > نمایشگر > نمایشگر LCD > گرافیکی	7360000	other:graphic LCD 240x128 DS240128A	
+308	dev	voltatech	کانکتور پینگرد نری 5 پین صاف	سوکت،کانکتور،فیش > کانکتور مخابراتی	6210	other:5-pin round male connector	
+309	dev	roboeq	رگولاتور 5 ولت LM2576S SMD کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	47000	chip:LM2576-5.0:TO-263	LM2576S 5V; copy
+310	heldout	ickala	LM2596S-5.0	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور سوییچینگ	208120	chip:LM2596-5.0:TO-263	LM2596S-5.0
+311	heldout	roboeq	دیود 1n4002	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	5050	chip:1N4002:DO-41	not 1N4007
+312	heldout	roboeq	ماژول مبدل DC به DC افزاینده - کاهنده 30-0.5 ولت 3 آمپر مدل XY-SJVA-4 با قابلیت تنظیم جریان	تغذیه، توان و قدرت > منبع تغذیه > مبدل DC به DC > ماژول مبدل DC به DC	1290000	module:XY-SJVA-4 buck-boost converter CC	
+313	dev	roboeq	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	339000	chip:LM2596-ADJ:TO-263	LM2596S-ADJ
+314	heldout	eca	مقاومت 27K اهم دقیق ٪1 SMD 0603 بسته200 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (0603	51900	passive:resistor 27k SMD 0603	1%; pack of 200
+315	dev	roboeq	ماژول سنسور فشار هوا HX710B	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور فشار	295000	module:HX710B air pressure sensor	
+316	dev	roboeq	دیود 1N4007 SMD پکیج SOD-123	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	1330	chip:1N4007:SOD-123	
+317	dev	roboeq	ترانزیستور 2N5551	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	7310	chip:2N5551:TO-92	
+318	dev	roboeq	دیود 1N4007 برند MIC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	4250	chip:1N4007:DO-41	MIC
+319	heldout	eca	خازن پلی استر 1.8uF / 100V / 10% بسته50 تایی	قطعات و تجهیزات الکترونیکی > خازن > خازن پلی استر	522000	passive:capacitor polyester 1.8uF 100V THT	10%; pack of 50
+320	dev	ickala	رگولاتور 7805 smd پکیج SOT-89	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور	27390	chip:78L05:SOT-89	titled 7805; SOT-89 7805 is 78L05 (possibly 78M05)
+321	dev	ickala	LM2596 DC-DC MODULE	تغذیه و باتری > مبدل DC به DC	291390	module:LM2596 buck converter	
+322	dev	roboeq	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	417000	chip:LM2596-ADJ:TO-263	LM2596S-ADJ
+323	heldout	roboeq	کتاب راهنمای کاربردی EPLAN	کیت و منابع آموزشی > کتاب > کتاب برق و الکترونیک	723000	other:EPLAN book	
+324	dev	eca	شیلد نمایشگر لمسی 2.4 اینچ آردوینو UNO و Mega2560	سنسور و ماژول ها > ماژول های نمایشگر و HMI	1480000	accessory:Arduino 2.4in TFT touch shield	
+325	dev	roboeq	دیود TVS مدل SMBJ15A کپی	حفاظت از مدار > حفاظت از تخلیه الکترواستاتیک (ESD) > TVS	10800	chip:SMBJ15A:SMB	TVS; copy
+326	dev	eca	ترموسوئیچ حرارتی قابلمه ای 45 درجه 10 آمپر NO کد KSD-301	قطعات و تجهیزات الکترونیکی > فیوز > فیوز حرارتی	78300	other:thermal switch KSD-301 45C 10A NO	
+327	dev	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	3190	chip:1N4007:DO-41	
+328	dev	ickala	ماژول مدل 38 پایه ESP32 Dev Kit V4.1 - ESP32 WROOM 32D	برد و ماژول آماده ( آردوینو، رسپبری و ...) > انواع ماژول > ماژول وای فای	528000	board:ESP32 dev board 38-pin	DevKit V4.1 WROOM-32D
+329	dev	roboeq	دیود 1N4007 SMD پکیج M7 DO-214AC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	1970	chip:1N4007:SMA	M7 DO-214AC
+330	dev	voltatech	هویه 80 وات قابل تنظیم مدل 908S	ابزار آلات و تجهیزات اندازه گیری > ابزار مونتاژ و لحیم کاری > هویه،هیتر و وان قلع	2338636	other:soldering station 908S 80W	
+331	dev	ickala	BUZ90	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	211750	chip:BUZ90:?	
+332	heldout	eca	برد کنترل دو رله IoT ایرانیک مبتنی بر ESP32 با WiFi و Bluetooth با تغذیه 12V	سنسور و ماژول ها > ماژول های ESP و اینترنت اشیا	2900000	board:Iranik ESP32 2-relay IoT board 12V	
+333	dev	roboeq	برد آردوینو Arduino MEGA2560 R3	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	3780000	board:Arduino Mega 2560 R3	
+334	dev	roboeq	ماژول آمپلی فایر 10 وات دو کاناله استریو مدل PAM8610	نیمه هادی > تقویت کننده و مقایسه کننده > ماژول آمپلی فایر	257000	module:PAM8610 amplifier 10W stereo	
+335	dev	roboeq	ماژول ESP32-S3-WROOM-1-N4R2	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	546000	module:ESP32-S3-WROOM-1-N4R2 wifi module	
+336	dev	roboeq	مقاومت حرارتی 10 کیلو اهم NTC یک درصد 103AT-2	سنسور > سنسور دما و رطوبت > ترمیستور	55100	passive:thermistor NTC 10k 103AT-2	1%
+337	heldout	roboeq	شیلد نمایشگر 3.5 اینچی TFT 320*480 مناسب برای ARDUINO UNO و MEGA2560	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	3170000	accessory:Arduino 3.5in TFT shield ?	touch and driver not stated
+338	heldout	roboeq	خازن 22 پیکو فاراد عدسی	المان پسیو > خازن > خازن ثابت	1040	passive:capacitor ceramic 22pF ? THT	disc
+339	heldout	ickala	ARDUINO UNO R3 BOX	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > شیلد آردوینو	455290	accessory:Arduino Uno R3 case ?	ickala "BOX"; material not stated
+340	dev	ickala	L7805C2T-D2PAK	مدارات مجتمع (آی سی ، IC) > رگولاتورهای ولتاژ و جریان و کنترل کننده های سوییچینگ > آی سی رگولاتور	45540	chip:7805:TO-263	L7805C2T D2PAK
+341	heldout	roboeq	آی سی تایمر NE555	نیمه هادی > کلاک و زمان بندی > تایمر	61100	chip:555:?	package not stated
+342	heldout	eca	مقاومت شنت 1.2X10 میلی متر 20 میلی اهم مدل M-type	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت شنت	34100	passive:shunt resistor 20mR M-type	
+343	dev	giga	برد آردوینو UNO WIFI دارای پردازنده ATmega328P و ESP8266 - بسته 1 عددی (تکی)	آردوینو > برد های آردوینو > برد های توسعه و هوشمند	1270500	board:Arduino Uno WiFi ATmega328P+ESP8266	single
+344	dev	eca	براکت پلاستیکی دو طرفه نگه دارنده موتور KidsBEE	رباتیک و مکاترونیک > اتصالات مکانیکی	33500	accessory:KidsBEE motor bracket	
+345	dev	skytech	ماسفت کانال N IRF540NPBF	ماسفت کانال N	63954	chip:IRF540N:TO-220	PBF
+346	dev	roboeq	آی سی آپ امپ LM324N کپی	نیمه هادی > تقویت کننده و مقایسه کننده > آپ امپ	22400	chip:LM324:DIP	LM324N; copy
+347	dev	eca	مقاومت متال فیلم 243K اهم 0/6W %1 بسته50 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت های تخصصی	43300	passive:resistor 243k 0.6W THT	metal film 1%; pack of 50
+348	dev	roboeq	کلید شستی لحظه ای فشاری گرد آبی مدل TS4-3TW	الکترومکانیکال > سوئیچ الکترومکانیکال > کلید شستی و فشاری	81900	other:push button TS4-3TW blue	
+349	dev	eca	ماژول سوئیچ ماسفت 4 کاناله ایزوله IRF540	سنسور و ماژول ها > ماژول رله و سوئیچ	816000	module:IRF540 MOSFET switch 4-channel isolated	
+350	dev	eca	رگولاتور متغیر LM2576S - ADJ پکیج TO-263-5	قطعات و تجهیزات الکترونیکی > رگولاتور	45500	chip:LM2576-ADJ:TO-263	
+351	dev	skytech	تقویت کننده عملیاتی LM324PT	تقویت کننده عملیاتی	71172	chip:LM324:TSSOP	LM324PT
+352	dev	roboeq	کیت آموزشی ربات چهار کاره	کیت و منابع آموزشی > کیت > کیت رباتیک > کیت سایر ربات ها	4650000	accessory:robot kit 4-in-1	
+353	dev	voltatech	آداپتور 5 ولت 3100mA با خروجی USB مدل DZ-0521M	بردهای آردوینو Arduino > انواع آداپتور و سوئیچینگ > باتری،جاباتری،شارژر و آداپتور > بردهای رزبری Raspberry > پروگرامر و بردهای آموزشی > سیم و کابل > کابل، شارژر و مبدل USB،HMDI > ماژولها و سنسورها > ماژولهای تغذیه	864770	other:adapter 5V 3.1A USB DZ-0521M	
+354	dev	ickala	IRF540NPBF	مدارات مجتمع (آی سی ، IC)	231110	chip:IRF540N:TO-220	PBF
+355	heldout	roboeq	ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی	سنسور > ماژول و برد توسعه سنسور > ماژول سنسور دما و رطوبت	335000	module:W1209 thermostat	XH-W1209
+356	dev	roboeq	بردآردوینو SMD Arduino UNO CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	833000	board:Arduino Uno R3	SMD, CH340G
+357	dev	roboeq	میکروکنترلر ATMEGA328P-PU DIP	نیمه هادی > پردازنده Embedded > میکروکنترلر	924000	chip:ATMEGA328P:DIP	PU
+358	heldout	skytech	ماژول چند پروتکلی ESP32-WROOM-32U MODULE	ماژول چند پروتکلی	1045620	module:ESP32-WROOM-32U wifi module	
+359	dev	roboeq	آی سی تایمر NE555	نیمه هادی > کلاک و زمان بندی > تایمر	10700	chip:555:?	package not stated
+360	dev	electrohertz	ماسفت IRF540NPBF-copy	مجموعه نیمه هادی ها	68019	chip:IRF540N:TO-220	PBF; copy
+361	dev	eca	تاچ پنل هوم سنتر اندرویدی WiFi/Zigbee لمسی هوشمند 4 اینچ TUYA مدل S6E	هوشمند سازی	43900000	other:Tuya smart home touch panel S6E	
+362	dev	roboeq	مقاومت 56 کیلو اهم SMD 0805	المان پسیو > مقاومت > مقاومت ثابت	857	passive:resistor 56k SMD 0805	
+363	dev	roboeq	برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت micro USB	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	897000	board:NodeMCU ESP8266	CP2102 micro-USB
+364	dev	roboeq	ماژول سوئیچ ماسفت 4 کاناله ایزوله IRF540	ماژول و ابزار توسعه > ماژول > سایر ماژول های کاربردی	928000	module:IRF540 MOSFET switch 4-channel isolated	
+365	heldout	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	128000	chip:IRF540:TO-220	IRF540 (no N)
+366	heldout	ickala	ATMEGA328P-PU	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > سری AVR > سری atmega	1228370	chip:ATMEGA328P:DIP	PU
+367	dev	giga	آی سی رگولاتور LM7805 پکیج TO-220 - بسته 1 عددی (تکی)	آی سی > رگولاتور > قطعات الکترونیکی	33000	chip:7805:TO-220	single
+368	dev	ickala	1N4007 SMA-Package	ترانزیستور، دیود، زنر، تایریستور، پل دیود > دیود، زنر و پل دیود > دیود ها > دیود استاندارد	3630	chip:1N4007:SMA	SMA
+369	dev	eca	نوک هویه 40 وات S.B.K ایرانی	ابزارآلات و تجهیزات > ابزار مونتاژ، تعمیر و لحیم کاری > نوک، سرهویه و المنت	457000	other:soldering tip 40W SBK	
+370	dev	ickala	UPC555H	مدارات مجتمع (آی سی ، IC) > تقویت کننده خطی - آپ امپ ها	116820	chip:555:?	UPC555H (NEC 555); package suffix H unclear
+371	dev	roboeq	آی سی بافر SN7407DR TI پکیج SOIC-14	نیمه هادی > آی سی منطقی > بافر و لاین درایور	57400	chip:7407:SOIC	SN7407DR
+372	dev	roboeq	ساپورت بال اسکرو مدل BSG12	ابزارآلات و تجهیزات > اتصالات و قطعات مکانیکی > بست و اتصالات مکانیکی > بست و براکت	2280000	other:ball screw support BSG12	
+373	heldout	roboeq	تریستور C106MG کپی	نیمه هادی > دیود، ترانزیستور و تریستور > تریستور > SCR	22900	chip:C106M:TO-126	copy
+374	dev	roboeq	برد تبدیل USB-B مادگی به DIP	ماژول و ابزار توسعه > سوکت و برد تبدیل	78400	accessory:USB-B female to DIP adapter	
+375	dev	roboeq	دیود 1N4007 برند MIC	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	4170	chip:1N4007:DO-41	MIC
+376	dev	roboeq	ریموت 16 کانال 315MHz با آی سی PT2262/64	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	1300000	module:? RF remote 16-channel 315MHz PT2262	
+377	heldout	roboeq	رگولاتور 5 ولت 7805	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	96400	chip:7805:?	
+378	heldout	roboeq	خازن 1 میکرو فاراد SMD 1206	المان پسیو > خازن > خازن ثابت	2650	passive:capacitor 1uF ? 1206	
+379	heldout	roboeq	سوکت 19 پین مادگی HDMI	کانکتور > کانکتور ورودی / خروجی > کانکتور صوتی/تصویری	185000	other:HDMI 19-pin female socket	
+380	dev	eca	خازن الکترولیتی 4.7uF / 400V تایوانی مارک TAICON با طول عمر بالا	قطعات و تجهیزات الکترونیکی > خازن > خازن الکترولیتی > خازن های الکترولیت بالای 50V	25800	passive:capacitor electrolytic 4.7uF 400V THT	Taicon
+381	dev	voltatech	رگولاتور ولتاژ 7805 پکیج TO-220	قطعات الکترونیک > رگولاتورها	27779	chip:7805:TO-220	
+382	dev	giga	ماژول جی پی اس مدل GPS GY-NEO-6M V2 ورژن 2.0 فروش عمده (بسته 10 عددی)	new	9400000	module:GY-NEO-6M V2 GPS	pack of 10
+383	dev	voltatech	رگولاتور LM2596S-5V 3A پکیج TO-263-5	قطعات الکترونیک > رگولاتورها	66059	chip:LM2596-5.0:TO-263	LM2596S-5V TO-263-5
+384	dev	skytech	ماژول فرستنده و گیرنده NRF24L01+ LNA	ماژول فرستنده و گیرنده	2788140	module:NRF24L01+ LNA transceiver	
+385	dev	roboeq	مایع فلاکس یک لیتری درب آبی P100	ابزارآلات و تجهیزات > چسب و مواد شیمیایی > اسپری و مواد تمیزکننده	874000	other:flux liquid 1L P100	
+386	dev	roboeq	ماژول شمارنده دیجیتال QF-C01 Counter	ماژول و ابزار توسعه > ماژول > سایر ماژول های کاربردی	1410000	module:QF-C01 digital counter	
+387	dev	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	116000	chip:IRF540:TO-220	IRF540 (no N)
+388	heldout	roboeq	برد توسعه ESP32-S2-WROOM با هسته وای فای ESP32	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	2070000	board:ESP32-S2 dev board	S2-WROOM
+389	heldout	eca	جافیوز بدون درب 5x20 مدل HTC-10M	قطعات و تجهیزات الکترونیکی > فیوز > جا فیوزی	16500	other:fuse holder 5x20 HTC-10M	
+390	dev	ickala	ATMEGA328P-U	مدارات مجتمع (آی سی ، IC) > میکرو کنترلر ها و میکرو پروسسورها و fpga > میکروکنترلر > سری AVR > سری atmega	1455300	chip:ATMEGA328P:?	"-U" suffix ambiguous
+391	heldout	roboeq	رگولاتور LM2596T ADJ کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	36000	chip:LM2596-ADJ:TO-220	LM2596T-ADJ; copy
+392	heldout	eca	خازن پلی استر 8.2nF / 630V / 5%	قطعات و تجهیزات الکترونیکی > خازن > خازن پلی استر	9070	passive:capacitor polyester 8.2nF 630V THT	5%
+393	heldout	roboeq	دیود 1N4007	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > یکسوساز	3740	chip:1N4007:DO-41	
+394	heldout	roboeq	پروگرامر یونیورسال TNM2000	ماژول و ابزار توسعه > پروگرامر، دیباگر و شبیه ساز	78200000	accessory:universal programmer TNM2000	
+395	heldout	voltatech	برد آردوینو UNO WIFI دارای پردازنده ATmega328P و ESP8266	بردهای آردوینو Arduino > پروگرامر و بردهای آموزشی	1271565	board:Arduino Uno WiFi ATmega328P+ESP8266	
+396	heldout	ickala	IRF540NS	مدارات مجتمع (آی سی ، IC)	411620	chip:IRF540N:TO-263	IRF540NS
+397	dev	voltatech	دیپ سوئیچ 6 تایی DS-06	دیپ سوئیچ > کلید ، سوئیچ ، کیپد	33021	other:DIP switch 6-way DS-06	
+398	dev	giga	دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1000 عددی	دیود و پل دیود > قطعات الکترونیکی	2640000	chip:1N4007:DO-41	original; pack of 1000
+399	heldout	roboeq	برد آردوینو مگا Arduino MEGA2560 CH340G	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	4680000	board:Arduino Mega 2560 R3	CH340G
+400	dev	ickala	Relay 5V 1A 2-Contact NEC Japan DIP10 “G6H-2-103-P” 180ohm رله مینی مخابراتی	رله، کلید و سوییچ و کیپد > انواع رله > رله های روی بردی > رله 5 ولت	423500	other:relay NEC 5V 2-contact G6H-2	
+401	dev	voltatech	برد آردوینو Arduino UNO R3 + کابل USB با پردازنده ATmega328P	پروگرامر و بردهای آموزشی > بردهای آردوینو Arduino	2415815	board:Arduino Uno R3	with USB cable
+402	dev	ickala	ARDUINO LEONARDO R3	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	2272050	board:Arduino Leonardo R3	
+403	dev	roboeq	ماژول آمپلی فایر مونو DY-AP3001 با توان 30W	نیمه هادی > تقویت کننده و مقایسه کننده > ماژول آمپلی فایر	490000	module:DY-AP3001 amplifier 30W mono	
+404	heldout	roboeq	رگولاتور 3.3 ولت LM2576T کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	81200	chip:LM2576-3.3:TO-220	LM2576T; copy
+405	dev	roboeq	ماژول RFM12BSP فرکانس 915 مگاهرتز	نیمه هادی > RFID و RF/IF > ماژول فرستنده/گیرنده RF	1260000	module:RFM12BSP 915MHz	
+406	heldout	giga	آی سی NE555 DIP 8PIN ORGINAL	ic > electronic-components	46590	chip:555:DIP	original
+407	dev	eca	برد آردوینو Arduino UNO R3 CH340 با ورودی USB Type-C	بردهای خانواده آردوینو Arduino	920000	board:Arduino Uno R3	CH340 Type-C
+408	dev	ickala	1N4007	ترانزیستور، دیود، زنر، تایریستور، پل دیود > دیود، زنر و پل دیود > دیود ها > دیود استاندارد	5060	chip:1N4007:DO-41	
+409	heldout	roboeq	برد آردوینو نانو Arduino Nano CH340 برند keyestudio	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1040000	board:Arduino Nano V3	CH340 Keyestudio
+410	heldout	giga	برد ESP32 مدل 30 پایه Type-C با مبدل CP2102 فروش عمده (بسته 10 عددی)	new	12500000	board:ESP32 dev board 30-pin	CP2102 Type-C; pack of 10
+411	dev	ickala	LM2596S-3.3	مدارات مجتمع (آی سی ، IC)	126500	chip:LM2596-3.3:TO-263	LM2596S-3.3
+412	dev	eca	پتانسیومتر 47K اهم خوابیده صنعتی مدل 209G	قطعات و تجهیزات الکترونیکی > مقاومت > پتانسیومتر	9470	passive:potentiometer 47k 209G	
+413	heldout	giga	برد آردوینو UNO WIFI دارای پردازنده ATmega328P و ESP8266 - بسته 10 عددی	آردوینو > برد های آردوینو > برد های توسعه و هوشمند	12100000	board:Arduino Uno WiFi ATmega328P+ESP8266	pack of 10
+414	dev	eca	مقاومت 15 اهم پکیج SMD 1206	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (1206	904	passive:resistor 15R SMD 1206	
+415	dev	giga	دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm فروش عمده (بسته 5000 عددی)	wholesaling > wholesaling-electronic-components	9500000	chip:1N4007:DO-41	0.5mm lead; pack of 5000
+416	heldout	ickala	MIWI10-24S15-Copy	تغذیه و باتری > مبدل DC به DC	2021250	module:MIWI10-24S15 DC-DC converter	copy
+417	dev	roboeq	دیود زنر 0.5 وات 3.6 ولت SMD	نیمه هادی > دیود، ترانزیستور و تریستور > دیود > زنر	3140	chip:zener 3.6V 0.5W:SMD	
+418	dev	giga	برد توسعه WEMOS D1 با هسته WiFi ESP8266 سازگار با آردوینو مدل ESP-8266EX - بسته 10 عددی	آردوینو > برد های آردوینو > برد های توسعه و هوشمند	7535000	board:WeMos D1 R2 ESP8266	pack of 10
+419	dev	roboeq	ماژول آردوپایلوت APM 2.52 Ardupilot	رباتیک > ربات پروازی > فلایت کنترلر	17600000	board:ArduPilot APM 2.52	
+420	dev	roboeq	ماژول راه انداز دات ماتریس 8*8 با تراشه MAX7219	روشنایی، نمایشگر و LED > نمایشگر > ماژول نمایشگر	474000	module:MAX7219 8x8 dot matrix	
+421	dev	ickala	NE555-dip	مدارات مجتمع (آی سی ، IC) > آی سی تایمر و اسیلاتورهای قابل برنامه ریزی - کلاک/تایمر	15400	chip:555:DIP	
+422	dev	ickala	IRF540NS	ترانزیستور، دیود، زنر، تایریستور، پل دیود > BJT, IGBT, Mosfet, FET ... > ترانزیستورهای MOSFET > ماسفت روبردی	283470	chip:IRF540N:TO-263	IRF540NS
+423	dev	roboeq	برد توسعه ESP32-S3-WROOM-1-N8R2 با هسته وای فای ESP32	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1950000	board:ESP32-S3 dev board N8R2	
+424	dev	roboeq	سوکت 16 پین نظامی	کانکتور > سایر کانکتورها > سوکت	55300	other:16-pin military socket	
+425	dev	roboeq	مقاومت 100 اهم 10 وات آجری	المان پسیو > مقاومت > مقاومت ثابت	40000	passive:resistor 100R 10W cement	
+426	heldout	roboeq	خازن 1.8 میکرو فاراد 400 ولت پلی استر کپی	المان پسیو > خازن > خازن ثابت	12800	passive:capacitor polyester 1.8uF 400V THT	copy
+427	heldout	roboeq	رگولاتور قابلمه ای 12 ولت LM78H12K کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	212000	chip:78H12:TO-3	LM78H12K; copy
+428	dev	roboeq	سنسور دما SMT172	سنسور > سنسور دما و رطوبت > سنسور دما	1730000	chip:SMT172:?	temperature sensor
+429	dev	roboeq	ماژول ESP32S-WROOM-32 دارای وای فای و بلوتوث 30 پایه با مبدل CP2102	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1300000	board:ESP32 dev board 30-pin	ESP32S WROOM-32, CP2102
+430	dev	roboeq	مقاومت 12 اهم 3 وات	المان پسیو > مقاومت > مقاومت ثابت	8410	passive:resistor 12R 3W THT	
+431	heldout	roboeq	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	106000	chip:LM2596-ADJ:TO-263	LM2596S-ADJ; copy
+432	dev	roboeq	برد آردوینو Arduino UNO R3	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1530000	board:Arduino Uno R3	
+433	dev	eca	ترانزیستور GT30F131 IGBT پکیج TO-263	قطعات و تجهیزات الکترونیکی > ترانزیستور > IGBT	99700	chip:GT30F131:TO-263	IGBT
+434	dev	ickala	LFCN-1700	آی سی و قطعات مایکروویوی > فیلترهای مایکروویوی	1980000	other:microwave filter LFCN-1700	
+435	dev	roboeq	ماژول ESP32-WROVER-E با بلوتوث و هسته وای فای ESP32 دارای آنتن PCB	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	1280000	module:ESP32-WROVER-E wifi module	
+436	dev	roboeq	سوکت مموری MMC SD کارت 9 پین	کانکتور > سایر کانکتورها > کانکتور مموری و سیم کارت	20400	other:SD card socket 9-pin	
+437	dev	electrohertz	آیسی سوییچینگ LM2596T-5-copy		66589	chip:LM2596-5.0:TO-220	LM2596T-5; copy
+438	heldout	skytech	ماژول LoRa و GPS TTGO T-BEAM V1.0 ESP32 NEO-6M 433MHZ	ماژول LoRa و GPS	15871698	board:TTGO T-Beam V1.0 ESP32 NEO-6M 433MHz	
+439	dev	roboeq	برد کمکی ماژول ESP32-WROOM	ماژول و ابزار توسعه > سوکت و برد تبدیل	92100	accessory:ESP32-WROOM breakout adapter	
+440	heldout	roboeq	رگولاتور 5 ولت 7805	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	84600	chip:7805:?	
+441	dev	voltatech	باکس هدر Box Header 14pin – 2X7	باکس هدر و IDC > سوکت،کانکتور،فیش	11864	other:box header 2x7 14-pin	
+442	heldout	ickala	ARDUINO UNO R3	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > بردهای آردوینو	1885620	board:Arduino Uno R3	
+443	dev	ickala	IRF540NS	مدارات مجتمع (آی سی ، IC)	436810	chip:IRF540N:TO-263	IRF540NS
+444	heldout	ickala	ARDUINO UNO PROTO SHIELD	برد و ماژول آماده ( آردوینو، رسپبری و ...) > آردوینو Arduino > شیلد آردوینو	590260	accessory:Arduino Uno proto shield	
+445	dev	voltatech	آی سی DS3231SN پکیج SMD	آی سی و پردازنده > قطعات تعمیرات صنعتی	805925	chip:DS3231:SOIC	DS3231SN
+446	dev	eca	رگولاتور 5+ ولت L7805CV پکیج TO-220	قطعات و تجهیزات الکترونیکی > رگولاتور	31000	chip:7805:TO-220	L7805CV
+447	dev	roboeq	ماژول آمپلی فایر 10 وات دو کاناله استریو مدل PAM8610	نیمه هادی > تقویت کننده و مقایسه کننده > ماژول آمپلی فایر	255000	module:PAM8610 amplifier 10W stereo	
+448	heldout	ickala	L7805CV	مدارات مجتمع (آی سی ، IC)	15840	chip:7805:TO-220	L7805CV
+449	heldout	eca	سلف 330uH 0.28A 7x7x4mm SMD پکیج RH74	قطعات و تجهیزات الکترونیکی > سلف > سلف SMD	20000	passive:inductor 330uH SMD RH74	0.28A 7x7x4
+450	dev	ickala	LM2596-ADJ-Module+Voltmeter	تغذیه و باتری > مبدل DC به DC	1178100	module:LM2596 buck converter with display	voltmeter
+451	dev	roboeq	آی سی LM2917N	نیمه هادی > جمع آوری و تبدیل داده > مبدل ولتاژ به فرکانس و فرکانس به ولتاژ	523000	chip:LM2917:DIP	LM2917N
+452	heldout	roboeq	ترانزیستور 2N5551	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	6340	chip:2N5551:TO-92	
+453	heldout	roboeq	برد آردوینو Arduino UNO R3	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1930000	board:Arduino Uno R3	
+454	dev	roboeq	برد آردوینو Arduino UNO WIFI با پردازنده ATmega328P و ESP8266	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1530000	board:Arduino Uno WiFi ATmega328P+ESP8266	
+455	heldout	voltatech	ترانزیستور ماسفت IRF540NPBF پکیج TO-220	قطعات تعمیرات صنعتی > Mosfet ها > انواع ترانزیستور > انواع ترانزیستور، ماسفت و IGBT > قطعات الکترونیک	209665	chip:IRF540N:TO-220	PBF
+456	dev	voltatech	ماژول تغذیه کاهنده LM2596 جریان 3A	ماژولها و سنسورها > ماژولهای تغذیه	155068	module:LM2596 buck converter	3A
+457	dev	eca	ترمینال پیچی مدل KF350-2Pin رنگ سبز	قطعات و تجهیزات الکترونیکی > ترمینال پیچی و کشویی	16000	other:screw terminal KF350-2P green	
+458	dev	roboeq	برد آردوینو Arduino UNO WIFI با پردازنده ATmega328P و ESP8266	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1720000	board:Arduino Uno WiFi ATmega328P+ESP8266	
+459	heldout	eca	ماژول مبدل DC-DC کاهنده 5 آمپر XL4005	سنسور و ماژول ها > ماژول تغذیه - ولتاژ و شارژ	290000	module:XL4005 buck converter 5A	
+460	dev	eca	مقاومت 787K اهم SMD 0603 بسته200 تایی	قطعات و تجهیزات الکترونیکی > مقاومت > مقاومت (SMD (0603	50100	passive:resistor 787k SMD 0603	pack of 200
+461	heldout	roboeq	آی سی تایمر NE555 کپی	نیمه هادی > کلاک و زمان بندی > تایمر	13600	chip:555:?	copy; package not stated
+462	dev	ickala	MCWI03-12S15-Copy	تغذیه و باتری > مبدل DC به DC	4835710	module:MCWI03-12S15 DC-DC converter	copy
+463	dev	skytech	تنظیم کننده کاهنده LM2596HVS-5.0-EV	تنظیم کننده کاهنده	716400	chip:LM2596HV-5.0:TO-263	LM2596HVS-5.0; "-EV" suffix unclear
+464	dev	eca	دیپ سوئیچ 8 تایی (OXO) DS-08	قطعات و تجهیزات الکترونیکی > کلید، سوئیچ، کیپد > دیپ سوئیچ	19800	other:DIP switch 8-way DS-08	
+465	dev	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	84300	chip:IRF540:TO-220	IRF540 (no N)
+466	dev	skytech	گیرنده و فرستنده BUS SN74HC245NS	گیرنده و فرستنده BUS	92700	chip:74HC245:SOP	SN74HC245NS
+467	dev	roboeq	رگولاتور 5 ولت LM2596S SMD کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور سوئیچینگ DC به DC	58000	chip:LM2596-5.0:TO-263	LM2596S 5V; copy
+468	dev	roboeq	رگولاتور 8 ولت 7808 کپی	نیمه هادی > مدیریت و کنترل توان > رگولاتور و کنترل کننده > رگولاتور خطی	51300	chip:7808:?	copy
+469	heldout	giga	ماژول کاهنده ولتاژ 60v 3A مدل LM2596HVS - بسته 1 عددی (تکی)	سنسور و ماژول > ماژول افزاینده کاهنده ولتاژ	211750	module:LM2596HV buck converter	60V 3A; single
+470	heldout	eca	ماژول آمپلی فایر بلوتوثی استریو 2X160W مدل ZK-1602T	سنسور و ماژول ها > ماژول بلوتوث Bluetooth	5390000	module:ZK-1602T bluetooth amplifier 2x160W	
+471	dev	skytech	تنظیم کننده کاهنده LM2596S-ADJ/NOPB	Integrated Circuits - ICs > Power Management ICs > Voltage Regulators & Voltage Controllers	219330	chip:LM2596-ADJ:TO-263	LM2596S-ADJ/NOPB
+472	dev	roboeq	ترانزیستور MJE13009 NPN کپی	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	47100	chip:MJE13009:TO-220	copy
+473	dev	skytech	ماژول WiFi ESP-12S	ماژول WiFi	639940	module:ESP-12S wifi module	
+474	dev	roboeq	ماسفت قدرت IRF540 N-Channel	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > MOSFET	281000	chip:IRF540:TO-220	IRF540 (no N); price 281000 high
+475	dev	roboeq	ترانزیستور BC328 PNP	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	5130	chip:BC328:TO-92	
+476	dev	roboeq	ترایاک BTA41 600B کپی	نیمه هادی > دیود، ترانزیستور و تریستور > تریستور > ترایاک	202000	chip:BTA41-600B:TO-3P	copy
+477	dev	roboeq	ترانزیستور 2N5551	نیمه هادی > دیود، ترانزیستور و تریستور > ترانزیستور > ترانزیستور دو قطبی BJT	6320	chip:2N5551:TO-92	
+478	heldout	roboeq	میکروکنترلر STM32F427VIT6 ARM	نیمه هادی > پردازنده Embedded > میکروکنترلر	1410000	chip:STM32F427VIT6:LQFP	
+479	dev	voltatech	مقاومت اری 4.7K اهم 5 پایه	انواع مقاومت > قطعات الکترونیک > مقاومت شانه ای (ARREY)	12184	passive:resistor network 4.7k 5-pin SIP	
+480	heldout	roboeq	اپتوکوپلر MOC3052	اپتوالکتریک > اپتوکوپلر و فوتوکوپلر	125000	chip:MOC3052:DIP	
+481	dev	eca	لاجیک تستر 5V-3.3V	ابزارآلات و تجهیزات > تجهیزات تست و اندازه گیری	608000	accessory:logic tester 5V/3.3V	
+482	dev	eca	برد کنترل CNC و دستگاه لیزر MKS DLC V2.1	پرینترهای سه بعدی و لوازم جانبی > ماژول و قطعات الکترونیکی	6980000	board:MKS DLC V2.1 CNC/laser controller	
+483	heldout	voltatech	سنسور دمای NTC 10k ضد آب سیمدار با پوشش استیل ضد زنگ	سنسور دما > ماژولها و سنسورها	91483	passive:thermistor NTC 10k waterproof probe	
+484	dev	roboeq	ماژول ESP-12F دارای هسته وای فای ESP8266 ساخت AI-THINKER	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > ماژول میکروکنترلر و پردازنده IOT	702000	module:ESP-12F wifi module	AI-Thinker
+485	dev	roboeq	برد آردوینو Arduino UNO WIFI با پردازنده ATmega328P و ESP8266	نیمه هادی > پردازنده Embedded > ماژول و کیت توسعه میکروکنترلر و پردازنده > برد و شیلد آردوینو	1160000	board:Arduino Uno WiFi ATmega328P+ESP8266	
+486	dev	voltatech	ماژول رله 4 کانال 12 ولت – Relay Module 12V	ماژول رله و سوئیچ > ماژولها و سنسورها	576041	module:? relay 4-channel 12V	

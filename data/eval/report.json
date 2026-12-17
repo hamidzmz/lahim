@@ -1,0 +1,264 @@
+{
+ "torob_clusters": {
+  "offers": 798,
+  "torob": {
+   "wrong_merges": 30,
+   "labelled": 668,
+   "rate": 0.045,
+   "bcubed_precision": 0.928
+  },
+  "ours_on_torob_titles": {
+   "wrong_merges": 10,
+   "labelled": 668,
+   "rate": 0.015,
+   "bcubed_precision": 0.971,
+   "bcubed_recall": 0.928
+  },
+  "per_cluster": {
+   "d_0": {
+    "name": "میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32",
+    "offers": 34,
+    "wrong_merges": 3,
+    "labelled": 32,
+    "min_price": 0
+   },
+   "d_1": {
+    "name": "ماژول مبدل کاهنده مدل DC-DC LM2596",
+    "offers": 147,
+    "wrong_merges": 6,
+    "labelled": 145,
+    "min_price": 0
+   },
+   "d_2": {
+    "name": "ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102",
+    "offers": 59,
+    "wrong_merges": 14,
+    "labelled": 28,
+    "min_price": 0
+   },
+   "d_3": {
+    "name": "آی سی NE555 مدل NE555P",
+    "offers": 92,
+    "wrong_merges": 0,
+    "labelled": 70,
+    "min_price": 0
+   },
+   "d_4": {
+    "name": "ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر",
+    "offers": 89,
+    "wrong_merges": 1,
+    "labelled": 89,
+    "min_price": 0
+   },
+   "d_5": {
+    "name": "برد آردوینو مدل UNO R3",
+    "offers": 123,
+    "wrong_merges": 0,
+    "labelled": 123,
+    "min_price": 0
+   },
+   "d_6": {
+    "name": "ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ",
+    "offers": 173,
+    "wrong_merges": 5,
+    "labelled": 100,
+    "min_price": 0
+   },
+   "d_7": {
+    "name": "دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی",
+    "offers": 71,
+    "wrong_merges": 1,
+    "labelled": 71,
+    "min_price": 0
+   },
+   "d_8": {
+    "name": "مقاومت 10 کیلو اهم 1 وات 5 درصد",
+    "offers": 10,
+    "wrong_merges": 0,
+    "labelled": 10,
+    "min_price": 0
+   }
+  }
+ },
+ "torob_search_splits": {
+  "0": {
+   "cards": 66,
+   "parts_split": 13,
+   "extra_cards": 40,
+   "worst": [
+    [
+     "chip:ATMEGA328P:DIP",
+     22
+    ],
+    [
+     "chip:ATMEGA328P:TQFP",
+     9
+    ],
+    [
+     "chip:ATMEGA32A:TQFP",
+     2
+    ]
+   ]
+  },
+  "1": {
+   "cards": 71,
+   "parts_split": 9,
+   "extra_cards": 51,
+   "worst": [
+    [
+     "module:LM2596 buck converter",
+     20
+    ],
+    [
+     "module:LM2596+LM2577 buck-boost converter",
+     9
+    ],
+    [
+     "module:LM2596 buck converter with display",
+     8
+    ]
+   ]
+  },
+  "2": {
+   "cards": 55,
+   "parts_split": 6,
+   "extra_cards": 15,
+   "worst": [
+    [
+     "board:ESP32 dev board 38-pin",
+     7
+    ],
+    [
+     "board:ESP32 dev board 30-pin",
+     4
+    ],
+    [
+     "board:NodeMCU ESP8266",
+     3
+    ]
+   ]
+  },
+  "3": {
+   "cards": 52,
+   "parts_split": 3,
+   "extra_cards": 41,
+   "worst": [
+    [
+     "chip:555:DIP",
+     19
+    ],
+    [
+     "module:NE555 pulse generator",
+     15
+    ],
+    [
+     "chip:555:SOIC",
+     10
+    ]
+   ]
+  },
+  "4": {
+   "cards": 67,
+   "parts_split": 6,
+   "extra_cards": 25,
+   "worst": [
+    [
+     "chip:IRF540N:TO-220",
+     17
+    ],
+    [
+     "chip:IRF540:TO-220",
+     5
+    ],
+    [
+     "chip:IRF840:TO-220",
+     3
+    ]
+   ]
+  },
+  "5": {
+   "cards": 69,
+   "parts_split": 7,
+   "extra_cards": 24,
+   "worst": [
+    [
+     "board:Arduino Nano V3",
+     13
+    ],
+    [
+     "board:Arduino Uno R3",
+     7
+    ],
+    [
+     "board:Arduino Mega 2560 R3",
+     3
+    ]
+   ]
+  },
+  "6": {
+   "cards": 30,
+   "parts_split": 1,
+   "extra_cards": 1,
+   "worst": [
+    [
+     "module:SW3518 fast charger 100W Type-C",
+     2
+    ]
+   ]
+  },
+  "7": {
+   "cards": 73,
+   "parts_split": 3,
+   "extra_cards": 67,
+   "worst": [
+    [
+     "chip:1N4007:DO-41",
+     48
+    ],
+    [
+     "chip:1N4007:SMA",
+     20
+    ],
+    [
+     "chip:1N4007:SOD-123FL",
+     2
+    ]
+   ]
+  },
+  "8": {
+   "cards": 65,
+   "parts_split": 8,
+   "extra_cards": 18,
+   "worst": [
+    [
+     "passive:resistor 10k SMD 1206",
+     7
+    ],
+    [
+     "passive:resistor 10k 1/4W THT",
+     6
+    ],
+    [
+     "passive:resistor 10k SMD 0603",
+     3
+    ]
+   ]
+  }
+ },
+ "our_data": {
+  "dev": {
+   "offers": 343,
+   "labelled": 314,
+   "wrong_merges": 18,
+   "bcubed_precision": 0.927,
+   "bcubed_recall": 0.926
+  },
+  "heldout": {
+   "offers": 144,
+   "labelled": 125,
+   "wrong_merges": 2,
+   "bcubed_precision": 0.984,
+   "bcubed_recall": 0.976
+  }
+ }
+}

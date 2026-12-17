@@ -7,3 +7,4 @@ data/jobs/
 *.log
 graft/
 graphify-out/
+.env

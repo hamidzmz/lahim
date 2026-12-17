@@ -1,0 +1,667 @@
+query	page	idx	card_title	price_toman	shop_count_text	gold_key	gold_note
+0	0	0	میکروکنترلر ATMEGA32A-AU	686250	در قطعات الکترونیک ای نبض	chip:ATMEGA32A:TQFP	AU = TQFP-44
+0	0	1	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	498	در ۲۸ فروشگاه	chip:ATMEGA328P:TQFP	AU, TQFP-32; price 498 looks like thousands-toman placeholder
+0	0	2	ATmega328P U smd	683554	در آقای تعمیر	chip:ATMEGA328P:TQFP	"U smd": package from "smd"
+0	0	3	میکروکنترلر اتمل مدل ATMEGA328P-PU	1504000	در ابزار هلنا	chip:ATMEGA328P:DIP	PU
+0	0	4	میکروکنترلر مدل ATMEGA328P-PU بسته 2 عددی	2103000	در ابزار هلنا	chip:ATMEGA328P:DIP	PU; pack of 2
+0	0	5	میکروکنترلر ATMEGA328P-AU	580000	در میکروآرت	chip:ATMEGA328P:TQFP	AU
+0	0	6	آی‌سی میکروکنترلر ATmega328P	1013900	در سبزفراز	chip:ATMEGA328P:?	no package stated
+0	0	7	میکروکنترلر اتمل مدل ATMEGA328P-PU	1231000	در ابزار هلنا	chip:ATMEGA328P:DIP	PU
+0	0	8	ATmega328P U تایلندی	956976	در آقای تعمیر	chip:ATMEGA328P:?	"U" Thai-made; package not stated
+0	0	9	میکروکنترلر ATMEGA328P-AU کپی فروش عمده (بسته 20 عددی)	6380000	در گیگا الکترونیک	chip:ATMEGA328P:TQFP	AU; copy; pack of 20
+0	0	10	آي سي ATMEGA64A	736000	در گروه بازرگانی نصیری	chip:ATMEGA64A:?	different silicon
+0	0	11	میکروکنترلر مدل ATMEGA328P-PU بسته 2 عددی کد b22027	1950000	در بازار بزرگ ته انباری	chip:ATMEGA328P:DIP	PU; pack of 2
+0	0	12	میکروکنترلر ATMEGA328P-PU پکیج DIP-28	789400	در نگاه ایمن استور	chip:ATMEGA328P:DIP	PU DIP-28
+0	0	13	ATmega328P-PU	600000	در کرج الکترونیک	chip:ATMEGA328P:DIP	PU
+0	0	14	میکروکنترلر ATMEGA328P U DIP	610000	در وسپیدا	chip:ATMEGA328P:DIP	"U DIP"
+0	0	15	میکروکنترلر ATMEGA328P-PU 8 بیتی SPDIP-28	638	در آدلان الکترونیک	chip:ATMEGA328P:DIP	PU SPDIP-28; price 638 placeholder-like
+0	0	16	میکروکنترلر ATMEGA328P-PU	684000	در الکترونیک اس‌ام‌دی ایران	chip:ATMEGA328P:DIP	PU
+0	0	17	میکروکنترلر ATMEGA328P-PU پکیج DIP اورجینال	1853000	در موبایل اورجینال شاپینگ	chip:ATMEGA328P:DIP	PU; original
+0	0	18	میکروکنترلر ATMEGA328P-PU DIP	871250	در پارس الکترونیک شاپ	chip:ATMEGA328P:DIP	PU
+0	0	19	ATMEGA328P-AU - SMD	687500	در پارس الکترونیک شاپ	chip:ATMEGA328P:TQFP	AU
+0	0	20	ATMEGA328P-PU - DIP	887500	در پارس الکترونیک شاپ	chip:ATMEGA328P:DIP	PU
+0	0	21	میکروکنترلر ATMEGA328P-PU پکیج PDIP-28	700087	در مسعود الکترونیک	chip:ATMEGA328P:DIP	PU PDIP-28
+0	0	22	میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32	504000	در نگاه ایمن استور	chip:ATMEGA328P:TQFP	AU TQFP-32
+0	0	23	میکروکنترلر ATMEGA328P-PU پکیج DIP	1232000	در اکسیوت	chip:ATMEGA328P:DIP	PU
+0	0	24	میکروکنترلر ATMEGA328P-AU پکیج SMD	1178000	در اکسیوت	chip:ATMEGA328P:TQFP	AU
+0	0	25	میکروکنترلر ATMEGA328P-PU DIP	697000	در روبوایکیو	chip:ATMEGA328P:DIP	PU
+0	1	0	میکروکنترلر ATMEGA328P-PU DIP	456000	در ۳۳ فروشگاه	chip:ATMEGA328P:DIP	PU
+0	1	1	میکروکنترل فلزیاب فلزجو آپدیت شده بدون محدودیت	1050000	در ۲ فروشگاه	other:metal detector microcontroller (programmed)	irrelevant hit
+0	1	2	هدفون بی سیم مدل P47	248000	در ۳۷۱ فروشگاه	other:wireless headphone P47	irrelevant hit
+0	1	3	میکرو کنترلر اتمگا 328 اورجینال	750000	در فلزجو ایران	chip:ATMEGA328:?	literal "328" (no P); original; package not stated; may be sloppy 328P
+0	1	4	میکروکنترلر اتمل مدل Atmega328P-UEL	750000	در دلبای	chip:ATMEGA328P:?	suffix "UEL" unknown
+0	1	5	برد آردوینو NANO با تراشه CH340 و پورت USB Type-C	950000	در الکترونیک شریعت شاپ	board:Arduino Nano V3	CH340, Type-C
+0	1	6	برد آردوینو UNO R3 با میکروکنترلر ATmega328P	950000	در ۱۴ فروشگاه	board:Arduino Uno R3	
+0	1	7	برد آردوینو مدل UNO R3	925000	در ۸۷ فروشگاه	board:Arduino Uno R3	
+0	1	8	میکروکنترلر مدل ATMEGA328P-PU دیپ	750000	در دلبای	chip:ATMEGA328P:DIP	PU
+0	1	9	میکروکنترلر اتمل مدل ATMEGA328P-PU	897750	در جانانتا	chip:ATMEGA328P:DIP	PU
+0	1	10	میکروکنترلر ATMEGA328P-PU کپی DIP	608750	در پارس الکترونیک شاپ	chip:ATMEGA328P:DIP	PU; copy
+0	1	11	میکروکنترلر اتمل مدل ATMEGA328P-PU	1045000	در جانانتا	chip:ATMEGA328P:DIP	PU
+0	1	12	ATmega328P	993980	در فرازشاپ	chip:ATMEGA328P:?	no package stated
+0	1	13	میکروکنترلر مدل ATMEGA328P-PU بسته 2 عددی	1460000	در جانانتا	chip:ATMEGA328P:DIP	PU; pack of 2
+0	1	14	ATMEGA328P-AU	352	در آدلان الکترونیک	chip:ATMEGA328P:TQFP	AU; price 352 placeholder-like
+0	1	15	میکروکنترلر ATMEGA328P-PU پکیج PDIP-28	849600	در باسلام	chip:ATMEGA328P:DIP	PU PDIP-28
+0	1	16	ATmega328P U تایلندی	1024000	در باسلام	chip:ATMEGA328P:?	"U" Thai-made; package not stated
+0	1	17	ATmega328P U smd	732000	در باسلام	chip:ATMEGA328P:TQFP	"U smd"
+0	1	18	میکروکنترلر ATMEGA32A-PU پکیج DIP	955	در ۴۶ فروشگاه	chip:ATMEGA32A:DIP	different silicon
+0	1	19	میکروکنترلر ATMEGA8A-PU DIP-28	617	در ۵۱ فروشگاه	chip:ATMEGA8A:DIP	different silicon
+0	1	20	میکروکنترلر ATMEGA32A-AU	283650	در ۴۲ فروشگاه	chip:ATMEGA32A:TQFP	
+0	1	21	میکروکنترلر ATmega8A-AU SMD	210000	در ۵۴ فروشگاه	chip:ATMEGA8A:TQFP	
+0	1	22	ATMEGA328PB-AU	414800	در زاگرس الکترونیک	chip:ATMEGA328PB:TQFP	different silicon from 328P
+0	1	23	میکروکنترلر اتمل ATMEGA128A-AU	528100	در ۳ فروشگاه	chip:ATMEGA128A:TQFP	
+0	2	0	میکروکنترلر ATMEGA16A-PU پکیج DIP-40	845	در ۴۲ فروشگاه	chip:ATMEGA16A:DIP	
+0	2	1	میکروکنترلر ATMEGA8L-8PU	310000	در پارساسامان	chip:ATMEGA8L:DIP	
+0	2	2	میکروکنترلر میکروچیپ ATMEGA2560-16AU	2294000	در ۹ فروشگاه	chip:ATMEGA2560:TQFP	
+0	2	3	میکروکنترلر ATMEGA16A-PU اصل بازسازی شده DIP (تست شده)	446000	در ۲ فروشگاه	chip:ATMEGA16A:DIP	refurbished
+0	2	4	میکروکنترلر اتمل ATMEGA64A-AU پکیج SMD	400000	در ۲۸ فروشگاه	chip:ATMEGA64A:TQFP	
+0	2	5	میکروکنترلر ATMEGA32A-PU اصل بازسازی شده DIP (تست شده)	695000	در روبوایکیو	chip:ATMEGA32A:DIP	refurbished
+0	2	6	ATMEGA16A-AU	360000	در ۲ فروشگاه	chip:ATMEGA16A:TQFP	
+0	2	7	ATMEGA328 DIP E164	700000	در نیکو الکترونیک شاپ	chip:ATMEGA328:DIP	literal "328" (no P); may be sloppy 328P
+0	2	8	میکروکنترلر ATMEGA8L-8PU اصل بازسازی شده	552000	در روبوایکیو	chip:ATMEGA8L:DIP	refurbished
+0	2	9	آیسی میکروکنترلر ATMEGA328 اورجینال - DIP	963000	در الکترونیک اترک	chip:ATMEGA328:DIP	literal "328" (no P); original; may be sloppy 328P
+0	2	10	آیسی میکروکنترلر ATMEGA328 اورجینال - SMD	660000	در الکترونیک اترک	chip:ATMEGA328:TQFP	literal "328" (no P); original; may be sloppy 328P
+0	2	11	میکروکنترلر ATMEGA48-20PU پکیج DIP-28	267080	در الکترونیک ۳۶۶	chip:ATMEGA48:DIP	
+0	2	12	میکروکنترلر پکیج DIP اورجینال ATMEGA88PA-PU	1195	در ۱۰ فروشگاه	chip:ATMEGA88PA:DIP	original
+0	2	13	میکروکنترلر ATMEGA128A-AU پکیج SMD TQFP-64	780000	در ۲ فروشگاه	chip:ATMEGA128A:TQFP	
+0	2	14	پروژه های عملی با میکروکنترلر AVR ATMEGA32A مدل NMP200	13500000	در افرا تک الکترونیک	accessory:AVR ATMEGA32A training kit NMP200	
+0	2	15	ATMEGA328 SMD E164	500000	در نیکو الکترونیک شاپ	chip:ATMEGA328:TQFP	literal "328" (no P); may be sloppy 328P
+0	2	16	میکروکنترلر SMD ATMEGA128-16AU	750000	در روبوایکیو	chip:ATMEGA128:TQFP	different silicon from 128A
+0	2	17	ATMEGA32 DIP E159	1100000	در نیکو الکترونیک شاپ	chip:ATMEGA32:DIP	
+0	2	18	ATMEGA16A-AU	400000	در پایا الکترونیک 2	chip:ATMEGA16A:TQFP	
+0	2	19	میکروکنترلر ATMEGA32A-AU	686250	در قطعات الکترونیک ای نبض	chip:ATMEGA32A:TQFP	
+0	2	20	میکروکنترلر ATMEGA169PA-SMD	600000	در ۲ فروشگاه	chip:ATMEGA169PA:SMD	
+0	2	21	ATMEGA8PA-PU	550000	در پایا الکترونیک 2	chip:ATMEGA8PA:DIP	
+0	2	22	ATMEGA64A-AU	610000	در تتا چیپ	chip:ATMEGA64A:TQFP	
+0	2	23	میکروکنترلر ATMEGA8A-PU اصل بازسازی شده DIP (تست شده)	427000	در روبوایکیو	chip:ATMEGA8A:DIP	refurbished
+1	0	0	آی سی مبدل کاهنده ولتاژ LM2596S-3.3	230000	در وسپیدا	chip:LM2596-3.3:TO-263	LM2596S-3.3
+1	0	1	ماژول مبدل کاهنده مدل DC-DC LM2596	146000	در ۱۰۳ فروشگاه	module:LM2596 buck converter	
+1	0	2	آی سی مبدل کاهنده ولتاژ LM2596S-3.3	230000	در وسپیدا	chip:LM2596-3.3:TO-263	LM2596S-3.3
+1	0	3	آی سی رگولاتور سوئیچینگ ۳ آمپر خودرو LM2596S-ADJ ORGINAL	114000	در ۳ فروشگاه	chip:LM2596-ADJ:TO-263	original
+1	0	4	ماژول تغذیه کاهنده LM2596 همراه با نمایشگر	323000	در ۵۱ فروشگاه	module:LM2596 buck converter with display	
+1	0	5	ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S	198750	در پارس الکترونیک شاپ	module:LM2596 buck converter	
+1	0	6	ماژول کاهنده 3 امپر LM2596	190000	در یزد الکترونیک	module:LM2596 buck converter	
+1	0	7	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S با قابلیت تنظیم ولتاژ و جریان خروجی	319165	در الیترو	module:LM2596 buck converter CC/CV	voltage+current adjustable
+1	0	8	ماژول کاهنده DC-DC LM2596	240584	در آقای تعمیر	module:LM2596 buck converter	
+1	0	9	ماژول رگولاتور DC به DC کاهنده 3 آمپر LM2596S با نمایشگر ولتاژ	523380	در آقای تعمیر	module:LM2596 buck converter with display	
+1	0	10	ماژول مبدل DC-DC کاهنده با نمایشگر XL2596	533000	در ایلکوشاپ	module:XL2596 buck converter with display	XL2596 clone chip, not LM2596
+1	0	11	ماژول LM2596 مبدل DC-DC کاهنده خروجی 3-40 ولت به 1.5-35 ولت 3 آمپر	166000	در همراه قطعه	module:LM2596 buck converter	
+1	0	12	ماژول مبدل DC-DC LM2596 کاهنده خروجی به همراه نمایشگر	483000	در اکسیوت	module:LM2596 buck converter with display	
+1	0	13	ماژول کاهنده LM2596 HVS CC/CV با کنترل ولتاژ و جریان با ورودی حداکثر 60 ولت	700000	در ماژول پلاس	module:LM2596HV buck converter CC/CV	HVS 60V input, CC/CV
+1	0	14	ماژول مبدل کاهنده مدل DC-DC LM2596 بسته 5 عددی	1070000	در جانانتا	module:LM2596 buck converter	pack of 5
+1	0	15	ترانزيستور ( کپي) LM2596S-5.0v	28928	در نیوتک الکترونیک شاپ	chip:LM2596-5.0:TO-263	copy; mislabeled as transistor
+1	0	16	ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی	268348	در ۱۳ فروشگاه	module:LM2596 buck converter CC/CV	current control
+1	0	17	ماژول رگولاتور کاهنده مدل LM2596S	400000	در ۵ فروشگاه	module:LM2596 buck converter	price high for plain module
+1	0	18	ماژول کاهنده ولتاژ LM2596S با نمایشگر سون سگمنت	394900	در ۵ فروشگاه	module:LM2596 buck converter with display	7-segment display
+1	0	19	رگولاتور ولتاژ LM2596S-ADJ ۳ آمپر پکیج TO-263-5	11300	در ۱۴ فروشگاه	chip:LM2596-ADJ:TO-263	
+1	0	20	ماژول کاهنده ولتاژ LM2596S خروجی قابل تنظیم ۳ آمپر	185000	در ۵ فروشگاه	module:LM2596 buck converter	
+1	0	21	ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی	255000	در ۲ فروشگاه	module:LM2596 buck converter CC/CV	current control
+1	0	22	ماژول کاهنده ولتاژ LM2596 DC-DC قابل تنظیم 4 تا 40 ولت به 1.23 تا 35 ولت 2 آمپر	485000	در صنایع الکترونیک جوشن	module:LM2596 buck converter	2A rating stated
+1	0	23	ماژول تغذیه کاهنده LM2596 با نمایشگر و جریان 3A	362233	در ۴ فروشگاه	module:LM2596 buck converter with display	
+1	0	24	ماژول کاهنده LM2596 HVS CC/CV با کنترل ولتاژ و جریان با ورودی حداکثر 60 ولت	406890	در ایده الکترونیک	module:LM2596HV buck converter CC/CV	HVS 60V, CC/CV
+1	0	25	ماژول مبدل DC-DC LM2596HVS کاهنده خروجی 3V-35V 3A	915000	در اونیکسیا	module:LM2596HV buck converter	
+1	1	0	ماژول کاهنده lm2596	250000	در ریرا الکترونیک	module:LM2596 buck converter	
+1	1	1	LM2596	199000	در میس کوالا	module:LM2596 buck converter	bare "LM2596"; module inferred from price 199000
+1	1	2	ماژول کاهنده ولتاژ 3 آمپر LM2596 3A DC-DC با نمایشگر	371000	در ۳ فروشگاه	module:LM2596 buck converter with display	
+1	1	3	ماژول تغذیه کاهنده LM2596 تثبیت‌شده روی ۱۲ ولت	153000	در دنیز الکترونیک	module:LM2596 buck converter fixed 12V	fixed 12V output
+1	1	4	ماژول مبدل ولتاژ مدل LM2596HVS	170000	در ۳۹ فروشگاه	module:LM2596HV buck converter	
+1	1	5	ماژول کاهنده مدل DC-DC LM2596 بسته 2 عددی - خرید ۴ قسطه	563000	در موتوپی	module:LM2596 buck converter	pack of 2
+1	1	6	ماژول مبدل مدل DC-DC LM2596	332000	در ابزار هلنا	module:LM2596 buck converter	buck implied by model
+1	1	7	ماژول مبدل کاهنده مدل DC-DC LM2596 بسته 2 عددی	490000	در ابزار هلنا	module:LM2596 buck converter	pack of 2
+1	1	8	ماژول مبدل کاهنده مدل DC-DC LM2596	320000	در ابزار هلنا	module:LM2596 buck converter	
+1	1	9	LM2596HVS ماژول	287500	در الک کده	module:LM2596HV buck converter	
+1	1	10	LM2596T-ADJ TO220 معمولی	56400	در چهره الکترونیک	chip:LM2596-ADJ:TO-220	LM2596T-ADJ; regular (non-original)
+1	1	11	ماژول افزاینده شارژ سریع HW398	132000	در ۱۲ فروشگاه	module:HW398 boost fast charger	irrelevant to LM2596
+1	1	12	ماژول ولتاژ DC متغیر از ۳ الی ۳۲ ولت	169000	در نیکی سایت	module:? adjustable DC supply 3-32V	chip not named
+1	1	13	ماژول تغذیه اتوماتیک افزاینده و کاهنده رگلاتور ولتاژ LM2596-LM2577	1145455	در ماژول پلاس	module:LM2596+LM2577 buck-boost converter	auto buck-boost
+1	1	14	ماژول افزاینده XL6019 جریان ۵ آمپر	269500	در ۳۲ فروشگاه	module:XL6019 boost converter	
+1	1	15	ماژول کاهنده و افزاینده ولتاژ LM2596-6009 با کنترل جریان	849500	در ۳ فروشگاه	module:LM2596+XL6009 buck-boost converter CC	
+1	1	16	ماژول تغذیه DC-DC LM2596-LM2577 افزاینده و کاهنده	692218	در ۸ فروشگاه	module:LM2596+LM2577 buck-boost converter	
+1	1	17	ماژول کاهنده و افزاینده LM2596-XL6009 با قابلیت کنترل جریان	600000	در ۲۷ فروشگاه	module:LM2596+XL6009 buck-boost converter CC	
+1	1	18	ماژول کاهنده ولتاژ XL7015 و LM2596 ظرفیت ۳ آمپر	156000	در ۱۱ فروشگاه	module:? buck converter XL7015/LM2596	title names both chips; undecidable
+1	1	19	قاب محافظ ماژول کاهنده LM2596 و XL4005 کد 182	218680	در الکتورا	accessory:case for LM2596/XL4005 module code 182	
+1	1	20	ماژول کاهنده ولتاژ LM2596S سه آمپر با نمایشگر	345000	در ۲ فروشگاه	module:LM2596 buck converter with display	
+1	1	21	ماژول LM2596 STEP DOWN با قابليت تنظيم جريان و ولتاژ	581000	در مکاترونیک	module:LM2596 buck converter CC/CV	
+1	1	22	رگولاتور LM2596S-ADJ	373200	در نگاه ایمن استور	chip:LM2596-ADJ:TO-263	price 373200 high for one chip
+1	1	23	ماژول مبدل DC-DC کاهنده ولتاژ LM2596 خروجی ثابت ۱۲ ولت	198900	در تینو الکترونیک	module:LM2596 buck converter fixed 12V	fixed 12V output
+1	2	0	ماژول کاهنده و افزاینده ولتاژ LM2596-LM2577	841	در آدلان الکترونیک	module:LM2596+LM2577 buck-boost converter	price 841 placeholder-like
+1	2	1	ماژول LM2596	277000	در ولت ابزار	module:LM2596 buck converter	
+1	2	2	ماژول کاهنده LM2596 HW-411 3A	218000	در الکترونیک کوثر	module:LM2596 buck converter	HW-411 = standard LM2596 board
+1	2	3	ماژول کاهنده LM2596 مدل HVS جریان 3A ولتاژ 60V	229950	در دانش گستر	module:LM2596HV buck converter	
+1	2	4	ماژول مبدل DC-DC افزاینده و کاهنده ولتاژ LM2596-LM2577 تنظیم ولتاژ	1310400	در تینو الکترونیک	module:LM2596+LM2577 buck-boost converter	
+1	2	5	ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر	501250	در پارس الکترونیک شاپ	module:LM2596 buck converter with display	
+1	2	6	ماژول LM2596S کاهنده 6 الی 40 ولت به 5 ولت 3 آمپر دوبل HW-272	635400	در پی الکترونیک	module:LM2596 dual buck converter 5V HW-272	
+1	2	7	ماژول کاهنده ولتاژ LM2596 Mini360	114750	در الکمیک	module:Mini360 buck converter	Mini360 is MP2307-based, not LM2596; title mixes
+1	2	8	ماژول LM2596 با قابلیت تنظیم جریان	303600	در ساعی الکتریک	module:LM2596 buck converter CC/CV	
+1	2	9	ماژول مبدل DC به DC افزاینده - کاهنده 25-1.25 ولت LM2596-LM2577 با قابلیت تنظیم جریان	822500	در پارس الکترونیک شاپ	module:LM2596+LM2577 buck-boost converter	with current adjust
+1	2	10	ماژول تغذیه کاهنده LM2596HVS جریان 3A ولتاژ 60V	268000	در مجتمع فنی ترونیکال	module:LM2596HV buck converter	
+1	2	11	ماژول کاهنده ولتاژ LM2596HV-ADJ ولتاژ بالا | گزینه تصویر 2596HV برد آبی	334000	در مکاترونیک	module:LM2596HV buck converter	HV-ADJ
+1	2	12	ماژول کاهنده و افزاینده ولتاژ کد LM2596-6009 با کنترل جریان	927000	در راینو الکترونیک شاپ	module:LM2596+XL6009 buck-boost converter CC	
+1	2	13	ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577 فروش عمده (بسته 10 عددی)	7810000	در گیگا الکترونیک	module:LM2596+LM2577 buck-boost converter	pack of 10
+1	2	14	ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی	373600	در باسلام	module:LM2596 buck converter CC/CV	
+1	2	15	ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577	825000	در گیگا الکترونیک	module:LM2596+LM2577 buck-boost converter	
+1	2	16	ماژول کاهنده مدل DC-DC LM2596 بسته 2 عددی	450150	در دلبای	module:LM2596 buck converter	pack of 2
+1	2	17	ماژول کاهنده ولتاژ 3 آمپر 5 ولت مدل LM2596 اصلی با خروجی قابل تنظیم	517000	در وولت	module:LM2596 buck converter	adjustable; "original"
+1	2	18	ماژول شارژر USB دوبل 3 آمپر با LM2596	612290	در مجتمع الکترونیک ایران میکرو	module:LM2596 dual USB charger	
+1	2	19	LM2596+LM2577	1130062	در پارس الکترونیک شاپ	module:LM2596+LM2577 buck-boost converter	
+1	2	20	قاب محافظ ماژول LM2596 با نمایشگر کد 328	257400	در الکتورا	accessory:case for LM2596 module with display code 328	
+1	2	21	ماژول کاهنده و افزاینده LM2596-LM2577	2742000	در موبایل اورجینال شاپینگ	module:LM2596+LM2577 buck-boost converter	
+1	2	22	ماژول کاهنده و افزاینده LM2596-XL6009 با قابلیت کنترل جریان خروجی	1916000	در موبایل اورجینال شاپینگ	module:LM2596+XL6009 buck-boost converter CC	
+1	2	23	ماژول تغذیه کاهنده 3 آمپر LM2596	173000	در آریا ماژول	module:LM2596 buck converter	
+2	0	0	برد توسعه ESP32 مدل ESP32-WROOM-32D وای فای و بلوتوث	1143750	در قطعات الکترونیک ای نبض	board:ESP32 dev board ?-pin	WROOM-32D; pins not stated
+2	0	1	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	998000	در ۳۲ فروشگاه	board:ESP32 dev board ?-pin	has CP2102 so dev board; pins not stated
+2	0	2	ESP32 WROOM 32U	776200	در ۵ فروشگاه	module:ESP32-WROOM-32U wifi module	bare module assumed (no USB/pins mentioned)
+2	0	3	ماژول وای فای ESP32-WROOM-32 WIFI + BT 4M	727650	در لئوتک	module:ESP32-WROOM-32 wifi module	bare module (4M flash spec)
+2	0	4	برد توسعه ESP32-WROOM-32 وای‌فای و بلوتوث ۳۰ پایه مبدل CP2102	1132060	در ۱۰ فروشگاه	board:ESP32 dev board 30-pin	CP2102
+2	0	5	ماژول وای فای و بلوتوث ESP32-WROOM-32 دارای حافظه فلش ۴ مگابایت	575000	در ۱۹ فروشگاه	module:ESP32-WROOM-32 wifi module	bare module (4MB flash)
+2	0	6	ماژول وای فای و بلوتوث ESP32-WROOM-32 با مبدل CH340	1250000	در ۴ فروشگاه	board:ESP32 dev board ?-pin	CH340
+2	0	7	برد توسعه ESP32-WROOM-32U بلوتوث وای‌فای داخلی CP2102	1288000	در ۴ فروشگاه	board:ESP32 dev board ?-pin	WROOM-32U (ext antenna) on dev board; CP2102
+2	0	8	برد توسعه ESP32 مدل ESP32-WROOM-32D وای فای و بلوتوث	1143750	در قطعات الکترونیک ای نبض	board:ESP32 dev board ?-pin	WROOM-32D
+2	0	9	برد توسعه ESP32-DevKitC-32E با ماژول ESP32-WROOM-32E	3965000	در قطعات الکترونیک ای نبض	board:ESP32 dev board 38-pin	Espressif DevKitC-32E (WROOM-32E)
+2	0	10	برد توسعه ESP32-DevKitC-32E با ماژول ESP32-WROOM-32E	3965000	در قطعات الکترونیک ای نبض	board:ESP32 dev board 38-pin	Espressif DevKitC-32E (WROOM-32E)
+2	0	11	برد توسعه ESP32-DevKitc-V4 با چیپ ESP32-WROOM-32D و مبدل CP2102	1476750	در مجتمع الکترونیک ایران میکرو	board:ESP32 dev board 38-pin	DevKitC V4, WROOM-32D, CP2102
+2	0	12	برد توسعه ESP32-WROOM-32 وای‌فای و بلوتوث Type-C با مبدل CH340	1070000	در ۶ فروشگاه	board:ESP32 dev board ?-pin	CH340 Type-C
+2	0	13	برد توسعه ESP32 مدل DEVKIT V1 با Wi-Fi و بلوتوث و درگاه Micro USB	1220000	در الکترونیک ECA	board:ESP32 dev board 30-pin	DOIT DEVKIT V1 usually 30-pin; micro-USB
+2	0	14	ماژول وای فای و بلوتوث ESP32-WROOM-32E با حافظه ۴MB	892	در ۵ فروشگاه	module:ESP32-WROOM-32E wifi module	bare module; price 892 placeholder-like
+2	0	15	برد توسعه LILYGO ESP32 ورژن 3 با نمایشگر 0.96 اینچ OLED دارای هسته وایفای و بلوتوث	4750000	در الکترونیک ECA	board:LILYGO ESP32 V3 0.96in OLED	
+2	0	16	ماژول ESP32 WROVER دارای بلوتوث و وای فای	2569530	در وترا	module:ESP32-WROVER wifi module	price suggests possibly a board
+2	0	17	برد توسعه Wemos دارای هسته وای فای ESP32 و نمایشگر OLED	1860000	در کافه ربات	board:WeMos ESP32 with OLED	
+2	0	18	ماژول بلوتوث و وایفای 38 پایه ESP32-WROOM رابط CP2102 با ورودی Type-C	2100000	در ماژول پلاس	board:ESP32 dev board 38-pin	CP2102 Type-C
+2	0	19	ماژول وای فای و بلوتوث ESP32S (38 پین)	1200000	در کالاپای	board:ESP32 dev board 38-pin	ESP32S
+2	0	20	برد توسعه ESP32-DevKitC مجهز به ESP32-WROOM-32D و مبدل CP2102	1650781	در میکرومیک	board:ESP32 dev board 38-pin	DevKitC WROOM-32D CP2102
+2	0	21	ماژول ESP32-WROOM CP2102 مدل 30 پایه (سوکت TYPE-C)	997002	در راینو الکترونیک شاپ	board:ESP32 dev board 30-pin	CP2102 Type-C
+2	0	22	ماژول NodeMCU-ESP32-WROOM	1095000	در پایلوتک	board:ESP32 dev board ?-pin	NodeMCU-ESP32-WROOM; pins not stated
+2	0	23	ماژول و بورد توسعه وای فای ESP32 به همراه جاباتری 18650 - TTGO T-Energy ESP32 WiFi & Bluetooth Module	3120975	در مجتمع الکترونیک ایران میکرو	board:TTGO T-Energy ESP32 18650	
+2	0	24	برد توسعه ESP32_S دارای wifi و بلوتوث داخلی با مبدل سریال CP2102 به همراه فایل آموزشی کامل مهندسیکا	4900000	در مهندسیکا	board:ESP32 dev board ?-pin	ESP32_S CP2102; bundled tutorial
+2	0	25	برد توسعه ESP32 دارای وای فای بلوتوث مدل WEMOS Lolin32	3150000	در باسلام	board:WeMos Lolin32 ESP32	
+2	1	0	ماژول ESP-32 دارای بلوتوث و وای‌فای	1080000	در پارس الکترونیک شاپ	board:ESP32 dev board ?-pin	generic ESP-32; price suggests dev board
+2	1	1	ماژول وای فای و بلوتوث مدل NODEMCU ESP32 MODULE چیپ WROOM-32	1924250	در راماوند	board:ESP32 dev board ?-pin	NodeMCU ESP32 WROOM-32
+2	1	2	برد توسعه ESP32 مدل ESP32-WROOM-32	1350000	در همراه قطعه	board:ESP32 dev board ?-pin	WROOM-32
+2	1	3	برد توسعه NodeMCU-32S با هسته ESP-WROOM-32 دارای بلوتوث و وایفای داخلی	1804770	در الیترو	board:ESP32 dev board 38-pin	NodeMCU-32S
+2	1	4	برد توسعه ESP32-C3 دارای وای فای و بلوتوث مدل Super Mini	868000	در ۱۲ فروشگاه	board:ESP32-C3 Super Mini	
+2	1	5	ماژول وای فای و بلوتوث ESP32-S3-WROOM-1	1900000	در ۱۷ فروشگاه	module:ESP32-S3-WROOM-1-? wifi module	flash/PSRAM variant not stated
+2	1	6	برد توسعه ESP8266 HW-628 با حافظه 32MB مگابایت	660000	در ۶ فروشگاه	board:ESP8266 dev board HW-628	ESP8266 not ESP32
+2	1	7	برد ESP32 با نمایشگر TFT 3.5 اینچ	4424000	در آلا الکترونیک	board:ESP32 3.5in TFT display board	
+2	1	8	برد توسعه ESP32-2432S028 با نمایشگر لمسی ۲.۸ اینچ	5800000	در کولر گازی تابلو برق بنتلی	board:ESP32-2432S028 2.8in touch	
+2	1	9	برنامه نویسی ESP32 و خانواده ESP	2525000	در پلت فرم پل دیزاینرز	other:ESP32 programming course/book	
+2	1	10	ماژول وای فای WeMos D1 Mini با هسته ESP8266 و کانکتور Type-C	536000	در ۱۰ فروشگاه	board:WeMos D1 Mini ESP8266	Type-C
+2	1	11	ماژول وای فای و بلوتوث NodeMcu با هسته ESP8266 و مبدل CP2102	720000	در ۳۴ فروشگاه	board:NodeMCU ESP8266	CP2102
+2	1	12	برد توسعه ESP32-C3 با نمایشگر LCD سایز ۱.۴۷ اینچ	11025000	در پی سی بی سنتر	board:ESP32-C3 1.47in LCD	
+2	1	13	ماژول ESP32-CAM دوربین دار با وای‌فای و بلوتوث	1652647	در ۲۶ فروشگاه	board:ESP32-CAM	
+2	1	14	ماژول وای فای ESP32-C3-MINI-1U با نمایشگر TFT IPS رنگی 1.28 اینچ گرد	3690000	در دیجی الکترو مارکت	board:ESP32-C3-MINI-1U 1.28in round TFT	
+2	1	15	کیس ESP32camera1 ماژول WIFI و بلوتوث	643500	در آی اُ ای نِت	accessory:ESP32-CAM case	
+2	1	16	ماژول ESP32CAM با وای فای و بلوتوث داخلی	1300000	در کنترل صنعت هوشمند	board:ESP32-CAM	
+2	1	17	برد توسعه ESP32-S3R8 با نمایشگر لمسی IPS 3.49 اینچی، رزولوشن 172×640 و Wi-Fi/Bluetooth 5	22050000	در پی سی بی سنتر	board:ESP32-S3R8 3.49in touch IPS 172x640	
+2	1	18	ماژول وای فای NodeMCU ESP8266 با مبدل CH340	440000	در ۴۸ فروشگاه	board:NodeMCU ESP8266	CH340
+2	1	19	برد توسعه قدرتمند ESP32-P4-Module مبتنی بر ESP32-P4 و ESP32-C6 با پشتیبانی از Wi-Fi 6 و Bluetooth 5/BLE	18900000	در پی سی بی سنتر	board:ESP32-P4-Module dev board	
+2	1	20	ماژول میکروکنترلر ESP32-P4	3800000	در ۲ فروشگاه	module:ESP32-P4 module	
+2	1	21	برد توسعه ESP32-C3 نمایشگر OLED سایز ۰.۴۲ اینچ	995000	در الکترونیک ECA	board:ESP32-C3 0.42in OLED	
+2	1	22	کیت توسعه هوشمند ESP-Mosaico نمایشگر لمسی ۲.۱۶ اینچ Wi-Fi 6 بلوتوث 5.4	27720000	در پی سی بی سنتر	board:ESP-Mosaico 2.16in touch kit	
+2	1	23	برد توسعه وای‌فای و بلوتوث ESP32-S3-WROOM-1-N16R8 (16MB Flash, 8MB PSRAM) با آنتن خارجی ، کابل آنتن GSM-PCB	1999000	در سبزفراز	board:ESP32-S3 dev board N16R8 ext-antenna	
+2	2	0	برد وای‌فای و بلوتوث ESP32-C6 SuperMini	1832000	در آلا الکترونیک	board:ESP32-C6 SuperMini	
+2	2	1	ماژول وای فای WEMOS ESP32-S2 Mini	797000	در ۳ فروشگاه	board:WeMos ESP32-S2 Mini	
+2	2	2	برد توسعه ESP32-DevKitc-V4 با چیپ ESP32-WROOM-32D و مبدل CP2102	1476750	در مجتمع الکترونیک ایران میکرو	board:ESP32 dev board 38-pin	DevKitC V4, WROOM-32D, CP2102
+2	2	3	برد توسعه ESP32-S3-DEV-KIT-NXR8 با چیپ ESP32-S3-WROOM-1-N8R8 - ساخت WAVESHARE	4468620	در مجتمع الکترونیک ایران میکرو	board:Waveshare ESP32-S3-DEV-KIT-N8R8	
+2	2	4	برد توسعه ESP32 C3 دارای وای فای و بلوتوث	731000	در ۲ فروشگاه	board:ESP32-C3 dev board ?	model not stated
+2	2	5	برد توسعه Seeed Studio XIAO ESP32-S3 Sense	7245000	در آرویدتک	board:Seeed XIAO ESP32-S3 Sense	
+2	2	6	ماژول وای فای و بلوتوث ESP32-CAM با دوربین ۲ مگاپیکسل	2137500	در ۵ فروشگاه	board:ESP32-CAM	2MP camera
+2	2	7	برد توسعه LoRa مدل Waveshare ESP32-S3-LR1121-OLED-1.54 با نمایشگر OLED 1.54 اینچی، وای‌فای، بلوتوث و قابلیت تعامل صوتی	27405000	در پی سی بی سنتر	board:Waveshare ESP32-S3-LR1121-OLED-1.54	
+2	2	8	ماژول WIFI و بلوتوث ESP32-C3 Mini با دو پورت USB Type-C	2475000	در ۲ فروشگاه	board:ESP32-C3 Mini dual Type-C	
+2	2	9	برد ESP32-P4 Nano Kit-A	12442500	در آرویدتک	board:ESP32-P4 Nano Kit-A	
+2	2	10	برد ESP32-C6 Waveshare نمایشگر AMOLED لمسی ۱.۸ اینچ	24255000	در پی سی بی سنتر	board:Waveshare ESP32-C6 1.8in AMOLED touch	
+2	2	11	برد توسعه ساعت هوشمند ESP32-S3 با نمایشگر لمسی AMOLED 2.06 اینچی (ESP32-S3-Touch-AMOLED-2.06)	20475000	در پی سی بی سنتر	board:ESP32-S3-Touch-AMOLED-2.06	
+2	2	12	برد توسعه ESP32-S3R8 با نمایشگر لمسی IPS 3.49 اینچی، رزولوشن 172×640 و Wi-Fi/Bluetooth 5	22050000	در پی سی بی سنتر	board:ESP32-S3R8 3.49in touch IPS 172x640	
+2	2	13	برد توسعه NodeMCU CP2102 WiFi ESP8266	885000	در ۳ فروشگاه	board:NodeMCU ESP8266	CP2102
+2	2	14	ماژول توسعه ESP32-32D DEVKIT V4 با بلوتوث و وایفای داخلی 38 پایه ورژن 4	1335101	در مسعود الکترونیک	board:ESP32 dev board 38-pin	DevKit V4 WROOM-32D
+2	2	15	برد توسعه ESP32-S3-WROOM-1-N8R2 با هسته وای فای ESP32	1950000	در روبوایکیو	board:ESP32-S3 dev board N8R2	
+2	2	16	برد توسعه ESP32-C3 نمایشگر OLED سایز ۰.۴۲ اینچ	995000	در الکترونیک ECA	board:ESP32-C3 0.42in OLED	
+2	2	17	برد توسعه ESP32 مدل DEVKIT V1 با Wi-Fi و بلوتوث و درگاه Micro USB	1220000	در الکترونیک ECA	board:ESP32 dev board 30-pin	DOIT DEVKIT V1 usually 30-pin; micro-USB
+2	2	18	ماژول وای فای و بلوتوث TTGO ورژن ۱.۴ با هسته ESP32 و Sim800L	4500000	در ۲ فروشگاه	board:TTGO T-Call ESP32 SIM800L V1.4	
+2	2	19	برد توسعه ESP32 با مبدل CP2102 دارای WiFi و Bluetooth مدل 30 پایه Type-C	1388500	در تسلا شاپ	board:ESP32 dev board 30-pin	CP2102 Type-C
+2	2	20	محفظه فشرده ESP32-S3 WROOM CAM | خدمات چاپ سه بعدی سفارشی	250000	در گروه تاراز	accessory:ESP32-S3 WROOM CAM 3D-printed case	
+2	2	21	ماژول وای فای و بلوتوث ESP32-WROOM-32E با حافظه ۴MB	892	در ۵ فروشگاه	module:ESP32-WROOM-32E wifi module	bare module; price 892 placeholder-like
+2	2	22	ماژول وای فای و بلوتوث ESP32-S3-WROOM-1-N4 ظرفیت ۴MB	830000	در ۳ فروشگاه	module:ESP32-S3-WROOM-1-N4 wifi module	
+2	2	23	ماژول ESP32-P4 پردازنده دو هسته‌ای RISC-V	4275000	در آرویدتک	module:ESP32-P4 module	dual-core RISC-V
+3	0	0	ماژول نوسان ساز مدل NE۵۵۵ کد ۰۱ اصل	900000	در نیترو خودرو	module:NE555 pulse generator	oscillator code 01; "original"
+3	0	1	آی سی NE555 مدل NE555P	8000	در ۷۷ فروشگاه	chip:555:DIP	NE555P
+3	0	2	آی سی تایمر NE555P	9400	در بای بست الکترونیک	chip:555:DIP	NE555P
+3	0	3	آیسی تایمر NE555P (حداقل سفارش 50 عدد)	528700	در سیلیکون الکترونیک	chip:555:DIP	NE555P; min order 50
+3	0	4	NE555N	50000	در نیکو الکترونیک شاپ	chip:555:DIP	NE555N
+3	0	5	آیسی SMD تایمر NE555DR پکیج SO-8	19923	در ایده الکترونیک	chip:555:SOIC	NE555DR SO-8
+3	0	6	ماژول NE555 برد آبی	161000	در ۲ فروشگاه	module:NE555 timer ?	blue board; function not stated
+3	0	7	ماژول نوسان ساز مدل NE۵۵۵ کد ۰۱ اصل	900000	در نیترو خودرو	module:NE555 pulse generator	oscillator code 01; "original"
+3	0	8	ماژول مولد پالس مربعی NE555	187500	در پارس الکترونیک شاپ	module:NE555 pulse generator	square pulse
+3	0	9	ماژول 5 ولت بدون رله NE555	152000	در ساعی الکتریک	module:NE555 timer 5V no relay	
+3	0	10	آی‌سی تایمر NE555	9009	در تینو الکترونیک	chip:555:?	no package stated
+3	0	11	آی سی اس تی مدل NE555 بسته 3 عددی	65000	در جانانتا	chip:555:?	ST; pack of 3
+3	0	12	آی سی مدل NE555 SMD بسته 10 عددی	69000	در جانانتا	chip:555:SOIC	SMD -> SOIC; pack of 10
+3	0	13	ماژول نوسان ساز مدل NE555 کد 01	218000	در جانانتا	module:NE555 pulse generator	oscillator code 01
+3	0	14	آی سی تگزاس اینسترومنتس مدل NE555 SMD بسته 3 عددی	40000	در جانانتا	chip:555:SOIC	TI; SMD -> SOIC; pack of 3
+3	0	15	آی سی تگزاس اینسترومنتس مدل NE555P بسته 3 عددی	55000	در جانانتا	chip:555:DIP	TI NE555P; pack of 3
+3	0	16	آی سی تگزاس اینسترومنتس مدل NE555P بسته 3 عددی	72000	در ابزار هلنا	chip:555:DIP	TI NE555P; pack of 3
+3	0	17	ماژول تایمر مدل NE555	1258000	در ابزار هلنا	module:NE555 timer ?	function not stated
+3	0	18	ماژول مولد موج مربعی مدل NE555	260000	در ابزار هلنا	module:NE555 pulse generator	square wave
+3	0	19	آی‌سی تایمر NE555	11872	در الکمیک	chip:555:?	no package stated
+3	0	20	آی‌سی تایمر NE555	9009	در تینو الکترونیک	chip:555:?	no package stated
+3	0	21	تراشه تایمر NE555 پکیج DIP	17340	در اکسیوت	chip:555:DIP	
+3	0	22	ماژول تولید پالس NE555	106000	در ولتکس شاپ	module:NE555 pulse generator	
+3	0	23	ماژول تایمر 12 ولت NE555	197329	در الیترو	module:NE555 timer 12V	relay not stated
+3	0	24	آی سی تایمر REFACO 8PIN,DIP,Precision Timer NE555	12725	در رفاءالکترونیک	chip:555:DIP	REFACO
+3	0	25	آی سی تایمر NE555P پکیج DIP-8	10700	در آدلان الکترونیک	chip:555:DIP	NE555P
+3	1	0	ماژول رله تایمر دار NE555	229000	در ۴ فروشگاه	module:NE555 relay timer ?V	
+3	1	1	ماژول مولد پالس NE555 مناسب درایو استپ موتور	144000	در ۳۷ فروشگاه	module:NE555 pulse generator	for stepper drive
+3	1	2	تایمر NE555N	53000	در رادین الکت	chip:555:DIP	NE555N
+3	1	3	ماژول تایمر NE555 مولد پالس	43200	در ۹ فروشگاه	module:NE555 pulse generator	
+3	1	4	NE555PSR	57280	در افرانیک	chip:555:SOP	NE555PSR = TI 5.3mm SOP-8 (PS), differs from SOIC
+3	1	5	آی سی تایمر مدل NE555 بسته 10 عددی	181160	در دلبای	chip:555:?	pack of 10
+3	1	6	آی سی تایمر NE555 پکیج DIP-8 فروش عمده (بسته 100 عددی)	803000	در گیگا الکترونیک	chip:555:DIP	pack of 100
+3	1	7	آی سیNE555P	25000	در سی آی پی کالا	chip:555:DIP	NE555P
+3	1	8	آی سی NE555 DIP	12000	در پارسیان لایت	chip:555:DIP	
+3	1	9	آی سی تایمر SMD NE555	16750	در پارس الکترونیک شاپ	chip:555:SOIC	SMD -> SOIC
+3	1	10	آی سی مدل NE555 بسته 10 عددی	253500	در ۳ فروشگاه	chip:555:?	pack of 10
+3	1	11	آی سی تایمر رفاکو NE555 پکیج DIP و SMD	5750	در ۴۰ فروشگاه	chip:555:?	REFACO; title lists both DIP and SMD
+3	1	12	ماژول تایمر NE555 همراه رله	308700	در سینک تِک	module:NE555 relay timer ?V	
+3	1	13	ماژول مولد پالس NE555	186100	در نگاه ایمن استور	module:NE555 pulse generator	
+3	1	14	ماژول 5 ولت بدون رله NE555	152000	در الک کده	module:NE555 timer 5V no relay	
+3	1	15	باتری شیائومی می 11 لایت	1695000	در ۷۳ فروشگاه	other:Xiaomi Mi 11 Lite battery	irrelevant hit
+3	1	16	برد پری آمپلی فایر حرفه ای NE5532	1290000	در ۵ فروشگاه	other:NE5532 preamp board	NE5532 is not 555
+3	1	17	تستر آپ امپ و ای سی NE555و اپتوکوپلرPC817	625000	در باسلام	accessory:op-amp NE555 PC817 tester	
+3	1	18	ماژول تایمرNE555	226000	در باسلام	module:NE555 timer ?	function not stated
+3	1	19	ماژول تایمر NE555 مدل 5 ولت با خروجی رله	368000	در باسلام	module:NE555 relay timer 5V	
+3	1	20	ماژول تایمر NE555 مدل 12 ولت با خروجی رله	1397000	در موبایل اورجینال شاپینگ	module:NE555 relay timer 12V	
+3	1	21	آی سی اس تی مدل NE555 بسته ۵ عددی	120000	در وحید کیت	chip:555:?	ST; pack of 5
+3	1	22	ماژول مولد پالس NE555 - مناسب برای درایو استپ موتور	422000	در باسلام	module:NE555 pulse generator	for stepper drive
+3	1	23	ماژول مولد پالس NE555	210000	در پارس الکترونیک شاپ	module:NE555 pulse generator	
+3	2	0	آی سی تایمر NE555D پکیج SO-8	23861	در آدلان الکترونیک	chip:555:SOIC	NE555D SO-8
+3	2	1	آی سی تایمر NE555P DIP-8 Texas Instruments	52965	در آدلان الکترونیک	chip:555:DIP	TI NE555P
+3	2	2	ماژول تولید پالس مربعی NE555	268000	در باسلام	module:NE555 pulse generator	square pulse
+3	2	3	آی سی مدل NE555 بسته 3 عددی	70050	در دلبای	chip:555:?	pack of 3
+3	2	4	تایمر NE555L	135000	در قطعه بازار | ghetebazar	chip:555:?	NE555L; package not stated
+3	2	5	آی سی NE555 SMD	7500	در پارسیان لایت	chip:555:SOIC	SMD -> SOIC
+3	2	6	ماژول تایمر 12 ولت NE555	197329	در الیترو	module:NE555 timer 12V	relay not stated
+3	2	7	ماژول تایمر NE555 مولد پالس	638750	در پارس الکترونیک شاپ	module:NE555 pulse generator	
+3	2	8	NE555 معمولی	12733	در پارس الکترونیک شاپ	chip:555:?	"regular" (non-original)
+3	2	9	تراشه تایمر NE555 پکیج DIP	11255	در راینو الکترونیک شاپ	chip:555:DIP	
+3	2	10	ماژول مولد موج مربعی مدل NE555	209000	در جانانتا	module:NE555 pulse generator	square wave
+3	2	11	تراشه تایمر NE555 پکیج DIP	17500	در پی فناوری شاپ	chip:555:DIP	
+3	2	12	ماژول مولد پالس NE555 - مناسب برای درایو استپ موتور	216489	در آقای تعمیر	module:NE555 pulse generator	for stepper drive
+3	2	13	تراشه تایمر NE555 پکیج SMD	58140	در اکسیوت	chip:555:SOIC	SMD -> SOIC
+3	2	14	IC TIMER NE 555P	55000	در میکروآرت	chip:555:DIP	NE555P
+3	2	15	آی سی تایمر NE555P	16800	در سبزفراز	chip:555:DIP	NE555P
+3	2	16	ماژول مولد پالس NE555	192937	در پارس الکترونیک شاپ	module:NE555 pulse generator	
+3	2	17	آی سی اس تی مدل NE555 بسته 5 عددی	49000	در جانانتا	chip:555:?	ST; pack of 5
+3	2	18	آی سی مایکروالکترونیکس اس‌تی‌ مدل NE-555N بسته 10 عددی	47000	در جانانتا	chip:555:DIP	ST NE555N; pack of 10
+3	2	19	آی‌سی NE555 اس‌ام‌دی	12600	در سبزفراز	chip:555:SOIC	SMD -> SOIC
+3	2	20	آی سی تایمر SMD NE555 کپی	14375	در پارس الکترونیک شاپ	chip:555:SOIC	SMD -> SOIC; copy
+3	2	21	آی سی تایمر مدل NE555 بسته 10 عددی	283215	در راماوند	chip:555:?	pack of 10
+3	2	22	ماژول تایمر مدل NE555	874000	در جانانتا	module:NE555 timer ?	function not stated
+3	2	23	آی سی مدل NE555 SMD بسته 6 عددی	55000	در جانانتا	chip:555:SOIC	SMD -> SOIC; pack of 6
+4	0	0	ترانزیستور ماسفت IRF540N	76050	در تینو الکترونیک	chip:IRF540N:TO-220	package inferred from part number
+4	0	1	ترانزیستور ماسفت IRF540N نوع N-channel پکیج TO-220	45000	در ۵۵ فروشگاه	chip:IRF540N:TO-220	
+4	0	2	ترانزیستور ماسفت IRF540N	76050	در تینو الکترونیک	chip:IRF540N:TO-220	
+4	0	3	IRF540N SMD K257	120750	در نیکو الکترونیک شاپ	chip:IRF540N:TO-263	IRF540N SMD = IRF540NS D2PAK
+4	0	4	ترانزیستور ماسفت IRF540 کانال N پکیج TO-220	66300	در الکترونیک امجد	chip:IRF540:TO-220	IRF540 (no N)
+4	0	5	ماسفت N,100V28A,150W-IRF540 (غیر اصل)	113000	در اکسیوت	chip:IRF540:TO-220	IRF540 (no N); not original
+4	0	6	ترانزیستور ماسفت N کانال IRF540SPBF	240000	در وسپیدا	chip:IRF540:TO-263	IRF540SPBF
+4	0	7	ماسفت قدرت IRF540 N-Channel کپی	136250	در پارس الکترونیک شاپ	chip:IRF540:TO-220	IRF540 (no N); copy
+4	0	8	ترانزیستور ماسفت IRF540N	103501	در میکرومیک	chip:IRF540N:TO-220	
+4	0	9	ماسفت قدرت IRF540 N-Channel	105375	در پارس الکترونیک شاپ	chip:IRF540:TO-220	IRF540 (no N)
+4	0	10	IRF9540NPBF	276000	در ایلکوشاپ	chip:IRF9540N:TO-220	P-channel, different silicon
+4	0	11	ترانزیستور ماسفت N کانال IRF540NPBF	240000	در وسپیدا	chip:IRF540N:TO-220	PBF
+4	0	12	ترانزیستور ماسفت N کانال IRF540N	260000	در وسپیدا	chip:IRF540N:TO-220	
+4	0	13	ماسفت MOSFET IRF540N	65000	در الکترونیک اس‌ام‌دی ایران	chip:IRF540N:TO-220	
+4	0	14	ماسفت IRF540N	315000	در توکل الکترونیک	chip:IRF540N:TO-220	
+4	0	15	IRF540N	116250	در پارس الکترونیک شاپ	chip:IRF540N:TO-220	
+4	0	16	IRF540N DIP X195	90000	در نیکو الکترونیک شاپ	chip:IRF540N:TO-220	"DIP" = through-hole TO-220
+4	0	17	ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر	111	در ۶۶ فروشگاه	chip:IRF3205:TO-220	price 111 placeholder-like
+4	0	18	ترانزیستور ماسفت IRF1404 N-channel	52500	در ۱۸ فروشگاه	chip:IRF1404:TO-220	
+4	0	19	ترانزیستور ماسفت IRF840 پکیج TO-220	27000	در ۴۸ فروشگاه	chip:IRF840:TO-220	
+4	0	20	ترانزیستور ماسفت IRF740	49700	در ۳۷ فروشگاه	chip:IRF740:TO-220	
+4	0	21	ترانزیستور ماسفت IRF9540 پکیج TO-220	65000	در ۳۴ فروشگاه	chip:IRF9540:TO-220	
+4	0	22	IRF740	121819	در ۲ فروشگاه	chip:IRF740:TO-220	
+4	0	23	ترانزیستور ماسفت IRFP460 ظرفیت N-channel	163000	در ۳۷ فروشگاه	chip:IRFP460:TO-247	
+4	0	24	ترانزیستور ماسفت IRF640 نوع N-Channel پکیج TO-220	29700	در ۴۶ فروشگاه	chip:IRF640:TO-220	
+4	0	25	ترانزیستور IRFZ44	39000	در ۶۲ فروشگاه	chip:IRFZ44:TO-220	
+4	1	0	ترانزیستور IRFP064N نوع N-Channel	133000	در ۱۶ فروشگاه	chip:IRFP064N:TO-247	
+4	1	1	ترانزیستور ماسفت IRFB4110PBF پکیج TO-220	218350	در ۳ فروشگاه	chip:IRFB4110:TO-220	
+4	1	2	ماسفت ۲۳N50 سیلان	204490	در ۱۳ فروشگاه	chip:23N50:?	
+4	1	3	ماسفت قدرت کانال N مدل IRFZ44N ولتاژ ۵۵ ولت پکیج TO-220	58000	در سزا لایف	chip:IRFZ44N:TO-220	
+4	1	4	ماسفت (UF540L) MOSFET	96000	در الکترونیک اس‌ام‌دی ایران	chip:UF540L:?	
+4	1	5	IRF540NPBF org	126702	در پارس الکترونیک شاپ	chip:IRF540N:TO-220	PBF; original
+4	1	6	ترانزیستور ماسفت 10N60 TO-220	54000	در ۱۳ فروشگاه	chip:10N60:TO-220	
+4	1	7	ترانزیستور ماسفت IRLZ44N TO-220	423054	در ۲ فروشگاه	chip:IRLZ44N:TO-220	
+4	1	8	ترانزیستور TIP3055 نوع NPN پکیج TO-247	262	در ۴۱ فروشگاه	chip:TIP3055:TO-247	price 262 placeholder-like
+4	1	9	ترانزیستور MJE13009 نوع NPN TO-220	34367	در ۴۸ فروشگاه	chip:MJE13009:TO-220	
+4	1	10	ترانزیستور ماسفت IRF630 پکیج TO-220 نوع N-Channel	25600	در ۳۶ فروشگاه	chip:IRF630:TO-220	
+4	1	11	IRF540NS - SMD	200000	در پارس الکترونیک شاپ	chip:IRF540N:TO-263	IRF540NS
+4	1	12	ترانزیستور ماسفت IRF4905 نوع P-channel پکیج TO-220	128	در ۲۹ فروشگاه	chip:IRF4905:TO-220	price 128 placeholder-like
+4	1	13	MJE13007	16900	در ۴۹ فروشگاه	chip:MJE13007:TO-220	
+4	1	14	ترانزیستور رفاکو BC547	1300	در ۶۱ فروشگاه	chip:BC547:TO-92	REFACO
+4	1	15	ترانزیستور E13009L پکیج TO-3P نوع NPN	109300	در ۱۳ فروشگاه	chip:E13009L:TO-3P	
+4	1	16	ترانزیستور ماسفت IRFZ46N پکیج TO-220	60400	در ۱۸ فروشگاه	chip:IRFZ46N:TO-220	
+4	1	17	ترانزیستور IGBT مدل 60N60FD1	380000	در ۴ فروشگاه	chip:60N60FD1:?	IGBT
+4	1	18	ترانزیستور ماسفت IXTP44N10T 100V-44A-130W N-CH MOSFET TO220 IXYS	297000	در بتاالکترونیک	chip:IXTP44N10T:TO-220	
+4	1	19	ترانزیستور ماسفت IRF3710 ظرفیت ۵۷ آمپر ۱۰۰ ولت	48300	در ۳۶ فروشگاه	chip:IRF3710:TO-220	
+4	1	20	ترانزیستور C945	500	در ۶۲ فروشگاه	chip:2SC945:TO-92	
+4	1	21	IRF540NPBF org	123662	در آقای تعمیر	chip:IRF540N:TO-220	PBF; original
+4	1	22	IRF540NPBF org	133000	در باسلام	chip:IRF540N:TO-220	PBF; original
+4	1	23	ماسفت قدرت IRF840 N-Channel	172500	در ۶ فروشگاه	chip:IRF840:TO-220	
+4	2	0	ترانزیستور IRF9Z34N ORG	31200	در ۱۰ فروشگاه	chip:IRF9Z34N:TO-220	original
+4	2	1	ترانزیستور رفاکو TIP122 نوع NPN TO-220	10000	در ۶۷ فروشگاه	chip:TIP122:TO-220	
+4	2	2	ماسفت IRF520N	37000	در ۱۰ فروشگاه	chip:IRF520N:TO-220	
+4	2	3	ترانزیستور 2N3055 NPN	118	در ۴۵ فروشگاه	chip:2N3055:TO-3	
+4	2	4	ترانزیستور IRF2804 PBF TO-220	132000	در ۲ فروشگاه	chip:IRF2804:TO-220	
+4	2	5	ماسفت مدل IRF540NPBF بسته 2 عددی	205000	در دلبای	chip:IRF540N:TO-220	PBF; pack of 2
+4	2	6	ترانزیستور IRF730 نوع N-Channel پکیج TO-220	48486	در ۲۲ فروشگاه	chip:IRF730:TO-220	
+4	2	7	ترانزیستور ماسفت IRF530FI 100V-11A-40W MOSFET N_CHANNEL ST	52000	در ۲۵ فروشگاه	chip:IRF530FI:TO-220FP	ST isolated package
+4	2	8	ماسفت مدل IRF540NPBF	130000	در جانانتا	chip:IRF540N:TO-220	PBF
+4	2	9	IRF540NPBF	108700	در ساعی الکتریک	chip:IRF540N:TO-220	PBF
+4	2	10	ترانزیستور K3868	201900	در ۲ فروشگاه	chip:2SK3868:?	
+4	2	11	ترانزیستور ماسفت N کانال IRF740APBF	230000	در وسپیدا	chip:IRF740A:TO-220	
+4	2	12	ترانزیستور ماسفت N کانال IRL540NS	340000	در وسپیدا	chip:IRL540N:TO-263	IRL540NS logic-level, different silicon
+4	2	13	ماسفت (IRF530N) MOSFET	102000	در الکترونیک اس‌ام‌دی ایران	chip:IRF530N:TO-220	
+4	2	14	ترانزیستور ماسفت IRF540	33401	در استوک پارت کو	chip:IRF540:TO-220	IRF540 (no N)
+4	2	15	ترانزیستور 2SC5200 قدرت	196000	در ۲۳ فروشگاه	chip:2SC5200:?	
+4	2	16	ماسفت قدرت IRF530 N-Channel	98200	در روبوایکیو	chip:IRF530:TO-220	
+4	2	17	ماسفت IRF540NPBF	200000	در مهرنیا کالا	chip:IRF540N:TO-220	PBF
+4	2	18	ترانزیستور ماسفت N کانال IRF840	160000	در وسپیدا	chip:IRF840:TO-220	
+4	2	19	ترانزیستور ماسفت N کانال IRC540	470000	در وسپیدا	chip:IRC540:?	current-sense MOSFET
+4	2	20	ترانزیستور D1047 نوع NPN پکیج TO-247	143325	در ۲۰ فروشگاه	chip:2SD1047:TO-247	
+4	2	21	ماسفت IRF1404 نوع N-channel پکیج TO-220	66000	در الکترونیک ECA	chip:IRF1404:TO-220	
+4	2	22	ترانزیستور ماسفت IRF840ASTRLPBF 500V-8A-125W N-CH MOSFET	105600	در بتاالکترونیک	chip:IRF840A:TO-263	IRF840ASTRLPBF
+4	2	23	IRF540NPBF	67000	در پایا الکترونیک 2	chip:IRF540N:TO-220	PBF
+5	0	0	برد آردوینو UNO Q ظرفیت ۲ گیگابایت	23790000	در قطعات الکترونیک ای نبض	board:Arduino Uno Q 2GB	
+5	0	1	برد آردوینو مدل UNO R3	925000	در ۸۷ فروشگاه	board:Arduino Uno R3	
+5	0	2	برد آردوینو UNO R3 با میکروکنترلر ATmega328P	950000	در ۱۴ فروشگاه	board:Arduino Uno R3	
+5	0	3	برد آردوینو UNO SMD با تراشه CH340 و پردازنده ATMEGA328P	719000	در ۶۵ فروشگاه	board:Arduino Uno R3	SMD ATmega328P, CH340
+5	0	4	برد آردوینو پرومینی مدل 3.3 ولت	425700	در ۲۲ فروشگاه	board:Arduino Pro Mini 3.3V	
+5	0	5	برد آردوينو نانو Arduino Nano CH340G	641	در ۴۹ فروشگاه	board:Arduino Nano V3	CH340G; price 641 placeholder-like
+5	0	6	برد آردوینو مدل MEGA2560+WIFI R3	11772000	در شرکت امیر استور	board:Arduino Mega 2560+WiFi R3	
+5	0	7	پک ۳۷ عددی ماژول های کاربردی آردوینو	3300000	در ۱۲ فروشگاه	accessory:Arduino 37-module sensor pack	
+5	0	8	مجموعه آموزشی آردوینو استارتر کیت با برد UNO	6800000	در ۳ فروشگاه	accessory:Arduino starter kit with Uno	
+5	0	9	برد آردوینو UNO WIFI دارای پردازنده ATmega328P و ESP8266	1050000	در ۱۶ فروشگاه	board:Arduino Uno WiFi ATmega328P+ESP8266	
+5	0	10	برد آردوینو نانو ESP32	9150000	در قطعات الکترونیک ای نبض	board:Arduino Nano ESP32	
+5	0	11	آردوینو UNO مونتاژ نشده Arduino UNO R3	553000	در دانشجو کیت	accessory:Arduino Uno R3 unassembled kit	
+5	0	12	برد آردوینو NANO LGT8F328P	515500	در آوا الکترونیک	board:Arduino Nano LGT8F328P	different MCU
+5	0	13	آردوینو UNO R3 SMD CH340	980000	در کرج الکترونیک	board:Arduino Uno R3	SMD, CH340
+5	0	14	کتاب آموزش کامل آردوینو براساس پروژه‌های کاربردی انتشارات دانشگاهی کیان	395000	در ۱۸ فروشگاه	other:Arduino book (Kian)	
+5	0	15	مدار آردوینو نانو	300000	در وایا تراشه	board:Arduino Nano V3	"Arduino Nano circuit"; low price, could be bare PCB
+5	0	16	شیلد نمایشگر ۳٫۵ اینچ لمسی آردوینو درایور ILI9488	2783000	در ۴ فروشگاه	accessory:Arduino 3.5in TFT touch shield ILI9488	
+5	0	17	جادوی آردوینو (مسیر حرفه‌ای شدن)	3800000	در بابا رباتی	other:Arduino course (Magic of Arduino)	
+5	0	18	برد آردوینو نانو مدل V3.0 با رابط USB Type-C	620500	در ۲۶ فروشگاه	board:Arduino Nano V3	Type-C
+5	0	19	برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C	2988000	در ۳۴ فروشگاه	board:Arduino Mega 2560 R3	CH340, Type-C
+5	0	20	برد آردوینو Mega 2560 WIFI با پردازنده ATmega2560 و ESP8266	3322000	در ۲۶ فروشگاه	board:Arduino Mega 2560+WiFi R3	
+5	0	21	برد آردوینو مدل Due R3	3951	در ۲۷ فروشگاه	board:Arduino Due R3	price 3951 placeholder-like
+5	0	22	برد آردوینو UNO R3 CH340 SMD	898000	در ۱۱ فروشگاه	board:Arduino Uno R3	SMD, CH340
+5	0	23	برد آردوینو مدل Mega 2560 R3	3135000	در ۴۹ فروشگاه	board:Arduino Mega 2560 R3	
+5	0	24	ماژول وای فای WeMos D1 Mini با هسته ESP8266	511200	در ۲۵ فروشگاه	board:WeMos D1 Mini ESP8266	
+5	0	25	آردوینو نانو مدل V3.0 با تراشه FT232	699000	در ۱۱ فروشگاه	board:Arduino Nano V3	FT232
+5	1	0	شیلد CNC ورژن ۴ مخصوص آردوینو نانو	440000	در ۲۱ فروشگاه	accessory:CNC shield V4 for Nano	
+5	1	1	شیلد CNC ورژن ۳ سازگار با آردوینو UNO	402412	در ۳۲ فروشگاه	accessory:CNC shield V3 for Uno	
+5	1	2	برد دیجی اسپارک Digispark USB	627	در ۱۳ فروشگاه	board:Digispark ATtiny85	price 627 placeholder-like
+5	1	3	کیس آردوینو UNO R3 پلاستیکی شفاف	231	در ۲۴ فروشگاه	accessory:Arduino Uno R3 case plastic	transparent
+5	1	4	برد ARDUINO UNO SMD درایور CH340 با ورودی Type-C	862430	در ۵ فروشگاه	board:Arduino Uno R3	SMD, CH340, Type-C
+5	1	5	آردوینو نانو مینی CH340 با رابط USB Type-C	613000	در ۱۲ فروشگاه	board:Arduino Nano V3	"Nano mini" CH340 Type-C
+5	1	6	برد آردوینو لئوناردو مدل R3 با کابل	1100000	در ۱۲ فروشگاه	board:Arduino Leonardo R3	with cable
+5	1	7	برد آردوینو UNO R4 Minima با پردازنده RA4M1	1380000	در ۲۵ فروشگاه	board:Arduino Uno R4 Minima	
+5	1	8	برد آردوینو پرو مینی مدل 5 ولت	447300	در ۱۹ فروشگاه	board:Arduino Pro Mini 5V	
+5	1	9	آردوینو پرو میکرو مدل Type-C	899000	در ۱۹ فروشگاه	board:Arduino Pro Micro	Type-C
+5	1	10	برد آردوینو مدل UNO R4 WiFi	4000000	در ۱۱ فروشگاه	board:Arduino Uno R4 WiFi	
+5	1	11	برد آردوینو UNO Q ظرفیت ۲ گیگابایت	23790000	در قطعات الکترونیک ای نبض	board:Arduino Uno Q 2GB	
+5	1	12	برد آردوینو مدل Leonardo-R3	3089000	در ابزار هلنا	board:Arduino Leonardo R3	
+5	1	13	قاب محافظ برد آردوينو مدل Arduino WeMos D1	719000	در ابزار هلنا	accessory:WeMos D1 case	
+5	1	14	برد آردوینو نانو مدل R3	1294000	در ابزار هلنا	board:Arduino Nano V3	
+5	1	15	برد آردوینو مدل پرو مینی	1051000	در ابزار هلنا	board:Arduino Pro Mini ?V	voltage not stated
+5	1	16	شیلد موتور درایور L298P آردوینو با بازر	1118000	در ۱۱ فروشگاه	accessory:Arduino L298P motor driver shield	
+5	1	17	ماژول سوئیچ جیوه ای	67154	در ۱۷ فروشگاه	module:? mercury tilt switch	irrelevant hit
+5	1	18	برد توسعه هوش مصنوعی آردوینو ARDUINO UNO Q	42750000	در امداد موبایل	board:Arduino Uno Q ?GB	RAM not stated
+5	1	19	آردوینو VENTUNO Q مدل ABX00181	196725000	در قطعات الکترونیک ای نبض	board:Arduino Ventuno Q ABX00181	
+5	1	20	برد آردوینو ATTINY85 با پورت میکرو USB	552000	در ۱۲ فروشگاه	board:Digispark ATtiny85	ATtiny85 micro-USB board
+5	1	21	برد آردوینو نانو ESP32	9150000	در قطعات الکترونیک ای نبض	board:Arduino Nano ESP32	
+5	1	22	ماژول آردوينو ARDUINO NANO TYPE - C	567100	در نیوتک الکترونیک شاپ	board:Arduino Nano V3	Type-C
+5	1	23	کیت آردوینو Arduino BOX	5782000	در دانشجو کیت	accessory:Arduino BOX kit	
+5	2	0	برد آردوینو Mega 2560 Pro Mini	3212000	در ۵ فروشگاه	board:Arduino Mega 2560 Pro Mini	
+5	2	1	آردوینو نانو ARDUINO NANO MINI USB CH340	669329	در ۶ فروشگاه	board:Arduino Nano V3	mini-USB CH340
+5	2	2	فول پک آردوینو (از مبتدی تا حرفه ای) با ویدیو آموزش	11164000	در دانشجو کیت	accessory:Arduino full pack with videos	
+5	2	3	آردوینو پرو مینی LGT8F328P MINI EVB	350700	در ۷ فروشگاه	board:LGT8F328P Pro Mini EVB	
+5	2	4	شیلد آردوینو نانو مدل NANO V3.0	304000	در ۱۸ فروشگاه	accessory:Arduino Nano IO expansion shield	assumed IO expansion shield
+5	2	5	شیلد پروتوتایپ آردوینو UNO	180000	در ۱۵ فروشگاه	accessory:Arduino Uno proto shield	
+5	2	6	ماژول آردوينو ARDUINO UNO R3 مدل DIP	952300	در نیوتک الکترونیک شاپ	board:Arduino Uno R3	DIP
+5	2	7	ماژول آردوینو Nano CH340	577800	در نیوتک الکترونیک شاپ	board:Arduino Nano V3	CH340
+5	2	8	برد آردوینو Pro Mini 5V	420000	در ۴ فروشگاه	board:Arduino Pro Mini 5V	
+5	2	9	شیلد چند کاره XD-203 ویژه آردوینو	450000	در ۹ فروشگاه	accessory:Arduino multifunction shield	XD-203
+5	2	10	شیلد USB Host آردوینو با قابلیت پشتیبانی از Android ADK	1612000	در ۵ فروشگاه	accessory:Arduino USB Host shield	
+5	2	11	شیلد تبدیل پین به ترمینال پیچی HW-152 ویژه آردوینو NANO	355100	در آوا الکترونیک	accessory:Arduino Nano screw terminal shield HW-152	
+5	2	12	آردوینو NANO با تراشه CH340 و پورت USB TYPE-C	735000	در ۳ فروشگاه	board:Arduino Nano V3	CH340 Type-C
+5	2	13	شیلد توسعه پایه های IO آردوینو نانو	298700	در پیشرو تلاشگران	accessory:Arduino Nano IO expansion shield	
+5	2	14	آردوینو نانو RF-Nano مدل CH340G با NRF24L01 و پورت Type-C	1192353	در ۶ فروشگاه	board:Arduino RF-Nano NRF24L01	
+5	2	15	ماژول آردوينو مگا ARDUINO MEGA2560 R3	3199300	در نیوتک الکترونیک شاپ	board:Arduino Mega 2560 R3	
+5	2	16	مجموعه آموزشی آردوینو استارتر کیت ARDUINO STARTER KIT - با برد MEGA2560	11304150	در مجتمع الکترونیک ایران میکرو	accessory:Arduino starter kit with Mega2560	
+5	2	17	شیلد مولتی فانکشن آردوینو	518719	در ۶ فروشگاه	accessory:Arduino multifunction shield	
+5	2	18	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	995000	در آلا الکترونیک	board:Arduino Nano V3	CH340 Type-C
+5	2	19	برد آردوینو مدل LilyPad 328 با پردازنده Atmega328P	410000	در ۹ فروشگاه	board:Arduino LilyPad 328	
+5	2	20	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	843000	در میس کوالا	board:Arduino Nano V3	CH340 Type-C
+5	2	21	برد آردوینو WeMos D1 R32 با هسته ESP-WROOM-32 دارای بلوتوث و وای فای داخلی	1450000	در ۵ فروشگاه	board:WeMos D1 R32 ESP32	
+5	2	22	شیلد نمایشگر رنگی آردوینو Mega سایز ۳٫۲ اینچ با تاچ	2032700	در آوا الکترونیک	accessory:Arduino Mega 3.2in TFT touch shield	
+5	2	23	آردوینو نانو R3	749000	در ۱۰ فروشگاه	board:Arduino Nano V3	R3
+6	0	0	ماژول شارژ و دشارژ باتری لیتیومی با رابط USB Type-C	160840	در وترا	module:? Li-ion charge/discharge Type-C	
+6	0	1	ماژول شارژ باتری لیتیومی تک سلول به همراه محافظ شارژ و دشارژ	35000	در ۱۴۰ فروشگاه	module:? Li-ion 1S charger with protection	
+6	0	2	ماژول جرقه زن ۱۰۰۰ کیلو ولت استوانه ای	520000	در ۶۴ فروشگاه	module:? high-voltage igniter 1000kV	
+6	0	3	ماژول گیرنده بلوتوث صوتی MH-M18	162000	در ۱۰۷ فروشگاه	module:MH-M18 bluetooth audio receiver	
+6	0	4	شارژر باتری لیتیومی TYPE-C چراغ دار	110000	در ۲۵ فروشگاه	module:? Li-ion charger Type-C with LED	
+6	0	5	ماژول پاور بانک H961 فست شارژ	335500	در ۷۴ فروشگاه	module:H961 power bank fast charge	
+6	0	6	ماژول فست شارژ QC4.0 با خروجی USB Type-C	498000	در ۴۳ فروشگاه	module:? QC4.0 fast charger Type-C	
+6	0	7	ماژول مبدل کاهنده مدل DC-DC LM2596	146000	در ۱۰۳ فروشگاه	module:LM2596 buck converter	
+6	0	8	ماژول بلوتوث صوتی HW-770 ورژن ۵.۱ با خروجی AUX و Type-C	201757	در ۲۲ فروشگاه	module:HW-770 bluetooth audio receiver 5.1	
+6	0	9	ماژول افزاینده ولتاژ 400kv پالس ژنراتور XH-3251	476	در ۶۶ فروشگاه	module:XH-3251 high-voltage pulse generator 400kV	price 476 placeholder-like
+6	0	10	ماژول Wi-Fi و بلوتوث ESP32-C6 با صفحه نمایش ۱.۷۴ اینچی و پورت Type C	5980000	در وترا	board:ESP32-C6 1.74in display	
+6	0	11	ماژول ESP32-CAM دوربین دار با وای‌فای و بلوتوث	1652647	در ۲۶ فروشگاه	board:ESP32-CAM	
+6	0	12	ماژول فست شارژ QC3.0 با خروجی USB	140000	در ۵۵ فروشگاه	module:? QC3.0 fast charger USB	
+6	0	13	ماژول مبدل DC-DC کاهنده و افزاینده ZK-4KX با امکان کنترل ولتاژ و جریان	2490000	در ۱۰ فروشگاه	module:ZK-4KX buck-boost converter	
+6	0	14	ماژول بلوتوث پایونیر مدل A3 ورژن ۵.۱	238000	در ۱۸ فروشگاه	module:Pioneer A3 bluetooth audio 5.1	
+6	0	15	ماژول مبدل DC-DC افزاینده XL6009	163000	در ۱۰۴ فروشگاه	module:XL6009 boost converter	
+6	0	16	ماژول صوتی بلوتوث دار با ورودی USB و AUX	650000	در ۶ فروشگاه	module:? bluetooth audio USB AUX	
+6	0	17	ماژول نمایشگر ولتاژ، تستر باتری و دینام خودرو های سبک و سنگین با پتانسیومتر تنظیم ولتاژ	229800	در ۴۸ فروشگاه	module:? car battery voltage indicator	
+6	0	18	ماژول آمپلی فایر استریو PAM8403 ظرفیت ۳ وات	33000	در ۹۹ فروشگاه	module:PAM8403 amplifier 3W	
+6	0	19	ماژول لمسی TTP223 خازنی	13000	در ۱۰۵ فروشگاه	module:TTP223 touch sensor	
+6	0	20	ماژول اینورتر ۱۵۰ وات DC به AC برد آبی	1142000	در ۳۴ فروشگاه	module:? inverter 150W DC-AC blue board	
+6	0	21	ماژول فرستنده و گیرنده رادیویی NRF24L01+PA+LNA با آنتن	502	در ۳۲ فروشگاه	module:NRF24L01+PA+LNA transceiver	price 502 placeholder-like
+6	0	22	ماژول کوره القایی 120W تغذیه 12V	795000	در ۵۷ فروشگاه	module:? induction heater 120W 12V	
+6	0	23	ماژول شارژر پیشرفته Fast Charge	578000	در ۳۹ فروشگاه	module:? advanced fast charger	
+6	0	24	ماژول آمپلی فایر دیجیتال XH-M567 ظرفیت ۱۶۰ وات استریو	805000	در ۱۳ فروشگاه	module:XH-M567 amplifier 160W	
+6	0	25	ماژول پاوربانک فست شارژ ۲۲.۵ وات با نمایشگر و Type-C	580000	در ۲۶ فروشگاه	module:? power bank 22.5W with display Type-C	
+6	1	0	ماژول افزاینده ولتاژ MT3608 با ورودی میکرو USB و جریان ۲ آمپر	98000	در ۶۱ فروشگاه	module:MT3608 boost converter	micro-USB input
+6	1	1	ماژول ترموستات کنترل دما مدل W1209	252000	در ۱۰۱ فروشگاه	module:W1209 thermostat	
+6	1	2	ماژول وای فای و بلوتوث ESP32-S3-WROOM-1	1900000	در ۱۷ فروشگاه	module:ESP32-S3-WROOM-1-? wifi module	flash/PSRAM variant not stated
+6	1	3	ماژول پاوربانک فست شارژ ۲۲.۵ وات با نمایشگر و Type-C	580000	در ۲۶ فروشگاه	module:? power bank 22.5W with display Type-C	
+6	1	4	ماژول مبدل DC-DC افزاینده XL6009	163000	در ۱۰۴ فروشگاه	module:XL6009 boost converter	
+6	1	5	ماژول آمپلی فایر استریو PAM8403 ظرفیت ۳ وات	33000	در ۹۹ فروشگاه	module:PAM8403 amplifier 3W	
+6	1	6	ماژول آمپلی فایر ۶۰ وات	381700	در ۴۹ فروشگاه	module:? amplifier 60W	
+6	1	7	ماژول شارژر پیشرفته Fast Charge	578000	در ۳۹ فروشگاه	module:? advanced fast charger	
+6	1	8	ماژول فست شارژ SW3518 ظرفیت ۱۰۰ وات با خروجی USB Type-C	1176000	در ۴ فروشگاه	module:SW3518 fast charger 100W Type-C	
+6	1	9	ماژول اینورتر ۱۵۰ وات DC به AC برد آبی	1142000	در ۳۴ فروشگاه	module:? inverter 150W DC-AC blue board	
+6	1	10	ماژول محافظ شارژ و دشارژ باتری لیتیومی ۳ سل ۲۰ آمپر	132000	در ۵۵ فروشگاه	module:? BMS 3S 20A	
+6	1	11	ماژول مبدل کاهنده مدل DC-DC LM2596	146000	در ۱۰۳ فروشگاه	module:LM2596 buck converter	
+6	1	12	ماژول ESP32 WROOM-32 دارای بلوتوث و وای فای با مبدل CP2102	998000	در ۳۲ فروشگاه	board:ESP32 dev board ?-pin	has CP2102 so dev board; pins not stated
+6	1	13	ماژول محافظ شارژ و دشارژ باتری لیتیومی ۴ سل ۴۰ آمپر	245000	در ۲۹ فروشگاه	module:? BMS 4S 40A	
+6	1	14	ماژول فست شارژ QC4.0 با خروجی USB Type-C	498000	در ۴۳ فروشگاه	module:? QC4.0 fast charger Type-C	
+6	1	15	ماژول شارژ باتری لیتیوم-یون 3 سل 40 آمپر - 12.6 ولت	224000	در ۴۷ فروشگاه	module:? BMS 3S 40A	12.6V
+6	1	16	ماژول شارژر باتری لیتیومی ۲ سل با بالانسر و ورودی Type-C	252249	در ۲۳ فروشگاه	module:? Li-ion 2S charger with balancer Type-C	
+6	1	17	ماژول فست شارژ SW3518 100W با خروجی USB Type-C	1435918	در میکرومیک	module:SW3518 fast charger 100W Type-C	
+6	1	18	ماژول محافظ شارژ باتری لیتیوم فسفات 24 سل 30 آمپر	7520000	در سما موتور	module:? LiFePO4 BMS 24S 30A	
+6	1	19	ماژول پیزو الکتریک بخار سرد مدل 16mm به همراه پیزو الکتریک و اسفنج و هولدر	431000	در ابزار هلنا	module:? piezo mist maker 16mm	
+6	1	20	ماژول نشانگر سطح شارژ باتری اسیدی مدل 12V	855000	در ابزار هلنا	module:? lead-acid battery level indicator 12V	
+6	1	21	ماژول ساخت پاوربانک دارای دو خروجی مدل JX-887Y	87000	در آژ الکترونیک	module:JX-887Y power bank	
+6	1	22	شارژر باتری لیتیومی TYPE-C چراغ دار	110000	در ۲۵ فروشگاه	module:? Li-ion charger Type-C with LED	
+6	1	23	سنسور تشخیص حرکت PIR مدل HC-SR501	209	در ۹۱ فروشگاه	module:HC-SR501 PIR sensor	price 209 placeholder-like
+6	2	0	دماسنج محیطی ديجيتال TPM-10	250000	در ۳۸ فروشگاه	other:TPM-10 digital thermometer	
+6	2	1	ترموستات دما دیجیتال 220V مدل HW W3001	600000	در ۲۱ فروشگاه	module:W3001 thermostat 220V	
+6	2	2	ماژول شارژ باتری لیتیومی TP4056 سه چیپ محافظ‌دار ورودی Micro USB	36915	در ۱۱ فروشگاه	module:TP4056 charger with protection	micro-USB
+6	2	3	ماژول شارژ باتری ۴ سل ۴ آمپر ورودی Type-C	110000	در ۳۴ فروشگاه	module:? Li-ion 4S charger 4A Type-C	
+6	2	4	ماژول شارژر باتری لیتیومی LX-LCBST با ورودی USB Type-C و خروجی ۴.۲ تا ۲۸ ولت	123480	در ۱۱ فروشگاه	module:LX-LCBST Li-ion boost charger Type-C	
+6	2	5	ماژول شارژر باتری لیتیومی ۲ سل ۲ آمپر ورودی Type-C	131000	در ۱۲ فروشگاه	module:? Li-ion 2S charger 2A Type-C	
+6	2	6	ماژول شارژ باتری لیتیوم TP5100 دو سل	148000	در ۵۲ فروشگاه	module:TP5100 charger 2S	
+6	2	7	ماژول فست شارژ پاور بانک مدل IP5328P ظرفیت ۱۸ وات دو خروجی	510000	در ۵۶ فروشگاه	module:IP5328P power bank 18W	
+6	2	8	ماژول فست شارژ PD65W با خروجی USB Type-C	273300	در ۱۱ فروشگاه	module:? PD 65W fast charger Type-C	
+6	2	9	ماژول شارژ باتری لیتیوم-یون ۳ سل ۶۰ آمپر ۱۲.۶ ولت بالانسر دار	260000	در ۹ فروشگاه	module:? BMS 3S 60A balanced	
+6	2	10	ماژول شارژ سریع QC4.0 با خروجی USB Type-C و قاب محافظ	98175	در فرزاد الکترونیک	module:? QC4.0 fast charger Type-C with case	
+6	2	11	ماژول شارژ باتری لیتیومی تک سل ۳ آمپر برد سبز	27822	در ۲۷ فروشگاه	module:? Li-ion 1S charger 3A green board	
+6	2	12	ماژول شارژ باتری لیتیومی ۲ سل ۹ ولت ۳ آمپر مدل LX-2BUPS	418000	در ۳۹ فروشگاه	module:LX-2BUPS 2S charger	
+6	2	13	ماژول محافظ باتری لیتیومی ۵ سل ۲۰ آمپر مناسب دریل شارژی	463000	در ۳ فروشگاه	module:? BMS 5S 20A	for drill
+6	2	14	ماژول شارژ باتری لیتیومی ۳ سل ۲۰ آمپر مناسب دریل و پیچ گوشتی شارژی	233000	در ۲ فروشگاه	module:? BMS 3S 20A	for drill
+6	2	15	ماژول کنترل شارژ و دشارژ باتری لیتیومی تک سل با نشانگر درصد شارژ	149000	در ۱۸ فروشگاه	module:? Li-ion 1S charge/discharge with percentage indicator	
+6	2	16	ماژول شارژ باتری لیتیوم-یون 3 سل 100 آمپر - 12.6 ولت	740000	در ۱۳ فروشگاه	module:? BMS 3S 100A	12.6V
+6	2	17	ماژول شارژر باتری لیتیومی TP4056 ورودی Type-C ۱ آمپر	52000	در ۱۴ فروشگاه	module:TP4056 charger	Type-C; protection not stated
+6	2	18	ماژول فست شارژ QC4.0 با خروجی ۳۰ وات Type-C	375406	در ۸ فروشگاه	module:? QC4.0 fast charger 30W Type-C	wattage stated; may equal generic QC4.0 module
+6	2	19	قاب محافظ ماژول شارژ فست شارژ Type-C با جای سنسور NTC	572903	در فرزاد الکترونیک	accessory:fast charger module case Type-C NTC	
+6	2	20	ماژول محافظ شارژ باتری لیتیومی ۶ سل ۱۲ آمپر HX-6S-12A	266200	در ۱۶ فروشگاه	module:HX-6S-12A BMS 6S 12A	
+6	2	21	ماژول شارژر باتری لیتیومی ۳ سل ۲ آمپر با ورودی Type-C	131000	در ۱۲ فروشگاه	module:? Li-ion 3S charger 2A Type-C	
+6	2	22	ماژول شارژر فست مدل QC3 دو پورت	310000	در ۳۳ فروشگاه	module:? QC3.0 fast charger dual port	
+6	2	23	ماژول شارژ باتری لیتیومی ۲ سل ۴ آمپر Type-C	135000	در ۱۴ فروشگاه	module:? Li-ion 2S charger 4A Type-C	
+7	0	0	دیود یکسوساز ۱ آمپر ۱۰۰۰ ولت 1N4007	10000	در وسپیدا	chip:1N4007:DO-41	axial; package inferred from part number
+7	0	1	دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بسته ۱۰ عددی	1586	در ۵۸ فروشگاه	chip:1N4007:DO-41	pack of 10
+7	0	2	1N4007	3880	در آقای تعمیر	chip:1N4007:DO-41	
+7	0	3	1N4007 smd = M7	2780	در آقای تعمیر	chip:1N4007:SMA	M7
+7	0	4	دیود 1N4007 برند MIC	4070	در روبوایکیو	chip:1N4007:DO-41	MIC
+7	0	5	دیود 1N4007 برند MIC	5087	در پارس الکترونیک شاپ	chip:1N4007:DO-41	MIC
+7	0	6	دیود 1N4007	408000	در ادریسان	chip:1N4007:DO-41	price 408000 suggests bulk pack
+7	0	7	دیود 1N4007 برند MIC	1500	در ۲ فروشگاه	chip:1N4007:DO-41	MIC
+7	0	8	دیود 1N4007 اورجینال بسته ۲۵۰۰عددس	5000000	در الکترونیک صفایی	chip:1N4007:DO-41	original; pack of 2500
+7	0	9	دیود 1N4007	1200	در پارساسامان	chip:1N4007:DO-41	
+7	0	10	دیود 1N4007 SMD محافظ رله و یکسو ساز ایسیو ساژم و زیمنس و والئو ماشین پژو 206 و پژو 405 و سمند و رانا و پراید	10000	در الکارو	chip:1N4007:SMA	SMD unspecified -> assumed M7/SMA
+7	0	11	دیود 1N4007 COPY DIP	1300	در مدارستان	chip:1N4007:DO-41	copy; "DIP" = axial
+7	0	12	دیود 1N4007 ظرفیت ۱ آمپر ضخامت ۰.۵ میلیمتر پکیج DIP	1231	در ۲۴ فروشگاه	chip:1N4007:DO-41	0.5mm lead; "DIP" = axial
+7	0	13	دیود 1N4007 بسته 30 عددی	111000	در حبیب شاپ	chip:1N4007:DO-41	pack of 30
+7	0	14	دیود 1n4007 بسته 5000 عددی کپی	10000000	در الکترونیک صفایی	chip:1N4007:DO-41	copy; pack of 5000
+7	0	15	DIO 1N4007 LL34 دیود اس ام دی	2720	در اس ام دی الکترونیک	chip:1N4007:MELF	LL34
+7	0	16	دیود 1N4007 پک 50تایی	150000	در تبریزسیسکو	chip:1N4007:DO-41	pack of 50
+7	0	17	دیود ۱N4007 SMD بسته ۱۰ عددی	990	در ۲۶ فروشگاه	chip:1N4007:SMA	SMD -> M7/SMA assumed; pack of 10
+7	0	18	دیود 1N4007 SMD M7 رول - بسته 2000 تایی	1020000	در ۲ فروشگاه	chip:1N4007:SMA	M7 reel of 2000
+7	0	19	دیود m7 یا 1n4007 smd(بسته 20 تایی)	73920	در کمیاب الکترونیک	chip:1N4007:SMA	M7; pack of 20
+7	0	20	دیود 1N4007 SMD بسته ۱۰ عددی	1880	در ۵ فروشگاه	chip:1N4007:SMA	SMD -> M7/SMA assumed; pack of 10
+7	0	21	دیود 1N4007 SMD (M7) ژاپنی برند توشیبا	2940	در تسلا الکترونیک شاپ	chip:1N4007:SMA	M7 Toshiba
+7	0	22	دیود 1N4007 SMD برند MIC	5400	در الکترونیک دزیانی	chip:1N4007:SMA	SMD -> M7/SMA assumed; MIC
+7	0	23	دیود 1N4007 اورجینال	2500	در زیرو وان الکترونیک	chip:1N4007:DO-41	original
+7	0	24	دیود 1N4007 ژاپنی سری خاص و نایاب توشیبا	4305	در تسلا الکترونیک شاپ	chip:1N4007:DO-41	Toshiba Japanese
+7	0	25	دیود مدل 1N4007 بسته 10 عددی	16732	در ۹ فروشگاه	chip:1N4007:DO-41	pack of 10
+7	1	0	دیود 1N4007 SMA (دست دوم)	671	در استوک پارت کو	chip:1N4007:SMA	SMA; used
+7	1	1	دیود 1N4007 بسته 10عددی	194647	در پارس الکترونیک شاپینگ	chip:1N4007:DO-41	pack of 10
+7	1	2	دیود 1N4007 DIP COPY	1650	در مدارستان	chip:1N4007:DO-41	copy
+7	1	3	دیود 1N4007 SMD - M7	1100	در مدارستان	chip:1N4007:SMA	M7
+7	1	4	دیود یکسوساز 1000 ولت 1 آمپر M7	4400	در اهم لند	chip:1N4007:SMA	M7
+7	1	5	1N4007	1850	در کیت الکترونیک	chip:1N4007:DO-41	
+7	1	6	1N4007	2300	در کیت الکترونیک	chip:1N4007:DO-41	
+7	1	7	1N4007 دیود	2200	در شرکت کاواک	chip:1N4007:DO-41	
+7	1	8	دیود مدل 1N4007 بسته ۱۰ عددی	28200	در بروج کالا	chip:1N4007:DO-41	pack of 10
+7	1	9	1n4007 (M7) smd	1500	در الکترونیک نبض	chip:1N4007:SMA	M7
+7	1	10	دیود 1n4007	3000	در الکترونیک نبض	chip:1N4007:DO-41	
+7	1	11	دیود 1N4007E-E3/54	52224	در آی سی باما	chip:1N4007:DO-41	Vishay ordering code E-E3/54
+7	1	12	1N4007 (اریجینال برند DIODES)	44400	در نیکان الکترونیک	chip:1N4007:DO-41	original Diodes Inc
+7	1	13	دیود 1N4007 تایوانی بسته ۱۰ عددی	5000	در همنام الکترونیک	chip:1N4007:DO-41	Taiwan; pack of 10
+7	1	14	دیود 1N 4007 - 5000 عدد	1050	در همنام الکترونیک	chip:1N4007:DO-41	5000 pcs
+7	1	15	دیود 1N 4007 - 1 عدد	1500	در همنام الکترونیک	chip:1N4007:DO-41	1 pc
+7	1	16	دیود1N4007 بسته 10 عددی	20000	در کاربردی تولز	chip:1N4007:DO-41	pack of 10
+7	1	17	دیود 1N 4007 تایوان اورجینال - 10000 عدد	2600	در همنام الکترونیک	chip:1N4007:DO-41	Taiwan original; 10000 pcs
+7	1	18	دیود 1N 4007 تایوان اورجینال - 250000 عدد	2000	در همنام الکترونیک	chip:1N4007:DO-41	Taiwan original; 250000 pcs
+7	1	19	دیود M7	660	در ۱۱ فروشگاه	chip:1N4007:SMA	M7
+7	1	20	دیود 1N4007 مدل A7 پکیج SOD-123FL	1417	در ایکانو	chip:1N4007:SOD-123FL	A7 marking
+7	1	21	دیود 1N4007 SMD (M7)	3450	در الکترونیک بابک	chip:1N4007:SMA	M7
+7	1	22	دیود 1N4007 میک کد Silvana-D03 بسته 50 عددی	135000	در وحید کیت	chip:1N4007:DO-41	MIC; pack of 50
+7	1	23	دیود 1n4007 اصلی	30000	در باسلام	chip:1N4007:DO-41	original
+7	2	0	دیود یکسوساز ۱ آمپر ۱۰۰۰ ولت 1N4007	10000	در وسپیدا	chip:1N4007:DO-41	
+7	2	1	دیود مدل 1N4007 بسته 100 عددی	367000	در وحید کیت	chip:1N4007:DO-41	pack of 100
+7	2	2	دیود 1n4007 ضخامت پایه 0.5MM برند MAC	2500	در میکروالکترونیک	chip:1N4007:DO-41	MAC; 0.5mm lead
+7	2	3	دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm فروش عمده (بسته 5000 عددی)	9500000	در گیگا الکترونیک	chip:1N4007:DO-41	0.5mm lead; pack of 5000
+7	2	4	دیود 1N4007WS SMD پکیج SOD-323	1105	در پارس الکترونیک شاپ	chip:1N4007:SOD-323	1N4007WS
+7	2	5	1N4007 SOD-123	5000	در پایا الکترونیک 2	chip:1N4007:SOD-123	
+7	2	6	دیود یکسو ساز 1n4007	3600	در باسلام	chip:1N4007:DO-41	
+7	2	7	دیود 1N4007	4300	در پی فناوری شاپ	chip:1N4007:DO-41	
+7	2	8	دیود 1N4007 SMD	1400	در هگزا الکترونیک	chip:1N4007:SMA	SMD -> M7/SMA assumed
+7	2	9	دیود 1N4007(بسته ده عددی)	58000	در اکسیوت	chip:1N4007:DO-41	pack of 10
+7	2	10	دیود مدل 1N4007	3120	در ۳ فروشگاه	chip:1N4007:DO-41	
+7	2	11	دیود 1N4007 SMD مارک TOSHIBA بسته های 2000 تایی	3035520	در اکسیوت	chip:1N4007:SMA	SMD -> M7/SMA assumed; Toshiba; pack of 2000
+7	2	12	دیود m7) 1n4007 smd)	2000	در میکروآرت	chip:1N4007:SMA	M7
+7	2	13	دیود 1N4007	3200	در سبزفراز	chip:1N4007:DO-41	
+7	2	14	دیود 1N4007 SMD - M7	1162	در آیپاور	chip:1N4007:SMA	M7
+7	2	15	دیود 1N4007 پکیج DIP اورجینال	6500	در ولتکس شاپ	chip:1N4007:DO-41	original; "DIP" = axial
+7	2	16	دیود 1N4007 اس‌ام‌دی	1600	در سبزفراز	chip:1N4007:SMA	SMD -> M7/SMA assumed
+7	2	17	دیود IN4007	2023	در ۲ فروشگاه	chip:1N4007:DO-41	typo IN4007
+7	2	18	دیود 1N4007 یکسوکننده SOD-123FL	1399	در میکرو مدرن	chip:1N4007:SOD-123FL	
+7	2	19	1N4007 Diode SMD-M7	1900	در ۲ فروشگاه	chip:1N4007:SMA	M7
+7	2	20	دیود 1N4007 اورجینال برند MIC	2016	در تسلا الکترونیک شاپ	chip:1N4007:DO-41	MIC original
+7	2	21	دیود ام آی سی مدل 1N4007 بسته 2500 عددی	2550000	در جانانتا	chip:1N4007:DO-41	MIC; pack of 2500
+7	2	22	دیود جی دبلیو مدل 1n4007 بسته 50 عددی	42000	در جانانتا	chip:1N4007:DO-41	JW; pack of 50
+7	2	23	دیود جی دبلیو مدل 1n4007 بسته 50 عددی	63000	در وحید کیت	chip:1N4007:DO-41	JW; pack of 50
+8	0	0	مقاومت اس ام دي SMD 10K 1206	416	در گروه بازرگانی نصیری	passive:resistor 10k SMD 1206	
+8	0	1	مقاومت 10 کیلو اهم 1 وات 5 درصد	1950	در ۹ فروشگاه	passive:resistor 10k 1W THT	5%
+8	0	2	مقاومت ۱۰ کیلو اهم SMD سایز ۱۲۰۶ ۱%	720	در ۴ فروشگاه	passive:resistor 10k SMD 1206	1%
+8	0	3	مقاومت 10K 5% 0603 SMD	243	در ۴ فروشگاه	passive:resistor 10k SMD 0603	5%
+8	0	4	مقاومت شانه ای RES 9A103J 10K % 9PIN	8668	در فرا کوشان	passive:resistor network 10k 9-pin SIP	9A103J
+8	0	5	مقاومت 10 کیلو اهم SMD 1206	450	در ۸ فروشگاه	passive:resistor 10k SMD 1206	
+8	0	6	مقاومت ۱۰ کیلو اهم ۱/۴ وات کربنی	500	در ۴ فروشگاه	passive:resistor 10k 1/4W THT	carbon
+8	0	7	مقاومت اری 10K- استوک	1900	در ذیت کیت	passive:resistor network 10k ?-pin SIP	stock/used
+8	0	8	مقاومت (%5 10K - 1/4W) Resistor	500	در الکترونیک اس‌ام‌دی ایران	passive:resistor 10k 1/4W THT	5%
+8	0	9	خرید مقاومت 10KΩ 1/4W	700	در قزوین چیپ	passive:resistor 10k 1/4W THT	
+8	0	10	مقاومت (%5 10K - 1/4W) Resistor	500	در الکترونیک اس‌ام‌دی ایران	passive:resistor 10k 1/4W THT	5%
+8	0	11	مقاومت 10k اهم 1/4 وات	500	در زیلان الکترونیک	passive:resistor 10k 1/4W THT	
+8	0	12	فروش مقاومت 1وات 10K اهم	2000	در قزوین چیپ	passive:resistor 10k 1W THT	
+8	0	13	RESISTOR 10K OHM 0805	480	در کیت الکترونیک	passive:resistor 10k SMD 0805	
+8	0	14	مقاومت 10K / SMD / 0603	650	در آوامدار	passive:resistor 10k SMD 0603	
+8	0	15	مقاومت 10K اهم 5% SMD 1206	520	در همراه قطعه	passive:resistor 10k SMD 1206	5%
+8	0	16	مقاومت 10K اهم 1% SMD 1206	720	در همراه قطعه	passive:resistor 10k SMD 1206	1%
+8	0	17	مقاومت 10K اهم	864	در کلینیک الکترونیک ماهان	passive:resistor 10k ? ?	power/package not stated
+8	0	18	مقاومت 10 کیلو اهم	1000	در فورت ویژن مرکزی	passive:resistor 10k ? ?	power/package not stated
+8	0	19	مقاومت ۱۰ کیلو اهم ۱/۴ وات ۵ درصد	590	در ۵ فروشگاه	passive:resistor 10k 1/4W THT	5%
+8	0	20	مقاومت حرارتی NTC 10K قطر ۳ میلیمتر	4500	در ۳ فروشگاه	passive:thermistor NTC 10k 3mm	
+8	0	21	مقاومت ۲.۲ کیلو اهم ۱/۲ وات ۵ درصد	15000	در ۲ فروشگاه	passive:resistor 2.2k 1/2W THT	5%
+8	0	22	مقاومت 22K اهم 10 وات	38900	در ۳ فروشگاه	passive:resistor 22k 10W THT	
+8	0	23	مقاومت کربنی 1 وات (بسته 10 عددی) - 4.7 کیلو اهم	1950	در ۵ فروشگاه	passive:resistor 4.7k 1W THT	carbon; pack of 10
+8	0	24	15K 0805 | مقاومت 15 کیلو اهم 0805 smd	303	در ۴ فروشگاه	passive:resistor 15k SMD 0805	
+8	0	25	مقاومت کربنی 1 وات (بسته 10 عددی) - 2.2 کیلو اهم	1950	در ۴ فروشگاه	passive:resistor 2.2k 1W THT	carbon; pack of 10
+8	1	0	مقاومت آجری 6.8K 5W	20000	در ۴ فروشگاه	passive:resistor 6.8k 5W cement	
+8	1	1	مقاومت حرارتی ترمیستور 10 کیلو اهم 5% NTC 10k	5626	در کالای الکترونیک	passive:thermistor NTC 10k ?	5%
+8	1	2	مقاومت 2.2 کیلواهم 1درصد 2.2Kohm smd 1% 1206	520	در ۱۵ فروشگاه	passive:resistor 2.2k SMD 1206	1%
+8	1	3	مقاومت کربنی 0.5 (1.2) وات - 22 کیلو اهم	1200	در ۵ فروشگاه	passive:resistor 22k 1/2W THT	carbon
+8	1	4	مقاومت آجری 10 وات 10	38900	در ۴ فروشگاه	passive:resistor ? 10W cement	value "10" unit unclear
+8	1	5	مقاومت حرارتی NTC 10K 5MM	5700	در هگزا الکترونیک	passive:thermistor NTC 10k 5mm	
+8	1	6	مقاومت 68k اهم SMD 0603	300	در ۳ فروشگاه	passive:resistor 68k SMD 0603	
+8	1	7	مقاومت 1k8 -5%-1206-smd(بسته 10 عددی)	2500	در دنکس الکترونیک	passive:resistor 1.8k SMD 1206	5%; pack of 10
+8	1	8	مقاومت اری – ایزوله -4.7K-10PIN	5161	در استوک پارت کو	passive:resistor network 4.7k 10-pin SIP	isolated
+8	1	9	مقاومت 470K 5% 0603 SMD	169	در ۹ فروشگاه	passive:resistor 470k SMD 0603	5%
+8	1	10	مقاومت 560K 5% 0603 SMD	220	در ۳ فروشگاه	passive:resistor 560k SMD 0603	5%
+8	1	11	مقاومت آجری 10 کیلو اهم 5 وات	25000	در ۲ فروشگاه	passive:resistor 10k 5W cement	
+8	1	12	مقاومت 10K اهم 10 وات	45000	در ۲ فروشگاه	passive:resistor 10k 10W THT	
+8	1	13	مقاومت ۱۰ کیلو اهم SMD سایز ۱۲۰۶	379	در ۵ فروشگاه	passive:resistor 10k SMD 1206	
+8	1	14	مقاومت کربنی 0.5 (1.2) وات - 10 کیلو اهم	3462	در ۲ فروشگاه	passive:resistor 10k 1/2W THT	carbon
+8	1	15	مقاومت 10 کیلو اهم 1/4 وات DIP | بسته 100 عددی	200000	در صنایع الکترونیک جوشن	passive:resistor 10k 1/4W THT	pack of 100
+8	1	16	مقاومت 5.1K 1% 0603 SMD	270	در ۲ فروشگاه	passive:resistor 5.1k SMD 0603	1%
+8	1	17	مقاومت اس ام دي SMD 10K 1206	416	در گروه بازرگانی نصیری	passive:resistor 10k SMD 1206	
+8	1	18	مقاومت 10K 0.1% 0603 SMD	292	در دنیز الکترونیک	passive:resistor 10k SMD 0603	0.1% precision
+8	1	19	مقاومت 10 کیلو اهم 3 وات مدل 10K/3W بسته 20عددی	174270	در دلبای	passive:resistor 10k 3W THT	pack of 20
+8	1	20	پتانسیومتر ( مقاومت متغیر ) 10K کلید دار	450000	در الکترو آروین	passive:potentiometer 10k with switch	
+8	1	21	مقاومت آجری 2.2K 10W	38900	در ۳ فروشگاه	passive:resistor 2.2k 10W cement	
+8	1	22	مقاومت 10 کیلو اهم %1 سایز 0805	649	در ۴ فروشگاه	passive:resistor 10k SMD 0805	1%
+8	1	23	مقاومت اری 10 کیلو اهم 9 پین اورجینال	10800	در ۷ فروشگاه	passive:resistor network 10k 9-pin SIP	original
+8	2	0	مقاومت SMD-10K-5%-0402	104	در ۲ فروشگاه	passive:resistor 10k SMD 0402	5%
+8	2	1	مقاومت آجری 1K 10W	30500	در ۶ فروشگاه	passive:resistor 1k 10W cement	
+8	2	2	مقاومت 5.1K 5% 1206 SMD	518	در ۴ فروشگاه	passive:resistor 5.1k SMD 1206	5%
+8	2	3	مقاومت 33K (0603) 1%	300	در ۳ فروشگاه	passive:resistor 33k SMD 0603	1%
+8	2	4	مقاومت کربنی 1 وات (بسته 10 عددی) - 330 کیلو اهم	1600	در ۶ فروشگاه	passive:resistor 330k 1W THT	carbon; pack of 10
+8	2	5	مقاومت 820K 5% 1206 SMD	511	در ۵ فروشگاه	passive:resistor 820k SMD 1206	5%
+8	2	6	مقاومت 10 کیلو اهم 1/8 وات 5%	600	در ساعی الکترونیک	passive:resistor 10k 1/8W ?	5%; package not stated
+8	2	7	مقاومت گچی 10 وات - 47 کیلو اهم	63250	در ۳ فروشگاه	passive:resistor 47k 10W cement	
+8	2	8	4.7K 0603 | مقاومت 4.7 کیلو اهم 0603 smd	169	در ۴ فروشگاه	passive:resistor 4.7k SMD 0603	
+8	2	9	مقاومت 68 کیلو اهم SMD 0805 (بسته 10 عددی)	410	در ۶ فروشگاه	passive:resistor 68k SMD 0805	pack of 10
+8	2	10	مقاومت کربنی 2 وات (بسته بندی 10 عددی) - 470 کیلو اهم	3800	در ۴ فروشگاه	passive:resistor 470k 2W THT	carbon; pack of 10
+8	2	11	مقاومت 100 کیلو اهم SMD 0603 (بسته 10 عددی)	430	در ۵ فروشگاه	passive:resistor 100k SMD 0603	pack of 10
+8	2	12	مقاومت کربنی 0.5 (1.2) وات - 100 کیلو اهم	15000	در ۲ فروشگاه	passive:resistor 100k 1/2W THT	carbon
+8	2	13	مقاومت 10 کیلو اهم 1206 SMD ( مقاومت 1/8W 10 K اس ام دی 1206) پک 50 عددی	47670	در الکترونیک کوثر	passive:resistor 10k SMD 1206	1/8W stated; pack of 50
+8	2	14	مقاومت 100K 1% 0603 SMD	270	در ۲ فروشگاه	passive:resistor 100k SMD 0603	1%
+8	2	15	مقاومت متغیر MULTI TERN 3296W 10K	26000	در نیکو الکترونیک شاپ	passive:trimmer 3296W 10k	
+8	2	16	RESISTOR 1/4W 1K %5 – مقاومت ۱/۴ وات ۱ کیلو اهم ۵% کربنی	530	در ۲ فروشگاه	passive:resistor 1k 1/4W THT	5% carbon
+8	2	17	مقاومت آجری 10W 4.7K	41000	در بهامد	passive:resistor 4.7k 10W cement	
+8	2	18	مقاومت 30K اهم SMD پکیج 1206 یک درصد	17000	در بازاربرق	passive:resistor 30k SMD 1206	1%
+8	2	19	مقاومت شبکه‌ای 10 کیلو اهم 5 پین	5000	در ۷ فروشگاه	passive:resistor network 10k 5-pin SIP	
+8	2	20	مقاومت کربنی 0.5 (1.2) وات - 33 کیلو اهم	700	در ۴ فروشگاه	passive:resistor 33k 1/2W THT	carbon
+8	2	21	مقاومت حرارتی 10 کیلو اهم 20 درصد	5681	در ۳ فروشگاه	passive:thermistor ? 10k ?	20%; type not stated
+8	2	22	مقاومت 1 کیلو اهم 0.25 وات کد YADIKE0209R1K.25W5TDN10 بسته 200 عددی	250000	در دلبای	passive:resistor 1k 1/4W THT	pack of 200
+8	2	23	مقاومت 2.7K اهم 10 وات	45000	در ۲ فروشگاه	passive:resistor 2.7k 10W THT	
