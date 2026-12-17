@@ -95,7 +95,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
               <>
                 <ol className="mt-4 flex flex-col gap-2.5" aria-label="قطعه‌ها">
                   {result.results.map((hit) => (
-                    <PartRow key={hit.part_key} hit={hit} />
+                    <PartRow key={hit.part_key} hit={hit} from={searchHref(state)} />
                   ))}
                 </ol>
                 <Pagination state={state} page={page} total={result.total} />

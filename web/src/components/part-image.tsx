@@ -4,8 +4,8 @@ import { useState } from "react";
 
 /**
  * A shop's product photo, shown on white like the photo on a parts-bin label. Photos come through our
- * API's cached image proxy (/api/img), never hot-linked; one that fails to load falls back to the package
- * name, never a broken-image icon.
+ * API's cached image proxy (/api/img), never hot-linked. Without a usable photo the frame shows a drawn
+ * outline of the package instead (exact geometry, keyed by package), never a blank box.
  */
 export function PartImage({
   src,
@@ -31,13 +31,80 @@ export function PartImage({
           alt=""
           loading="lazy"
           decoding="async"
-          referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="size-full object-contain p-1"
         />
       ) : (
-        <span className="ltr px-1 text-center text-xs font-bold text-ink-3">{fallback || "—"}</span>
+        <PackageGlyph pkg={fallback ?? ""} />
       )}
     </div>
+  );
+}
+
+/** Package outlines drawn from the package family: DIP, TO-220, TO-92, SMD/SOIC/TQFP, or a module board. */
+function PackageGlyph({ pkg }: { pkg: string }) {
+  const p = pkg.toUpperCase();
+  const stroke = { stroke: "#9aa4af", strokeWidth: 1.5, fill: "none", strokeLinecap: "round" as const };
+  let body: React.ReactNode;
+  if (p.startsWith("TO-220") || p === "TO-247") {
+    body = (
+      <>
+        <rect x="14" y="6" width="20" height="9" rx="1.5" {...stroke} />
+        <circle cx="24" cy="10.5" r="2" {...stroke} />
+        <rect x="14" y="15" width="20" height="14" rx="1" {...stroke} />
+        {[18, 24, 30].map((x) => <line key={x} x1={x} y1="29" x2={x} y2="42" {...stroke} />)}
+      </>
+    );
+  } else if (p.startsWith("TO-92")) {
+    body = (
+      <>
+        <path d="M15 24 A9 9 0 0 1 33 24 L33 28 L15 28 Z" {...stroke} />
+        {[19, 24, 29].map((x) => <line key={x} x1={x} y1="28" x2={x} y2="42" {...stroke} />)}
+      </>
+    );
+  } else if (p === "DIP") {
+    body = (
+      <>
+        <rect x="12" y="12" width="24" height="24" rx="2" {...stroke} />
+        <path d="M21 12 A3 3 0 0 0 27 12" {...stroke} />
+        {[16, 21, 26, 31].map((y) => (
+          <g key={y}>
+            <line x1="6" y1={y} x2="12" y2={y} {...stroke} />
+            <line x1="36" y1={y} x2="42" y2={y} {...stroke} />
+          </g>
+        ))}
+      </>
+    );
+  } else if (p) {
+    // SMD family: a flat body with short gull-wing leads on all four sides.
+    body = (
+      <>
+        <rect x="13" y="13" width="22" height="22" rx="1.5" {...stroke} />
+        <circle cx="17.5" cy="17.5" r="1.3" fill="#9aa4af" />
+        {[18, 24, 30].map((v) => (
+          <g key={v}>
+            <line x1={v} y1="8" x2={v} y2="13" {...stroke} />
+            <line x1={v} y1="35" x2={v} y2="40" {...stroke} />
+            <line x1="8" y1={v} x2="13" y2={v} {...stroke} />
+            <line x1="35" y1={v} x2="40" y2={v} {...stroke} />
+          </g>
+        ))}
+      </>
+    );
+  } else {
+    // No package: a small board with mounting holes and one IC.
+    body = (
+      <>
+        <rect x="6" y="11" width="36" height="26" rx="2.5" {...stroke} />
+        <circle cx="10.5" cy="15.5" r="1.6" {...stroke} />
+        <circle cx="37.5" cy="32.5" r="1.6" {...stroke} />
+        <rect x="18" y="18" width="12" height="12" rx="1" {...stroke} />
+      </>
+    );
+  }
+  return (
+    <svg viewBox="0 0 48 48" className="size-3/4" aria-hidden>
+      {body}
+    </svg>
   );
 }

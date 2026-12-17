@@ -8,51 +8,62 @@ import { PartName } from "./part-name";
 import { PriceField } from "./price-field";
 
 /**
- * One part as a reel label: product photo, identity line (part number block, package, shops in stock),
- * then original and copy prices on one shared scale.
+ * One part as a reel label. Phone: two lines (photo + identity + stock, then prices). Wider: photo,
+ * identity, a captioned field strip, prices, chevron.
  */
-export function PartRow({ hit }: { hit: SearchHit }) {
+export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
   const known = [hit.from_original, hit.from_copy].filter((p): p is number => p != null);
   const hasKnown = known.length > 0;
   // An offer of unknown authenticity that undercuts both is still the real cheapest: say so, don't hide it.
   const unknownCheaper = hasKnown && hit.from_unknown != null && hit.from_unknown < Math.min(...known);
   const nothingInStock = !hasKnown && hit.from_unknown == null;
+  const href = from ? `${partHref(hit.part_key)}?from=${encodeURIComponent(from)}` : partHref(hit.part_key);
 
   return (
     <li>
       <Link
-        href={partHref(hit.part_key)}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-[var(--radius-label)] border border-line bg-label p-2.5 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:items-center sm:gap-x-4 sm:p-3"
+        href={href}
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-[var(--radius-label)] border border-line bg-label p-2.5 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
       >
-        <div className="row-span-2 sm:row-span-1">
-          <PartImage src={hit.image_url} fallback={hit.package} size="md" />
-        </div>
+        <PartImage src={hit.image_url} fallback={hit.package} size="md" />
 
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-          <PartName name={hit.name} form={hit.form} />
-          {hit.form === "chip" && hit.package && (
-            <span className="ltr rounded-[4px] border border-line-strong px-1.5 text-xs font-bold leading-6 text-ink-2">
-              {hit.package}
-            </span>
-          )}
-          <span className={`basis-full whitespace-nowrap text-sm ${hit.in_stock_shops ? "text-ink-2" : "text-ink-3"}`}>
-            {hit.in_stock_shops ? (
-              <>
-                موجود در <b className="num font-bold text-ink">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
-              </>
-            ) : (
-              "ناموجود"
-            )}
-            {hit.flagged_offers > 0 && (
-              <span className="ms-2.5 inline-flex items-center gap-1 text-flag">
-                <TriangleAlert className="size-3.5" aria-hidden />
-                {toFaDigits(hit.flagged_offers)} قیمت مشکوک
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <PartName name={hit.name} form={hit.form} />
+            {hit.form === "chip" && hit.package && (
+              <span className="ltr rounded-[4px] border border-line-strong px-1.5 text-xs font-bold leading-6 text-ink-2">
+                {hit.package}
               </span>
             )}
-          </span>
+          </div>
+          {/* Captioned field strip, like the fields on a reel label. */}
+          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 sm:mt-2 sm:divide-x sm:divide-x-reverse sm:divide-line">
+            <div className="flex items-baseline gap-1 sm:ps-0">
+              <dt className="sr-only sm:not-sr-only">موجود در</dt>
+              <dd className={`text-sm ${hit.in_stock_shops ? "text-ink-2" : "text-ink-3"}`}>
+                {hit.in_stock_shops ? (
+                  <>
+                    <b className="num font-bold text-ink">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
+                  </>
+                ) : (
+                  "ناموجود"
+                )}
+              </dd>
+            </div>
+            <div className="hidden items-baseline gap-1 ps-3 sm:flex">
+              <dt>پیشنهاد</dt>
+              <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
+            </div>
+            {hit.flagged_offers > 0 && (
+              <div className="flex items-center gap-1 text-flag sm:ps-3">
+                <TriangleAlert className="size-3.5" aria-hidden />
+                <dd className="text-sm">{toFaDigits(hit.flagged_offers)} قیمت مشکوک</dd>
+              </div>
+            )}
+          </dl>
         </div>
 
-        <div className="col-start-2 sm:col-start-auto">
+        <div className="col-span-2 sm:col-span-1">
           {nothingInStock ? (
             <p className="text-sm text-ink-3">الان هیچ فروشگاهی موجود ندارد.</p>
           ) : (

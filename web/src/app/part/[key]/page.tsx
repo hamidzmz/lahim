@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, ExternalLink, FileText, TriangleAlert } from "lucide-react";
 
 import { AddToList } from "@/components/add-to-list";
+import { BackLink } from "@/components/back-link";
 import { Gallery } from "@/components/gallery";
 import { OffersTable } from "@/components/offers-table";
 import { PartCard } from "@/components/part-card";
@@ -17,6 +18,7 @@ import { formatDate, toFaDigits } from "@/lib/format";
 import { FORM_NAMES, SHOP_NAMES, authBand, describePart, packageName, partTitle } from "@/lib/labels";
 
 type Params = Promise<{ key: string }>;
+type Search = Promise<Record<string, string | string[] | undefined>>;
 
 async function load(key: string): Promise<PartDetail> {
   try {
@@ -42,8 +44,11 @@ function cheapest(offers: Offer[], band: "orig" | "copy" | "unk"): Offer | undef
 
 const USB: Record<string, string> = { usb_chip: "مبدل USB", connector: "کانکتور", mcu_package: "پکیج پردازنده" };
 
-export default async function PartPage({ params }: { params: Params }) {
+export default async function PartPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const part = await load((await params).key);
+  const { from } = await searchParams;
+  // Only same-site search URLs are accepted as the way back (no open redirect).
+  const back = typeof from === "string" && from.startsWith("/search") ? from : null;
   const title = partTitle(part.name, part.form);
   const bestOrig = cheapest(part.offers, "orig");
   const bestCopy = cheapest(part.offers, "copy");
@@ -69,6 +74,11 @@ export default async function PartPage({ params }: { params: Params }) {
     <>
       <SiteHeader query={part.family || title} />
       <main id="main" className="mx-auto max-w-7xl px-4 pb-6 pt-3">
+        {back && (
+          <div className="mb-1">
+            <BackLink href={back}>بازگشت به نتایج جست‌وجو</BackLink>
+          </div>
+        )}
         <nav aria-label="مسیر" className="flex flex-wrap items-center gap-1 text-sm text-ink-3">
           <Link href="/" className="hover:text-ink">لحیم</Link>
           <ChevronLeft className="size-3.5" aria-hidden />
@@ -172,7 +182,7 @@ export default async function PartPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
           <QuantityCalculator offers={part.offers} part={listItem} />
           <PriceSpread offers={part.offers} />
         </div>

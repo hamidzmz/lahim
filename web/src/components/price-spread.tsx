@@ -1,5 +1,5 @@
 import type { Offer } from "@/lib/api";
-import { formatToman, toFaDigits } from "@/lib/format";
+import { formatToman } from "@/lib/format";
 import { SHOP_NAMES, authBand } from "@/lib/labels";
 
 /**
@@ -7,7 +7,7 @@ import { SHOP_NAMES, authBand } from "@/lib/labels";
  * drawn hollow and outside the trusted range, so the "cheapest" a shop advertises can be seen for what it is.
  * Log scale: copy and original prices often differ by 5-20x.
  */
-const COLOR = { orig: "#0f7b5f", copy: "#b45309", unk: "#4b5563" } as const;
+const COLOR = { orig: "var(--color-orig)", copy: "var(--color-copy)", unk: "var(--color-unk)" } as const;
 
 export function PriceSpread({ offers }: { offers: Offer[] }) {
   const points = offers.filter((o) => o.in_stock && o.unit_price_toman && o.unit_price_toman > 0);
@@ -29,7 +29,9 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
         </h2>
         {ratio >= 1.5 && (
           <p className="text-sm text-ink-2">
-            گران‌ترین پیشنهاد معتبر <b className="num text-ink">{toFaDigits(ratio.toFixed(1))}</b> برابر ارزان‌ترین است
+            گران‌ترین پیشنهاد معتبر{" "}
+            <b className="num text-ink">{new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(ratio)}</b> برابر
+            ارزان‌ترین است
           </p>
         )}
       </div>
@@ -51,8 +53,8 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
               className="absolute top-[22px] size-3 -translate-y-px rounded-full"
               style={{
                 right: `calc(${x(o.unit_price_toman!)}% - 6px)`,
-                background: flagged ? "#fff" : COLOR[band],
-                border: `2px solid ${flagged ? "#b42318" : "#fff"}`,
+                background: flagged ? "var(--color-label)" : COLOR[band],
+                border: `2px solid ${flagged ? "var(--color-flag)" : "var(--color-label)"}`,
                 boxShadow: flagged ? "none" : "0 0 0 1px rgb(17 24 39 / 0.15)",
               }}
             />

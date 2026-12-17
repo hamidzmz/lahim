@@ -109,7 +109,7 @@ export default async function Home() {
                 className="group grid gap-5 rounded-[var(--radius-label)] bg-shell p-6 text-shell-ink sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center"
               >
                 <div className="flex gap-6">
-                  <Figure value={`${toFaDigits(Math.round((evidence.splits.duplicate_cards_same_pack / evidence.splits.cards) * 100))}٪`} label="کارت‌های تکراری در جست‌وجوی ترب" />
+                  <Figure value={new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 0 }).format(evidence.splits.duplicate_cards_same_pack / evidence.splits.cards)} label="کارت‌های تکراری در جست‌وجوی ترب" />
                   <Figure value={`${toFaDigits((evidence.torob.lenient_rate / Math.max(evidence.ours.lenient_rate, 0.001)).toFixed(0))}×`} label="ادغام اشتباه کمتر از ترب" />
                 </div>
                 <div>

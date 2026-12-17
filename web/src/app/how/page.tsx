@@ -7,7 +7,8 @@ import { toFaDigits } from "@/lib/format";
 
 export const metadata: Metadata = { title: "روش گروه‌بندی قطعات" };
 
-const pct = (x: number) => `${toFaDigits((x * 100).toFixed(1))}٪`;
+const pct = (x: number) =>
+  new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 1 }).format(x);
 
 const RULES: { same: [string, string]; verdict: "same" | "split"; why: string }[] = [
   { same: ["L7805CV", "LM7805"], verdict: "same", why: "پیشوند و پسوند سازنده؛ همان رگولاتور TO-220" },
@@ -36,7 +37,7 @@ export default async function HowPage() {
             {RULES.map((r) => (
               <li key={r.same.join()} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <PartNumber size="sm">{r.same[0]}</PartNumber>
-                <span className={`rounded-[4px] px-2 text-xs font-bold leading-6 ${r.verdict === "same" ? "bg-orig text-white" : "bg-ink text-white"}`}>
+                <span className={`rounded-[4px] px-2 text-xs font-bold leading-6 ${r.verdict === "same" ? "border border-ink text-ink" : "bg-ink text-white"}`}>
                   {r.verdict === "same" ? "یک قطعه" : "دو قطعه"}
                 </span>
                 <PartNumber size="sm">{r.same[1]}</PartNumber>
@@ -50,8 +51,8 @@ export default async function HowPage() {
           <section aria-labelledby="eval-h" className="mt-10">
             <h2 id="eval-h" className="text-lg font-extrabold text-ink">مقایسه با ترب، روی داده‌های خود ترب</h2>
             <p className="mt-1 max-w-[70ch] text-sm leading-7 text-ink-2">
-              {toFaDigits(e.groups)} گروه محصول ترب و {toFaDigits(e.offers)} پیشنهاد داخل آن‌ها با همین قاعده‌ها برچسب
-              خوردند؛ گروه‌بندی ترب و گروه‌بندی لحیم روی همان عنوان‌ها سنجیده شد.
+              {toFaDigits(e.groups)} گروه محصول ترب و {toFaDigits(e.torob.labelled)} پیشنهاد قابل‌تشخیص داخل آن‌ها با همین
+              قاعده‌ها برچسب خوردند؛ گروه‌بندی ترب و گروه‌بندی لحیم روی همان عنوان‌ها سنجیده شد.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <Compare label="ادغام اشتباه (قطعهٔ دیگر در یک محصول)" torob={pct(e.torob.lenient_rate)} ours={pct(e.ours.lenient_rate)} />
@@ -59,7 +60,7 @@ export default async function HowPage() {
               <div className="rounded-[var(--radius-label)] border border-line bg-label p-4">
                 <div className="text-xs font-semibold text-ink-3">کارت تکراری در نتایج جست‌وجوی ترب</div>
                 <div className="num mt-2 text-3xl font-black text-ink">
-                  {toFaDigits(Math.round((e.splits.duplicate_cards_same_pack / e.splits.cards) * 100))}٪
+                  {pct(e.splits.duplicate_cards_same_pack / e.splits.cards)}
                 </div>
                 <div className="mt-1 text-xs leading-5 text-ink-2">
                   {toFaDigits(e.splits.duplicate_cards_same_pack)} از {toFaDigits(e.splits.cards)} کارت، همان قطعه با همان
@@ -85,10 +86,10 @@ function Compare({ label, torob, ours }: { label: string; torob: string; ours: s
       <div className="mt-2 flex items-end gap-4">
         <div>
           <div className="num text-3xl font-black text-ink">{ours}</div>
-          <div className="text-xs font-bold text-orig">لحیم</div>
+          <div className="text-xs font-bold text-ink">لحیم</div>
         </div>
         <div>
-          <div className="num text-xl font-bold text-ink-3 line-through decoration-1">{torob}</div>
+          <div className="num text-xl font-bold text-ink-3">{torob}</div>
           <div className="text-xs text-ink-3">ترب</div>
         </div>
       </div>

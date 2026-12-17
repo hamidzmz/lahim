@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: لحیم (Lahim)",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Bench Grey",
+        "tonalRamp": [
+          "#1c2127",
+          "#323941",
+          "#4e5761",
+          "#6f7984",
+          "#9aa4af",
+          "#bcc4cc",
+          "#d5dbe1",
+          "#eef1f4"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label White",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#3a3a3a",
+          "#5c5c5c",
+          "#808080",
+          "#a6a6a6",
+          "#cccccc",
+          "#ebebeb",
+          "#ffffff"
+        ]
+      },
+      "shell": {
+        "role": "primary",
+        "displayName": "Slate Shell",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "shell-2": {
+        "role": "primary",
+        "displayName": "Shell Hover",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "shell-ink": {
+        "role": "neutral",
+        "displayName": "Shell Ink",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f9fafb"
+        ]
+      },
+      "shell-muted": {
+        "role": "neutral",
+        "displayName": "Shell Muted",
+        "tonalRamp": [
+          "#1a1f26",
+          "#2e353e",
+          "#47505a",
+          "#636d78",
+          "#838d98",
+          "#a5aeb8",
+          "#c3cad3",
+          "#e6e9ed"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Label Black",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#1c2127",
+          "#323941",
+          "#4e5761",
+          "#6f7984",
+          "#9aa4af",
+          "#bcc4cc",
+          "#d5dbe1",
+          "#eef1f4"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "tonalRamp": [
+          "#1c2127",
+          "#323941",
+          "#4e5761",
+          "#6f7984",
+          "#9aa4af",
+          "#bcc4cc",
+          "#d5dbe1",
+          "#eef1f4"
+        ]
+      },
+      "orig": {
+        "role": "secondary",
+        "displayName": "Original Green",
+        "tonalRamp": [
+          "#06261d",
+          "#0a3f31",
+          "#0d5c47",
+          "#0f7b5f",
+          "#3a9a80",
+          "#79bda9",
+          "#b9ddd1",
+          "#e6f3ee"
+        ]
+      },
+      "orig-tint": {
+        "role": "secondary",
+        "displayName": "Original Tint",
+        "tonalRamp": [
+          "#06261d",
+          "#0a3f31",
+          "#0d5c47",
+          "#0f7b5f",
+          "#3a9a80",
+          "#79bda9",
+          "#b9ddd1",
+          "#e6f3ee"
+        ]
+      },
+      "copy": {
+        "role": "secondary",
+        "displayName": "Copy Amber",
+        "tonalRamp": [
+          "#3a1a03",
+          "#5c2a05",
+          "#874007",
+          "#b45309",
+          "#d0782f",
+          "#e3a46b",
+          "#f1cda5",
+          "#fcf0e2"
+        ]
+      },
+      "copy-tint": {
+        "role": "secondary",
+        "displayName": "Copy Tint",
+        "tonalRamp": [
+          "#3a1a03",
+          "#5c2a05",
+          "#874007",
+          "#b45309",
+          "#d0782f",
+          "#e3a46b",
+          "#f1cda5",
+          "#fcf0e2"
+        ]
+      },
+      "unk": {
+        "role": "secondary",
+        "displayName": "Unknown Slate",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#eceff2"
+        ]
+      },
+      "unk-tint": {
+        "role": "secondary",
+        "displayName": "Unknown Tint",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#eceff2"
+        ]
+      },
+      "flag": {
+        "role": "tertiary",
+        "displayName": "Flag Red",
+        "tonalRamp": [
+          "#3d0b08",
+          "#621410",
+          "#8a1b14",
+          "#b42318",
+          "#d24e43",
+          "#e68a82",
+          "#f4c3be",
+          "#fdecea"
+        ]
+      },
+      "flag-tint": {
+        "role": "tertiary",
+        "displayName": "Flag Tint",
+        "tonalRamp": [
+          "#3d0b08",
+          "#621410",
+          "#8a1b14",
+          "#b42318",
+          "#d24e43",
+          "#e68a82",
+          "#f4c3be",
+          "#fdecea"
+        ]
+      },
+      "link": {
+        "role": "tertiary",
+        "displayName": "Focus Blue",
+        "tonalRamp": [
+          "#0c1f5c",
+          "#13308a",
+          "#1a40b5",
+          "#1d4ed8",
+          "#4f78e6",
+          "#86a3ef",
+          "#bfcff7",
+          "#eaf0fd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only."
+      },
+      "part-number": {
+        "displayName": "Part Number",
+        "purpose": "The black identity block; fluid on the part page, 1.125rem in rows, 0.9375rem in tiles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads; 1.125rem for panel heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Part descriptions, shop names, button text."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Per-piece toman values; 1.5rem on the part page."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, capped near 60ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Dense UI text: facets, chips, metadata lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field captions, band names, counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "label-lift",
+        "value": "0 1px 2px rgb(17 24 39 / 0.06), 0 4px 12px -6px rgb(17 24 39 / 0.12)",
+        "purpose": "Hover on linked result rows, part tiles and category tiles, with a 1px raise."
+      },
+      {
+        "name": "popover",
+        "value": "0 12px 32px -12px rgb(17 24 39 / 0.35)",
+        "purpose": "Search suggestion list."
+      },
+      {
+        "name": "menu",
+        "value": "0 16px 40px -16px rgb(17 24 39 / 0.45)",
+        "purpose": "Header category menu."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -12px 40px -12px rgb(0 0 0 / 0.4)",
+        "purpose": "Phone filter bottom sheet over a 40% black scrim."
+      },
+      {
+        "name": "shell-edge",
+        "value": "0 1px 0 rgb(255 255 255 / 0.06)",
+        "purpose": "Lower edge of the sticky shell bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Row and tile hover lift (200ms), bottom sheet entrance (220ms)."
+      },
+      {
+        "name": "duration-color",
+        "value": "150ms",
+        "purpose": "Colour changes on buttons, chips, facet options, shell items."
+      },
+      {
+        "name": "sheet-in",
+        "value": "translateY(24px) to 0 with fade, 220ms ease-out-expo",
+        "purpose": "Phone filter sheet entrance."
+      },
+      {
+        "name": "toast-in",
+        "value": "translateY(12px) to 0 with fade, 200ms ease-out",
+        "purpose": "Added-to-list confirmation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce removes animation and transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Part Number Block",
+      "kind": "custom",
+      "refersTo": "part-number",
+      "description": "The signature identity block on every surface.",
+      "html": "<span class=\"ds-pn\">IRF3205</span>",
+      "css": ".ds-pn{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--color-ink,#111827);color:#fff;font-weight:800;font-size:1.125rem;letter-spacing:0.01em;padding:2px 10px;border-radius:4px;font-variant-numeric:tabular-nums lining-nums;}"
+    },
+    {
+      "name": "Price Field",
+      "kind": "custom",
+      "refersTo": "price-field-orig",
+      "description": "Authenticity band over a tinted per-piece price; original and copy side by side.",
+      "html": "<div dir=\"rtl\" class=\"ds-pf-pair\"><div class=\"ds-pf ds-pf-orig\"><div class=\"ds-pf-band\">اصل</div><div class=\"ds-pf-body\"><span class=\"ds-pf-price\">۱۰۲٬۷۶۲</span><span class=\"ds-pf-unit\">تومان</span></div></div><div class=\"ds-pf ds-pf-copy\"><div class=\"ds-pf-band\">کپی</div><div class=\"ds-pf-body\"><span class=\"ds-pf-price\">۵۴٬۲۰۰</span><span class=\"ds-pf-unit\">تومان</span></div></div></div>",
+      "css": ".ds-pf-pair{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:22rem;}.ds-pf{overflow:hidden;border:1px solid;border-radius:6px;}.ds-pf-band{color:#fff;font-size:0.8125rem;font-weight:700;line-height:20px;padding:0 8px;}.ds-pf-body{padding:2px 8px;}.ds-pf-price{font-size:1.125rem;font-weight:800;color:var(--color-ink,#111827);font-variant-numeric:tabular-nums;}.ds-pf-unit{margin-inline-start:4px;font-size:0.8125rem;font-weight:600;color:var(--color-ink-3,#4b5563);}.ds-pf-orig{border-color:var(--color-orig,#0f7b5f);background:var(--color-orig-tint,#e6f3ee);}.ds-pf-orig .ds-pf-band{background:var(--color-orig,#0f7b5f);}.ds-pf-copy{border-color:var(--color-copy,#b45309);background:var(--color-copy-tint,#fcf0e2);}.ds-pf-copy .ds-pf-band{background:var(--color-copy,#b45309);}"
+    },
+    {
+      "name": "Label Row",
+      "kind": "card",
+      "refersTo": "label-row",
+      "description": "A search result: photo, identity, shops in stock, price pair. The whole row is the link.",
+      "html": "<a href=\"#\" dir=\"rtl\" class=\"ds-row\"><span class=\"ds-row-img\">TO-220</span><span class=\"ds-row-id\"><span class=\"ds-row-pn\">IRF3205</span><span class=\"ds-row-meta\">موجود در <b>۵</b> فروشگاه</span></span></a>",
+      "css": ".ds-row{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:flex;gap:16px;align-items:center;padding:12px;background:var(--color-label,#fff);border:1px solid var(--color-line,#d5dbe1);border-radius:6px;color:var(--color-ink,#111827);text-decoration:none;transition:box-shadow 200ms cubic-bezier(0.16,1,0.3,1),transform 200ms cubic-bezier(0.16,1,0.3,1),border-color 200ms;}.ds-row:hover{transform:translateY(-1px);border-color:var(--color-line-strong,#9aa4af);box-shadow:0 1px 2px rgb(17 24 39/0.06),0 4px 12px -6px rgb(17 24 39/0.12);}.ds-row:focus-visible{outline:2px solid var(--color-link,#1d4ed8);outline-offset:2px;}.ds-row-img{display:flex;align-items:center;justify-content:center;width:80px;height:80px;border:1px solid var(--color-line,#d5dbe1);border-radius:6px;background:#fff;font-size:0.8125rem;font-weight:700;color:var(--color-ink-3,#4b5563);direction:ltr;}.ds-row-id{display:flex;flex-direction:column;gap:4px;}.ds-row-pn{align-self:flex-start;direction:ltr;background:var(--color-ink,#111827);color:#fff;font-weight:800;font-size:1.125rem;padding:2px 10px;border-radius:4px;}.ds-row-meta{font-size:0.9375rem;color:var(--color-ink-2,#374151);}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Black click-out and main calls to action.",
+      "html": "<button class=\"ds-btn\" dir=\"rtl\">خرید ارزان‌ترین اصل</button>",
+      "css": ".ds-btn{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);min-height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--color-ink,#111827);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;transition:background-color 150ms;}.ds-btn:hover{background:var(--color-shell-2,#1f2937);}.ds-btn:active{background:#000;}.ds-btn:focus-visible{outline:2px solid var(--color-link,#1d4ed8);outline-offset:2px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: add to list, per-offer shop link.",
+      "html": "<button class=\"ds-btn-o\" dir=\"rtl\">افزودن به لیست من</button>",
+      "css": ".ds-btn-o{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);min-height:44px;padding:0 16px;border:1px solid var(--color-ink,#111827);border-radius:8px;background:transparent;color:var(--color-ink,#111827);font-weight:700;font-size:1rem;cursor:pointer;transition:background-color 150ms,color 150ms;}.ds-btn-o:hover{background:var(--color-ink,#111827);color:#fff;}.ds-btn-o:active{background:#000;}.ds-btn-o:focus-visible{outline:2px solid var(--color-link,#1d4ed8);outline-offset:2px;}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Header search with a joined black submit; blue only on focus.",
+      "html": "<form class=\"ds-search\" dir=\"rtl\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg><input placeholder=\"جست‌وجوی قطعه، مثل IRF3205\"><button type=\"button\">جست‌وجو</button></form>",
+      "css": ".ds-search{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:flex;align-items:stretch;height:44px;overflow:hidden;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--color-line-strong,#9aa4af);color:var(--color-ink-3,#4b5563);}.ds-search:focus-within{box-shadow:0 0 0 2px var(--color-link,#1d4ed8);}.ds-search svg{align-self:center;margin-inline-start:12px;}.ds-search input{flex:1;min-width:0;border:0;outline:0;padding:0 10px;font:inherit;color:var(--color-ink,#111827);background:transparent;}.ds-search button{border:0;padding:0 16px;background:var(--color-ink,#111827);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background-color 150ms;}.ds-search button:hover{background:var(--color-shell-2,#1f2937);}"
+    },
+    {
+      "name": "Toggle Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Pill filter for authenticity in the offers table; selected inverts to ink.",
+      "html": "<div dir=\"rtl\" class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">همه ۲۲</button><button class=\"ds-chip\">اصل ۸</button><button class=\"ds-chip\">کپی ۱۰</button></div>",
+      "css": ".ds-chips{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:flex;gap:8px;}.ds-chip{min-height:40px;padding:0 14px;border-radius:9999px;border:1px solid var(--color-line-strong,#9aa4af);background:var(--color-label,#fff);color:var(--color-ink-2,#374151);font:inherit;font-size:0.9375rem;font-weight:600;cursor:pointer;transition:border-color 150ms,background-color 150ms;}.ds-chip:hover{border-color:var(--color-ink,#111827);}.ds-chip[aria-pressed=true]{background:var(--color-ink,#111827);border-color:var(--color-ink,#111827);color:#fff;}.ds-chip:focus-visible{outline:2px solid var(--color-link,#1d4ed8);outline-offset:2px;}"
+    },
+    {
+      "name": "Shell Bar",
+      "kind": "nav",
+      "refersTo": "shell-bar",
+      "description": "Sticky slate header: wordmark, tools, my-list badge.",
+      "html": "<nav class=\"ds-shell\" dir=\"rtl\"><span class=\"ds-shell-mark\">لحیم</span><a href=\"#\">فروشگاه‌ها</a><a href=\"#\">لیست من <span class=\"ds-shell-badge\">۳</span></a></nav>",
+      "css": ".ds-shell{font-family:var(--font-sans,YekanBakh,Tahoma,sans-serif);display:flex;align-items:center;gap:4px;padding:10px 16px;background:var(--color-shell,#111827);color:var(--color-shell-ink,#f9fafb);box-shadow:0 1px 0 rgb(255 255 255/0.06);}.ds-shell-mark{font-size:1.25rem;font-weight:900;margin-inline-end:auto;}.ds-shell a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:8px;color:inherit;text-decoration:none;font-size:0.9375rem;font-weight:600;transition:background-color 150ms;}.ds-shell a:hover{background:var(--color-shell-2,#1f2937);}.ds-shell a:focus-visible{outline:2px solid var(--color-link,#1d4ed8);outline-offset:2px;}.ds-shell-badge{min-width:20px;padding:0 4px;border-radius:9999px;background:#fff;color:var(--color-ink,#111827);font-size:0.8125rem;font-weight:700;line-height:20px;text-align:center;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reel Label",
+    "overview": "Every part is identified the way its reel or parts-bin drawer is: a white label on a cool grey bench. The part number sits in a black block in bold Latin, the facts are small captions over values separated by hairlines, and authenticity is announced by colour before a word is read: a green band for original, an amber-brown band for copy, a slate band for unknown. A dark slate shell bar carries the wordmark, the search field and the tools; everything below it is label stock.\n\nThe system is dense and utilitarian, built for a technician at the bench on a phone: five or more label rows per phone viewport, large tap targets (40-48px), tabular figures for every price that gets compared, and Persian right-to-left text with Latin part numbers isolated left-to-right inside it. Decoration is refused; the only colour on a screen is information (authenticity, a flagged price) or the black of identity and action. Product photos are evidence, shown small on white inside a bordered square, never as hero imagery.",
+    "keyCharacteristics": [
+      "Cool grey ground, white label surfaces, slate shell bar; no other surface colours.",
+      "The black part-number block is the identity on every surface (rows, tiles, part header, lists, BOM lines).",
+      "Authenticity is colour: a full-width coloured band across the top of each price field.",
+      "Black is the action colour; blue exists only as the focus ring.",
+      "Flat at rest: 1px borders define surfaces; a soft shadow appears only when a linked row or tile is hovered, or for floating overlays.",
+      "Tabular, lining figures for all compared numbers; Persian digits in prose and prices."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Is Data Rule",
+        "body": "Green, amber, slate and red appear only where they state authenticity or a price flag. No decorative accent, gradient or tinted section background exists.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Is Focus Rule",
+        "body": "Focus Blue is reserved for the keyboard focus ring. Links are ink with an underline; actions are black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Not Bar Rule",
+        "body": "Authenticity is a full-width band across the top of the price field, never a one-sided edge stripe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that is compared (prices, counts, stats) uses tabular lining figures so columns line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Isolated Latin Rule",
+        "body": "Part numbers, packages and URLs are isolated left-to-right inside right-to-left text; they are never translated or mirrored.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "No resting surface casts a shadow. A shadow means \"this is linked and you are on it\" or \"this floats\".",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every part with the black part-number block (ink fill, white 800-weight Latin, 4px corners).",
+      "**Do** show original and copy prices as separate price fields with their coloured bands, side by side on one scale.",
+      "**Do** keep every surface white on the grey ground with a 1px hairline (line) border and a 6px corner.",
+      "**Do** use black for actions: primary buttons are ink fill, secondary actions are ink outline.",
+      "**Do** render compared numbers in tabular lining figures and Latin codes isolated left-to-right.",
+      "**Do** show product photos contained on white inside a bordered square beside the label, and fall back to the package name, never a broken-image icon.",
+      "**Do** keep tap targets at least 40px and primary actions 44-48px."
+    ],
+    "donts": [
+      "**Don't** add an accent colour; green, amber, slate and red mean authenticity and flags only.",
+      "**Don't** use blue for links, buttons or icons; it is the focus ring.",
+      "**Don't** mark authenticity with a one-sided edge stripe; use the full-width band across the top of the field.",
+      "**Don't** add shadows to resting surfaces; shadow is hover on linked rows and tiles, or a floating overlay.",
+      "**Don't** blend original and copy into one \"from\" price, or show a flagged price as cheapest; strike it through in flag red.",
+      "**Don't** use product photos as hero imagery or crop them to fill a card.",
+      "**Don't** introduce a second typeface; hierarchy comes from Yekan Bakh's weights."
+    ]
+  }
+}

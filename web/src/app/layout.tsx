@@ -3,6 +3,10 @@ import "./globals.css";
 
 import { SiteFooter } from "@/components/site-footer";
 
+// Every page reads live prices from the API: render per request (API responses are still cached by fetch),
+// never prerender at build time, when the API is not running (e.g. inside the Docker build).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: { default: "لحیم | جست‌وجوی قطعات الکترونیکی", template: "%s | لحیم" },
   description:

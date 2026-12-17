@@ -1,11 +1,18 @@
 "use client";
 
-import { SiteHeader } from "@/components/site-header";
+import Link from "next/link";
 
+/** Error boundary. A client component, so it cannot use the async server SiteHeader; it draws a plain bar. */
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
   return (
     <>
-      <SiteHeader />
+      <header className="bg-shell text-shell-ink">
+        <div className="mx-auto flex max-w-7xl items-center px-4 py-3">
+          <Link href="/" className="text-xl font-black">
+            لحیم
+          </Link>
+        </div>
+      </header>
       <main id="main" className="mx-auto max-w-3xl px-4 py-16">
         <h1 className="text-2xl font-black text-ink">اطلاعات قیمت الان در دسترس نیست</h1>
         <p className="mt-2 text-ink-2">ارتباط با سرویس قیمت برقرار نشد. چند لحظه بعد دوباره امتحان کنید.</p>

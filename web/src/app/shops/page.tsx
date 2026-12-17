@@ -25,7 +25,28 @@ export default async function ShopsPage() {
         <p className="mt-1 max-w-[70ch] text-sm leading-7 text-ink-2">
           پیشنهادها مستقیم از صفحهٔ محصول هر فروشگاه خوانده می‌شوند؛ خرید همیشه در خود فروشگاه انجام می‌شود.
         </p>
-        <div className="mt-5 overflow-x-auto rounded-[var(--radius-label)] border border-line bg-label">
+        {/* Phones: one stacked label per shop, every field visible without sideways scrolling. */}
+        <ul className="mt-5 flex flex-col gap-2.5 sm:hidden">
+          {shops.map((s) => (
+            <li key={s.shop} className="rounded-[var(--radius-label)] border border-line bg-label p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <Link href={`/search?shop=${s.shop}&in_stock=1`} className="font-bold text-ink underline-offset-4 hover:underline">
+                  {SHOP_NAMES[s.shop] ?? s.shop}
+                </Link>
+                <span className="ltr text-xs text-ink-3">{SITES[s.shop]}</span>
+              </div>
+              <dl className="mt-2 grid grid-cols-3 gap-2 border-t border-line pt-2 text-sm">
+                <Field label="پیشنهاد" value={formatNumber(s.offers)} />
+                <Field label="موجود" value={formatNumber(s.in_stock)} />
+                <Field label="قطعهٔ متمایز" value={formatNumber(s.parts)} />
+                <Field label="اصل / کپی" value={`${formatNumber(s.original)} / ${formatNumber(s.copy)}`} />
+                <Field label="ارسال رایگان" value={FREE_SHIPPING[s.shop] ? `از ${formatTomanShort(FREE_SHIPPING[s.shop])}` : "اعلام نشده"} />
+                <Field label="آخرین بررسی" value={formatAgo(s.last_crawl)} />
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 hidden overflow-x-auto rounded-[var(--radius-label)] border border-line bg-label sm:block">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <thead className="bg-ground text-xs text-ink-3">
               <tr>
@@ -71,5 +92,14 @@ export default async function ShopsPage() {
         </div>
       </main>
     </>
+  );
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-xs text-ink-3">{label}</dt>
+      <dd className="num font-bold text-ink">{value}</dd>
+    </div>
   );
 }
