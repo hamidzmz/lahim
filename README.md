@@ -29,3 +29,7 @@ directly (`HTTPPROXY_ENABLED = False`).
 - `GET /api/search?q=atmega328p&in_stock=1&original_only=1&package=DIP&form=chip&shop=eca`
 - `GET /api/parts/{part_key}`: every offer for one part, cheapest trusted in-stock offer first.
 - `GET /api/shops`: shop facts (VAT, free-shipping threshold) used by the BOM optimizer.
+- `POST /api/bom` `{"text": "<CSV or one item per line>", "policy": "any|no_copy|original"}`: cheapest
+  complete order across shops (exact search over shop subsets; pack sizes, minimum orders, quantity
+  prices, stock and per-shop shipping included), with a reason per line and baselines
+  (cheapest-per-item, best single shop).

@@ -5,6 +5,7 @@
 GET /api/search?q=...&form=&package=&in_stock=1&original_only=1&shop=&limit=30
 GET /api/parts/{part_key}
 GET /api/shops
+POST /api/bom {"text": "...", "policy": "any|no_copy|original", "part_keys": {"0": "chip:..."}}
 """
 
 from __future__ import annotations
@@ -12,10 +13,15 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from typing import Literal
+
 import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
+from partscan.bom.optimize import BomOptimizer
+from partscan.bom.parse import parse_bom
 from partscan.search.engine import Filters, SearchEngine
 
 DB = os.environ.get("PARTSCAN_DB", "data/parts.db")
@@ -29,6 +35,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 engine = SearchEngine(DB)
+optimizer = BomOptimizer(engine)
 
 
 @app.get("/api/health")
@@ -61,3 +68,19 @@ def part(part_key: str) -> dict:
 @app.get("/api/shops")
 def shops() -> dict:
     return SHOPS
+
+
+class BomRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=20_000, description="CSV with qty/part columns, or one item per line")
+    policy: Literal["any", "no_copy", "original"] = "any"
+    part_keys: dict[int, str] = Field(default_factory=dict, description="line index -> part_key the user picked")
+
+
+@app.post("/api/bom")
+def bom(req: BomRequest) -> dict:
+    lines = parse_bom(req.text)
+    if not lines:
+        raise HTTPException(400, "no BOM lines found")
+    if len(lines) > 100:
+        raise HTTPException(400, "at most 100 BOM lines")
+    return optimizer.optimize(lines, req.policy, req.part_keys)

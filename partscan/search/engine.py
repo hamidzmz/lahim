@@ -15,11 +15,12 @@ import re
 import sqlite3
 from dataclasses import dataclass, field
 
-from partscan.matching.canon import _CHIP_RULES, _clean_mpn, chip_identity, passive_identity
+from partscan.matching.canon import _CHIP_RULES, _PKG_TOKEN, _clean_mpn, chip_identity, passive_identity
 from partscan.normalize import clean_text
 from partscan.normalize import package as detect_package
 
 _TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-./+]*")
+_VALUE_TOKEN = re.compile(r"^\d+(\.\d+)?(K|M|R|Ω|OHM|UF|NF|PF|V|W|A|MA|MHZ|KHZ|HZ|MM)$", re.I)
 _STAT_COLS = ("part_key, form, name, family, package, offers, shops, in_stock_offers, in_stock_shops, "
               "from_original, from_copy, from_unknown, from_any, flagged_offers, confidence")
 
@@ -49,8 +50,10 @@ def _part_number_keys(query: str) -> list[tuple[str, str]]:
     """Query tokens that look like part numbers -> [(family alnum, package or "")]."""
     keys = []
     for token in _TOKEN.findall(clean_text(query)):
-        if not re.search(r"\d", token) or len(token) < 3:
-            continue
+        if not re.search(r"\d", token) or len(token) < 3 or _PKG_TOKEN.match(token.upper()):
+            continue  # "TO-220" in "heatsink TO-220" is a package, not a part to look up
+        if _VALUE_TOKEN.match(token):
+            continue  # "10k", "100nF", "25V", "16MHz" are values, handled by the passive route
         clean = _clean_mpn(token)
         if any(p.match(clean) for p, _ in _CHIP_RULES):
             family, pkg, _, _ = chip_identity(clean, detect_package(query, clean))
@@ -69,14 +72,18 @@ def _passive_key(query: str) -> str:
 
 # Persian words users type for English model names.
 _SYNONYMS = {"آردوینو": "arduino", "اردوینو": "arduino", "آردیونو": "arduino", "رزبری": "raspberry",
-             "نانو": "nano", "مگا": "mega", "یونو": "uno", "اونو": "uno"}
+             "نانو": "nano", "مگا": "mega", "یونو": "uno", "اونو": "uno",
+             "breadboard": "برد بورد", "bread board": "برد بورد", "resistor": "مقاومت", "capacitor": "خازن",
+             "electrolytic": "الکترولیت", "ceramic": "سرامیکی", "crystal": "کریستال", "diode": "دیود",
+             "relay": "رله", "channel": "کانال", "heatsink": "هیت سینک", "heat sink": "هیت سینک",
+             "module": "ماژول", "sensor": "سنسور"}
 
 
 def _expand(query: str) -> str:
     text = clean_text(query)
-    for fa, en in _SYNONYMS.items():
-        if fa in text and en not in text.lower():
-            text += f" {en}"
+    for word, alias in _SYNONYMS.items():
+        if word in text.lower() and alias not in text.lower():
+            text += f" {alias}"
     return text
 
 
@@ -117,6 +124,8 @@ class SearchEngine:
             for row in self.conn.execute(
                 "SELECT part_key, alnum, package, form FROM part_stats WHERE alnum LIKE ? LIMIT 400", (f"%{fam}%",)
             ):
+                if row["alnum"] != fam and not re.search(r"[A-Z]", fam):
+                    continue  # bare numbers ("830" in "breadboard 830") only match exactly, never inside IRF830
                 if row["alnum"] == fam:
                     base = 100
                 elif row["form"] == "board" and row["alnum"].startswith(fam):
@@ -130,6 +139,9 @@ class SearchEngine:
                 add(row["part_key"], base, "part number")
 
         words = _model_words(query)
+        channels = re.search(r"(\d+)\s*(?:channel|ch\b|کانال)", query, re.I)
+        if channels:  # "relay module 1 channel" must not return the 2-channel board
+            words = [w for w in words if w != "CHANNEL"] + [f"{channels.group(1)}CHANNEL"]
         if words:
             # Boards/modules by model name: every model word must appear ("arduino uno" -> ARDUINOUNO...).
             cond = " AND ".join("alnum LIKE ?" for _ in words)
