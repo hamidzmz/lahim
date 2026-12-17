@@ -20,6 +20,7 @@ import sqlite3
 from pathlib import Path
 
 from partscan.matching.canon import identify, resolve_packages
+from partscan.normalize import pack_qty
 
 EVAL = Path("data/eval")
 
@@ -85,11 +86,20 @@ def torob_clusters() -> dict:
         }
     tp, _ = bcubed(torob, gold)
     op, orec = bcubed(ours, gold)
+    # Lenient: LM2596 boards with constant-current control count as the plain buck module (debatable
+    # whether a buyer would treat them as different products).
+    lenient = [g.replace(" CC-CV", "") for g in gold]
+    tlw, _ = wrong_merges(torob, lenient)
+    olw, _ = wrong_merges(ours, lenient)
     return {
         "offers": len(rows),
-        "torob": {"wrong_merges": tw, "labelled": tt, "rate": round(tw / tt, 3), "bcubed_precision": round(tp, 3)},
+        "note": "Torob recall is not reported: these offers were sampled from inside Torob's groups, so it "
+                "cannot split them here. Torob splits are measured on search cards instead.",
+        "torob": {"wrong_merges": tw, "labelled": tt, "rate": round(tw / tt, 3), "bcubed_precision": round(tp, 3),
+                  "lenient_wrong_merges": tlw, "lenient_rate": round(tlw / tt, 3)},
         "ours_on_torob_titles": {"wrong_merges": ow, "labelled": ot, "rate": round(ow / ot, 3),
-                                 "bcubed_precision": round(op, 3), "bcubed_recall": round(orec, 3)},
+                                 "bcubed_precision": round(op, 3), "bcubed_recall": round(orec, 3),
+                                 "lenient_wrong_merges": olw, "lenient_rate": round(olw / ot, 3)},
         "per_cluster": per_cluster,
     }
 
@@ -100,11 +110,18 @@ def torob_splits() -> dict:
     for q in sorted({r["query"] for r in rows}, key=int):
         # The same card can appear on several result pages: count each (title, price) once.
         unique = {(r["card_title"], r["price_toman"]): r["gold_key"].strip() for r in rows if r["query"] == q}
-        cards = [g for g in unique.values() if g and "?" not in g]
-        counts = collections.Counter(cards)
-        split = {k: v for k, v in counts.items() if v > 1 and not k.startswith(("other:", "accessory:"))}
-        out[q] = {"cards": len(cards), "parts_split": len(split), "extra_cards": sum(v - 1 for v in split.values()),
-                  "worst": sorted(split.items(), key=lambda kv: -kv[1])[:3]}
+        cards = [(t, g) for (t, _), g in unique.items() if g and "?" not in g]
+        parts = [(g, pack_qty(t)) for t, g in cards if not g.startswith(("other:", "accessory:"))]
+        loose = collections.Counter(g for g, _ in parts)
+        strict = collections.Counter(parts)  # same part AND same pack size = a true duplicate listing
+        out[q] = {"cards": len(cards),
+                  "duplicate_cards": sum(v - 1 for v in loose.values()),
+                  "duplicate_cards_same_pack": sum(v - 1 for v in strict.values()),
+                  "worst_same_pack": [[k[0], k[1], v] for k, v in strict.most_common(3) if v > 1]}
+    total = sum(v["cards"] for v in out.values())
+    out["total"] = {"cards": total,
+                    "duplicate_cards": sum(v["duplicate_cards"] for v in out.values()),
+                    "duplicate_cards_same_pack": sum(v["duplicate_cards_same_pack"] for v in out.values())}
     return out
 
 

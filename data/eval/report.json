@@ -1,18 +1,23 @@
 {
  "torob_clusters": {
   "offers": 798,
+  "note": "Torob recall is not reported: these offers were sampled from inside Torob's groups, so it cannot split them here. Torob splits are measured on search cards instead.",
   "torob": {
    "wrong_merges": 30,
    "labelled": 668,
    "rate": 0.045,
-   "bcubed_precision": 0.928
+   "bcubed_precision": 0.928,
+   "lenient_wrong_merges": 26,
+   "lenient_rate": 0.039
   },
   "ours_on_torob_titles": {
    "wrong_merges": 10,
    "labelled": 668,
    "rate": 0.015,
    "bcubed_precision": 0.971,
-   "bcubed_recall": 0.928
+   "bcubed_recall": 0.928,
+   "lenient_wrong_merges": 6,
+   "lenient_rate": 0.009
   },
   "per_cluster": {
    "d_0": {
@@ -83,166 +88,196 @@
  "torob_search_splits": {
   "0": {
    "cards": 66,
-   "parts_split": 13,
-   "extra_cards": 40,
-   "worst": [
+   "duplicate_cards": 40,
+   "duplicate_cards_same_pack": 38,
+   "worst_same_pack": [
     [
      "chip:ATMEGA328P:DIP",
-     22
+     1,
+     19
     ],
     [
      "chip:ATMEGA328P:TQFP",
-     9
+     1,
+     8
     ],
     [
-     "chip:ATMEGA32A:TQFP",
-     2
+     "chip:ATMEGA328P:DIP",
+     2,
+     3
     ]
    ]
   },
   "1": {
    "cards": 71,
-   "parts_split": 9,
-   "extra_cards": 51,
-   "worst": [
+   "duplicate_cards": 51,
+   "duplicate_cards_same_pack": 48,
+   "worst_same_pack": [
     [
      "module:LM2596 buck converter",
-     20
-    ],
-    [
-     "module:LM2596+LM2577 buck-boost converter",
-     9
+     1,
+     16
     ],
     [
      "module:LM2596 buck converter with display",
+     1,
+     8
+    ],
+    [
+     "module:LM2596+LM2577 buck-boost converter",
+     1,
      8
     ]
    ]
   },
   "2": {
    "cards": 55,
-   "parts_split": 6,
-   "extra_cards": 15,
-   "worst": [
+   "duplicate_cards": 15,
+   "duplicate_cards_same_pack": 15,
+   "worst_same_pack": [
     [
      "board:ESP32 dev board 38-pin",
+     1,
      7
     ],
     [
      "board:ESP32 dev board 30-pin",
+     1,
      4
     ],
     [
      "board:NodeMCU ESP8266",
+     1,
      3
     ]
    ]
   },
   "3": {
    "cards": 52,
-   "parts_split": 3,
-   "extra_cards": 41,
-   "worst": [
-    [
-     "chip:555:DIP",
-     19
-    ],
+   "duplicate_cards": 41,
+   "duplicate_cards_same_pack": 35,
+   "worst_same_pack": [
     [
      "module:NE555 pulse generator",
+     1,
+     15
+    ],
+    [
+     "chip:555:DIP",
+     1,
      15
     ],
     [
      "chip:555:SOIC",
-     10
+     1,
+     7
     ]
    ]
   },
   "4": {
    "cards": 67,
-   "parts_split": 6,
-   "extra_cards": 25,
-   "worst": [
+   "duplicate_cards": 25,
+   "duplicate_cards_same_pack": 24,
+   "worst_same_pack": [
     [
      "chip:IRF540N:TO-220",
-     17
+     1,
+     16
     ],
     [
      "chip:IRF540:TO-220",
+     1,
      5
     ],
     [
      "chip:IRF840:TO-220",
+     1,
      3
     ]
    ]
   },
   "5": {
    "cards": 69,
-   "parts_split": 7,
-   "extra_cards": 24,
-   "worst": [
+   "duplicate_cards": 24,
+   "duplicate_cards_same_pack": 24,
+   "worst_same_pack": [
     [
      "board:Arduino Nano V3",
+     1,
      13
     ],
     [
      "board:Arduino Uno R3",
+     1,
      7
     ],
     [
      "board:Arduino Mega 2560 R3",
+     1,
      3
     ]
    ]
   },
   "6": {
    "cards": 30,
-   "parts_split": 1,
-   "extra_cards": 1,
-   "worst": [
+   "duplicate_cards": 1,
+   "duplicate_cards_same_pack": 1,
+   "worst_same_pack": [
     [
      "module:SW3518 fast charger 100W Type-C",
+     1,
      2
     ]
    ]
   },
   "7": {
    "cards": 73,
-   "parts_split": 3,
-   "extra_cards": 67,
-   "worst": [
+   "duplicate_cards": 67,
+   "duplicate_cards_same_pack": 58,
+   "worst_same_pack": [
     [
      "chip:1N4007:DO-41",
-     48
+     1,
+     32
     ],
     [
      "chip:1N4007:SMA",
-     20
+     1,
+     15
     ],
     [
-     "chip:1N4007:SOD-123FL",
-     2
+     "chip:1N4007:DO-41",
+     10,
+     6
     ]
    ]
   },
   "8": {
    "cards": 65,
-   "parts_split": 8,
-   "extra_cards": 18,
-   "worst": [
+   "duplicate_cards": 18,
+   "duplicate_cards_same_pack": 14,
+   "worst_same_pack": [
     [
      "passive:resistor 10k SMD 1206",
-     7
-    ],
-    [
-     "passive:resistor 10k 1/4W THT",
+     1,
      6
     ],
     [
+     "passive:resistor 10k 1/4W THT",
+     1,
+     5
+    ],
+    [
      "passive:resistor 10k SMD 0603",
+     1,
      3
     ]
    ]
+  },
+  "total": {
+   "cards": 548,
+   "duplicate_cards": 282,
+   "duplicate_cards_same_pack": 257
   }
  },
  "our_data": {
