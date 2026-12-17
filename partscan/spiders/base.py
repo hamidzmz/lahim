@@ -1,0 +1,111 @@
+"""Shared spider bases: sitemap-driven shops and part-number search shops."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+import scrapy
+from scrapy.spiders import SitemapSpider
+
+SEEDS = Path(__file__).resolve().parents[2] / "data" / "seeds" / "parts.txt"
+
+# Category slugs (any language) that are not electronic components. Matched as substrings of the
+# URL's first path segment, after percent-decoding and lower-casing.
+DENY_CATEGORY = re.compile(
+    r"oring|o-ring|screwdriver|پیچ-گوشتی|tool|ابزار|book|کتب|spray|اسپری|varnish|وارنیش|silicon$|سیلیکون"
+    r"|bolt|پیچ-و|nylon|cable-tie|بست-کمری|drill|سوراخ|oscilloscope|اسیلوسکوپ|multimeter|مولتی-متر"
+    r"|solder-sucker|قلع-کش|anti-static|lamp|لامپ|چراغ|light|روشنایی|filament|فیلامنت|پرینتر|3d"
+    r"|battery|باتری|جاباتری|adaptor|آداپتور|شارژر-موبایل|کیس-پاوربانک|tv-box|تی-وی-باکس|car|خودرو"
+    r"|fan|فن|ملخ|میکروسکوپ|ذره-بین|گیره|جعبه|box$|کیف|پنس|انبردست|سشوار|کوره|ساختمان|خورشیدی",
+    re.I,
+)
+
+# Categories crawled first (core maker/BOM parts); everything else follows at lower priority.
+CORE_CATEGORY = re.compile(
+    r"micro|atmega|attiny|stm|avr|pic|arduino|آردوینو|esp|module|ماژول|sensor|سنسور|regulat|رگولاتور"
+    r"|dc-to-dc|dc-dc|converter|timer|تایمر|opamp|op-amp|logic|mosfet|ماسفت|bjt|ترانزیستور|diode|دیود"
+    r"|relay|رله|display|نمایشگر|lcd|oled|interface|واسط|driver|درایور|crystal|کریستال|eeprom|ic-parts|تراشه",
+    re.I,
+)
+
+
+def first_path_segment(url: str) -> str:
+    path = unquote(urlsplit(url).path).strip("/")
+    return path.split("/", 1)[0].lower() if path else ""
+
+
+def seed_parts() -> list[str]:
+    lines = SEEDS.read_text(encoding="utf-8").splitlines()
+    return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+
+
+class ShopSitemapSpider(SitemapSpider):
+    """Sitemap crawl with a category denylist and core-first priority.
+
+    Subclasses set `name`, `allowed_domains`, `sitemap_urls`, optionally `sitemap_follow`,
+    and implement `parse_product(response)` (yield Offers) and `is_product_url(url)`.
+    Pass `-a limit=N` to stop after N product pages (pilot runs).
+    """
+
+    def __init__(self, *args, limit: str | int = 0, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.limit = int(limit or 0)
+        self.scheduled = 0
+
+    def is_product_url(self, url: str) -> bool:
+        raise NotImplementedError
+
+    def category_of(self, url: str) -> str:
+        return first_path_segment(url)
+
+    def sitemap_filter(self, entries):
+        for entry in entries:
+            loc = entry["loc"]
+            if loc.endswith(".xml") or "sitemap" in loc:
+                yield entry  # nested sitemap
+                continue
+            if not self.is_product_url(loc) or DENY_CATEGORY.search(self.category_of(loc)):
+                continue
+            if self.limit and self.scheduled >= self.limit:
+                continue
+            self.scheduled += 1
+            yield entry
+
+    def _parse_sitemap(self, response):
+        for request in super()._parse_sitemap(response):
+            if CORE_CATEGORY.search(self.category_of(request.url)):
+                request = request.replace(priority=10)
+            yield request
+
+    def parse(self, response):
+        yield from self.parse_product(response)
+
+    def parse_product(self, response):
+        raise NotImplementedError
+
+
+class ShopSearchSpider(scrapy.Spider):
+    """Query a shop's public search page once per seed part number.
+
+    Subclasses set `name`, `allowed_domains` and implement `search_url(part)` and
+    `parse_results(response, part)`. `-a parts=A,B` overrides the seed list.
+    """
+
+    def __init__(self, *args, parts: str = "", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.parts = [p.strip() for p in parts.split(",") if p.strip()] or seed_parts()
+
+    def search_url(self, part: str) -> str:
+        raise NotImplementedError
+
+    async def start(self):
+        for part in self.parts:
+            yield scrapy.Request(self.search_url(part), cb_kwargs={"part": part})
+
+    def parse(self, response, part: str):
+        yield from self.parse_results(response, part)
+
+    def parse_results(self, response, part: str):
+        raise NotImplementedError

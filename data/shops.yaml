@@ -1,0 +1,59 @@
+# Hand-collected per-shop facts the BOM optimizer needs. Amounts in toman.
+# `verified: false` = not yet confirmed on the shop's checkout/shipping page.
+ickala:
+  name: آی‌سی‌کالا
+  base_url: https://ickala.com
+  platform: prestashop-marketplace
+  prices_include_vat: false   # page shows price; checkout adds 10% VAT
+  vat_rate: 0.10
+  free_shipping_over: 5000000  # "اگر مبلغ 50,000,000 ریال یا بیشتر را سفارش دهید ارسال رایگان"
+  shipping_fee: null
+  verified: true
+eca:
+  name: فروشگاه ECA
+  base_url: https://eshop.eca.ir
+  platform: prestashop
+  prices_include_vat: true
+  free_shipping_over: 10000000
+  shipping_fee: null
+  verified: false
+skytech:
+  name: اسکای‌تک
+  base_url: https://www.skytech.ir
+  platform: aspnet
+  prices_include_vat: true
+  free_shipping_over: null
+  shipping_fee: null
+  verified: false
+roboeq:
+  name: روبوایکیو
+  base_url: https://roboeq.ir
+  platform: custom-marketplace
+  prices_include_vat: true
+  free_shipping_over: null
+  shipping_fee: null
+  verified: false
+voltatech:
+  name: ولتاتک
+  base_url: https://voltatech.ir
+  platform: woocommerce
+  prices_include_vat: true
+  free_shipping_over: null
+  shipping_fee: null
+  verified: false
+electrohertz:
+  name: الکتروهرتز
+  base_url: https://electrohertz.ir
+  platform: woocommerce
+  prices_include_vat: true
+  free_shipping_over: null
+  shipping_fee: null
+  verified: false
+giga:
+  name: گیگا الکترونیک
+  base_url: https://gigaelectronic.ir
+  platform: woocommerce-noapi
+  prices_include_vat: true
+  free_shipping_over: null
+  shipping_fee: null
+  verified: false

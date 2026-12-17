@@ -1,0 +1,158 @@
+"""Shop-independent cleanup of messy Persian/English component listings.
+
+Everything here is deterministic and cheap. Ambiguous cases keep their raw text next to the
+normalized value so a later (LLM) pass can revisit them.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+
+_FA_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+
+
+def clean_text(text: str | None) -> str:
+    """Unescape HTML, unify Persian/Arabic letters and digits, collapse whitespace."""
+    if not text:
+        return ""
+    text = html.unescape(text).translate(_FA_DIGITS)
+    text = text.replace("ي", "ی").replace("ك", "ک").replace("‌", " ").replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_int(text: str | int | float | None) -> int | None:
+    """'12,283,700 ریال' -> 12283700; None when no digits."""
+    if text is None:
+        return None
+    if isinstance(text, (int, float)):
+        return int(text)
+    digits = re.sub(r"[^\d]", "", clean_text(text))
+    return int(digits) if digits else None
+
+
+def rial_to_toman(rial: int | None) -> int | None:
+    return None if rial is None else round(rial / 10)
+
+
+# --- authenticity -----------------------------------------------------------------------------
+# Order matters: the most specific wording wins.
+_AUTH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("refurbished", re.compile(r"refurb|ریفر|بازسازی|استوک|کارکرده|دست ?دوم", re.I)),
+    ("copy", re.compile(r"غیر ?اصل|غیراورجینال|not ?original|\bcopy\b|-copy\b|کپی|چینی|معمولی|\bclone\b|طرح", re.I)),
+    ("genuine", re.compile(r"اصل ایتالیا|ساخت ایتالیا|made in italy|\bgenuine\b|arduino\.cc", re.I)),
+    ("original", re.compile(r"اورجینال|اورجینا|ارجینال|\borg?inal\b|\boriginal\b|اصلی|\bاصل\b", re.I)),
+]
+
+
+def authenticity(*texts: str) -> tuple[str, str]:
+    """Return (flag, matched wording) from title / slug / badge texts."""
+    joined = " | ".join(clean_text(t) for t in texts if t)
+    for flag, pattern in _AUTH_PATTERNS:
+        match = pattern.search(joined)
+        if match:
+            return flag, match.group(0)
+    return "unknown", ""
+
+
+# --- pack size --------------------------------------------------------------------------------
+_PACK = re.compile(
+    r"(?:بسته|پک|pack(?:\s*of)?|بسته‌ی)\s*(\d{1,5})\s*(?:عددی|تایی|عدد|pcs?)?"
+    r"|(\d{1,5})\s*(?:عددی|تایی)\b"
+    r"|(\d{1,5})\s*pcs\b",
+    re.I,
+)
+
+
+def pack_qty(*texts: str) -> int:
+    for text in texts:
+        match = _PACK.search(clean_text(text))
+        if match:
+            qty = int(next(g for g in match.groups() if g))
+            if 1 < qty <= 10000:
+                return qty
+    return 1
+
+
+# --- package ----------------------------------------------------------------------------------
+_PACKAGES: list[tuple[str, re.Pattern[str]]] = [
+    ("TQFP", re.compile(r"\bTQFP|\bLQFP|\bQFP", re.I)),
+    ("QFN", re.compile(r"\bQFN|\bMLF|\bDFN", re.I)),
+    ("SOIC", re.compile(r"\bSOIC|\bSOP\b|\bSOP-?\d|\bSO-?8\b|\bSO-?16\b", re.I)),
+    ("SOT-23", re.compile(r"\bSOT-?23", re.I)),
+    ("TO-220", re.compile(r"\bTO-?220", re.I)),
+    ("TO-92", re.compile(r"\bTO-?92", re.I)),
+    ("TO-247", re.compile(r"\bTO-?247", re.I)),
+    ("TO-252", re.compile(r"\bTO-?252|\bDPAK", re.I)),
+    ("DIP", re.compile(r"\bP?DIP|دیپ", re.I)),
+    ("SMD", re.compile(r"\bSMD\b|اس ام دی", re.I)),
+    ("MODULE", re.compile(r"ماژول|\bmodule\b", re.I)),
+    ("BOARD", re.compile(r"برد|\bboard\b|devkit|dev kit|\bkit\b", re.I)),
+]
+
+# Suffix rules for common part numbers when the title names no package.
+_SUFFIX_PACKAGE = [
+    (re.compile(r"^ATMEGA\w+-(PU|PI)$"), "DIP"),
+    (re.compile(r"^ATMEGA\w+-(AU|AI|AN)$"), "TQFP"),
+    (re.compile(r"^ATMEGA\w+-(MU|MI|MN)$"), "QFN"),
+    (re.compile(r"^NE555P$|^NE555N$|^LM358P$|^LM358N$"), "DIP"),
+    (re.compile(r"^(NE555|LM358)D(R)?$"), "SOIC"),
+    (re.compile(r"^L?78\d\dCV$|^LM78\d\d(CT)?$"), "TO-220"),
+]
+
+
+def package(title: str, mpn: str = "") -> str:
+    text = clean_text(title)
+    for name, pattern in _PACKAGES:
+        if pattern.search(text):
+            return name
+    for pattern, name in _SUFFIX_PACKAGE:
+        if mpn and pattern.match(mpn):
+            return name
+    return ""
+
+
+# --- part numbers -----------------------------------------------------------------------------
+_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-.+#]{2,}[A-Za-z0-9]")
+# Tokens that look like part numbers but are units, specs or marketing.
+_NOT_MPN = re.compile(
+    r"^(\d+(\.\d+)?(V|A|MA|W|MW|K|M|R|HZ|KHZ|MHZ|GHZ|UF|NF|PF|MM|CM|PIN|PCS|BIT|MB|KB|GB|RPM|DB|OHM|C|MAH)"
+    r"(-\d+(\.\d+)?(V|A|W|K|MHZ)?)?"
+    r"|USB|TYPE-C|MICRO|MINI|SMD|DIP|PDIP|TQFP|SOIC|SOP|QFN|ORIGINAL|ORGINAL|COPY|CHINA|MODULE|BOARD|ARDUINO"
+    r"|WIFI|BLUETOOTH|HIGH|POWER|DC-DC|AC-DC|BUCK|BOOST|CONVERTER|DEVKIT|VERSION|SERIES|CODE|MODEL|NEW|PACK"
+    r"|HTTPS?|WWW|HTML|PHP|ASPX|PNG|JPG|PDF|IR|COM"
+    r"|P?DIP-?\d+|SOIC-?\d+|SOP-?\d+|SO-?\d+|T?QFP-?\d+|LQFP-?\d+|QFN-?\d+|TO-?\d+\w?|SOT-?\d+\w*|DPAK"
+    r"|\d+/\d+W?|R\d)$",
+    re.I,
+)
+
+
+_UNIT_PREFIX = re.compile(r"^\d+(\.\d+)?(MHZ|KHZ|GHZ|V|A|W)-")
+_SUFFIX_NOISE = re.compile(r"[-_ ]?(COPY|ORIGINAL|ORGINAL|ORG|CHINA|NEW)$")
+
+
+def mpn_candidates(*texts: str) -> list[str]:
+    """Part-number-like tokens, best first: must mix letters and digits, not be a unit/spec."""
+    seen: dict[str, int] = {}
+    for weight, text in enumerate(texts):
+        for token in _TOKEN.findall(clean_text(text)):
+            token = _SUFFIX_NOISE.sub("", token.upper()).strip("-./")
+            token = _UNIT_PREFIX.sub("", token)
+            if len(token) < 4 or _NOT_MPN.match(token):
+                continue
+            if not (re.search(r"[A-Z]", token) and re.search(r"\d", token)):
+                continue
+            score = len(token) + (3 if "-" in token else 0) - weight * 8
+            seen[token] = max(seen.get(token, -99), score)
+    return sorted(seen, key=lambda t: -seen[t])
+
+
+def best_mpn(*texts: str) -> tuple[str, list[str]]:
+    candidates = mpn_candidates(*texts)
+    return (candidates[0] if candidates else ""), candidates
+
+
+def unit_price(price_toman: int | None, pack: int) -> int | None:
+    if price_toman is None:
+        return None
+    return round(price_toman / max(pack, 1))

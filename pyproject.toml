@@ -1,0 +1,22 @@
+[project]
+name = "partscan"
+version = "0.1.0"
+description = "Search and BOM optimizer for Iranian electronic component shops"
+readme = "README.md"
+authors = [
+    { name = "Hamidreza", email = "hamidzamani445@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6.0.5",
+    "scrapy>=2.20.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

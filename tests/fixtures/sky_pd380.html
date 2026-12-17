@@ -1,0 +1,2266 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	فروشگاه قطعات الکترونیکی اسکای تکنولوژی
+</title><link id="callCss" rel="stylesheet" href="themes/bootshop/bootstrap.min.css" media="screen" /><link href="bootstrap/css/base.css" rel="stylesheet" media="screen" />
+<!-- Bootstrap style responsive -->	
+	<link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" /><link href="bootstrap/css/font-awesome.css" rel="stylesheet" type="text/css" /><link href="bootstrap/css/fonts.css" rel="stylesheet" type="text/css" />
+<!-- Google-code-prettify -->	
+	<link href="bootstrap/js/google-code-prettify/prettify.css" rel="stylesheet" />
+<!-- fav and touch icons -->
+      <link rel="shortcut icon" href="bootstrap/img/Icon/favicon.ico" /><link rel="apple-touch-icon-precomposed" sizes="144x144" href="themes/images/ico/apple-touch-icon-144-precomposed.png" /><link rel="apple-touch-icon-precomposed" sizes="114x114" href="themes/images/ico/apple-touch-icon-114-precomposed.png" /><link rel="apple-touch-icon-precomposed" sizes="72x72" href="themes/images/ico/apple-touch-icon-72-precomposed.png" /><link rel="apple-touch-icon-precomposed" href="themes/images/ico/apple-touch-icon-57-precomposed.png" />
+
+      <style type="text/css">
+    .row_Search{
+	font-family:Arial;
+	font-size:13px;
+	color:#000;
+	background-color:#FFF;
+	text-align:left;
+    font-weight:bold;
+}
+.highlight_Search{
+	font-family:Arial;
+	font-size:13px;
+	color:#000;
+	background-color:#e8e8e8;
+	text-align:left;
+    font-weight:bold;
+}
+
+.w3-btn,.w3-button{border:none;display:inline-block;padding:8px 16px;vertical-align:middle;overflow:hidden;text-decoration:none;color:inherit;background-color:inherit;text-align:center;cursor:pointer;white-space:nowrap}
+.w3-btn,.w3-button{-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}   
+.w3-disabled,.w3-btn:disabled,.w3-button:disabled{cursor:not-allowed;opacity:0.3}.w3-disabled *,:disabled *{pointer-events:none}
+.w3-dropdown-hover:hover > .w3-button:first-child,.w3-dropdown-click:hover > .w3-button:first-child{background-color:#ff4343;color:#000}
+.w3-bar-block .w3-dropdown-hover .w3-button,.w3-bar-block .w3-dropdown-click .w3-button{width:100%;text-align:left;}
+.w3-bar .w3-button{white-space:normal}
+.w3-dropdown-hover.w3-mobile,.w3-dropdown-hover.w3-mobile .w3-btn,.w3-dropdown-hover.w3-mobile .w3-button,.w3-dropdown-click.w3-mobile,.w3-dropdown-click.w3-mobile .w3-btn,.w3-dropdown-click.w3-mobile .w3-button{width:100%}}
+@media (max-width:768px){.w3-modal-content{width:500px}.w3-modal{padding-top:50px}}
+@media (min-width:993px){.w3-modal-content{width:900px}.w3-hide-large{display:none!important}.w3-sidebar.w3-collapse{display:block!important}}
+@media (max-width:992px) and (min-width:601px){.w3-hide-medium{display:none!important}}
+@media (max-width:992px){.w3-sidebar.w3-collapse{display:none}.w3-main{margin-left:0!important;margin-right:0!important}.w3-auto{max-width:100%}}
+.w3-button:hover{color:#000!important;background-color:#ccc!important}
+/* Colors */
+.w3-grey,.w3-hover-grey:hover,.w3-gray,.w3-hover-gray:hover{color:#fff!important;background-color:#d00707!important}
+
+
+          </style>
+
+         
+            <script src="sliderengine/jquery.js"></script>
+            <script src="sliderengine/amazingslider.js"></script>
+            <link rel="stylesheet" type="text/css" href="sliderengine/amazingslider-1.css" />
+            <script src="sliderengine/initslider-1.js"></script>
+       
+
+
+      <script type="text/javascript">
+
+          var StrAll;
+
+    function showHint(str)
+          {
+        StrAll = str;
+            var xmlhttp;
+            if (str.length==0)
+            {
+                document.getElementById("txtHint").innerHTML="";
+                return;
+            }
+            if (window.XMLHttpRequest)
+            {// code for IE7+, Firefox, Chrome, Opera, Safari
+                xmlhttp=new XMLHttpRequest();
+            }
+            else
+            {// code for IE6, IE5
+                xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            xmlhttp.onreadystatechange=function()
+            {
+                if (xmlhttp.readyState==4 && xmlhttp.status==200)
+                {
+                    document.getElementById("txtHint").innerHTML=xmlhttp.responseText;
+                }
+            }
+            var str = str;
+            var res1 = str.replace("<span>", "%60");
+            var res2 = res1.replace("</span>", "%62");
+            xmlhttp.open("GET", "GetData.aspx?username=" + res2, true);
+            xmlhttp.send();
+
+     }
+
+
+ 
+
+// key press events
+
+current_row = 1;
+var firsttime;
+	nn=(document.layers)?true:false;
+	ie=(document.all)?true:false;
+	function keyDown(e) {
+	    LinkButton1.Text=e
+		var evt=(e)?e:(window.event)?window.event:null;
+		if(evt){
+			var key=(evt.charCode)?evt.charCode: ((evt.keyCode)?evt.keyCode:((evt.which)?evt.which:0));
+			if (key == 38) {
+			    
+			    id1 = document.getElementById('xx' + current_row);
+			    if (id1) {
+			        id2 = document.getElementById('xx' + parseInt(current_row - 1));
+			        if (id2) {
+			            current_row = current_row - 1;
+			            id1.className = 'row';
+			            id2.className = 'highlight';
+			            document.getElementById('txtName').blur();
+
+			        }
+			    }
+			}
+			else if (key == 40) {
+			    id1 = document.getElementById('xx' + current_row);
+			   
+			    if (id1) {
+			        
+			            if (current_row == 1 && firsttime == undefined) {
+			                id1.className = 'highlight';
+			                document.getElementById('txtName').blur();
+			                current_row = current_row - 1;
+			                firsttime = 1;
+			            }
+			            else {
+			                id2 = document.getElementById('xx' + parseInt(current_row + 1));
+			              
+			                if (id2) {
+			                document.getElementById('xx1').className='row';
+			                id1.className = 'row';
+			                id2.className = 'highlight';
+			                document.getElementById('txtName').blur();
+			                
+			            }
+                            
+			        }
+			        current_row = current_row + 1;
+			    }
+			}
+
+			else if (key == 13 || key == 9) {
+			    id1 = document.getElementById('xx' + current_row);
+			    if (id1) {
+			        //test(id1.innerHTML);
+			        window.location = 'SearchPart.aspx?Part_Name=' + StrAll;
+			    }
+			}
+			else if (key == 8) {
+			current_row = 1;
+			firsttime = undefined;
+			}
+			
+		}
+	}
+document.onkeydown=keyDown;
+if(nn) document.captureEvents(Event.KEYDOWN);
+//place the selected value into text box and hide the result set table
+function test(rname) {
+
+    var str = rname;
+    var res1 = str.replace("<span>", "");
+    var res2 = res1.replace("</span>", "");
+
+    document.getElementById('txtName').value = res2;
+    var tbl = document.getElementById('tblAuto');
+    tbl.style.display = 'none';
+    HiddenField3.value = res2;
+    Session("SearchText") = res2;
+}
+
+
+function disableautocompletion(id) {
+    var passwordControl = document.getElementById(id);
+    passwordControl.setAttribute("autocomplete", "off");
+}
+
+
+
+
+function LoadDatasearch() {
+   
+    //if (NameData != "") {
+    Response.Redirect("SearchPart.aspx?Part_Name=" + txtName.Text.Trim(' '));
+    //}
+}
+
+function sayHello() {
+    var res1 = HiddenField3.value.replace("<span>", "");
+    var res2 = res1.replace("</span>", "");
+    if (res2 != "") {
+        window.location = 'SearchPart.aspx?Part_Name=' + res2.replace("%", "");
+    }
+    else {
+        window.location = 'SearchPart.aspx?Part_Name=' + StrAll.replace("%", "");
+    }
+}
+
+ 
+    
+    </script>
+
+    
+     <meta charset="utf-8" /><meta name="generator" content="Vs.net Asp MVC  DataBase Sqlserver" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="content-language" content="fa" /><meta name="author" content="فروشگاه اینترنتی آسمان فن آوری - Programer: Eng habibi" /><meta name="language" content="fa" /><meta name="document-type" content="Public" /><meta name="document-rating" content="General" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="resource-type" content="document" /><meta name="robots" content="index,follow" /><meta property="business:contact_data:street_address" content="تهران - خیابان جمهوری - قبل از پل حافظ -کوچه یغما پلاک 13 واحد 11" /><meta property="business:contact_data:locality" content="تهران - Tehran" /><meta property="business:contact_data:country_name" content="ایران - Iran" /><meta property="business:contact_data:phone_number" content="+98 21 66742004" /><meta property="business:contact_data:website" content="http://www.skytech.ir" /><meta property="business:contact_data:postal_code" content="1139-744335" /><meta property="business:contact_data:email" content="info@skytech.ir" /><link rel="icon" sizes="192x192" href="themes/images/ico/apple-touch-icon-144-precomposed 192.png" /> 
+     <!-- آیکون برای مرورگر سافاری --> 
+     <link rel="apple-touch-icon" href="themes/images/ico/apple-touch-icon-57-precomposed.png" /> 
+     <!-- آیکون کاشی برای اینترنت اکسپلورر --> 
+     <meta name="msapplication-square310x310logo" content="themes/images/ico/apple-touch-icon-144-precomposed 192.png" />
+
+
+     <script src="bootstrap/js/W3.js"></script>
+
+
+
+<meta name="og:title" content="ATMEGA328P-PU" />
+<meta name="og:secure_url" content="https://www.skytech.ir/images/Parts/380.jpg" />
+<meta name="og:image" content="https://www.skytech.ir/images/Parts/380.jpg" />
+<meta name="description" content="ATMEGA328P-PU" />
+<meta name="twitter:image" content="https://www.skytech.ir/images/Parts/380.jpg" />
+<meta name="og:site_name" content="فروشگاه آنلاین اسکایتک" />
+<meta name="og:description" content="فروش اینترنتی قطعات الکترونیک,فروش,Atmel,Analog Devices,Micro Controller,Robatic,ARM,Arduino,Arm" />
+<meta name="og:image:width" content="600" />
+<meta name="og:image:height" content="600" />
+<meta name="keywords" content="ATMEGA328P-PU Microcontrollers - MCU ميکروکنترلرها Embedded Processors &amp; Controllers پروسسورها و کنترلرها" />
+</head>
+<body onkeydown = "return(event.keyCode!=13)">
+    <form method="post" action="./product_details.aspx?ID_Parts=380" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="dpf05wLySc0x9un12lM8+CuMBQ0+K5iAIfhAdAS6cbAhURl3u36xlBs46k6hwi4F9r7syQ1OExh2x/Aakgs+eZHtl0Nf0g6TeHRsSG0RqqliaRNLpq9BxCcyvC9inSGYhE+bK93VDAk29yyKo6WU3oQYzOLmt0YdTf9yPhMP0s9jLuomtJmFwhjSuOUM5JwkqNmTpxTztnZQsccvbVGVCoFVThvLQsbH5NdqwIRAKIQv0k+/6u34yybZN2ZMFG3oEAWSOePkPveyJhYjYiLj4jwR2R+ShccYFRHrrtIkAsvTgo2ghFJIgizvluAZzfB5XyH8lAd7D5DcEI8txg1Nin5pMEkxId5Wl/JnZkCmVc1gdYISAsvp42QZu9YR3CaxlgOTOythFd0UuaObIPRKa58l2MWISe5NvpK8lxrTgyA+H9QDAf7itH24V/sB+IXRlIoZk4OfUIxDMVcWO2a5F5abf/Wp6fcXeyiIbv+D/GbqcH5MGPf+F7Gh75lVniJ+p3w9sLrcGU8zfgWXYHQB4YC90l51Ir+WqKXGddCBmPJ1txZnuKtjp1/A9bNffNoo9ZPqlSSA2HnaRGYJyalK+iQwMBhbfNHFnVNYf3hi+CI3fHAGlnsCmT6p2Scq4DwU7HGRqPsw/NaVLxvPRl7cmJgl12cjARRNW0JxGzLVnmc0rPJ4HMc8J1hjJa6L1OCSH28HgASuj7hAaYeYmiCFHiU8FQ9QxVgn21VuL56ZjUXcx90y2d20reN+DPZcpDPPHj+34/ZJ/5CBCyMGLfyqSaiFy0q2y8JN4u5y4aEA4vIoWsAKeOiCdiOnd6ZOZ61VmdGfZd7grpssS3tfJ+LE4Q3Ixw5ewreYzuLM4wWDjhisqh2/e8yovbVcIQUrfxsy0re6t4+NdKfRqng7ulWdPStMBlOoLlDMImnmn4hgOoMfnbDqc9mUYicMqWIsyPG2t2Qbb+E6hfeP9/ZIoY9lBV052fHh6ExrV6Pv3SeDE5944FcgBrTmE0u80P3Rl9z7+mhd1am0t97YnpvTwIROOCGNGOQIOGudH6v7aiUtkBAP6cK1k5OmvqoMw/chEcDU0YTusOxWAS65mstKRpdMzwaKyIUbHZ/vZQbirNG2XFFp5ardhpyEYXf3g/KI3d7ql6XcTVhvP2aXnCAHfToAXjBXWsetJOlA9vKG93ctMrpMJsyDSMRpzLAOjflv4t4EBnRWbKlrgdzg8uww+rfG/Nn2qjyLSy51k/RrHX3Tsh78lFynj1oK14Ak/ZwUk6tCx7JnJl4FZMfccf6A9V0xSse+Do3HFTPQJIWNPRGM77M/m7T9S39HNSrGx0LWmVNx70LwZO2Mwz09ZvPZTjHyP2asVsKmvqMfD5ckwh/obD77kwURPSUBTF+ZMeeywT8ptFcfMmhevTFCZcYRRzHySbxvE5kktNKh5RABkE15LQrQgybqaJsqhquIf8MaUF7fZ6LBAJ5wGg/O+sB8Iwrgy8RvoIT8Ydm97MdOWd2Et3s8zUCqFh34Nje0VCE315My1cJLUd4tOJJBqI7xMTFaH+liqaf8EWJQoZE9mHV4HB/EKRnHC+cU5FH0Z3ZSEuMGiZ1QDeO9c4Zqst8MUa2iNDAxmzL2eKRsJhXGvNl7vUhEeEN2sE2eaaWtVYRT6qJxvhuSN9vb1f/p9q/nHWNNwHKFVHvIr2kAxY2I+dXxkRjG1AXj+gaOImBWr5vZoxSMtuBMgF+xDlZIDz/bTVt/AEl1Gv1wspZ9FoSv4g3BdWxO3c55+YuLBMR4FDWbr3ggpUuyxrpb3BliEeJY+5dQkB595mwqYQDKCWHsWONj9NamR7UyQnHUPK5nj28MPfOhowKM6Q3btyHmbMj9mNdIF0fxsz42RamrfZrg+TWBFdGlwf0SC6qaQpIfSEdszBOkzbNW9p2d9Gi4muhWzoXMdgytl9sdr5xi57DZDOy7LIjM1808VOvK18hnoZg9Tm6AsX2vpNwSnykjjokVdbrJRalxAq5UyEtVm7dD/l+gw22M9mXDHYEmrTF8SqEFxI6aYY6DnTymHWLIGSQNtTSjsr5Pqz3OvxXcsc43EEbviEqHTwbfLMiL81EdMvgjqj7JbbJjD4Wyq88gvLTnDi2ezOnjSLQenbBVgupTN7Eq5WsqUBgv73/LpyA4oFFd+jn239EgBlPnfhGZy+SKNTJzVLdcL/UAl9Z16hNHbqmLC/FpiZmmLtuwv7WJ4724B4m3fuMdu9Jszr8Q+oDFoSZIlTBaiYlGJAaA49/qbYuG2QXc6vFbrQmz8ZKW/kHLw/nvoJaL5i9dd6oRE9hA+ajtniivC2hWetUhcmqRV5gFxme6bTNRL6ddE0fIjn1d6aUc6hnA9MI5h8YraAyGC/BG6N7Vlels5pMNnmrJ1/17Bdw8hI33Y6vzQuKrzVeUKohb+GABtRkGLIG/yufxg9DSBH9mSe3zO8Pi8SWvxjBGNtmwuG8kFjXgi9gfSuSsxn8Gt4AYpPBQ6B/TFqPaFyAYTs8aZoBkf6UWCPHgo7Hho6N0nv6tJ8xiTT5CKIJvZAC1ADATL0vZU1BYEx1Hhr5Y8pCtF92eh1EvU1U7ftrGTCgrACMkNbGDkACDQjVvYE8fL9REUo164sz+C85yGsDgEUiBSwQszS8LG3I9MSRdVVHmHtY5uRWLx7pvKZV4bdNuXGM8MnIFtSpcjUfHhbfkveID4RSnL02DnVlLFnUENhVBe7GJdv+KSTo2BVDrIlj+VMQIahBEttxS1fuBAwX8NWN1LE44/pgysA7fW/9kQ0CKsYwUHm9lE+OxbdgIRp7bBNAbnte8AKXsqgwJqs/OffcnSpTemjnnoOL249fb5kD9KYlGz48u6Vi1G/iaf/9effCwKg1NoO9TevgbkbchG+IAU8zadUWt+9VM2SbtL8HZ3f4juZDVHJ+798QwceEtUoA69JiLf/+kZxIbpU16v5tHGGxz+efEdK73log+0nxjTziihiGzGT8ezZKdTCamSJO7+UeTaUTn+Vk0k3B8zUTGqECMf5yuzTpKEb7tvgibXH0ywVGBtnAcezATyFlwsnzaTe2USK68VCEt863/B2KzDHia5sBVOXxMGEylhDnBkChc84PrrodnSG5iR6XFQLgjO/29EVWk9irPf5Z6YgQPBz9Bk2SiYZwtm+JH9O0nbpEZpAL3j8kaab0E5DAyg/uCn3yWtqltnCVthJqXZnbH0dvshLM3J2cZIvoTfnWfdSygYWZmn7bGJFD57MkBHF0FO15++wHesJoDOwi/mW8inscOb0PyfMOrH6HNPiJ3vqnLDbnrgurxitOxI+InhosBYQiSsTaoHb48vecjRa5Bep4rwgRsSaVBOyvmctZzMy5D6m1CgV50w1/2HBuu/RNZVi7/CvyryZldFrfE2K3yFIiMw7K/wF5wYxVt7XjkLDNfaZWfxG/v1WXcws9fjngoTUTWV4hxRRhjBlBo3S9DGWEpjzTZrBaHSpKrM+hvTBEge+9a4Z6WFyVWQvAeSAGWDoBGbLkrK+K/M1scMnP80pLP+BFgD9Vy7+BeIuTNutXt39ZKhFa7TstOBBSBPYh5IHwotDg2XdrNV/T4Yspep9XTS7EZZA2/ya/S3qGAN21xHb6kYRQ4pkqfNHxFu6ArD6bYj0FLkhCWBniYaI/jB07B87wcxE8O7UsQ2qSxM/PO3V4kHnClo+69gGen9yrLFoXnIcdoRgwFfcYonC+LZb++eatKuBzBKWhjFG7LwugtNqmVd8qoPxWg4l1xgRC+Y+iiZr4VbghZo0EMyypiYHhmHEmwR+moXA8wBwnEtX3XMrGnOgJ97FuGr3y5q1jFIzTUHKIW+aYNniPdQ9ExzVY3RLhFY/AzPopKXz6JG4il/WuhACA5yRtU5XCVObMbrCtx/nU0Zk8k/jCon2CtFk/MnKyUm+jBkRV24yu9cj3BURtUOgks5c8coFYEoaQFVb6NvboNq6vSSXkfZ+doZyigAcbsOuNj9WC6cj5oCTpmBdkiXoWBkU74oPG7AotwR4hbrSbWMwNN/vPtJVkw3PQJoSdnRcro7twtJN3EjSZfonHitrH3d1i7VYDDV9S1Ik6UHx9fGmtdDqPXzmdvCMNpKcEPQV1oxsuEBPQkaWLEOkq3C39TVsZzKYv3scOq01IQUWRC59s4umqKHxRNh5oJYz7keU3v44syrJbi5ddXJgF7GSdSknQVpeJTvelxc6xQhJq6/3IBVlPkohaEr8eJ/oCOOs1b/epHVuQ/rDtvbUiM4SJL4rXFFO5uMMI27FSUM1e8PszEq9Hz21rghCwNvx+XGAjrDaoWOP5LRj8+Mfk8PL0rZJIQ/fmdLD8ezc9YLCV9KX2zreCKwYqCcWCMLxySwmXdx+QjJBJnsDH6BJTFqhmqlLtDx4wnPvyZSYTOJ8BnqhRdlqPHmGWkUi3N5Qf87OQPdX9qVWEkQ+qSslFbl0tkKhXnm0/j40+soWoJvZqA3OgVAGMgWQ10V4Ftpt8yL+usGIDGDQmwtrB7o9v7wk/1qiYR6bOiF+kiFbjTVU4uIdusUFxpVdmOi0ZXHQCCJZFPUhnGNCP7RoVbd7vWX7aRTAzT9TI+/ZmF7QAjOd7fsnIiAaN8XMlsbNv8QZL8quGwleVST+OzpexlNeT46zVGA4U4fVvVlkEHMBl2GDdl1WBOasq6K0oMnsebP4K17JuV4o8DbmYUMriiPcVByj8qU/Yp50qUHp0vb7niEG2TJrISn2LDYywskBaBSoFJ3GTyQG0VLZG30TkrVUo3Ku3SgOTkjGoydVWTS69wtqJA0gx1Bsd1Rz0WlNt3ETE/Azhhgx+LLjmiOpiGKi+v3TbhRbmSvaPOp45lpKTQxtZ1d7XJ7FnMDUByEniHXc363WKpcxucr3iYUhg9o2eYt/DN0GiKCPPUHPms3NIaD4ZA83XOuU5iWAOEgRper1Qx0+O2I9b9Llp9t/p2uqDRM8CDiHvGcB0V4LmrQ8R1o44doysqi7FYtB0eJOh9/mjJu9j0ciQ7X8Mheh9Y1HD9aRMZrZqwgp1YuAj8QlABGdDCOFb8+Rz76ihSv8QcYQCaKnwMXaMGZHAWYC0U8wGYNa8n/ujvBMdkyYnVSz7lfz243FiJZOwcZ28S2pcwfa2nO90AkLQH+abNqLYahEE1y8V1pqUyp+Ci2VRwvbU3wnv8CyIYVkK8CG9cyryxL/33087qhuoeQnyaIRPaVHR0qeYerWkf4WTQ7EAn06yx6fsBYxy9JdDnwdLHpc6oPWsFGzE7UoAVJpCXO5psjhoOq2q42kfvsUW2kt5YkrbrOm0V+zkzQtPm3LqCh4hb5R8QrPvvOpC7jQPZ6ooIwtA/d2uPjrpS51RyRbU+196E3tir/gadzm46kqOI/qw3KmNvyJwQPnFjTEF6hdLp1Gzkl349enU7x9gKcTCqFlkIxPwCoymyO7j4Ndj1A0n8xHDujKytNggvs+DNsuDTt5RObrAMVaCXs6dz+Yrxx5jlvECPROJoTiMClOaS7JNSiISnyRB9icgvBnSWdMoHgSr5U1K6ZLDP4dLv61YyqD7RbE8aEBv8tChbfmozM6F3zL5M2IU9t7eALSVkL4n6GiI9Z0J54kpjr5ipQOx300dtkzfURaVUGb07xDbh3vGv31VrkwQug3J6in1XI5km/vzFPFWoBVjTT9ZyvujtaUt8CoWjaPgP0QGiCJqk70X4hP4ccvuKEz+MSYH6j6DO3Q+nJXiDvpzPycxwlRh24j8syL+5bPpDYqJWz5ShC4lIxsWetGKlnREZifQIv/2L7j8Ex+NXejBu9eBZ+UZlF1SgZatQg3yIPklFKNcRgurIgAz8yDm3Lbzt9ziblQPtjnwOPxEcldzVADrGjVq3phTblJ9JVeTz5EtjOQHit4xpALRQYdh4sOeWA+talJqY4fRETFHg5mSCQX25lT9RI8IG5OQX8pHlw0RcRlkIr4FFga2sunfTZ44wgUJh7udjCzWOREK6osS/6OpABaA2Qa16T5xTxLZlU8HNI61QSjstRpYyiUP4XTTEKW+01Viu7k0+cJRjuPdzmtdQi9d+4SfLDUy5zmorEAc5Lu7aM+/cmRLrhGQT8gE/k49tU3CfaH1jC7eiiFn8FxNwK+hTDzJ3g5EeElbNXxQBU4o4cx6SkCJSX9jIXk89t+0+Hdend2pfCbW5dDH5/nRUWtjnTi41upuo1evJ5b03RLTZeLnJ1j7/COhvThk5FuD9L37nSM1gR20dCKLkl/IgDJJTf0B6OubDWuipFobVo4RGQKTgH69mfmfzt1lxKrq+TumO5JJ7F6x1ESh+qnzpXJIxYw7Ifjx9Zgqk53ehYmQxaNYW5tNB3tiokn6Ua2dTqnCoWfP3xhuR4TS+q+NEvk4fIbf9Qpw5UxtDDqdBs4c9hhYza8eqqdGqVdUVGBTtIOXmkYACq0sd6eEDy0E4qmr1Y9/vD1QCHYhQo1g0ZMzJkG6Cg+1zB1p2CCMxYvsNhEavC4IXdZwp0HuAGQeLGCg+5qkAZJoUwTHzSpEV9i4fbsKQMJGTBaazT2i+uBCbwasDAPjsj4z31V3tYNUa91S0XxJDBZXslmvQbU3FnO1RuhUgfBcK2z75TQWr1vxz7i5jdcsfExhoNmo086bFx91Jpvny+Au6vqzEAojSwB3WdIqzNbUtuojoPaPfwKoPBqrYB13eQFh9V3oz9EwHHGPggWp/x+vhK4YaDkeQ4yoMjkJJN4nj6m/MCSpYOdjualWb6YExtAXnHF5n2Z1MlONFPSiMVpCgYmZSUyyEczjEQ+/yWjN4RnT7NThpDloH3bZA/POAjuYVkYomjt7QA1cwFJesn02hevo+QdeDsWOGlfkcWZWmEQBjbWciQnsTZOhcU785Nco6rFEwT8Gy1UTKtjtz0H1swuK+hcN3AwGhGFe7Otx37xf9k6RQV7AePDkOAWXkkVBo9YNrgP5bE4kCkFkSjpUL4+j9gkUlJcqzqyKI1rMzdFOwb0587MZC5sbnRT466P0PC5YSXHIo0DAGpzAR2IeQ/0QUmukTt9Sp41Gz0/4iZ/zoAEN/ZcJSnPhBveeKckap9TqKRabhvXHy30dqf8WiO/GF4ckqPcBOU0yu5BaDmEQoC3GQXxGUCXX/Evd3aWQj38Qdi1e3ZID+KfqRN9dLik4BWiUBlLdgmf5g1Kfpk8wv+WuYRZamDkONhmGKjOTP0K34DpMXJYOGLsjTQ8ba/4SnvC5GsCT9knMdQ5zPmkD7Gf4rDI4ynv6qp4VBobR43Ury+dIEdtsWQgnSz74YxRSnjmPAaIhwV5yXejTZ22BWdFgfqRxKlJBSbtGjisIqPfK04yr8UI+EYv5ARhithY/U8N4oh20prYgxW6Pcpi0dE0nzzd22Gh+gIO7KoiOXrl/0OsYqiuzo3pcMpAnc8e0XxQONFxpS7lingzNCtjFIoxNdS8sa7MGYwxFAmSkKQqV4yVR4AFEJ3md8+WrjFG9mv7VNJ5xg2HPruuKTuCRSlzT6CeTFsThmSllpjXN8fuKiyhS6NTit4oVyiJTEwRBVHSkFeAZP2+6S+kM9L6VJIID2p1se0RlbBJzPlk1LrA1imP7bEG7rQqvbuo19K1oCXIK6913GXhqCOPtuiznVVnzRAzSki84Hy75+U1IqbLCpMVfATqep36wn7Bbku1de0WdaXtdUTWI6rXXKKTnoX/AtsuqwEy6uhs8XUS3ia1hVytAzmapf85xAyks8fNXhJhw8sP8ir7WA5lQVzo9cKpYBigAjsP5hiqvXB0JWHfKlwmXPqGIDAfp64jiwkp8k++H7fZd8uNaV2tDWzrLy7Ks2VfHNGXtyuSr0xgAKRqutDzZ+YUdm1aW5slxMYwW6ahFLOe/Xb1kxa3EQ0G7hKmv2sUMSrLEjh9U6XSb2ttXQPvY2EFtABARMum8z3Arc+r9nWzLIclwKIpOwIyeYC1bothryKXW2LyxMzFRxAYF/uBCXxqMnfzJ1/irfG3rOjFXdj2kxisX4rrjuQf6L2XljlOoGLMjr5pZPT4DitXLXhHIC7yjTdVKQLNjmUWYSvCMnz2xoHoc6+Nc5jE65jq9LRneJXE2VowczV9JVpG0ftXyQUdtSJVGBG2//x9Fv5uF/R4W686NdMPKAbImsCGtGziouzaF9FPAAvJrNiekbvX3DxdN/D0wdMC7P44e3WEcX6nTz8bl9M4ioGQ9mi5DQHe//guSjyxLiqu+Mzw8+Z3GBO8L9cn420+QMAMr0aWws6EBBFfQQyCcbmRt1EO/HCRwvUa04+ETAdnfSmNIBJiBauWgJH0mTU5kpbYXb+qOI0JQG5IYYo/Y6cuA3OoOiSJJUGlP5WotN/x/CCmV9yBn5se0bW/msb0DYTqorXMWl6FY+KgklTPnIUdN/woPcavPUBVraNbgvoxAEGdqeAwUSErjDUjJ0T6+GZ++KyxCDZ7Q2H4HOpOWCH4bwPSiAkCsj3EWeK59zWVd89W2yH/bABeBwBPoBXtzi3SaV7pKmezUxryleo27Uad6xEodxfS87suvidjWz6O/JyyFwhoUd5QH7RQ7cpyP4YL4pyyW2rRWRNyhU5Co9rYhseTEvSyAnsX9tFzNolJJkLg5OcaH8sdUpMW/EDXqbu2bjEX/XWJY0uhTuFKcgNtNdnsRuj33GgglPAhnPJp8E3ov2z2GbGRBGPlowDZTAQg/mu1prrgaVzFPOP866p9yt6Qt1kNz9Fi/9WajfgoY31a1GTk6WnftRtVb7qGOkCqJ4k3sZ5SlS1KoNdYlt6xN1woeDFLDf6SH6Uz14dy4+/S0/szwte+/BS4KIwxjkAFmvJAehHR4gV8JlQEZT4gZKmRfW11XMDyvxdTSRbHYee9wRJiRzDhHdQOAaZ9ose7edeDKLLIQWVm3+6jSOGKZdS8NnWWK0o7nOxSunpjFpKu47OjH2jfdinM6efLbtLgZv7ySn1FwQcGrW0KKm8eSTJ2LHr5X1LpDIzWbufA+unve9P+JrX99yudl675Yh0yxr3rHxYU8tSMnQQHpQT+BMSmM3M8amkJiLfkkk4Yc+8D3JNfrK4s8LfAJEbiG3RWrwbSSfMd2xkRNMPAMYEddkoqpK6Mzl4cjOuG5+Ff4xZj76D/YEUrvy3jRpkeNLOHQfMGPwiGJYJ3XgilHAYI8kpnso/g88/YUCN7cQCbky9yJ9jj4da0A0XrfUqndHyXwJrPcu7PGMYT7gZBetcjP4Meht93lbfFuYMvTcYxM/uKkd5F1ThEUKX6lxt0SmSa0eAwj7aZ9aSMQn7i8fqzLdWHujSVubMorFGl+0yabTmnQnJhihFdHvZkoh6AujzvGI7+go1quhimbvuTamncot0WgGfGIFJnZ3zzaFC/uhL9Op/go6vpPUwpPNPWVaO5aaS1U+6cpVWSi48ZxUeG7EGIPpx8lwOjcWs1bMyrugze8rBBH6YMqr8k9BdFamws8GJx2klva9BQUPzC78v3pVyjl+LvQ0DHc9tiefyhOpw22fGILWqEahhlrxpMD/m41N6uNYao6sm6+Rsy2GsFsqjQu9ZeUy6UjDytUrVSz74vlkAr2j7ipbW7Ex2IaGKTuChvWHq+pYlwgMsUEtGBAoPOWfFC+gLkufCO6gytTKDACLLquBd96AXwPNugRAIAeHvra18YO36LAg6HrNHq8e3lPeB+xl5JlFLhB0jor9eHYDx75BnD4+CV7dBAVK89kM5Qpf6YJbEe7gIB7l2giiK3cBpBR4ShKwRK/TR+5Rt54+wvISl/YZe+4H0hU5x1mVIRhDLW8JsOw7Oe0GSDZ16aMvo1YjhY+O4KEbbc6NeuNzN5kOiDZmCn9uU+1WE1kLmqy0+Oadfj79kA7O6Vk+7kxLYRbSGV0ccLnTX1/4vBP6mllc1j5r9BvYN6te2/jJJfqfT3Z1hYCXprY+rgHTiuV+VJW5yENEK13dLJ7EANO4l3NQ81A81YG1w/JAjRJWm+CGPdPZqwqr4C6IHhjW1yrFqBlu6xa9qrr5chDiHhq8qUw3Ck/D+7h0cLbb8mN+FgLVHGckTnC4WYqAcJpdwUi0jewNixppB8zPD7r59OnlW+Yy83ZbDcj3SAs6kpTlGUZ9LOi5l80pWKEbdhyMX5ByqElfJCe/aOR3FoUHlwNXgb4+KJXLIZLib0HRtPDVfIQfjvsIKLpgEWpn3t3TO6OK1ffgWUiP4LoSXh9QO1AtlX6MBqwmmr/hj/khy/08vyA1zer3MKF9CYA6PrYol2AqI6QeqtjnqOMpdyBvEJIY+UYsCB0BzFOA/CD6XTquJMFUG6G7q5BBxfSALkwA356Ciwwhrw5AsiNq7zAJBLeUqmUU8fYQKI1SsvThtJD6qJXbRsqISF6bQiNnrbGcoODVSJhnfPv8rs5aMoqvW+5RGPLDLVZXKNKpo8MTjE/PIKVS5hP+6DFvJ2Z/9IUUX9URFIrubAn5TcoJh5mUjC7kfUz2SHgqJU2iEQ8x/+a8CxUoCdBYwEKQj7vEDmhpiNqegpy8IOVOPVhY4VssU2pRcuyN3e64U49BgZGRC2ACeslb8bBTxcGpogA74vOD9+FszXaIdqTUi4iDqzqiCRL52XTxFCeRo2v199GfaQtAICWoPq/6X4QGCRGf7QdgqQO8FXIC5EU0e4Lj8cZKasKAfestMePmV3XhdeitKXE64rCPw5wHIBSY15tTbyf8e5SyilstaUvrkSvDTYvp8kP4ghcW5etsyEnN2aRsR1v1sUEj3ZSsep27hUO61HWYsdjAzg5WFGfJ6ASaZGdcnFlm0nFDbD1R3Pl5mhQENIhjMYLEEzWqKskgWQ5s0/voyVXMPM4RN/eX1MDSHBuLeQ68RHgv/dcWHqKs2u8+1/gQd42JY4sYXlxEiGL6g0LuaMEYdZd/CVyZ3biW0pkNJ76aWXi9KEMKAaz1sEJf5Swgl7/o7bZi74CGRGBvr7cxw44p7DIXIkmcVocoTT+pZLTZM4FvIfHSAsxyfV5EDRHmBo7w6gAVe8gE8yadZgT3s4a0YLS9dCRalLQNnf49vfRx2CGNJaDB4dMyOa+sCzD8RArHHFoZC5gWntfMNR/9XDvfnph3oNQdrXqJopAoiipRdm1HHau+fdtjV9xg9qnI8oR0StD1cXjegWreW5fcnQMNYMgqS0BdAHxMedkAEb4VghZXP9OH5KU7b5MPl2OCd/dnSNcgfGsrObPWCfCsJhYzjG4zpcaFOzUzKNUqhBUYqNPIrHS30V1pFlXY0X7yEg8p3QRWjoLgjOlAM2Z+jIGPSP41Cu5j0iajoQ18wBeR5E8am7+PbsUx55D4adk6rGsRNp3E5pMtop8Fqs9z482mNHTdGEvx0qMRGtCpRWGqLPdz4JJ9nzHb+SFM3t7usVc6BQw9HIol/hryLD4KD1zoXrshdoBuVMbt3Df3Hcb6ctZgRAWVIEz0Qo0DZKeXQeRl9K52arsM2gCipyJg8dbX6TFhnWoERpdU90yn+vxASawghK6G8wHYU4bDj6PTOxFMc1GxBV/zDMY6iXAsxRyzrmhWkFijHW2Pcm/Pu/y+0iNwZHrAGJxmMjH0XOo7lm3zcXVzd2UjBZqpYFMwewVcHZ0XrGjwiH+wgZd0H+vN2CbKutiarz4V6m7PRBqlhP9ElpSbYe+uZxTGsKqghcHSXCrToskubMqwMPRhgEY2U1Q0ttu85nnCeNKB+YTbQxXq8zcPn52B7ATS3C5muV+GU0yESGRmj58LzqgbY5+fgXwJU8b3gKQZ/VvaIktEmBH8CEWyl5+VMQNoWrsIuUf19rrtck2wh69lBVr3yDYnWgykwogUziH/jQgNWVPLov+fbSGScuk3VBm5uJyHpXIegbbgfCfqli/NaiiMs95/sfnW2xfRFIaRr5KcDaJ+Z06e991HBr97Q2RW4BqAFvKL7m6LWPpnQglVMt1u3f8eGKlpdzqm2n7kcpJ7dHLp9/0YOAHpsidPjZgeoCvGspGgfOuJ8RBous9SxnNgsAdpuy4oioqlYcZupoPDtVo58HeqIa123caLKX48pfuw9/nbjnhnu7xbeBPKmBtoKY8As+LGReUbDa7+TUsGHFQQChXzEYN0hOv9raW1CECLIdSXr9hffqu4BgQ/GVT/yW/lNXFUYqXXGypHzBvPgiF3gIX/RVMKL6qm6GfeVwhKjg9k6mKBkBkqV8Z7X9nWDt/SwknwBuyJRvBwgPeFQvtH1/vxCDvEGLfYV700KNA7eTQ+fEvk4XIQ0XZNuzm2Og23yT783wleNW3KjPNtSrsML7d7BwMiQW7ePcqw1NoWr8DnWv8nIktvEAzjjfZQyWESBqAQhtOfaALzYUixu6VNHeG+jP0R3sQqxPyJEXIYbgDRt53z/yLOeNf/FUQCpmshYvI8CKJRYw3UN6OleuH9PBJVPUvL72dCozzzS1NtQc8bXFbelrzaZ3XwyF5OPgfzlyHkJZhuat9JxOAmTL1H+6fR/NRUXza3WcDFyiKn0W+h2cQeCGam8MjX9C6Sj9PNQyrRMtmoaMkwBXr0BM3uNQFLUi7WCaIQS22+qq/C6rVnPPr38mQRzrCHS912rcw0czFpnnhKLoU5QdazKId5Y8QDKl1xAR+0R+3vIUvdqXzUCHj+KLXQSWMmS2+L0T+osYf8r2UZAYbheP/XnR61+3U890ZYksZYI4XQTFDZtBxuF8gFvMGw6Auv/AkigBUNMdnAcaTNnrQe2am7uOMfbwsOfhClVlytCkAwiYg+dtcsW48TY3bas8vnVrv1zAjAwCNu6YvCeW4lNP+cBblmdSvk8jPfTmsv1A8iTq9zn3swQAjDgTjSfwCtU04HorRRV3oGnGwZKqyUclPJg7x1tUX+plz/PBDTWzuBBmB9bsLNrBc7JdE4GCGhh0wT1lcJz+CM3xHbcpvmaNrHMeOgbteQqBybBkc1uIOVKS4CXl1OjXzvKTJ439fl4dY70247DP6MIFkA8FMaWgwLfWBIAl6I6rsOXQGEbO/DgjpJgPIKNMk0j1OFIDiZo+LDVUXK/lJln99j5JTEesi+UHxm0bQRUm4uu/2FCGA/dbhhf1BS4jvq6bXboqpFh2fDb/h+q4Nu06c2p81rcIwMhDI08KViSdN2tKMISRw68tPM0Pk2667JmVfXHxrQjrh2lVrp6p556dgGNv3gma/l5METl4DUbcY4Ej3hiXNDXTO5TUJm1ylAF4bZgadWgJbBWzXWCWsoZDdAffh4aqbm8+l8Cx79+zJR/q6V9QbbyxggIIvcRyVdGdHyvU09zo6yldX2qgXUwdYOIkkUOqV5v8cG0sxNb+YR+CgbfGhFZkHqchFmNXGf1L+kVSYtXgQ8BewLW1keaCXL1af6CzOJP0v/p+bujH/s8khKyUozB/JOwMJHG+lH3pd9zJiw866Wle10631LMzeG+1RGTUzD53N7KIA7taD9dugUNOTC3cww8myTpc1mU7ctoPjoSPr/pA1AMR0poPgvDZ6Czn0Czbzibm8VZPenpD7KvvsPgf4XkUFcF0MmPty9RJVc3/5EEwyU9bWN4z2tT3Czf9vnXXfVVS7N7TZ5krvXArx+1lAf5atEU5jnoR3hQPMdg3xtpoPSWxnaekxkgfStZnzByhImwhWNhpkYLTUcTzUm98OJ54NRr5HTL49amcnrjkytkgIsLHIp5rDJiydPTa0F6wd5oWSSDxeKlcfSb0MMS+L0zNYZm+mvhWtGVLtNweXQNKjmmEL1+7tjNx9SB7NcSTyVT3U9bu4MKO/VD2RD5S7AtGjCEuNnNGSBFJNNjW/lOIlPDGOdOFPHV8/z1HSvp1wSIFE7Po6I6EXiGJcN7YfcLjf0a+PRcqP9oyDBstCCOxfCrGtCeWvlTHjwLOEgJ5bo/GORDNjIuRm9lpYB4QekKtr3nWOSgVo+JLufD2bKw1YC3viYrtLTCQNrU9aKZbhmvdVlsMc36r2pfgB9KSh7alNpT/u1eZ9iS0XvSm1A+mW2RFIs3DxW0Izzygv3Pl0zp1QCeidfK26gb+ybkQDFbQcxWvLoBz2PpsEdQn+rb4VvFMh7O4uRFYYWv6w7uRIsdigxQJYCC/l5gIddHkKAVgOhuwhzo9ycdc+UFYRlPruGqQ6SgBLTI4MKprl62VZ5F5PhoFaFCPnfcqCYcLTzotHO+W61PYAvshXcfAg4YYeOYRBx6q1OFGgyq1Taa9j+94gcDLNaATFsgVvk+g7LZdLC/JUKkuvFxc0ojxAJya8BSlfuQOuJDEterQinCCrDtoc6q5A0Rk02K8s3bC9OD3L9Z/jabIf76nxwTLn87gyimuXhHBbW+jwZFSfpdeRadWJ9hS5ttEqpXT384xyZHqKP/8pEXecXDpfoLmwAneZTwkmheZgwBEI+3Imz0gv8TMsQCh+fOkqFMD79p8ywl75MKcOtOgoDV/LbbuXwLanRvEERv+1LqoODp0xfrzLwBZH9D218CPMNXjNNGAwXdVt0ouvrP+Y3pAMmMpluNhhdw1J8OqxVAnukHfght8x8k88Zz1sH788wnbfWHa/fS7mg1PaOpJzBLwF0CHX4eH1LZrQe0RKMnvtGlpJUCgDUlai8JXM1ljt+wNaXuulJ68xSxWdtPKtdSNxg3hP+TECpLEg1iixB0/y/K2Maw8SXkVZBONwuUev565SgNfcRO9TAPb27ALfJZq1PxVPUofP6TApfMX3dEEapjwWs0oJZRZX5nOhzKPif9lrFGncvdTPHroLMNIWy5qP2vQJaToRGbubsj9zXwYliiuS0UOlfRbg/gHTmB8gFrIusHu1ev1p6WWrw5Y7JkA//ytLOzovgLEO2Ar+D7pR5PKMT3QbM1rijFIPrEs+WCIiyJQ3ohZSg/cwcYx7A2W7jMTIby+LQ4vMVBmM8Uk6LNOwTFU7N2Bl+/K8m/HH9gnN2JDXkf5s6ecHYB9Tj5wDCfQSVzGa2/JOtm2hustXsBwkk+FdqcdE7wFOBOwHbmCyx99y5ewU1leuEzZZSwuz+RsGvPc1c6ZFtum1i5j3T0AP89ekuttHM4G6VD+EPkPun/b2ftUKV0JJfGFZjnjby+Z0AEe4JZENodFFl1rIFHyItjoz30woyrzM2X76DKWhcghdp0qlwUfvAqfSZD1g2hW50y4g6/0gMPWKD1jBb2qjkRqb5DPSvAIdKYs92MzqtJ2/Vdnqyaf2Lt/vlbWNqOubOeQTht3AWep0E8X4+d66IcuNLDzsYU/w9k3y/7Vnl4hLrs6xX0dvTLbgbo4FIHnnDAmUP7nCzqVVo0RC/klCc/i7X3SpJX9vpstkXovAW8vRKyrZoucW94np2oLPAEhCWTfRQMqvdSHAbKw+Oe7L6TzClwaYPkFamzMb2OhKCh8m8Wym3CP34JVLF7RzAHNJ7neq/DlHaI6E5s6iEOcDQpyPHv7D1uP37K5Zo+plLdE8f8tdM2LYtBDkusy8Vwixns+B1B6DU91g/naj2FI3q2AwY/Nwf2PndHt8B7pLWcZqMNWdfPKY6eXAp+Zy5y2g3GAA76Zto012ypuyVjRgJ7i+K0atpzIKZNPsL/idXDir3vrnVzVW9pXHoAlZTKe3DZ5q6si7maRB8HUgxpxlntdcrTuotVLiBp5a4OY/Fr8ROkI8wOHGlw82IpIEecgsK95QNse6aTJyShZlG3OhSeh1H9EKay5I+U4cAMupsfGg+neweyXitrdOrZQ90bwE8T2TbBy5PqrgN+uojFm/wnGuE0yT4ddaFJeSytvnaWVwaW5N+p/K0LGwBJq0erdZPrbeMnumKI7xCSY1oeBO+DF7Ouax0Kacdk7IpvTgU1iI0Zr3ppMr3RXPffj0QbyPOsyCQohoOTnivIC78uVpHmlnzkwXGxYqDLqr+YOU4UM6PYCpbi44e87Y7b0uxcCfL758hAgKpGDGeoe1P9Q1HZfASisbCMozbGftgpxUFc7ic5qsEDy0fW+TLaJrrylTwHIK/HCIfvrRpO6TxWl6IaUHyOzZF9/SdgRkKUg5v4cWDPtzv2tJI6bdpmUX5/yd7PUluFi68mezCIinkmP3cbQdOY+d9chHdAL8NYr7eErV6DiyDyUOhU/UPB8dYEwYcY8klvsYcEaRXBVYHHCGnn0LJuB9n4LjoI8I586Tz/zfilXa6jlzmneV1iZ7uoYYuQuhp6tkIBLkXFmR7Cw1OdgW6AwHQpOSMisjUwRsPpctuyAER5nB3NbXlSUlts3ecOnDYl/1XnUv+eGhYVhE4D5XWhcXfs2sYo+PHYCwDGjPtAt3j3O77xIGzZw1ad9MHGfxMRc6wYUEFEyaaHgyeYMFUc1q6bPzgw3EK1GL2XGmWLMWFSuf9ZOJEMijM+zqgTRmqSI9hekE2lzyd9W528bnLdanucPKtmqdDmJmU6biby40R73awS2LsaV9/punmOtdPOAiEwjFuGVRJmoO0zQ+FaxxsYkvfBlb3amDJLJsT0KZ5ExooYTLObV+m9hse3Aewd2/oP/XEoCVGH8SzOF9q0MCfHoOyWEEK56fO42ixKMcY1LNR53hwlnd/qlS24yM9ntHln0c13yfONGVKkVLaiAGl50e7khMQqRORvAJowK6FBHYj+pc3P1iDwmgkTpEaN+HDymIF2AlXYEmye77J4rI5PjjOxn/IU0/9lH+pqhwtiRilHPm4I15+bwtJ775sJ9rT4OzVWkATp0rrZSSfHsAQwDd3n8SSyakbxORBLAuU1d+cJfUJ1kt67U8jk2jjIeOzs73dEXwdggGV/AEC+2Nq8p1ZOitelTUTKHt/uTijgN0fy8mE20wghRNi0cTMBDozViur8C+eJ2NMYY5i9+xaa2H5ePcygweV8sRGCfnDJmfi6Fxa/NRfHzgx+SNWNum1L9qOa4NNKZqIMlrKBSGYnUopKKzBXTUPhh0QZ7aC5s9CI3+Oii54gXtIdftlnqPpC97KViyvIdhtwSJyTy1mSkmzg5XHEUfnQp9weWlaq9H8z3aKwcBU1zNjmtO3/nIEX1sMpUWhJnbDrD5+gg93D5viBCZjA3saBIAAytyVP4W0Y+S3exgKm5gZsi/+aSLFAA6z7lGIWKfxy5/gETzZedkcRGghsiA/0i7tWydbM/V5BVlSIyQf2RSDvKVgbvh0xOS8tl1u/1H2TmYCi8T9dzf14Tpl3Wv5O9LEXo25Vy9cJfUPKUH0977yVLjL+9jqzi0+lvMq8SScXSR2tV4OdnLoE6F7iCdPp0W04lF08JGW/8JOywz3ZLtG5kB0ryQV1JI7vQJyb8nfINZxiYiS/QlcXR2rgtYDW2JYCreFUPCOjAswfrEvBd+0jJ8sxyrL5Tl9SMjEk2wRq0977lWjvUfTDezeBKYT+KgkGX6HmwCUFuCmRbDLxQtBl3GjQKK2OtXaxP+bD+o6+PRozNxcMDBqqmbq2tFviOxEMgp7tEzHXNmxgYD0e+06IRYm0l4wjrapgsjxp2/GBhiiKDs+XL8Cls9QD5ns4R4D3m7r9Z6ApZlNFPapSmJCUjbGyFphGfmut2KP2KIdfn6EJdumispIBWe2FWIFJnf9oS8MJSJ3h14agVmgmDamX98AIllLVICGA6N/zjHnYrQug2tAgM/AJKWG/oB0VNZc1rrxdNUoGFYYqpeFPhpeT42k8/s9iKkaTSOcgWpKWB8TUQs5yG6BhnyDySpJvbVfhQkwkyTz9pHrkz+arHHE+lnUq31C0wBptBdBRbIXnNuqh2UnzEQchGyCL0kYqyZdaf3l4TYbDBnzXSKFf2aiIM0BtLRedSKBVDHNJrbg2XrSkLaVeYEuf9d1f2p7QVCkHSOSkamTeMjmMOS+gN0Iu7s5P4GdG15nleTz/pzssx5rGktkRnk4dPVSlnhHG9byIlTvo3qadY3tjsi49P9GZmKeAab6EndsFCNgcv1kC9OTiOgbFaaskzkEfCokxNBZZPTuypacpSI4rzfnFDEVDdn4CdgsLc9P+jp2smbnEfYAmD0bHUSwYcVvOfDArS9oTbW/7p6Yr2PdbRIjLTeOYPWbyFgQrSwz1XgfY/5NkWJxDxjX/+HqhIvpenFjLGgljmP4eQu7TxieUWBpUEfjwP0iDsNgglgOfonJNyGiqXben4jit4M8kgDvbAGaVQgzuU31T+cHOhYzZ/8QS8hzEh2v8aQmqFOPCxNJZIj1OFR2K8QVb9tlPiotBQul4EYEQDjL068FRnnTzv0750glfy2YEa6lln0lejYnaYlFRa2BOC4rspQR/zK6Imc1f1410HCSRuUuRikiZ6WgMbFH9z+dIYiGa5U0yBPBdlGLIQBJ5nMD6MVZyf590ylyglzrSPVcgzQpe3lp+rPTA3JDl+oVnUwyptK70YycauPPe34kuzD/1R5LOH5ZemMw99vb2pt0HP5PCPR8BqKgC9ODJtFpoRmUqYQNiz9U2fS+rnJZck2ZRD1Rzoc6l/qSu2t0RvhGkWjoO8u1mHLebxXAP9UF4VVO/6sksYwjRRW5ZbNW1BqdFdE0YYY3/gco4OvDD0cTgdAnAcwana3JgPTPuIjPMVt9qYNHOhRkqMfSLfI8lmwUmC6uWMJI/IMUAHlJaNC7szZ84ac3VkJPq093TzeYiEPttJCvlCcnx7ZM0GEu06E9gHHguWbfVpMgpeLNKjVwKihikSXjj9zWAXsCj1WfBN8oFTLT9lFjxCvygCtV/ew56qsUDawueLYgkEVHdkHpp/Co2J94f7oOpsk8Cl7agWPBURmsF2QSOGKvC7+k/HarPuaUGNMJr+zXasc7Oct4V+epeUZyu1/Vcsu55oCp1lCnYCDSjuz+lNMW+HODdZIDu9tYp0Jf2nWpaTULvrAFFNvBYatE9h35qKQZZOvVF0LO2WUdIyYqW6bu1tLZA+hR7KfUbmdihJje5vsKJzAKnOWyb001uFvCPYKgsd3EphzbmfPx3pBCx07gmIamP7dPCk+lPwkMAbrsbRj1fyIkE34rZswP8+5AscOXZXNh389eiBxp7bmnjfM8ZqzLOeNDBy8OQWbJfNOFrjqtbMzpS55HoN6W+cqBunxBIlntx6piH6IexCHdl00CXlSfA7shCHQPHgXOuMuaYyvsJvzcqTFdnrPUQDSrU34k3+DEG1rlJ7fSSHKyizB/M0JOyidr46flHoay0njyt+EYqUr2hlkVcAJV6hTsMVkSytkVtHCh9voCq6S6YWVyN9bqPgpAYdowlitxdV2tCmzLT+2l7mGUMDq35+6ZI05EBt53IwYtSaN9CnEp2jImYfNUUwsS2X6jUxnGl5+difxQvS5EUGc5VrZTqri9k+70FfQQW2nrOk7V98E3F0hCtHqehM12J7nkorfWZIdZQd8Zrle0Gaj2RnJoZy54oKjn7fFs/2fZ95Gt9Zp+CcY+TWq6uRZOZzXsB+aWYR+6L1mLutgS5h1KVR4t4jaA8x633ojgKgR99O7pVemSWuAqFTUAdTi7qqmieqxyyWDWHvSDlctZQb7wyzbvkIC8TVYs4f+tiGaS6ASDo31INZX/Bmqx3+pmtXoHkpN91AZSIxDF1OFnYm/xNPNnV4rBh9Iya0sOb6UPzfNxvKZ9cpZuTcQnZ9Sua4B6HxthaRKIJ63KMHgpfwm52Bu2P+hXwhG/0L2Co3djKgmtdeKBYl0OzYxXW5eX2F5+kEKBsdVat6PUfj8V7zgw0w5Xen3D5oubGBYEARd+WJu1hPwJdF5LgwleC1DyBHc7qYs2tbpnCrxPoZmWLFqDnnpaS84QG8ILjgP4wnW6od0/1mjF81zYKvlrEZeGNGzqu8xB4pzbyikpX+k4cRze3ESI0sM9ZrmqyVJ4hpSRva+Gq/4eCI3eln1vt/T2HR4zYzmR/HRzQZSO/x65SsqWRWJZX7Unr/gTXdSyE9WK7JDND330Ago54Flo0OeAvjtdTjYwvBTnUi2gPK/LmEE3VDLXOUE3odDzsWc7S2pQ0M6eKZnWKMSNsbdiXYwTnCJt2I8Mzk0ilFgPgTiCMOg835zu5EK+DWFLwo/ULe9Xwee5udDrSzF+LCY8KbbMrWbhF/ucvDPOYkbyS4tB+ynX1WUDjHSQPF39BcjZHYKISNS7IZ8+h/0jz8CW7KqRgg31/XagYXnwY0syrYFFQv3dONI+DCDPAbGVOgWS3lMxx7hqyal6qdCgF6lcAvb7eNbggDO4ZrntnJj2YVgioLq0uwlljlmiMCeDJnnX3bx9mwkbjF30xEEp2E7lZzgg9YHl3pDxyfm8d7OC1ZiPFKdqyYjwGbDBJiuZoHEb/gQslbc88vav7As0Lwzpqkq4mrR4VF8QSdc0glOL5kApEsYFHxH4RFLTPpRZBv4L/OiI6L3M3JSDurQdj9vXgZIA7JgPsBqL1qsQuRiDgTyP0VPynCvjp25agOyIxtc3NNLJIik57oX3I8Ek9Vi+c1Qyq18pJ/vnqqkMWignd5W/QsuVMBxrbY6pWv34sHNfk61l6+prKPliIlg2VXXAYYGP0LS6qKHDXE3IUrtESPI6oLuDejGe8W30jDWbcu7QjO7kmez5oP8wfn9Ts1AgUYh+9RBUCzA9UVB2p9ed5UBfCp4p9TBMYtG4utJl3BzG+/SmkYePvfC7nrweXYwk0XjGNa5iLMMU3XmtZXSLg3aNHv8QH1sa63QgfHhx29bns4a+YL8EdiQ+02IdGmdHYhSWOrGDIGwufpUH2ZW/UsTB4quNWrns4c1zvNu6t1g84PmJZHZn04KSomYzIT8MnbjGAArQOt9jUlrVZfKC7fOeFeFvtf0TKfEk9Yzd+2wCGfjNpTSdnUhrepgJC1mFGsuovWGRQpzxzGET5nxQJXO5Yh7AyCfoZngSBYPw52TN7PMqtXxf3I4ywTdXsmKtUtTb6FHw4oOtxJB3OuKC5XWpRiIhQsA4LCk4FurJqSh+ENTq1DJ+tLlGoj43UGbzRsJGKabLcrBJbIxAbJEFjGNK0EWGuphTVrt9+RJHXoB9rKMnLWpqs7N7ed5DvaJvdGSQmEcVVEQ3BYmpW53HHKt3TnYa4BjeUeyR7RufQDtgdsYwjqyDqsUbSCHm57DD/eLF+xwDVmMFdSwQI8YbyrwK1jDZorGjl9RklqqvWq7hZKkucpZdkzeRdyqHgHI8XX/TyUOnlVqmsTXHw+/YwpK1rvNoVNEBsRGfRPsU05v40SB7BE1AdpwzaA2/5VK6Lb7bUJujyxYgEDyIdDM/ddNMcN0EcJt9wD1dR6S5j5m/o+oLkdpHi21jHZcPeoExRV0g4QaE/1AJkCEWUF0/IhEMny011PNItESCiEDsX9wL8c3g3OyeToyyEvVSJ8DPO6u8k7b0j9R4Qi7byi3BqhFPVT5pXDBQABK9Sr8nVQSw1OABJjCEx/hNW//OFlQkb3WTq++3sk+tvzKXfY9bD+OXndTNBzZ7EUY/mgl2/skoMY5OVjBWvcYJmCsM9OKw0y+RaiVnBFYyo5nn8cTrSUoFg0LHeLdJnaSgsyBjtbY/iXAMCp/rXP0JG5A93IauAxNF55BJwkdzOEay69AAXUsEtuXCsjjUV0bl7Pbza6t5xudTPwl03aTjPVompdvSOoBgIf4SXeyL9Tl7sWjWrU/whnugjz4cJVbmw6uL5tnDQmvp5A31TliQKK+hjA947JiD9myNekdOyfv8A2Or2Ot2UOTCwj8OTEDrBH7D9OHKVeduQ413UpBj+yKRtQ8BYFLdOpt78vuKaBuvh/DI1uFB3to8OPwTDmUeDPmWQYy8lA1ctWzvMDkW0M9ERg3fjznyUJsTKwUimlmw0nITbs6LilOhMDCaDW9+O0nA/PzyhoUcSNvrqnrY8i6B7h4iajac3F19JfF91e+B78CBjTXxk8OQNaRhnosSOZhpHqoEVAlT8UcCuI2ekHk3jTVVRgUN/R9Hqwh4bVW+md60mf+XCedIazyInw0YBX7rLaOjEmn7IESS8/+s0v3Ohntf5uozrzUpducD7/HcdDtrFhC/pgPw36y3+R+HbSwDQnEFTW6Imy7cbqsi7NUipEAQhmkrgSF66WrFhw4bxrvlbtUo1AeUjrwzfXZNt5ygnilmcUtWylJrFdab5+ARmjAwfb1zRCXFokAR8hd/repXhuAeik2WzQ5Htv8uXErm8AhG3Mr3X5ltAD1k9QiHlxdA4IcoQ5jV/1C4LvXxBRKYoF9XfTbLwoQXyukWHERakUIvW2KhMIcFYxBEO/D3G86QWZqJL0GIdGpgw0vUWTy9tqeju/FKL0wFIWNCo7D5wEe4ouPuogPtwfcID5awYzEfAbZ133lEPl3+VA0FDeEptcUxR7/Q5+0PMn9Jw9Okh6+8WTL9z2cOreEHT73vNymYzhusIW8iSn96osk4eBhrB6/AGqv+JxZqg5Pvv6h7Fla6HRPYl6VlnQU4MkqRIb7SNZNudN00wmgVm0kvnyyG9vOD+ZhZKVXgO0dRQ2tqaEVkdMMcbu4TyQ5WT7D2h410HX3RjqPuAKNjLr5xVJPhcZSvgaBoNB5qpPyZfFI1XuNJiPb1jZMx+SraU7TvZFC4uZLyK9QyTgf4FIPzdCaqHWACFKhCqP44J+Z3mvU79ZHR7M5K8ZO548ssVH9bWElTYVGcbFh2xcxGxDGQIpmZg2e+0sJpH71lZMWqDaP6XI1KQyEqrmL1q8MubFpMXFbMezbFIH2DvM9/QCoZTVOcd8BEFd37robI9wNvWM7HKi0r+nxFiYhfn75XYLKICfERIzHAdHedbC79XArIrfeqsViEGuWQvxhEazNOWVZDsYK6/mNI0tPFn58heoiaPBXh6rSUNEg+BDUfMO8Mc+EapIpm01G0seCS9T+pkdF7L7I394DHhlGyNyWgDh2PAiRQ6LQtChYdZdSMlEnOshUmnuvJv+ChKQl8LNE1WylYHJPqksiwlysdqz9CIMckk8NT3Skw1HNguLvSoGabL/T9lSpjToD//6ZZ3W13Jwx2/sQVyB4weFBN3UEfA/YJGysA3d+BJHR6Q12wp4rM5gBisTvxDFAzEHOTQsSUxu6zWFFeIex+IJI0B1ji/hEqOGgpzP4FJ4ZVYmgzNv24Kx9BvetD4of8JvTvwjpL/WAn8Mm72P/FEKFF5qo1WirxCBsalSgr9B1UW1emrXxA4FJj+vDUT/k2Z33cNbzyVcZfWERU13VZOl3wPMZWYCBhAp0Q/UDx44w55/38P7c1H3xYhAF9q1L3Dt7eSuUWQ0vYgeqnRtuYd5wTj+p8ORQWEfgEQpOAefVRtaJ9HcWzp2mnTzbyXHzTMJhOTSnfXSIwe/a5shHeWiAdRa3uZl3NltEGam2dh/9uEah/MSc6ZcPHIo8xDAsgdj+LWIIp7PUsMbVsY15iYatBdtNOGVNZjZdooYL0F9Pd9Ly2/8Sau1LFABiUw8JiRf01K42D/RcIKsp18IOMCJV5CJfUAVkbqQtMKn2PkK7gDsrlxN+ynBW06Wx6W/E342NTMwkRM8qHOCK3FoNcuKRXm6q/sZHeumBpAipTtu8rlc/JWVI3BX5UWQKbLQC0pCWPVrdEvP5VYjOIsJU2moZFz0jY5fNAi+0OSRBY8mLYVB20hm6nIklJMMuFAv0O4lDeHJv3n+Hz7HXacNsk4yQmaaMkDcVNAnYgsFzOJO3zJpcbbw9rdqaohLquFHAP69xD7NiRLiExCpdXsnehbSELYC8XWCB/1aq0iwzuLhevP9PR8cC7FipdQIbsMHdoWDKR2N0qqOUcE4DhFGtM1XnB5/XUpqWcBDhD5RBhAqOLdLGgb7uxHlhP0PZgw8nHbgVI0J8BX4tVOtx8iCsoDIbzy7QSvbZIAVZ9BQcpslg+WTIeGrEMGR7PUzkbaiIcrmEMBH9W+A7iGYXdnH1L9JTIqmMZK7zbDcx7leopEOB8doNT7j+giWPd5Tfu66nTLRF31/fDj/Bk0c32IciIWUs30bFsnwlq6I53w0pYkESQR3VPaA2N2rh/OTTinnsFbaCPM4ECaNvpWH91U2NY5LE9Q0GuANuArrOi4cBMNIXwpHhoGXZTaIbMhFM1W+onhHSEWyj4K6R3zq0qfUTHwOdI4Pa4tqvCXA/cv3ATFrllHN7v4ybDwWmlHvOVK1xkPCpro2j+gps81IqixMdMiYcQxnHXXTEtBb3acRaGBuHDpbxM5LEzkoyaOnefYBv3bjAoqfPImPVywyy+iWdtqUlfjXI1Ei0GOeqXqPy8FRRmhi6X/rHAVByQJ6RCjGg7G6tgpMur28epTbnfbqmgNobZTSAwTK9Qgs+Eo6ac7xs6FbeSKHYf/5mi8KLpBWo5ei/Nfp7aqzhZX5bMDQonFt/DVdeetDyIPQW3+oWDQHplOCySQlO4i4OAXUobElcsXKA45FKRxChz0BcnePs2/u2w6m1lr6jm87AlxxvKUTT9LGx7AiEdXOI3Upr2MpbyQAF2aK3AxUgdkWSbvZhmdZfB3L9/5ZZEtVOfMUWcKrQwSXUR+Ah0FjjEK0qIS6ZUZEfHiUAiGFBG70iYdZ9ABOw6xUHuuckfaBhZXXr/LYzdt+3PxVwik4Z15L58LvAYDwZ43O+IsNP3JjM6WMvHvnrc35IO9SLI5OHDReh/8us79FlE6tBALAiAT1niQEUYUBvR1Jvk8NgfIOsKilipjGxWcXPtxZL1Bd9Ltd2rxbBrWmpqNxIpJA9oD1DGFq0DUALYQrT6IAHjCCltljOSwg8E3+bJ3DumavCoyQ3BRLi++Hkkl7c1yi/OX21xuBu8WldMUVbNDLolmKoiKTr4ziQATCe4vNCD1rJfDvo58k5b3hMki1ptNRcqohC15kegTGfSaHV6PIOjrJgfaJ27YF0JNIbJpnscUj6fbfcaZdT3xnaL9vaJKpHAiivVvzRIbvN7iCIFeLotXp51LUb7hfWv2JVIFTeM6GTKklRqILl8m8e0FYjZf4s9D4/FQv3OsJ1ucKbPrUQkD6SCxOkW5aUm81nMmJ1A7ms/JLS/FjKhKc7DoZfC3mSb53G38zms/ICshD3cxHxjErIN4Qad9/rX4IQLaLmafm9PwBHTrip2zgH75OyN6alTkiGxy+2LBUPI6kO6iAEHldhlMdGVy3dMHLCl5oE6Ee62toO3aFwKFXr6Pm46k+EDbWNXr9fjXiw2tYKF7k0szN3n4pY8XP80q09EWxA3PUK1fmes0CgjXRCdNheJPjdX5Qp+WEhpXykOtG+lVB3lBsXu1jQqE0CCUbOHmexGLldn7oIokP31brmN6WOZrzCjyGszxUJp9aZ9NOFrBPbm/ALlrx7s6vXknvEWqHMfn9ISpS8m2a48IVhyP1OvrlzL8q1vYBtczSJewLC6PJsV8wMYr+kmFSQZIFmJOp3mUj7P4L0DHXiSMmoukU1oEFtWrZf0xwqYI0elvIn9tQB5pLU+iJo4LjfKvmAbCPKWOrL05YoJlZz62AesTZsHUUs+Dz9Fr2I4+hAuK5L5IyQ0S/enzzVK+iJwb03vCLSV6zr1ZQJtMfQhJs397YP2kEmnlZnKmemR1Q8nGyPLHiA3a4z6MwcZ7IXm74kdIo0MXH47n1oK0MZ2dhZYhD0cswhGC5KlJZ98EvDIJx2IKq1t8CFgve3NAvvyM556tjvmJkQd7Yics5aclJP9WSoFhJY7INl0iChlp462XEyswfBhMpky8wI4OwtUGSQMeZqeWKoJbsfsMj878MH15SpY//Hoy8FKNt0AMfu6ddcyQOTZCLCh2VEwJrTegi03SqdGZ9eY6symMKnaWE5RCyzNTxTHzTcU4rpJTiJjJm70YzHVGRi1wFYIWUshCkR65dDoFnTda3jhv4IWvbfIziDIuWjxVc/pZtCrRIeTaZdia9CE/aBSZ9MbqmT2ffvSAU+r4eYuDZ/KTrNuQIcznTxjy9yO+wPYYvWqGUFIF+PA6r5N1ZSmWCm3fxoDepX2C57HNRHa1dG/wh4MHDbmd98bM6uVlPyg5U4CW1V9/Va6wDKPKJrZF3njw/hDgaoVBhHJAoH62PcKz7XzjwTO5f5lPo96aJnTQYlpc5e1j1j0F9qCdCWGjIT2x+W6duZWsTcg/6ho69rCZ8CRM3IRmthwa2F9DGTGYNxENGxLfHzFyEdXimuq588t9WloeMaU6QmhRiZPQXUlD9d6NwMC/SuXiVBzz1Cug7C4q9sGot30tRJxUj45yGqX3pvW8TUG1V2CUy7qUIQep05iNx/xuqpLHMNcHMKPrzE2vhlt2LVlKsuH/nOz2NzCsxzGAeKr1bfjEewlhtiyN5xNZKsrozwvDh9CF+2126nSEwUesaTeCjQqVWt9UvvTNIYkLohGOqzPzJegu8VWzl/n3jwnP2VwjeH1wcqnmrOJ/7a4MVc57EoJoteuf+g31wkDqt6xcuqnUFc4Gkil1clk3IK7eoFMurW2JRFeGnfEXd14BJOVZL08hsz2fclXhmNwJnqc32DYxHeFtZF6y+ANBf5R4NtcKcXkwRIQ1FXoB0RdLqxwSWe1fIvvK64ZpzL3G6/C5hFEazqrxMGKKeR1GOhsP3b+/FldBNE2sGPGe7KcbaOZJuJkswWUfo9N7V9EOMDOn8z0+9M6qZo6l6Dz6/1N8S3Xptqavos4FBwDvRjEfJImRDMg2XRw+tQg/s6ZyiQc6guga2hxbKf6TRR/cOjitvnHLLnGKexrx1wUkUleI/ULEgFn4jo3nGr5BZqRc4ReypQrXzqVuOwXvb/WeatMq45BcIv5V7UhyIOxKliIRGqTHAuTtfD0CfzRKUEdE0itkbyKF/8cBJlgGeFZF1si/eOqklsOiftdx5V1dtbXVeAqk3HJRf6hJ30fdehUP6Rsv6UNlUOGmT/Qh6mGI+28+BNMjQzOOC0kaqSsgtgChYl3WRJdmbSV8bOOe7/d63fMKo3riSmX0CjXenwzCzD61A5iisGPfFH+2FD5MTjDXbqxE/fWMXIbc1UcXe0gH9YMSKPpa4jibuIxqr33Wz4AQmVlV50PyOUyqhImQ/tLLeHaQDeAhaTtA/wws1nMS/msI3QzZPs2Ts9QkCXX6SR488MNxN8RMmujzG/vt0PId12Icbb1uK9rCGKWu1WeN0u/f/PVC9QrWupVelisFrKPTqcjFirQyTvKOyhgWqtKj8DdrFROoeZKgOoiA6kWwf4nP9yhpN0D3Rth6yaoR0s9aYoknTof3Xj7sl8aQJNjxPOFW3/WzbmYO7JBnSTnPSTRXbVi96Nhxd4BtZ9Iy235TydHZ2fBgoK/oasmnafQqLpWlYlIawsVbh7nmiSeT6X5ODxJWBhWGeHMvi26H16ZjsI5ZEhcIOstwsGmFhxPW7N+jlyEeTSPWYHHnNQJaZf/4ss8xFX+q7QiQuZvxFogNKNU1WFG65ATfxq4VIyjQ3s3S72Mr+va1EDKRNtr/UG4WI1UpEKLYGmQuYdk3Ply7b0btqE1suxCibPRFTWYFtaqrhbTRmf/V2+txdzMGVsqO+dyfXTS1flf5lga80C3MKReCEM/zy4HIvZquVwAIrGaHQ9ItIzkaTa4k7kvgOknL2hFVBn71bjIaN+MRWZA+QqVVjIHVa41xJ70MdsGVazc6zYHjZ+DKKxpl5bWYI18mBLnYlDN7Re0Bl+PkHlvCWjPV7B/5xqoppORVJdy0aVR2xZXfiTnJObVBneUy6AvJ37FXQddryZWQ36QhKAHEbo/WyRdqAAsKPNZF2zfunK3x5tPWkHVjYgUbPlY7LcfnSYBHdjMa3me7XVVbFPKbpvXqEsKJlP5KxrYqCXkalBWgLxEbGW5ncSABmVknEYCVHDBj7T1jHy44alHB3J1410aLktZAS/p8kHnirl94Iev4D/W2T40E32f++bnJgyn43s4SSEHsbLfFEkdEiJKhhcBud8F1y+kFvXRFE6rvrZCv/bmVl5pvn4KV8JvMw6/OfWiWGNZ2aETaM6NBxeukdKFeqDdP7g0vGsjn3IqiotrtEzwi4/paOikddpiesb+z26eCxCgElwx4lpkxaA31ltY3/krllz3Rig9AgIMvYKU12lq3gX0KyL16tY/Ipm7Ux/NKnT7ur+cunrx+XTAbtUPYFRDAM4k0HsP1tAOMMrtRbjs7ceNdHTFpby6uxTJ+2pbVZaiK8O6Mmo/FIswp/3iWSnIv6bZotIW1DVCFfUCf4kRX3TimsewGR/n4tkYQ82qvXsKy0CO/b6XTqbX+l4LbPRBaKHwGg4emD6UyAY1oHg0YY2fsgk3k69x2bM6CloBltr/LvB75Hi/2qngGOjT1b3teW2h/Bsg3xRudY5JDl/OAM/ysKvkATE3ccdFcBFc9/gURbSgS/E+pL5xw1UHN0WjU07K3V4+wyctDrFDj5ui7qlp7I1Q2GrzbkHstE17MdFDJIJrqb/0AJ86LA1WaJUjpr8iqIkA08QSnJOnN1SWLkxzLBFuQ2BTMMFI4L8/7szcedw8WfoHW6lQ+yKs7tb7iLWwBKPwetK7Dnc06EoC1nwJBioxYi6qviMAf8mjQjPPM4m2qrOTSnFNcE7KXDGor3IPj2kkatrv2BAR6ofRo4NzVupcVMWp3CFSwVO3aOS+VWcQ7zol3UAVAIuWzn8hIAM8Ai7k7bgmew/fHeBiXuUYrFaCCI8YGGwe9Fc7KHkzDgEmPyZFjq96pZkf4/+72qeVgkWCqTFfFPGpuuc4b92tG42XOMxmVubYciwpzl5fsgyfVUJi/LmVe1SIz8MdRHxbSIsQWi+se8XqKks4wDU4Eidfy8ISdQcWHYH0cr3CdNKLkSdqoeyRjQqhn+E/TI60MOCOrI7I5ahxW0bUzrlOotca8kruqpVgFfdVymXkQ0beT+CX5q8R8J7vjszK/ejXLvsF/IcwQxLalILdHI9rQydxt2NenwCFviV06ECqNZcF5jq3Cx8VbgvY4YnQ0G5tD49ZIJd8304n2lX4FKi2x9f+/wZGhTXQ6t1z77mAf55YJN6Zmfvp8gDqWradmRjKtAaVGsqwINeM06g+jjCFGxRwFzYguL+yrM+6KmR91RRDbnaapQ7VgZfbl9MvUKvzDm1phELdOnhHuPmYk0udyW39Apsc5JjBSJ0F6Gu527Wa48PN8DD2tl36wmEFRA/DrM7LGaG3NqfKTdteam3FhkRss+P7xX8QBpx9v7wJzlkGZZaLCFCIxGEBZnfto4UShQ5nsT0o4X4NtjRTz2rnHEXvch8mlPxOJL2kIqotP7KGjupvTaQ007lN2kn6KeDZjV8Ni4cBDK7xURlST1p0ZCmIaEkxcLbDuxfk2uFUhJaHwzobvfT6BvcrkznPHkY5eWQreFtnxbm4BJsz/B13PwRwRgHFdtrNTX4e17tKBueU7Pnzo6MCqcp6mtZzRn3VGCHYtbOisGWywsoQk/GTFymg0OSWjFgG0vwtUKkOLZYUPoG9FepyJ7aIlMyS2Os3j6dlXdpb2VyM3uGaQLSGUAQWX4JunmArnHp+SOXZG+eww4ttP0jT1xzSz9VCiYREbeXl7dEGO9RW6LHwYnsVtyuERPwDcNa+qIVGWDfcXgpPBNoVnXpukLmN73RmSCEjiDkJltpAto1KTd7RJIboPoR+rsgNJCMZRVAAsm2YuImsl+NV/KfloT4T2qpFu31ioePHB/owHcu2qgxf2fwqvoOsj1510M9n94gkUkvtMDJNe+WUljAY0MoFax3hFgN2e0uXjIKh1My8u1Mhx1/8ynDXEpe+5QYVkq6D39fCe2dFMtfrIkdDtY5+ucCBVai2CtFtvNJCjIWbPCdbTs7Qu633gUOUlEv/XQKnM5wtvDCr6cYYVA3vlJtB1QMespF586CwKfPKQKl/ofFoBeUA+WJsptyGyfs6CDNhf6Hvz8/PINjAVDgrd4JM3B1PECG/xrHgEIJnMI2wIY9mdB6CBqMKnJ2AXJ9wvictjOwq3Xk9uaBgWmqHe0xtVXiIU5QlCVIJck9b3QqvcWJspGO8O8DwTU9ScGTmUPN80ZiTNlf3tcnj2GsNrno149Qa2RuDa2v8gVvTz9bN0J8ypVNstIg9I+kU5rHElZnE4gKiyQJR7wxSSKvpQMfycwVNV7oP/QSJvRWvfuXw4JbVBZusj5EZ6ozth8pWE7QFXKSh6K/SMr+MM0lrJKYFouMfQpstBym2UYqAmsDlU9czSKWhRk53B42zAAJ8cvaIXWzxiT24xMSSfk4olKaavEf6VMLfr7EoL2SpI8YBvt/k5sCyVgRZaX4YT2uSQl9NZl9VDODlPbOL38+m/KNyYgf78utOe9vHRVJPEfIwiJ0zDQk+BbqBtQSAoj225NC+oRcBsXSyOwQOstzGaV7uitWNXkAuSPBYqdaMvrnmW8O5u7gYWtW8cNh4p4hHxr46nYXXZc3m4DvKEP3apTnffJi9zQaslo5f/8rlepBo2eIHmdfrMIu872Yh+lS4vlmsTI4OcjGAxC2DqiqGA2TSMe7FdAY09x861Q+lGOnQdQBIBz7rBxtLFOW2VWRV/yVh7ZyUcZswy0kkqdcVVxjZo9J5LtnBQ9+MRN8K6eQhi03ydegydQOmBBdPFtC5fS3xjwz66BCKtYL8GIUq72UD7Kd1oAwMPEJyHA9BE3LZto8oejGt1lB0ym+5ooQgwzQeiqbnaxWyNEsXa8N3MkLx7PDL+Vzre78Vd5AwLC7cLWc3zpaPcCrNsUOCSN6w/RqYZ4WZ1G68045z0OJD5r3uhU+YB74eiXhSBSxrtivNlVIE5YiKKYCj7a/ivmwARx0IW7LK7kZyzDKgMZGFCJ6kepVkwyIYqtk5nSWp5kc8JffZeSwo3PM95K8NKGaTiZQvanmyp8dOCEAslweV3JxBXQbGQ3MUCoot8K5vEKJy+Hkwcv9m2jHyLrTKERKvWfyPpFRWz3MrnILWsc/r1f3ztsqaMhPS5xjpAwCeNhvT6W6PO0jOArrCE1jSHd6cBWvmZbd5XP8IBxqPmfpPSpjFJLXAmF4629gH/LVS0U1+v5Hqc1QK+Dm0RA6qU+253qZ5TLrpgiPOLEHQkL3C7XP9cnBSK08JsV5sZl1ZozEAftaXIMK51XpsypEUKs0rMwFRQ4gX0PPUjk84BhMRWb9nkz8iYqA5EVvc9ZyE+UNU0hdRA8li6fhKC9wj/XtVC6ZCwmJlNRBg6BszhllxKKXcrDZwUZfdQAWlelybYyK8DOgraPuUdIlI9yiB+87Q03Irc5GYy22lhkujDc1TN/zIE4tzdozA2u1KTDZR1b9o4v/rNzRYiPjZKlouVuUmB53Fdc+HZl9Hlm1zi1eMatRArjtnZHAnFcPKUQci00kpmaQR7aQQ9JRiq150Z5jyXnnE814y0x0lN1hgIzxgV2dD7/WrK5Zce1OrIsLr1Wh6eTUthcyA008rYokc0/sEsBpz1o0pPlB0JxDLNfgzKuy78yW0JulrnEd+RIAhVeJrNQEP0cWAoQgLclxF5dOUKgDkPNwkxHGo+8OywOBSN7lhZ/FeVaHoO9rP6AoLXHpDDB1dPfM/BxReV06yNrgq4INV3HdIQtlCJoILmrajbfYVM4zd3ivFJZ0G5wDS3/j2z8RSzUvmquFvf1iPzVrPtAuQZFLAP3XZ+mnRESztc06/YNDnIJa6fiz8Fyn7QgrJv2vC+nbbk1jL3UPkbIU3z+7xMtqWpaClRRukNVcoZxwcvAWPuGwSv6BTaJxke40SP6rBxx8Cuwdd13eneRfXgHNjbEGTyyTTWsm0PSvcUlCzbdsgeeafnHztKlMhCwvDXxJsyzu7W1OvMFHGAXtm5CJXsufF756A3qqq/o8At/zK+W80VTxGSU0na39K7U3A0A4Ej2xJnWw/SfnJrmVBCb3gLeY9/jwijHEkWoe6xSSGVWmPsDpg1XIpHPE0Rw5IT++zwQQpqq2kCiRNMGbcrUEH0eyaa3VPqByKP9Oabu7GmbFEdzncQ59R7FScRpfVa2F9yG0mM41spmijKaTXZscPVDQppk0yIMVrV6Qx/acuyyeBvSlIsHRqGwbNs71rjmusy/1bekc4cI4l6qr/tDysxkyculTTtyuaLoiuiUpjk5uYmE9ORqHUnnxMFXK7Af5QNxLWpNoaG+Dsmt8Pm2CylT/BgzAbeC8sYRYWBIANVa+kXIDim5v2+P7a2OdNJCp946rZTQAgMZkPYuTWJsTYxToHvVwhbpiJy1qdMxOt/2nVArpUt07w05MPQVIfrGhsAwhxI5m8b2RGaZOOdP0R6ywbOF92IVR9fy3i/0+cRIYfSdJQ5jmVHbg/uMVkSovA6/gLLfGFsxr1pfNwYAxWqblv7l0ZRvQ7AtTkL7MvnIo4M9P/ngNnnEFbtrxD1UULtZVsNeY+IJn+ZcCocpJhzZM2fOF3Fwm+jFnYdpDK4h7FLC7rUSZJaNOaQ9mYjFzKQXtW8sSlEEUPpsb5Le3K2AXs98cccCnyfKe6tXG33odseBng65CUZnyfhsM6+8oKfFU6nIXg6jIXFmUB9SPFYvBg3BW/dLKzlH+4wAtc6nzr7KE11xMMiTaZ/DUYfRqM0qBxvij3R7Pj7OCUQFqIgVwNdHcvMw+gW5V2B7cW2K53SXzWYjBrOimBArYNbXabvh58CgbGUnV6l1/k0zJH5bVgCkn7qguoi33PEHtKGZVjO8yEmNi5ry4woiWwc8MWivImT3dtHwH0x8gz3PJpcchjwVLspDC/Hyr5TL3Fu/P79yrEerJEOS8cC7bDKTAn0GYtNKOzcKhOcSuI0rV8M26OeCGAKKUdwAOY9oJOhIlOo3Tq9ejF+QGTi59i/sVHQRzKWkn+0Fy/Lh4fLXpJuvGUaCcgnEDmmoOYMmwT5pyHg9k9968Tm6jmW7NZi0lQEyy5pInfBnAA1s3RRZmUxFYPDYQnbl1yPAcweS5d2cDiB7+zlO6vHg/3JEr4rkmcbp6qDAMgmeIP1uaILeiZNkRUDs/2zL/inoTU+jsQLx80MYv/nLhWJuxKUNHf7JszLVpZGpGnNoKY0bPMugkvMhEnCsiZtuk/RHdXJJ2c19uJui4w9A3B8MAh9UMc4WW+MknjNlEo8FubPTwiRFEn5uDgx6ZeSxuz1sVqpaBgMFzpr8pKM/LAe0AYRVKyfdOpWWKCVjqfxsWsra5WO5mMpMJH20S7CSRpoSDHmqqI+pLx54tF2Wss+gIVRBMLkVPT9J0BroyULhbe3dgtUAAc9uum9CSCnhswpZY8S4gtSDqmdRGFbyIFV49pS8yAo9QY09q8gefbJatara7FhFQTyWthni+4XIHCUsdQc5dpU8E3sIAerl8GmrJH8pQXv7jzvkpyIgbZH/aG6LcCgpv5joHa5+/lmjkTpY21SCVXuYPcCRPFnaEXTBeZcYGCtLXxEtSMonUOvwPcHipmmg2M7pwPRTkIYI1X2yq8ftt04k2wAJXAX2ffR+6nL7FcKU+nRz3TSyK7cdLfoPMCWnpjIbL+tBTqECS/ukVuPW3ZWRp7yI8ljmqJ8pry0AgaXKYeF/RQlq7xwdncGgDEdgED6gRnOTO/wsdzYLYHwJNNGA4OQUlp9JuArRhFJd3f8rsrGs+PMHv++i7MtU/gqJeYMHYk9yqc3UJYs3izQtEDA8tEwi3T+XiM/t298HBqpzmSZBa83WdyncDDf1DC9hEA4cEpZn67y5B4Qdem9010q0AfRrA9U1KeJ+nEHlkDa1YICznF+TbegVEpetxgt9WbLWXsXr25jKguAfl5NFBOE/EDjLMtjQyjxbVnY2jbbVcCMpNlG27PVOYZAmsYxTg+y6kJU7rFvXtJyDa148WnCKoJeRDMCB8kDN4JEutTYz8bG0fZfxgFNTm4KOnjU32TvW/SyaIh0IEokhyqyKwd7jj8SEiQQL/ynwDq+RzfUKcRjK3hFCotz86fUB55Pdux/3WqUgLoa96w3/Ayq5MITINp+aZcafku18HgqTX3pJtjmLJV6p1XbtDf5EXItraANNpJqqqcol2zD12m1MvMmVo6CR1xlDP6Fm4y0gktaWtSUkNhU9yzrEOycbGLwnSHNuCn7vCkSsxZTo/5fDoUPFhSxZV+OXTk62/FGHMGVk0rcYXWd1r1MwfAc5fOcmni60hPPBjp3MNFUKhYadogPiNH0McH2YyaxYjs49ZowzAgMAsEvffMV0GYSCzxx9JUWZp+HUDj3/6xxDgt+uAU0y4E/pQ/0cXqweciHo0DLFKAJl0Nk6EoOqmBBxYAXkrICYqqyCELezIdxcNGb5WaN/CdxMnkngOERq8N8IN8aIX/2tMvc0ZdFRvdV8RZtVQk+kA4zif6OTXDUJb88eDqZ66Bhxch85wnpCOuv61zqbVywsa64pjaVC1WkP4cYU3ndqekkKiStWKoEHtjubEFr8ZIngEHuz+G6GRgnBaE21ocZITmjbjitRat6tVBP8gDK1M8VWceJu+4x88GX2x3gUOKHcfDSKLHkwsRhyRdiWca8q9v0lGqt0p6QaFLEOF4Ks0Y6Xf0/c9BEbX6LhAU6cAVgqGLmRm4lXQbj6O1xl8PKCtA1BhStD+zp28thmwGiijDy7/OlxDrlIHZYwY/lRIaOVbq/SCZxpDplFJkHdqJknKsewRpnqHAKgaetj3XvawXruObQ/cZFHLvOS5CgkLs+5OJLeSAdeXx58HaFVur2z0AGemacbs3hex5bMORGNg4LRlLZDVIN85LNmjC3QsCe9jpBQHBuPxGyq/iXtZotfhMDGnpkEnC6uTKbjrdOL4VEhtbfrrZgwAwqHDrTWkFqPeRiRc6OApNA+qH+p3lIT9QuLkKFYyAij/r3wuAr4QTEhkMfY8WYD6aNEl3vnoE8DFDWU2ASQT3CFQob5SSdeI3HvGVqWt+CCCVmGy7LIUbFW5oDiI/JoyY57JRUM/JT/YDFQ3cGsYkTM6zsCCrij1Nm9fxSf6x5geIlM/R/OXJvyZBWsQD/WZlJ8Ot1+o990x0bOeV8k/qIBsYikOFyP9mNbzhHdw1j2W8s97Zlk9KSI6R246jMWqQjmIHJzLdVOYPFkebgCgWRoXcKXvDZUJfNi04BvB+yhHeh1RyS/JTnf9DgPYwhw1OlaKzPjfwkrKD8xF8Bou8jY3CFcof0+fv+Xnx3D3DFv39ap7Mj9HJ/Qzh9bCMFFixBpS5mwj1azpozJ9PRnxPapqQ12c/7zFbMaMVSAs1KLi5hXRpMq0eVIDxqic7VWia3NtrbHiDDQ0kroAxzbj4UKAc1kOJ+jxmDYc50ov2YY4mOCvZoSLqByd0XPD1IRXFD9OLvw6fPE0wY6Srq6mrQTli5XvBTrOUm37aRlOjlG/8a4XC2sTY0ad7HoizTWs43BnbwZEHaQT7JKMhLEIyuCIyzpyVz0a5Kzry4188iqkordTI9D1ntro0Kt0QythbR91x5p2CnGiZyDk8vGxxcq69a3p/8Xwj/IhFvi+e13m8bjta0ffJg2cH9IUamsBFtzYp00ps+6dMFIjmubJyobwAfDxwt1YfiLMoWEFrcdn+p91Wp2jluH7wHMzD0cEGLC6u8+A9hz8TG4yb+MfQm+k18VUjJeVXBcC1Ze7JNrFj0ReXRQxRIOROfAUYQ0MzcKyaPZlk30S104PmcYbPYfTnhgCqCL4/UOt6mUtdYkvNH0OOL1KBfX0Sg/D2JjELqWuGfr78kJCyPsZyo6S/CAKbv6+dZjMcuu5YWTeiRppJnExx9JY2wlPSxXd9O0A3r1GXuOC3vnp+gdCJMfMTqcFn9UvUCqJxqKpIZdpHDq2uty+rchtWjqZ+XpPiQnL0UnqSyBlmWAL3nD9+cBAjBIv0FrHtN04beq5U3lOVOiNBYnjL0aPTc+iZbmed3rMRNZXRsOKCTvmaVNyssD5Gn+239CPAYBDtgcZQLrKYMIiezqjTksnTJHYG1IfnAs1nazn8fTCujVdSBZazVHV2vm59R5LVbTaYxVQyM6WMyRMSoAzIj8MT9uywUnmQBXe7wgiuu5ikqsFyMXhhSuTh/vuFvN9LUqAUuIvks0M6++NG5Htsc0z8I6k6sHnru8zglsbzkIqT2BsC2livuKdmLEI9axL0zKlT3wSrqE45AitGQrzTVvTp6uKwsv07kGc6g6wOcnSSlIykKZiJ2mnW7E2d+It0GpiHOGhSTrpwpH3rSS4P54ZwR7NxQtfxx/HLqXksQoKGtDiSJ99ZNBYt5iOPZsc7Z5SWIjOU3fsuBGZZQsGXSobe24H+zrYTcGg6SBa36svfqDRCeBozSDqYWkJ6Wnzq5D6nv3IGBnhMHWWrUTyN1ytYnJFlbvVGdGTamOBKw+mx6VPHPZHTACi67WjjdI7J8HNgOiGpgd8aO+TW+1dUI2JRBSUrvCeoSSqLgZIlfmPBL6JV7Tl+ekZAXXSmuWMoiGKyM0v4IJRitDB4T2EpJsiaVxs/W1QLkfYTBI9iKFCGqVzBu7IER7Gn5R34xLX6bcAhcrsEgaJqLBmnURvRBgTpcQhfhbKrPCR+EiSP6kryQ9IBQPWTODlUJF2skHDP1QDBfUHh/Y/bFFudAcr1KrjUkVUuPMDVsuvLtCEzQuyvmyOtGK+QE1fePpqDk3tJPDbhoc9cix5Tpk+xAIXcewHoqpHoIRpfRfYWs4Ptg+AEmr48cudHGZv6koo29GbwvHygu17kT8SkTafUujytfaYl/x4vEEVxup/fAPpRP6oUn2OEvhSzHJEwksn7MwggUcmhoA5Am3PRFpczhsmg3bn/FxhBUSuvK3IthDy2joChIjVH6MZAh1aGXzuS+4FjThFzgNtjlf6BY767GLI5aVzTSRO+wnIAt4TUYYbdoIvM9OSumt/7w7PEIbxSdQqMBUplco+/kJXsXZf3RIYaSKfYDqwYxg+pHslR/Hdb4I6URyjzdnSHlEfWoSCfUBPmLhLtvgUhpBoHbz5aJIcCKQJClH2ZNFJE2/bp/eTgHOvH3Og4ZCeKVdoFX7mxzFhnV6PyEXYEQSftjrhPjdkwdMxf61in3y5EsFIJFnZGtS0nPi0NcErFHiOH/MS+50m4/M0TABj5c5az/nbmvznl7+hqdx7q32/p2kuRPXNBQgCNE3l/5ALRAQ/u8Fz3HL+4kMV9orMVpFDl4+4arH9npDXYwwxc77+oIEILu0bgrLESUB+Ant1PwaKJh2gToSiG5qz43vT00M7y8FLUNtniUmQWFxDhVB66bxLRb00ES874kfx/ZGzGaUykVqwO494SzUVo/gTMUbgLql5sfTTdUiiVIgofPl0eEMKhrEAVsq1cjrGvGe7yIkOsoV3XRKpV5K85xoHxEB07tBXrgoCzCwqKL3FUgYJmZqO561lSGJm9NWC1T6Mb/n62dkrjv0epVGCaUOatWnsZntC/6V7Xt2O+SHzAytUIIOFM6NX3j54OBODA1DQ/CNexYkwcb/pRnx2VlaXlx0ROFJl0iW/bG2DxAOLNdOR730aaIZXgF5PANikB9fTSGlzzC5r1jVKdBtRsI/LfhvkQC9zaM8TF+885TaQX1DxgV/OEtN8bAwiFJv8TBQV4xqIBdYHlJ+2Q6JLupWiLyqY0aWcc0RhKwIR8GCUwqsB1nsHII5OZ6YF1pMlRpPqRa5Vc50lb2LMlNyunvC6ogVdFQ/xEDCmV7tgUkrAVNzv6qvJNvoDY5+kATvK076XA9nax9wlpFvlJIqKA1ZNq1WXKPQBMztwlH74YRPeLT2U9VAnSAy8O4T7685b40MrswwoKRqm2AeFtymEeLDE5y14ikcz41cAlVzlsEx4s+ZU1d/BAidg153v/qBTNFN6P2rjiBZqQqoGM5suvemlWEUKJR4Ng2th/QiFZzORUiwdamegGJcIIrTvdQ2u00kemq9ROjgzBIaRGsk6SvBYr4BmOGDGT7OH7FlueqIXAzLEBysmOxEUlU2kS6arbdBGdYbuIAnWCnUr7xg6Fjy5SMeA42hGNlXKYx7Kub+WTQzNtaL5gmRBXu0bD0ESdIOLTpXAJQLZJopOQtY5auilVZnSTo87v0P7M3lF1IPYmbQNavgye0KDz75I7ajeDxfkAFVgjpfK+u76O0v2XlEGiJHjKK27vG+kgT/LcllW+6/57LrGYXXEY5c/yxiU7Kh0ERklaTikLNlXKbiqUroBmIJHhkb2dQ9bQUuT+Sq8te7T6LW04ZgDJU/OE1p6ugCQpzbs0O8ieWjzgd7qWX9dkOzOkxA3bPrLW/dv9QZnerDyYvRHSDuj3zM/87d9tKGDELYf2226wsS/FVSF9eRgFs0yGI5DieK1c7uVyoAb/OSALA+uiWgyz+dmwu2yOcpeqmu4ovjIFf5AK8mBxtVSnuwcy+Z7gyctLLwBz9RIeiv49OC9r95aq2eKxMRH28v7X7MjG3rU2T9yStoA2Za4kQOS+KyJwgVewn396rnRi/D1/knOcez6wzoY75vekPZFuZq78VfS0ETbHFJO+pbSXfXiZj4KRLOvO0rVE0c7FSThsEtpdOggGxIhdg3I71wmA9ads83E5t+yYhSbeDppxXqKQs3cNqm/qt5vu0ZlNYpxc5Y0CBmMzwnQnVoXlFUgxqULcacubRQGJt0rBI18bya5SNs/N+LRTICZs2Jlw1qav7b0/93CcTBWR2f6dXA/7yGqzShXqYyCKuMgQOgs97JbdPkxagR4lT5hzHErKUVos6wCPJd0XI5RRLHJ56HQRBTVo0BmjxH04wPVsLmRzvZZtD4S+dCybb1Vw120+eDmj09gAgZaCz0oKOyo+ABqs/Zq697RPZgIohgv2HFl3OruDuA0b4J155GZ0L08Qe3E+AImxlvTsLgAuGWenc2AElVJFH5PosN5uzFNI7NB+BOD7TJPjd1jbla/Xyu2dL8m5Zaxy2NC9kUXSqm8IlvSTufWXU4JHqf4XMZPViiAriwTs1Spxdlnyke/CGXxiaQHtMzVvmgF6tGCKeDbfnIwQmJnI/uAYi/P1XFBq5sjtgSBCL288t+rPOtIVEGUb7m9po58UAUfiDO9AOFTCOgzMcgH+LBCeICStnQmkOgKJEbccvpTxwAs2gQVNuzRpdPAnq8qHetpS/V9j6bAp1D97yieC4K0X6Bj3deBZUdlRHnuP0WcUJjHlmXNTUgVLE6CMO4jB99SZwhzHW/1ZaLJy+AFQzRusFLy96vjoUgwfaRs8snIWK4ljZgfs/2+xb1Ga70O6wUXn0AoYIgeVmZatDifJIyrotH4HWZqKNGH8S3nvY3anoz2+s/Z1ydmlhqyq4BFomvERUm89FoIXS8KVj1FTb5BYBSrVTyVUi7mjomiFoZjhGmnRDdBkaOiYPHGaFUmunVKq0lHI0sPpiwM+vN8l0y/rQtolw2wJcFtG0JCrBSqLl8nvtUB6HYdCXW9KRzPIyL4ma3J3aVkN+/l62Vvs0N85jvCLZhjndqAbRz2nnlRHaLufo5aeu9v122znXy/QbFIAvznDx88x2v/I2IjTWxY+4lHPKyp9ln/UI1B9KAh3Hk136dxSBXtUKO6Pp4ePLuKzubxiDMwANFrN1AHG0z7mBqP/pc83Rk65155KO8/sWFag9sN+v0NaoST7NANqU/sZrgaj3DKCzEUKtyuOmPHMhBTCCPDcBYBCuzlckhsrdU5VzuXj7i/7tBUmUPs1YEP2IrNPyYZuFVc2clgplu+w1nhOpbTzcncNe1R+eR7pz2CdsDjuNWm7h/Fus8d5ARBB8KAylEjrePvgnYC+7SiB73EO0luq47IdOBdxwgSQr+teXYmNKNn17OvZ+sTi8SVLB4EevD/YJG377mbkqOp5USNABen3qOXn9p61++sPiyiN3/ct9YSUpCxR+LDEUyxx2RTfwNLCuyWmaCfTHvifYsQKq7JriN7q7ipdcQfQOJm4pREbK9i+2mvMFc2GvSUp6hmV6Zq5pO9W1ibD5kuknFdoWC9zesOk2NFdFrksDGHpPYaUQCGf1D9iq8kbtlCSIfp5Kac9K1mJebot8DJDuAShXnTqYG/9mgBnPZkqOV+j4SGMZ9TFZvtf4UaYn/lvkx7n+0zQMB/bwR+zjEQH/jljPOwsZR/0BFBP3ZRrcEBu0IWzX4cB1KBemiDeD0UQUuHzaKKlzdzhpqGTaUBo3scWxJ/tCbB4zzYbgo7fYnMNUUidm1Byctt/69AZvlWfKLeSEFk+XYwjsA43ZiFLd/gjkyjeDJIeYbA4oyqVue5jTWSuFEn4S9yewuFMRfQRohflJdzzodsFW6+ankHiX8w1w+KCPaSRMfG2QqF+iyzEvifDXJAShDlqi59XUaLxICIGBy7g4CiyXaStcuOSm0ik3ZfogwclwqDelZxW4JSZrClGoJ8nrhsqpccRF/Vwb6DfBGLD+M87/RNHsrH201aK00vfY4aS6ZKCWOpLoa1JA1jNf+PBC4h9lXKXBQyUF9fel+jcRXXVVGlyJT7N1D71eHBLm+sdT4unInD+z+kivqdpU3CR80N9XBRZU93ldQyQMjjXeJSzMRB7Kzy+5L02vjKJCOEEkQ+ZwY3roPhZTxruUS31DFKmhAoD4vu+G6tdR48CkKFOb9W1kmBeSlp4Z5V6NzkJt4IV6vO2ufHeNvS/T2EWyqtJntgBTkSpfdyZJtQgUajjOkjh3qjaMwbN2M3odG7UWbSVw5HsgPtHj4OX1h2AxnrS8Z3FKJkt2wd27bV1fZAJV4xeki97crEzmgWTuimMa1Ozy7rh8q1GAIKvtblYjj7tN7/riBfTz31uf3caLNKQPWwIcNxlIW9MvL90N7nuKMYhJrFDXoSJgq4y6Qqyac9Vq0/kUV/hXDp/nUDN0dWCg5hbD59ivg01Eq/TZcrwYpy2lV/2rl8ytLaWGm95CK2q4Cb4RnCryf/VnXhQ7+pYXSLIOhPkj6MwBUICIgJiE09vEst/MQzLDKQSQuKr2RWwXDq65VtxpBj0Y+E+E1WIwPQ+/jONxtIExmpJqBuI7i0yUXjGqLM22bRGUAlf7gX62xQSjMIGT74Jh4HoHEmsmYfeqVslAT4hzMZpx5xsJ4dJptwPjQb2pas9frb3K3JU3E84pKr1dae0JaGvv765FmbARtqrMJdF6Nbjt32gRieYEzvx7+s5Hh2NxbT0MfUbY58xi6EVoatr6OGj0lq2gMkE0HfSwZMBZS2ywfXUsTrdzsA0MSuYPQeAR0SCC11QEpmUDBymkNF/r9i/wYl2YkcsSiHD47EJx0OXlabKCHYdAbWRaeaH9DI9jJFBGdMb+qEubwh+CQ55hqQNa4q5Z/qPiWWoxCV/0hbGrMsUJoFeTpy9im0bCtQjd2EDCp6ca21obGmHOgfStGg+V8kWl40p/ps51uNeoqiICDLaArcBJXOVf071/J/b4bvqIXLuRAiTU9kPFAZkZRGpcbXtxSOWRZSRaruFri8Eyno6JkkDtZfCoeYm4UJpNPU14PEim6haTV/BX7E0qZ2Ix49sDca+NmQtmB2JBiGLR+mfG1SqinnMFbip2LCbF5odyPALR80MntGdgnhgd++1rW5Rj8o/f3swgL7/qXvVkqf/5KTO4wJVL+sPD9VK2HGG+ordV8qTwox1WqW3QNn4+MhlYzrCbeFxd4MdrtgFJYHCLwJrVOKknkFDh/h1R+5Mg79aCjEe332MKxluhQ1CrBM+ly/CwSenKbJUfsr1m28m9c0cWrGbtL4Wnyp3x92ncd9Ijsy9FYLh4V3FMepxGyKDvoraSGCUyfvIvbGTB2v1YXGRp4apBarZRlcqagdmfz/GvCI6o9cP37505tAtXrky+ORI0fvIYgvuapgzfNY5poMScgqjE+kriGS+zTtPbmc9FFXa0g4vwZeyrgDf8tMH38btvLpo/S019LFLyHWeM9mlOh+mfIrvB/KaxpE/nJVICvWm1SgGbSSUOqhqkDIA1+Lq5iNhEK6ujzyWjZURKPxGpbwffRsu/6yPb/5olQVwXPUvlks/OsVWYBufJgi8TC8TvCF75RcNXkjqyKGfzPtuO1E2+Ru5Bd8tRoHf/Sf76sFvCCh57MtoCcgNtVDpg+H755xAuM/m4px+sHneZA/nqwNUobgzH8laBk3cjl730Fi9eCTPr8n6CNLMzh6F+u0PiUAsMDpE5LiC6ATYloRvu66I0bQol0DB9MnaJvYNDVUZ1YeZ/pqsyp0FmgX+UdqmV1mee/+bujfPqyXD+QiLEITlyQkkjfmvFyrLsS00S1WmaxfDFMHF6bbSjomkVBUThQ4L9/jT+n7sPHRG75q5Kh8P+kOvPp4BY9eyCM7QQxC3VQwtvIfJLJSBAQiEaxfvIdoFBHhD6R4BhGMudpJ31Y/VE4KNmZyQACqwbNSZ8PNKbS8jg9fbG1ygKylOE7FsYzZbCUSNttJAqB5XDwszf5Gnsu3aLhmxfeUH/glvsrnHWLBXTBW/vQnpJnGz/yFt/WyM0UdbhYVkvOohEKWcMu5Pj8huwILszK9d01CVxvaRkT6UOQypTVrTIK337CgRY5XSGX5Lgu9GuJp3QWuFsqyWhgIb6j9IQbNOCudeN3nlcrmGE4I/4ZaNgQRYiIOaOVN5EEt+rANAuEio4LMelamD43t1UnhJjL07+g==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZGQttDx2KzP79T_ufli6oq-hDXmKvLTrjY0otDedQdqJpVTdXjKFcQL5iF1XUXsKXQ2&amp;t=638610999180000000" type="text/javascript"></script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="99674F9E" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__PREVIOUSPAGE" id="__PREVIOUSPAGE" value="yChzMop6jd9PcoclHf0PDQ8B2TAsxUr5DDfkwh2UpwoAl_Ii8e7iqIvMfYXWh_oJki449fnBVV2MbHrW1NiDj7KmyLK2bf73BOh7kbbJeGo1" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="PG06zYWuSV3Ard9qJ9otJtSmeb884CyxgR9vvgnlf1/7NKhXvOz64ByBtv10sFJHaUKA02B4swftZYVvKPEmS5riNnqD/mBVaZ5xn4MJdrQGKeXxQctiLuwtfFtKf7ULQjMLjGis15XE/lNWPDcVNkcprIckEBewOAI3cbrkRelpDDD3hUireGDLLI8OL+6WDbOq0sMRO0XXbzxDRLprIsde9RFEPXbRddTX7RFdhSkGxV8//646cKDa2PydsWSrcbL9S+DQ7RJUgWBE1xZ/saCEC0r69kg+vcfzFBiqSvUPaPyaos9FMp1EBkc4ulNbpVVqEzWQEAJ9GyVSRxoJyX5MhPHsgM/VNSRHnomqH2lLGDzRotdarg6fTs3l941bvilKuhyYuFgZNab/rPiuJY2BELZdGFo9+UtcR71iPmtJ9sgXvFBycYiJpKtZetD7kqXT7sBuvBwJhnzx9X0x+XqLEvBticpiYnPJrZqRyx//ljyd0DW6WjOyWAtdxDn+wgeyfxf9mRG9YKK7cOi6/9SdQUPt7RlGDobCo87Z90rL/XrbXTPIS2xcbzYlU17ITLKGb0j4UjYvpDuWwsbWJss5tnttXk1iBcYNSEz3dkLbRaF6zjvFfYkqFPuoPPwOnGz1l65JsJ9+j48WFZ4EnzWskCpRii6FxbdkE2r0f/fmyYTcg+CKjpIOvt1j05dVTVaphZqhg6VkCMu2etnYeN2CEeeOh2pJyberC6vtvcm35JhUG2ndWehjNkzBx8D99zZsgcVhuNDia0Z82zjNS7a/UFx1aeI815929vJk7myDe/NFnFrHG2j0DvTQilM5UvpQoAdkA2t8bkRjhDTMU3iDRTljNtK5clq7VLqdSP4sGvaWj+NfCTWXGzXlPP7NvteLUloc5ZQHDkCzUBE/HeN1bd6h3fCf73usi06ggFxZushpTqb2x4HQYVgjwvks9diQVQxZNUAEFJEBSF+3hSez88Hg1szuKeddp1pI9PYEfWeM5C9LikL8jZ98lEhAMrbZhzEyPeQyWE+n5ySILpIiOCxBYFbx7KOZ+rGlUDTgW924uht5xQsdc6xJ7FQ1oO0cCo5ngSflBi2GUPVuqvwqOliIoqFqW8Qbcsyn+if0p6hAid57bA0kXxBkmhqum3Aly5clQuJAsZupEuemqimT3j5gUgITHL4LzyRRs0gdRoaA86wfXkQN29nAoAIhBmMrtytoqzLETe1fgldiOg==" />
+</div>
+
+        <script>
+                       var Scrin = screen.width;
+                       if (Scrin <= 900) {
+                           let text = window.location.href;
+                           const myArray = text.replace(".ir/", ".ir/M_");
+                           window.location = myArray;
+                       }
+       </script>
+
+ 
+
+
+    
+        <div id="header">
+<div class="container">
+      <img src="bootstrap\img\Site\Free.jpg" alt="پست رایگان" style="width:100%;"/>
+<div id="welcomeLine" class="row">
+	<div class="span6" style="font-family: 'BHom'; font-weight: normal;width:30%;">
+        <strong style="padding-left:20px;"> 
+        <a id="LinkButton1" UseSubmitBehavior="False" AutoPostBack="False" href="javascript:__doPostBack(&#39;LinkButton1&#39;,&#39;&#39;)"> کاربر عزیز </a></strong> خوش آمدید!</div>
+    <div class="span6" style="width:65%;">
+	<div class="pull-right" dir ="rtl" style="font-family:'BYekan';font-size:16px;">
+
+        <input type="image" name="ImageButton1" id="ImageButton1" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/FA.jpg" /> &nbsp; 
+        <input type="image" name="ImageButton2" id="ImageButton2" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/EN.jpg" /> &nbsp;
+        <input type="image" name="ImageButton3" id="ImageButton3" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/CH.jpg" /> &nbsp;
+		
+        
+        <div style="float:left;padding-left:5px;padding-right:5px;">
+        <a href="#"><span class="btn btn-mini btn-warning"  style="font-size:14px;"><i class="icon-shopping-cart icon-white"></i>
+             
+        </span></a>
+
+       </div>
+        <div style="float:left;padding-left:5px;padding-right:5px;">
+        <a href="Foreign_Order_Tab4.aspx"><span class="btn btn-mini btn-danger"  style="font-size:14px;">
+            <i class="icon-shopping-cart icon-white"></i>
+            
+       </span></a>
+     </div>
+
+        <div style="float:left;padding-left:5px;padding-right:5px;">
+		 <a href="Cart.aspx"><span class="btn btn-mini btn-primary"  style="font-size:14px;"><i class="icon-shopping-cart icon-white"></i>
+              
+        </span> </a> 
+       </div>
+        
+	</div>
+	</div>
+</div>
+<!-- Navbar ================================================== -->
+<div id="logoArea" class="navbar">
+<a id="smallScreen" data-target="#topMenu" data-toggle="collapse" class="btn btn-navbar">
+	<span class="icon-bar"></span>
+	<span class="icon-bar"></span>
+	<span class="icon-bar"></span>
+</a>
+  <div class="navbar-inner">
+    <a class="brand" href="Default.aspx"><img src="bootstrap/img/Icon/logo.png" alt="Bootsshop"/></a>
+	
+                     <div style="float: left; padding-top: 7px; text-align: center; font-family: 'BHom'; padding-right: 10px;">
+                            <input id="Button1" type="button" value="جستجو" class="btn btn-primary" style="height:45px;width:150px;font-family:'BHom';font-size:16px;"  onclick="sayHello();"/>
+                      </div>
+      &nbsp;&nbsp;
+       <div style="float: left; padding-top: 10px; padding-right: 10px; text-align: center;">
+          
+          <input name="txtName" type="text" id="txtName" PlaceHolder="Search ... " class="srchTxt" autocomplete="off" onkeyup="showHint(this.value);" style="height:30px;width:300px;" />
+         <span id="txtHint" style="display:block;position:absolute;z-index:3;padding:0px;margin:0px;width:500px;line-height:30px;" ></span>
+          
+           <div style="width:1px;height:1px;position:absolute;left:-50px;top:-50px;">
+               <div id="Panel2" style="height:1px;width:1px;">
+	
+             <input name="TextBox123" type="text" id="TextBox123" class="srchTxt" style="height:1px;width:1px;" />
+              <div style="width:1px;height:1px;position:absolute;display:block;top:-50px;left:-50px;"><input name="TextBox4" type="text" id="TextBox4" style="background-color:White;width:1px;" />
+             <input name="TextBox5" type="text" id="TextBox5" PlaceHolder="Enter Your Name" autocomplete="off" style="height:1px;width:1px;" />
+             </div>
+             
+</div>
+          </div>
+         
+      </div>
+     
+
+
+    <ul id="topMenu1" class="nav pull-right"  style="text-align:center;font-family:'BHom';font-weight:normal;">
+	
+	 <li class="">
+
+            <div id="Panel1" style="height:100%;">
+	 
+               <div style="padding-bottom:8px;padding-top:5px;">
+                  <input type="button" name="Button8" value="ورود به سیستم" onclick="javascript:__doPostBack(&#39;Button8&#39;,&#39;&#39;)" id="Button8" class="btn btn-large btn-success" AutoPostBack="False" style="font-family:BHom;font-size:16pt;height:50px;width:150px;" />
+                                
+                                
+
+               </div>
+            
+</div>
+
+
+	</li>
+    </ul>
+   <div style="text-align:center;font-family:'BHom';font-weight:normal;" dir="rtl">
+     <ul id="topMenu2" class="nav pull-right"  dir="rtl">
+	     <li style="float:right;width:90px;text-align:center;"><a href="Default.aspx"> صفحه اصلی</a></li>
+	     <li style="float:right;width:100px;text-align:center;"><a href="Foreign_Order.aspx">سفارش خارجی</a></li>
+         <li style="float:right;width:100px; text-align: center;"><a href="InsertPCB.aspx">سفارش PCB</a></li>
+         <li style="float:right;width:90px; text-align: center;"><a href="Transport_Save.aspx">مرسوله</a></li>
+         <li style="float:right;width:110px; text-align: center;"><a href="Msg.aspx">وبلاگ</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="About.aspx">درباره ما</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="Contact_us.aspx">تماس با ما</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="Criticism.aspx?ID=4">پیشنهادات</a></li>
+         <li style="float:right;width:90px; text-align: center;"><a href="enrollment.aspx">ثبت نام</a></li>
+    </ul>
+   </div>
+      
+
+
+
+
+
+  </div>
+</div>
+</div>
+</div>
+<!-- Header End====================================================================== -->
+<div id="mainBody">
+	<div class="container">
+	<div class="row">
+<!-- Sidebar ================================================== -->
+	<div id="sidebar" class="span3">
+
+         
+        <div style="text-align:center;">
+        <span id="Label6" style="color:#030303;font-family:BHom;font-size:Larger;">شماره مرسوله</span><br />
+        <div style="padding-top:10px;padding-right:10px;text-align:center;"> <input name="TextBox1" type="text" id="TextBox1" class="srchTxt" style="height:30px;width:100%;" /></div>
+         <div style="padding-top:7px;text-align:center;font-family:'BHom';padding-bottom:10px;"> <input type="button" name="Button6" value="رهگیری" onclick="javascript:__doPostBack(&#39;Button6&#39;,&#39;&#39;)" id="Button6" class="btn btn-primary" AutoPostBack="False" style="font-family:BHom;font-size:16pt;height:45px;width:150px;" /></div>&nbsp;&nbsp;
+         </div>
+
+
+		<ul id="sideManu" class="nav nav-tabs nav-stacked">
+			<li class="subMenu" style="background-color:#6dbf56;border-radius:10px;"><a style="color:#fff;">Dev Boards</a>
+				<ul  style="display:none">
+				    <table id="DataList1" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=1&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_0">Audio Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=2&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_1">Computing</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=3&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_2">Data Conversion Modules          </span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=4&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_3">Display Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=5&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_4">Energy Harvesting Modules        </span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=6&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_5">Engineering Tools</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=7&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_6">Ethernet & Communication Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=8&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_7">Interface Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=9&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_8">Memory & Data Storage</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=10&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_9">Modules Accessories</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=11&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_10">Other Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=12&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_11">Power Management Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=13&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_12">Sensor Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=14&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_13">Software</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=15&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_14">Video Modules</span></a></li>
+                        </td>
+	</tr><tr>
+		<td>
+                            <li><a href="PartsList.aspx?ID_Cat_SUBII=16&Dev Boards"><i class="icon-chevron-right"></i> <span id="DataList1_Cat_SUB_NameIILabel_15">Wireless & RF Modules            </span></a></li>
+                        </td>
+	</tr>
+</table>
+
+				</ul>
+			</li>
+
+			<li class="subMenu" style="background-color:#3e4095;border-radius:10px;"><a style="color:#fff;">Discrete Semiconductors </a>
+			        <ul  style="display:none">
+			        	    <table id="DataList2" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=17&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_0">Diodes & Rectifiers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=18&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_1">Thyristors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=19&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_2">Transistors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=20&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_3">Discrete Semiconductor Modules  </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=197&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_4">MOSFETS</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=203&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_5">Diac & Triacs</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=206&Discrete Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList2_Cat_SUB_NameIILabel_6">IGBTS</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+            	<li class="subMenu" style="background-color:#180070;border-radius:10px;"><a style="color:#fff;">Embedded Processors & Controllers</a>
+			        <ul style="display:none">
+			        	    <table id="DataList3" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=21&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_0">CPLD - Complex Programmable Logic Devices                  </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=22&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_1">FPGA - Configuration Memory                                </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=23&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_2">Processors - Application Specialized                       </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=24&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_3">CPU - Central Processing Units                             </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=25&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_4">FPGA - Field Programmable Gate Array</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=26&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_5">RF System on a Chip - SoC                                  </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=27&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_6">Digital Signal Processors & Controllers - DSP, DSC         </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=28&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_7">Microcontrollers - MCU</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=29&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_8">SPLD - Simple Programmable Logic Devices                   </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=30&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_9">EEPLD - Electronically Erasable Programmable Logic Devices</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=31&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_10">Microprocessors - MPU                                      </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=32&Embedded Processors & Controllers"><i class="icon-chevron-right"></i> <span id="DataList3_Cat_SUB_NameIILabel_11">Systems on a Chip - SoC                                    </span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+            
+         <li class="subMenu" style="background-color: #a53695; border-radius: 10px;"><a style="color: #fff;">Integrated Circuits - ICs </a>
+               <ul style="display: none">
+                   <table id="DataList5" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=33&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_0">Active Filter & Isolators                  </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=34&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_1">Digital Potentiometer ICs           </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=35&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_2">Multimedia ICs                      </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=36&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_3">Amplifier ICs                       </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=37&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_4">Driver ICs                          </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=38&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_5">Optocouplers / Photocouplers        </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=39&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_6">Audio ICs                           </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=40&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_7">Embedded Processors & Controllers   </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=41&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_8">Power Management ICs                </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=42&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_9">Chipsets                            </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=43&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_10">Equalizers & Signal Generators                         </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=44&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_11">Programmable Logic ICs              </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=45&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_12">Clock & Timer ICs                   </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=46&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_13">Interface ICs                       </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=47&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_14">Security ICs / Authentication ICs   </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=48&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_15">Communication & Networking ICs      </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=49&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_16">Logic ICs                           </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=50&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_17">Switch ICs                          </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=51&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_18">Counter ICs                         </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=52&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_19">Memory ICs                          </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=53&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_20">Wireless & RF Integrated Circuits   </span></a></li>
+                       </td>
+	</tr><tr>
+		<td>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBII=54&Integrated Circuits - ICs"><i class="icon-chevron-right"></i>
+                               <span id="DataList5_Cat_SUB_NameIILabel_21">Data Converter ICs                  </span></a></li>
+                       </td>
+	</tr>
+</table>
+
+               </ul>
+           </li>
+
+
+            <li class="subMenu" style="background-color:#72504e;border-radius:10px;"><a style="color:#fff;">Memory ICs</a>
+			<ul style="display:none">
+			        	    <table id="DataList6" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=55&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_0">DRAM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=56&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_1">Managed NAND</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=57&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_2">NAND Flash</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=58&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_3">EEPROM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=59&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_4">Memory Controllers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=60&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_5">NOR Flash</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=61&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_6">eMMC</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=62&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_7">Memory IC Development Tools      </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=63&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_8">NVRAM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=64&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_9">EPROM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=65&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_10">Memory Modules & Memory Cards    </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=66&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_11">SRAM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=67&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_12">FIFO</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=68&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_13">Multichip Packages</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=69&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_14">Storage</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=70&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_15">F-RAM</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=204&Memory ICs"><i class="icon-chevron-right"></i> <span id="DataList6_Cat_SUB_NameIILabel_16">SD RAM</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+            <li class="subMenu" style="background-color:#004ecc;border-radius:10px;"><a style="color:#fff;"> Wireless & RF Semiconductors </a>
+			<ul style="display:none">
+			        	    <table id="DataList7" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=71&Wireless & RF Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList7_Cat_SUB_NameIILabel_0">PIN Diodes                         </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=72&Wireless & RF Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList7_Cat_SUB_NameIILabel_1">Transistors RF                     </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=73&Wireless & RF Semiconductors"><i class="icon-chevron-right"></i> <span id="DataList7_Cat_SUB_NameIILabel_2">Wireless & RF Integrated Circuits  </span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+			<li class="subMenu" style="background-color:#222222;border-radius:10px;"><a style="color:#fff;">Sensors & Modules</a>
+				<ul style="display:none">
+			        	    <table id="DataList8" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=74&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_0">Audio Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=75&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_1">Flow Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=76&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_2">Optical Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=77&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_3">Biometric Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=78&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_4">Force Sensors & Load Cells</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=79&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_5">Pressure Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=80&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_6">Capacitive Touch Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=81&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_7">Linear Displacement Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=82&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_8">Proximity Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=83&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_9">Current Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=84&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_10">Liquid Level Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=85&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_11">Sensor Development Tools</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=86&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_12">Encoders</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=87&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_13">Magnetic Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=88&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_14">Sensor Hardware & Accessories</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=89&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_15">Environmental Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=90&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_16">Motion & Position Sensors       </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=91&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_17">Temperature Sensors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=187&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_18">Wireless Modules</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=194&Sensors & Modules"><i class="icon-chevron-right"></i> <span id="DataList8_Cat_SUB_NameIILabel_19">Ultrasonic</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+
+			</li>
+            	<li class="subMenu" style="background-color:#01aef1;border-radius:10px;"><a style="color:#fff;">Industrial Automation</a>
+				<ul style="display:none">
+			        	    
+                    
+			        </ul>
+			</li>
+
+            <li class="subMenu" style="background-color:#3d9b52;border-radius:10px;"><a style="color:#fff;">Connector</a>
+				<ul style="display:none">
+			        	    <table id="DataList10" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=101&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_0">Audio & Video Connectors                       </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=102&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_1">Headers & Wire Housings                        </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=103&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_2">Pin & Socket Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=104&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_3">Automotive Connectors                          </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=105&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_4">I/O Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=106&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_5">Power Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=107&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_6">Backplane Connectors                           </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=108&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_7">IC & Component Sockets</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=109&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_8">Power Line Filters</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=110&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_9">Board to Board & Mezzanine Connectors          </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=111&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_10">IEEE 1394 Connectors                           </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=112&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_11">RF Interconnects</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=113&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_12">Card Edge Connectors                           </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=114&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_13">Junction Systems</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=115&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_14">Solar Connectors / Photovoltaic Connectors     </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=116&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_15">Circular Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=117&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_16">Lighting Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=118&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_17">Terminal Blocks</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=119&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_18">Data Bus Components                            </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=120&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_19">Memory Connectors </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=121&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_20">Terminals</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=122&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_21">D-Sub Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=123&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_22">MIL-Spec / MIL-Type                            </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=124&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_23">Unspecified Connectors                         </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=125&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_24">FFC / FPC</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=126&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_25">Modular Connectors / Ethernet Connectors       </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=127&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_26">USB Connectors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=128&Connector"><i class="icon-chevron-right"></i> <span id="DataList10_Cat_SUB_NameIILabel_27">Fiber Optic Connectors</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+			<li class="subMenu" style="background-color:#f1228e;border-radius:10px;"><a style="color:#fff;">Passive Componnent</a>
+				<ul style="display:none">
+			        	    <table id="DataList11" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=129&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_0">Antennas</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=130&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_1">Ferrites</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=131&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_2">Signal Conditioning</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=132&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_3">Audio Transformers / Signal Transformers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=133&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_4">Frequency Control & Timing Devices       </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=134&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_5">Thermistors - NTC</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=135&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_6">Capacitors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=136&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_7">Inductors, Chokes & Coils</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=137&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_8">Thermistors - PTC</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=138&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_9">EMI Filters / EMI Suppression            </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=139&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_10">Potentiometers, Trimmers & Rheostats     </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=140&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_11">Varistors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=141&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_12">Encoders</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=142&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_13">Resistors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=198&Passive Componnent"><i class="icon-chevron-right"></i> <span id="DataList11_Cat_SUB_NameIILabel_14">Filters</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+            <li class="subMenu" style="background-color:#f58635;border-radius:10px;"><a style="color:#fff;">Electromechanical</a>
+				<ul style="display:none">
+			        	    <table id="DataList12" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=143&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_0">Audio Devices</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=144&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_1">I/O Modules</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=145&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_2">Printers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=146&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_3">Circuit Breakers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=147&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_4">Industrial Automation   </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=148&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_5">Relays</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=149&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_6">Encoders</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=150&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_7">Knobs & Dials</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=151&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_8">Switches</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=152&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_9">Hardware</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=153&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_10">Fans & Blowers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=154&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_11">Heat Sinks</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=189&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_12">Termoelectric Coller</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=196&Electromechanical"><i class="icon-chevron-right"></i> <span id="DataList12_Cat_SUB_NameIILabel_13">Motors and Drivers</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+                       
+             <li class="subMenu" style="background-color:#c757a1;border-radius:10px;"><a style="color:#fff;">Enclosures</a>
+					<ul style="display:none">
+			        	    <table id="DataList13" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=155&Enclosures"><i class="icon-chevron-right"></i> <span id="DataList13_Cat_SUB_NameIILabel_0">Enclosures, Boxes, & Cases   </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=156&Enclosures"><i class="icon-chevron-right"></i> <span id="DataList13_Cat_SUB_NameIILabel_1">Racks & Cabinets</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=157&Enclosures"><i class="icon-chevron-right"></i> <span id="DataList13_Cat_SUB_NameIILabel_2">Standard Electrical</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+            <li class="subMenu" style="background-color:#725780;border-radius:10px;"><a style="color:#fff;">LED Lighting & Opto Electronic</a>
+				<ul style="display:none">
+			        	    <table id="DataList14" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=158&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_0">LED Bulbs & Modules</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=159&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_1">Displays</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=160&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_2">Laser</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=161&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_3">Drivers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=162&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_4">LED Emitters</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=163&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_5">Optical Switches</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=164&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_6">Fiber Optics</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=165&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_7">LED Indication</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=166&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_8">Optocouplers / Photocouplers</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=167&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_9">Infrared Data Communications</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=191&LED Lighting & Opto Electronic"><i class="icon-chevron-right"></i> <span id="DataList14_Cat_SUB_NameIILabel_10">Camera</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+            <li class="subMenu" style="background-color:#eb1b23;border-radius:10px;"><a style="color:#fff;">Display</a>
+				<ul style="display:none">
+			        	    <table id="DataList15" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=168&Display"><i class="icon-chevron-right"></i> <span id="DataList15_Cat_SUB_NameIILabel_0">LED           </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=169&Display"><i class="icon-chevron-right"></i> <span id="DataList15_Cat_SUB_NameIILabel_1">LCD           </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=170&Display"><i class="icon-chevron-right"></i> <span id="DataList15_Cat_SUB_NameIILabel_2">7 Segment     </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=171&Display"><i class="icon-chevron-right"></i> <span id="DataList15_Cat_SUB_NameIILabel_3">Character & Monocolor LCD</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=195&Display"><i class="icon-chevron-right"></i> <span id="DataList15_Cat_SUB_NameIILabel_4">Touch Screen</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+             <li class="subMenu" style="background-color:#d64a26;border-radius:10px;"><a style="color:#fff;">Power Supply</a>
+				<ul style="display:none">
+			        	    <table id="DataList16" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=172&Power Supply"><i class="icon-chevron-right"></i> <span id="DataList16_Cat_SUB_NameIILabel_0">Addappter  </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=173&Power Supply"><i class="icon-chevron-right"></i> <span id="DataList16_Cat_SUB_NameIILabel_1">Convertor  </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=190&Power Supply"><i class="icon-chevron-right"></i> <span id="DataList16_Cat_SUB_NameIILabel_2">Electric battery & Cells</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+            <li class="subMenu" style="background-color:#b04900;border-radius:10px;"><a style="color:#fff;">Fuse & Circuit protection</a>
+				<ul style="display:none">
+			        	    <table id="DataList17" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=174&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_0">Fuse & Protection</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=175&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_1">Thermal Switches</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=192&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_2">Fuse Holders</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=193&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_3">Circuit Breakers & Accessories</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=199&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_4">Resettable-Fuses-PPTC</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=200&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_5">Thermistors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=201&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_6">Thyristors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=202&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_7">Varistors</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=205&Fuse & Circuit protection"><i class="icon-chevron-right"></i> <span id="DataList17_Cat_SUB_NameIILabel_8">ESD Suppressors / TVS Diodes</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+                </li>
+
+           <li class="subMenu" style="background-color:#ec2f5b;border-radius:10px;"><a style="color:#fff;">Tools & Supplies</a>
+				<ul style="display:none">
+			        	    <table id="DataList18" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=176&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_0">Accessories </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=177&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_1">Labels and Industrial Warning Signs</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=178&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_2">Soldering</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=179&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_3">Adhesive Tapes</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=180&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_4">Liquid Dispensers & Bottles</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=181&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_5">Storage Boxes & Cases</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=182&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_6">Anti-Static Control Products        </span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=183&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_7">Prototyping Products</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=184&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_8">Tools</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=185&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_9">Chemicals</span></a></li>
+                                </td>
+	</tr><tr>
+		<td>
+                                    <li><a href="PartsList.aspx?ID_Cat_SUBII=188&Tools & Supplies"><i class="icon-chevron-right"></i> <span id="DataList18_Cat_SUB_NameIILabel_10">Programmer</span></a></li>
+                                </td>
+	</tr>
+</table>
+                    
+			        </ul>
+			</li>
+
+		</ul>
+		<br/>
+
+
+	      <h4 style="text-align:right;font-family:'BHom';font-size:18px;padding-right:20px;">تخفیف ویژه <small class="pull-right"></small></h4>
+
+
+
+                        <input type="image" name="ImgBtn01" id="ImgBtn01" class="nature" UseSubmitBehavior="False" AutoPostBack="False" src="https://www.skytech.ir/images/Parts/8763.jpg" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ImgBtn01&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=8763&amp;M27C4001-10F1&quot;, false, false))" style="width:100%;" />
+                        <input type="image" name="ImgBtn02" id="ImgBtn02" class="nature" UseSubmitBehavior="False" AutoPostBack="False" src="https://www.skytech.ir/images/Parts/23342.jpg" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ImgBtn02&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=23342&amp;TLP631&quot;, false, false))" style="width:100%;" />  
+                        <input type="image" name="ImgBtn03" id="ImgBtn03" class="nature" UseSubmitBehavior="False" AutoPostBack="False" src="https://www.skytech.ir/images/Parts/24866.jpg" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ImgBtn03&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=24866&amp;MC1413DG&quot;, false, false))" style="width:100%;" />
+                        <input type="image" name="ImgBtn04" id="ImgBtn04" class="nature" UseSubmitBehavior="False" AutoPostBack="False" src="https://www.skytech.ir/images/Parts/14574.jpg" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ImgBtn04&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=14574&amp;Az431-a&quot;, false, false))" style="width:100%;" />
+                        <input type="image" name="ImgBtn05" id="ImgBtn05" class="nature" UseSubmitBehavior="False" AutoPostBack="False" src="https://www.skytech.ir/images/Parts/4495.jpg" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ImgBtn05&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=4495&amp;TC4451VAT&quot;, false, false))" style="width:100%;" /><br />
+
+        
+                     <div align="center"><a href="OfferParts.aspx" style="font-family:'BYekan';font-size:16px;text-align:center;color:#00f;text-decoration:none;">فهرست تخفیفات ویژه</a></div> 
+
+                                           
+                      
+
+                      <script>
+                            myShow = w3.slideshow(".nature", 6000);
+                      </script>
+
+
+
+
+
+          <p style="text-align:center;"> 
+               <br /><br />
+               <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=112437&Code=akwHXtjFJTZvc2io7LM2'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=112437&Code=akwHXtjFJTZvc2io7LM2' alt='' style='cursor:pointer' Code='akwHXtjFJTZvc2io7LM2'></a><br />
+                <a href="https://ecrating.ir/Clientdomains" target="_blank" style="color: #fff;background-color: #0a6d42;border-radius: 5px;border-color: #0a6d42;padding: 7px 15px;font-weight:bold;"> سنجش رضایتمندی</a>
+                <br /><br />
+              <img id="jxlzwlaojzpesizpwlaojzpe" style="cursor:pointer;height:100px;width:100px;" onclick="window.open(&quot;https://logo.samandehi.ir/Verify.aspx?id=147947&amp;p=rfthaodsjyoepfvlaodsjyoe&quot;, &quot;Popup&quot;,&quot;toolbar=no, scrollbars=no, location=no, statusbar=no, menubar=no, resizable=0, width=450, height=630, top=30&quot;)" alt="logo-samandehi" src="https://logo.samandehi.ir/logo.aspx?id=147947&amp;p=nbpdshwlyndtbsiyshwlyndt" />
+              <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQwIiBoZWlnaHQ9IjM2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Im0xMjAgMjQzbDk0LTU0IDAtMTA5IC05NCA1NCAwIDEwOSAwIDB6IiBmaWxsPSIjODA4Mjg1Ii8+Cgk8cGF0aCBkPSJtMTIwIDI1NGwtMTAzLTYwIDAtMTE5IDEwMy02MCAxMDMgNjAgMCAxMTkgLTEwMyA2MHoiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlLWxpbmVqb2luOnJvdW5kO3N0cm9rZS13aWR0aDo1O3N0cm9rZTojMDBhZWVmIi8+Cgk8cGF0aCBkPSJtMjE0IDgwbC05NC01NCAtOTQgNTQgOTQgNTQgOTQtNTR6IiBmaWxsPSIjMDBhZWVmIi8+Cgk8cGF0aCBkPSJtMjYgODBsMCAxMDkgOTQgNTQgMC0xMDkgLTk0LTU0IDAgMHoiIGZpbGw9IiM1ODU5NWIiLz4KCTxwYXRoIGQ9Im0xMjAgMTU3bDQ3LTI3IDAtMjMgLTQ3LTI3IC00NyAyNyAwIDU0IDQ3IDI3IDQ3LTI3IiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2Utd2lkdGg6MTU7c3Ryb2tlOiNmZmYiLz4KCTx0ZXh0IHg9IjE1IiB5PSIzMDAiIGZvbnQtc2l6ZT0iMjVweCIgZm9udC1mYW1pbHk9IidCIFlla2FuJyIgc3R5bGU9ImZpbGw6IzI5Mjk1Mjtmb250LXdlaWdodDpib2xkIj7Yudi22Ygg2KfYqtit2KfYr9uM2Ycg2qnYtNmI2LHbjDwvdGV4dD4KCTx0ZXh0IHg9IjgiIHk9IjM0MyIgZm9udC1zaXplPSIyNXB4IiBmb250LWZhbWlseT0iJ0IgWWVrYW4nIiBzdHlsZT0iZmlsbDojMjkyOTUyO2ZvbnQtd2VpZ2h0OmJvbGQiPtqp2LPYqCDZiCDaqdin2LHZh9in24wg2YXYrNin2LLbjDwvdGV4dD4KPC9zdmc+ " alt="" onclick="window.open('https://ecunion.ir/verify/skytech.ir?token=7727078624fe5860c134', 'Popup','toolbar=no, location=no, statusbar=no, menubar=no, scrollbars=1, resizable=0, width=580, height=600, top=30')" style="cursor:pointer; width: 96px;height: 144px;"> 
+          </p>
+        
+	</div>
+<!-- Sidebar end=============================================== -->
+        
+          
+      	<div class="span9">
+     
+              <table id="DataList4" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                       <ul  class="breadcrumb" dir="rtl" style="padding-right:20px;">
+	                    	<li style="font-family:'BHom';font-family:10px;"><a href="Default.aspx">صفحه اصلی </a> <span class="divider">/</span></li>
+                           <li><a href="PartsListII.aspx?Id_Cat_SUB=3"><span id="DataList4_Cat_SUB_NameLabel_0" style="color:#000000;font-size:10pt;">Embedded Processors & Controllers</span> </a> <span class="divider">/</span></li>
+                           <li><a href="PartsListI.aspx?ID_Cat_SUBII=28"><span id="DataList4_Cat_SUB_NameIILabel_0" style="color:#000000;font-size:10pt;">Microcontrollers - MCU</span> </a> <span class="divider">/</span></li>
+                           <li><a href="PartsList.aspx?ID_Cat_SUBIII=226"><span id="DataList4_Label27_0" style="color:#000000;font-size:10pt;">AVR</span> </a> <span class="divider">/</span></li>
+	                    	<li class="active"><span id="DataList4_Part_NameLabel_0" style="color:#999966;font-size:10pt;">ATMEGA328P-PU</span></li>
+                       </ul>
+                  </td>
+	</tr>
+</table>
+              
+
+              <div class="row">
+
+                  <div id="gallery" class="span3" >
+           <table id="DataList20" cellspacing="0" style="border-collapse:collapse;">
+	<tr>
+		<td>
+                      
+                      <a href="images/L/380-1.jpg") title="ATMEGA328P-PU">
+		             	<img src="images/S/380-1.jpg" style="width:100%" alt="ATMEGA328P-PU"/>
+                      </a>
+                            
+		              	<div id="differentview" class="moreOptopm carousel slide" style="padding-top:20px;">
+                              <div class="carousel-inner">
+                                <div class="item active">
+                                 <a href="images/L/380-2.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-2.jpg" alt=""/></a>
+                                 <a href="images/L/380-3.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-3.jpg" alt=""/></a>
+                                 <a href="images/L/380-4.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-4.jpg" alt=""/></a>
+                                   
+                                </div>
+                                <div class="item">
+                                 <a href="images/L/380-2.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-2.jpg" alt=""/></a>
+                                 <a href="images/L/380-3.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-3.jpg" alt=""/></a>
+                                 <a href="images/L/380-4.jpg" style="width:100%;"> <img style="width:30%" src="images/S/380-4.jpg" alt=""/></a>
+                                </div>
+                              </div>
+                           
+                            </div>
+
+                     
+
+                  </td>
+	</tr>
+</table>
+                
+
+                		
+			</div>
+                  
+                  <div class="span6" style="margin:0px;" dir="rtl">
+				
+                          <table id="DataList21" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+              <p style="font-size:26px;"><span id="DataList21_Label23_0" style="color:Black;font-family:samimm;font-size:26px;font-weight:bold;">میکروکنترلر 8 بیتی سری AVR</span></p>
+              <p style="font-size:20px;padding-left:20px;line-height:normal;text-align:left;"><span id="DataList21_Label7_0" style="color:Black;font-family:inherit;font-size:20px;font-weight:bold;">ATMEGA328P-PU</span></p>
+              <p style="font-size:16px;padding-left:20px;line-height:normal;text-align:left;"><span id="DataList21_Label24_0" style="color:Black;font-family:inherit;font-size:16px;">Low power, CMOS 8-bit microcontrollers based on the AVR® enhanced RISC architecture</span></p>
+              <p style="font-size:16px;line-height:normal;font-family:'BYekan';padding-right:10px;">کیفیت: <span id="DataList21_Label22_0" style="color:Black;font-family:Times New Roman;font-size:16px;">ORIGINAL(distributor)</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; پکیج: <span id="DataList21_Label21_0" style="color:Black;font-family:Times New Roman;font-size:16px;">PDIP-28</span></p> 
+              <div class="prod_price" style="font-weight:bold; font-family:BYekan;font-size:14px;text-align:right;background-color:#ffbcbc;width:320px;direction:rtl;padding:10px;border-radius:10px;direction:rtl"> &#1602;&#1740;&#1605;&#1578; &#1578;&#1705; &#1601;&#1585;&#1608;&#1588;&#1740; &nbsp;<span class="price" style="color:#000;font-size:14px;"><span id="DataList21_Label1_0" style="color:Black;font-family:BYekan;font-size:14pt;">9,193,680</span>&nbsp; &#1585;&#1740;&#1575;&#1604; </span> </div><br />
+              <div class="prod_price" style="font-weight:bold; font-family:BYekan;font-size:14px;text-align:right;background-color:#feff95;width:320px;direction:rtl;padding:10px;border-radius:10px;"> &#1602;&#1740;&#1605;&#1578; &#1593;&#1605;&#1583;&#1607;  &nbsp;<span class="price" style="color:#000;font-size:14px;"><span id="DataList21_Label11_0" style="color:Black;font-family:BYekan;font-size:14pt;">8,763,600</span>&nbsp; &#1585;&#1740;&#1575;&#1604; <span id="DataList21_Label10_0" style="color:Black;font-size:11pt;">(10 به بالا) </span></span></div><br />
+              <div class="prod_price" style="font-weight:bold; font-family:BYekan;font-size:14px;text-align:right;background-color:#b2ffcd;width:320px;direction:rtl;padding:10px;border-radius:10px;"> قیمت ویژه &nbsp;<span class="price" style="color:#000;font-size:16px;"><span id="DataList21_Label12_0" style="color:Black;font-family:BYekan;font-size:14pt;">8,591,568</span>&nbsp; &#1585;&#1740;&#1575;&#1604; <span id="DataList21_Label13_0" style="color:Black;font-size:11pt;">(100 به بالا) </span></span></div><br />
+              <div class="prod_price" style="font-weight:bold; font-family:BYekan;font-size:14px;text-align:right;background-color:#8bacf8;width:320px;direction:rtl;padding:10px;border-radius:10px;">قیمت فوق العاده<span class="price" style="color:#000;font-size:16px;"><span id="DataList21_Label2_0" style="color:Black;font-family:BYekan;font-size:14pt;">8,505,552</span>&nbsp; &#1585;&#1740;&#1575;&#1604; <span id="DataList21_Label3_0" style="color:Black;font-size:11pt;">(1000 به بالا) </span></span></div><br />
+              <div class="prod_price" style="font-weight:bold; font-family:BYekan;font-size:14px;text-align:right;background-color:#0a6d42;width:320px;direction:rtl;padding:10px;border-radius:10px;color:#FFFFFF;"> <img src="bootstrap/img/Icon/tether.png" alt="SKYTECH" style="width:20px;"/> قیمت تک فروشی <span class="price" style="color:#fff;font-size:16px;"><span id="DataList21_Label28_0" style="color:White;font-family:BYekan;font-size:14pt;">3.246</span>&nbsp; <span id="DataList21_Label29_0" style="color:White;font-size:11pt;">تتر با تخفیف</span></span></div>
+               <p > <span id="DataList21_Label4_0" style="font-size:0pt;">13.44</span><span id="DataList21_Label5_0" style="font-size:0pt;">12.8</span><span id="DataList21_Label14_0" style="font-size:0pt;">12.54</span><span id="DataList21_Label19_0" style="font-size:0pt;">12.42</span></p>
+        </td>
+	</tr>
+</table>
+
+
+        
+
+                       &nbsp;&nbsp;&nbsp;&nbsp;
+                          <span id="Label25" style="color:#D51112;font-family:Times New Roman;font-size:50pt;font-weight:bold;"></span><br />
+                       <p style="text-align:center;"> <span id="Label26" style="color:#CF180A;font-family:BYekan;font-size:20pt;font-weight:bold;"></span></p>
+                </div>
+                   <div class="span6" style="text-align:right;width:95%;" dir="rtl">
+
+				<hr class="soft"/>
+				<hr class="soft"/>
+                       
+                       <h4 style="direction:rtl;font-family:BYekan;font-size:20px;">تعداد موجودی در انبار : <span id="Label9" style="color:Black;font-family:BYekan;font-size:20pt;">115</span> <span id="Label15" style="color:Black;font-size:20pt;">عدد</span>
+                    </h4>
+                       <h4 style="direction:rtl;font-family:BYekan;">
+                           <span id="Label20" style="color:#009900;font-family:BYekan;font-size:18px;">تعدادی از این کالا توسط مشتری رزرو شده است</span>
+                           <br /><br />
+                    
+                    <a id="LinkButton4" href="javascript:__doPostBack(&#39;LinkButton4&#39;,&#39;&#39;)">در صورت موجود شدن خبر بده</a>
+                           
+                           <br />
+                    <input type="image" name="ImageButton5" id="ImageButton5" title="با پیامک به من خبر بده" src="bootstrap/img/Icon/Favorites.png" style="width:40px;" />
+                    <a id="LinkButton2" href="javascript:__doPostBack(&#39;LinkButton2&#39;,&#39;&#39;)">افزودن به علاقه مندی ها</a>
+                    </h4>
+			
+				<hr class="soft clr"/>
+
+
+				
+				
+                <div style="direction:rtl;font-family:'BYekan';font-size:20px;">
+                   <span id="Label16" style="color:Black;font-size:20pt;">تعداد درخواست:</span>&nbsp;&nbsp;<input name="TextBox6" type="text" id="TextBox6" autocomplete="off" style="width:150px;" /> <br /><br />
+            
+             
+              <h4 style="text-align:center">  <input type="button" name="Button5" value="ورود به سیستم" onclick="javascript:__doPostBack(&#39;Button5&#39;,&#39;&#39;)" id="Button5" class="btn btn-primary" AutoPostBack="False" style="font-family:BHom;width:150px;" /> 
+                  &nbsp;&nbsp;&nbsp;
+                   </h4>
+              <br />
+              
+               
+                </div>
+               <br /> <br />
+
+
+				<br class="clr"/>
+			<a href="#" name="detail"></a>
+			<hr class="soft"/>
+			</div>
+
+                  <div class="span9" dir="rtl" style="font-family:'BYekan'; font-size:16px; width:100%;">
+            <ul id="productDetail" class="nav nav-tabs">
+                 <li class="active"><a href="#home" data-toggle="tab">مشخصات کالا</a></li>
+                 <li><a href="#profile" data-toggle="tab">کالا های مشابه</a></li>
+                 <li><a href="#Doenload" data-toggle="tab">دانلود فایل</a></li>
+            </ul>
+            <div id="myTabContent" class="tab-content" style="font-family:'BYekan'; font-size:16px; width:100%;">
+              <div class="tab-pane fade active in" id="home">
+
+                  <table id="DataList24" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_0">پکيج</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_0">PDIP-28</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_0"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_1">روش اتصال</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_1">DIP</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_1"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_2">هسته پردازنده</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_2">AVR</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_2"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_3">سري ميکروکنترلر</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_3">ATmega328P</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_3"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_4">حداکثر فرکانس کاري پردازنده</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_4">20</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_4">مگاهرتز</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_5">رزولوشن مبدل هاي آنالوگ به ديجيتال</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_5">10</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_5"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_6">تعداد مبدل هاي آنالوگ به ديجيتال</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_6">6</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_6"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_7">حداقل ولتاژ تغذيه تکي</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_7">1.8</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_7">ولت</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_8">حداکثر ولتاژ تغذيه تکي</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_8">5.5</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_8">ولت</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_9">حداقل دماي کاري</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_9">-40</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_9">سانتيگراد</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_10">حداکثر دماي کاري</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_10">85</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_10">سانتيگراد</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_11">پهناي باند داده</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_11">8</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_11">بیت</span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr><tr>
+		<td>
+                          <div style="border-radius:20px;">
+                              <table style="width:100%;border-radius:7px;margin-bottom:5px;">
+                                  <tr>
+                                       <td style="width:30%;padding-right:20px;height:40px;background-color:#eeeeee;text-align:right;border-spacing:10px;"><span id="DataList24_Tittle_Name_FALabel_12">حداکثر تعداد پين هاي I/O</span></td>
+                                       <td style="width:70%;padding-right:20px;height:40px;background-color:#f8f8f8;font-family:Arial;font-weight:bold;"><span id="DataList24_AnswreLabel_12">23</span> &nbsp;&nbsp;&nbsp; <span style="font-family:BYekan;font-weight:normal;"><span id="DataList24_MeghiasLabel_12"></span> </span></td>
+                                  </tr>
+                              </table>
+
+                          </div>
+                          
+                      </td>
+	</tr>
+</table>
+                  
+
+				
+                  <br /><br /><br />
+                     
+                  <table id="DataList22" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                          <h5 style="padding-right:20px;font-size:18px;">توضیحات</h5>
+			              	<p style="text-align:justify;font-family:'BYekan';">
+			              	    <span id="DataList22_Descr_FaLabel_0" style="color:Black;font-family:BYekan;font-size:12pt;">ATMEGA328P-PU يک ميکروکنترلر محبوب 8 بيتي از خانواده AVR است که توسط شرکت Microchip Technology توليد مي‌شود. اين ميکروکنترلر به دليل سادگي، قدرت پردازش مناسب و قيمت پايين، در پروژه‌هاي الکترونيکي مختلف از جمله پروژه‌هاي DIY، رباتيک، اتوماسيون صنعتي و آموزشي کاربرد فراواني دارد.<br/><br/>ويژگي‌هاي کليدي ATMEGA328P-PU:<br/>معماري: 8 بيتي AVR<br/>حافظه فلش: 32 کيلوبايت (قابل برنامه‌ريزي و پاک کردن تا 1000 بار)<br/>حافظه SRAM: 2 کيلوبايت<br/>حافظه EEPROM: 1 کيلوبايت (براي ذخيره داده‌هاي دائمي)<br/>سرعت پردازش: تا 20 مگاهرتز<br/>تعداد پين‌هاي ورودي/خروجي (I/O): 23 پين<br/>تايمر/شمارنده: سه تايمر 8 و 16 بيتي<br/>واحدهاي ارتباطي: UART، SPI، I2C<br/>مبدل آنالوگ به ديجيتال (ADC): 6 کانال 10 بيتي<br/>مقايسه‌گر آنالوگ: دارد<br/>قابليت‌هاي وقفه: دارد<br/>ولتاژ کاري: 1.8 تا 5.5 ولت<br/>نوع بسته بندي: DIP-28 (قابل نصب روي بردبورد)<br/><br/>کاربردهاي ATMEGA328P-PU:<br/>آردوينو: اين ميکروکنترلر قلب تپنده بردهاي آردوينو Uno، Nano و Pro Mini است.<br/>رباتيک: کنترل موتورها، سنسورها و ساير اجزاي ربات<br/>اتوماسيون: کنترل دستگاه‌هاي مختلف در خانه‌ها و کارخانه‌ها<br/>الکترونيک DIY: ساخت پروژه‌هاي مختلف مانند دماسنج، ساعت، چراغ LED و...<br/>آموزش: يادگيري برنامه‌نويسي ميکروکنترلرها و الکترونيک</span>
+			              	</p>
+                                <br /><br />
+                          
+                             <h5 style="text-align:left;padding-left:10px;font-size:18px;"">Description</h5>
+                              <p style="text-align:justify;font-family:'Times New Roman';" dir="ltr">
+                                     <span id="DataList22_Descr_ENLabel_0" style="color:Black;font-size:12pt;">ATMEGA328P-PU is a popular 8-bit microcontroller from the AVR family manufactured by Microchip Technology. Due to its simplicity, reasonable processing power, and low price, this microcontroller is widely used in various electronic projects, including DIY, robotics, industrial automation, and educational projects.<br/><br/>ATMEGA328P-PU Key Features:<br/>Architecture: 8-bit AVR<br/>Flash Memory: 32 KB (programmable and erasable up to 1000 times)<br/>SRAM Memory: 2 KB<br/>EEPROM Memory: 1 KB (for permanent data storage)<br/>Processing Speed: Up to 20 MHz<br/>Number of Input/Output (I/O) Pins: 23 pins<br/>Timer/Counter: Three 8-bit and 16-bit timers<br/>Communication Units: UART, SPI, I2C<br/>Analog-to-Digital Converter (ADC): 6 10-bit channels<br/>Analog Comparator: Yes<br/>Interrupt Capabilities: Yes<br/>Operating Voltage: 1.8 to 5.5 V<br/>Package Type: DIP-28 (Can be mounted on a breadboard)<br/><br/>Applications of ATMEGA328P-PU:<br/>Arduino: This microcontroller is the beating heart of Arduino boards Uno, Nano and Pro Mini.<br/>Robotics: Controlling motors, sensors and other robot components<br/>Automation: Controlling various devices in homes and factories<br/>DIY Electronics: Making various projects such as thermometers, clocks, LED lights and...<br/>Education: Learning to program microcontrollers and electronics</span>
+                              </p>
+
+                      </td>
+	</tr>
+</table>
+                  
+
+                  <br /><br /><br />
+				
+              </div>
+		<div class="tab-pane fade" id="profile">
+		
+		<br class="clr"/>
+		<hr class="soft"/>
+		<div class="tab-content">
+			
+			
+                       
+
+
+                        <table id="DataList23" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=59">
+                                                <img src="images/Parts/59.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_0" style="color:Black;">ATMEGA64A-AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_0" style="color:Black;">8429580</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_0" style="color:Black;">8033100</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_0" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl00$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_0" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl00$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=59&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=24963">
+                                                <img src="images/Parts/24963.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_4" style="color:Black;">ATMEGA8515-16JI</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_4" style="color:Black;">14337000</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_4" style="color:Black;">13665000</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_4" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl04$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_4" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl04$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=24963&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=79">
+                                                <img src="images/Parts/79.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_8" style="color:Black;">ATMEGA8A-PU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_8" style="color:Black;">6507900</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_8" style="color:Black;">6205500</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_8" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl08$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_8" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl08$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=79&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td>
+	</tr><tr>
+		<td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=81">
+                                                <img src="images/Parts/81.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_1" style="color:Black;">ATTINY13A-PU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_1" style="color:Black;">4210725</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_1" style="color:Black;">4076325</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_1" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl01$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_1" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl01$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=81&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=56">
+                                                <img src="images/Parts/56.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_5" style="color:Black;">ATMEGA8A-AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_5" style="color:Black;">3707849</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_5" style="color:Black;">3533129</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_5" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl05$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_5" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl05$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=56&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=82">
+                                                <img src="images/Parts/82.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_9" style="color:Black;">ATMEGA16A-PU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_9" style="color:Black;">12223050</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_9" style="color:Black;">11215050</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_9" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl09$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_9" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl09$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=82&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td>
+	</tr><tr>
+		<td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=1187">
+                                                <img src="images/Parts/1187.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_2" style="color:Black;">ATMEGA649V-8AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_2" style="color:Black;">16980000</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_2" style="color:Black;">16308000</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_2" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl02$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_2" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl02$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=1187&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=83">
+                                                <img src="images/Parts/83.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_6" style="color:Black;">ATMEGA32A-PU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_6" style="color:Black;">12970800</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_6" style="color:Black;">12366000</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_6" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl06$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_6" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl06$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=83&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=58">
+                                                <img src="images/Parts/58.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_10" style="color:Black;">ATMEGA32A-AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_10" style="color:Black;">5215320</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_10" style="color:Black;">4973400</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_10" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl10$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_10" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl10$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=58&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td>
+	</tr><tr>
+		<td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=60">
+                                                <img src="images/Parts/60.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_3" style="color:Black;">ATMEGA128A-AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_3" style="color:Black;">10539675</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_3" style="color:Black;">10042395</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_3" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl03$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_3" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl03$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=60&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=53">
+                                                <img src="images/Parts/53.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_7" style="color:Black;">ATTINY13A-SSU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_7" style="color:Black;">2476350</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_7" style="color:Black;">2358750</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_7" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl07$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_7" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl07$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=53&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td><td>
+
+                                <ul class="thumbnails">
+                                    <li class="span3" style="float: right;">
+                                        <div class="thumbnail">
+                                            <a href="product_details.aspx?ID_Parts=97">
+                                                <img src="images/Parts/97.jpg" alt="" /></a>
+                                            <div class="caption" style="font-weight: normal;" dir="rtl">
+                                                <h5 style="font-family: 'Times New Roman';">
+                                                    <span id="DataList23_Part_NameLabel_11" style="color:Black;">ATMEGA88PA-AU</span></h5>
+                                                <h5 style="font-family: 'BYekan';">تک فروشی:
+                                                    <span id="DataList23_Expr1Label_11" style="color:Black;">12848910</span>
+                                                    ریال<br />
+                                                    عمده:
+                                                    <span id="DataList23_Expr2Label_11" style="color:Black;">12176910</span>
+                                                    ریال</h5>
+
+                                                <h4 style="text-align: center">
+                                                    <a id="DataList23_LinkButton2_11" class="btn btn-primary" href="javascript:__doPostBack(&#39;DataList23$ctl11$LinkButton2&#39;,&#39;&#39;)" style="display:inline-block;font-family:BHom;width:30%;">اضافه به سبد</a>
+                                                    <a id="DataList23_LinkButton3_11" class="btn" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;DataList23$ctl11$LinkButton3&quot;, &quot;&quot;, false, &quot;&quot;, &quot;product_details.aspx?ID_Parts=97&quot;, false, true))" style="display:inline-block;font-family:BHom;width:30%;">مشاهده کالا</a></h4>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </td>
+	</tr>
+</table>
+
+
+
+                        <div style="margin-top: 20px; font-family: BYekan;" dir="rtl">
+                            
+                        </div>
+
+
+		</div>
+		   <br class="clr">
+		   </div>
+            <div class="tab-pane fade" id="Doenload">
+            
+             <div class="accordion" id="accordion2">
+	<div class="accordion-group">
+	  <div class="accordion-heading">
+		<h4><a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion2" href="#collapseOne">
+            <img src="bootstrap/img/Download/ICON/PDF.png" alt="Alternate Text" /> اسناد و فایل های متنی
+		</a></h4>
+	  </div>
+	  <div id="collapseOne" class="accordion-body collapse"  >
+		<div class="accordion-inner">
+
+          <div style="padding-right:20px;">
+            <div>
+	<table cellspacing="0" rules="all" border="1" id="GridView3" style="width:90%;border-collapse:collapse;">
+		<tr>
+			<th scope="col">&nbsp;</th><th scope="col">موضوع</th><th scope="col">نوع فایل</th><th scope="col">&nbsp;</th>
+		</tr><tr>
+			<td>
+                           <a href="DownLoad\File\9001_ATMEGA328P.pdf" target="_blank"> <img id="GridView3_Image2_0" src="bootstrap/img/Download/PDF.png" style="width:40px;" /></a>
+                        </td><td>ATMEGA328P ديتاشيت</td><td>PDF</td><td>
+                            <a href="DownLoad\File\9001_ATMEGA328P.pdf" target="_blank" style="color:#ff0000;">دانلود فایل</a>
+                        </td>
+		</tr>
+	</table>
+</div>
+            
+
+            </div>
+		</div>
+	  </div>
+	</div>
+	<div class="accordion-group">
+	  <div class="accordion-heading">
+		<h4><a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion2" href="#collapseTwo">
+		  <img src="bootstrap/img/Download/ICON/PCB.png" alt="Alternate Text" /> مدار های چاپی
+		</a></h4>
+	  </div>
+	  <div id="collapseTwo" class="accordion-body collapse"  >
+		<div class="accordion-inner">
+
+		   <div style="padding-right:20px;">
+            <div>
+
+</div>
+            
+
+            </div>
+
+
+		</div>
+	  </div>
+	</div>
+	<div class="accordion-group">
+	  <div class="accordion-heading">
+		<h4><a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion2" href="#collapseThree">
+		  <img src="bootstrap/img/Download/ICON/RAR.png" alt="Alternate Text" /> برنامه ها و فایل ها
+		</a></h4>
+	  </div>
+	  <div id="collapseThree" class="accordion-body collapse"  >
+		<div class="accordion-inner">
+		  
+             <div style="padding-right:20px;">
+            <div>
+
+</div>
+            
+
+            </div>
+
+
+		</div>
+	  </div>
+	</div>
+	
+	<div class="accordion-group">
+	  <div class="accordion-heading">
+		<h4><a class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion2" href="#collapseFour">
+		  <img src="bootstrap/img/Download/ICON/WWW.png" alt="Alternate Text" /> سایت های و ارتباط ها
+		</a></h4>
+	  </div>
+	  <div id="collapseFour" class="accordion-body collapse"  >
+		<div class="accordion-inner">
+		  
+             <div style="padding-right:20px;">
+            <div>
+
+</div>
+            
+
+            </div>
+
+
+		</div>
+	  </div>
+	</div>
+	
+
+  </div>
+
+         
+
+            
+            </div>
+
+		</div>
+          </div>
+
+                  
+
+                  </div>
+
+        </div>
+</div>
+</div>
+<!-- MainBody End ============================= -->
+<!-- Footer ================================================================== -->
+	<div  id="footerSection" dir="rtl">
+	<div class="container">
+		<div class="row">
+			<div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">گروه بازرگانی اسکایتک</h5>
+				<p style="font-family:'BYekan';font-weight:normal;font-size:14px;text-align:justify;">وارد كننده قطعات الکترونیک و نیمه هادی با بیش از پنج سال تجربه افتخار دارد با عرضه محصولات اصلی ، با كیفیت و استاندارد جهت ارج نهادن به سلیقه توزیع كنندگان متعهد در راستای حفاظت از منافع و مصالح مصرف كنندگان نهایی گام بردارد.<br />
+               فروشگاه اسکای تک با حمایت كم نظیر مشتریان خوش نام و فعال به عنوان گروهی پیشرو در ایران ، موفق به اخذ نمایندگی انحصاری و توزیع بسیاری از كمپانی های معتبر جهان  در یك مجموعه گردیده است . استقبال چشمگیر مشتریان صادق و مصرف كنندگان فهیم از خرید قطعات الکترونیک با كیفیت در مقابل قطعات نامرغوب و غیر استاندارد وارداتی، موجب گردآوری طیف وسیعی (بالغ بر 40000 قلم كالا)‌ از قطعات الکترونیک گوناگون دراین فروشگاه شده است.
+               </p>
+			 </div>
+            <div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">قوانین </h5>
+                <a href="Criticism.aspx?ID=1" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با فروشگاه</a>
+				<a href="Criticism.aspx?ID=2" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با واحد فروش</a>
+				<a href="Criticism.aspx?ID=3" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با واحد پشتیبانی فنی</a>
+                <a href="Criticism.aspx?ID=4" style="font-family:'BHom';font-weight:normal;font-size:16px;">انتقادات و پیشنهادات</a> 
+				<a href="Rule.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">قوانین و شرایط سایت</a> 
+
+			 </div>
+			<div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">دسترسی های سایت </h5>
+			    <a href="404.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">نقشه سایت</a>
+                <a href="About.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">درباره ما</a>
+                <a href="404.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">سوالات متداول</a>
+				<a href="iban.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">شماره حساب ها</a>  		 
+			</div>
+
+		    	<div id="socialMedia" class="span3 pull-right">
+                        <h5 style="text-align: center; font-family: 'BHom'; font-weight: normal;">لینک های ما</h5>
+                          
+                        <a href="https://www.aparat.com/SKYTECH" target="_blank" style="font-family:BYekan;font-size:16px;"> <img width="55" height="60" src="bootstrap/img/Icon/Aparat.png" title="Aparat" alt="Aparat" /> آپارات فروشگاه اسکایتک </a><br />
+                         
+
+               </div>
+		 </div>
+
+        <input type="hidden" name="ADRS10" id="ADRS10" value="product_details.aspx?ID_Parts=8763&amp;M27C4001-10F1" />
+        <input type="hidden" name="ADRS11" id="ADRS11" value="product_details.aspx?ID_Parts=23342&amp;TLP631" />
+        <input type="hidden" name="ADRS12" id="ADRS12" value="product_details.aspx?ID_Parts=24866&amp;MC1413DG" />
+        <input type="hidden" name="ADRS13" id="ADRS13" value="product_details.aspx?ID_Parts=14574&amp;Az431-a" />
+        <input type="hidden" name="ADRS14" id="ADRS14" value="product_details.aspx?ID_Parts=4495&amp;TC4451VAT" />
+		
+	</div><!-- Container End -->
+        
+	</div>
+        <p style="text-align:center;direction:rtl;font-family:'B Davat';font-size:18px;">کلیه حقوق این سایت متعلق به <a href="https://www.skytech.ir/" style="color:blue;"> فروشگاه Skytech </a> می باشد</p>
+<!-- Placed at the end of the document so the pages load faster ============================================= -->
+	<script src="themes/js/jquery.js" type="text/javascript"></script>
+	<script src="themes/js/bootstrap.min.js" type="text/javascript"></script>
+	<script src="themes/js/google-code-prettify/prettify.js"></script>
+	
+	<script src="themes/js/bootshop.js"></script>
+    <script src="themes/js/jquery.lightbox-0.5.js"></script>
+	
+        <input type="hidden" name="HiddenField1" id="HiddenField1" value="0" />
+       <input type="hidden" name="HiddenField2" id="HiddenField2" value="380" />
+<span id="themesBtn">
+    <input type="hidden" name="HiddenField3" id="HiddenField3" />
+    </span>
+          </form>
+
+     
+  <script type="text/javascript">//!function(){function t(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,localStorage.getItem("rayToken")?t.src="https://app.raychat.io/scripts/js/"+o+"?rid="+localStorage.getItem("rayToken")+"&href="+window.location.href:t.src="https://app.raychat.io/scripts/js/"+o;var e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(t,e)}var e=document,a=window,o="78397e72-372e-4b0f-889f-08d7dd533915";"complete"==e.readyState?t():a.attachEvent?a.attachEvent("onload",t):a.addEventListener("load",t,!1)}();</script>
+
+
+
+</body>
+</html>
+

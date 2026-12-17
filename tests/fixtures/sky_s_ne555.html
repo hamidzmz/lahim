@@ -1,0 +1,842 @@
+
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+
+
+    <style type="text/css">
+    .row_Search{
+	font-family:Arial;
+	font-size:13px;
+	color:#000;
+	background-color:#FFF;
+	text-align:left;
+    font-weight:bold;
+}
+.highlight_Search{
+	font-family:Arial;
+	font-size:13px;
+	color:#000;
+	background-color:#e8e8e8;
+	text-align:left;
+    font-weight:bold;
+}
+.list_Data{
+    border-radius:20px;
+    padding:8px;
+    background-color:#fff;
+    overflow-y:scroll;
+   
+} 
+
+.TableSend{width:100%;background-color:#fdedff;direction:rtl;}
+.TableSend td{text-align:right; direction:rtl;}
+.TableSend td p{font-family:Arial;font-size:12px;text-align:justify;width:80%;padding-bottom:20px;background-color:#71ffb5;padding:10px;direction:rtl;}
+
+.TableRes{width:100%;background-color:#fdedff;direction:ltr;}
+.TableRes td{text-align:left;direction:ltr;}
+.TableRes td p{font-family:Arial;font-size:12px;text-align:justify;width:80%;padding-bottom:20px;background-color:#80ffff;padding:10px;direction:rtl;}
+
+.FileSend{width:100%;background-color:#fdedff;direction:rtl;}
+.FileSend td{text-align:left;direction:ltr;}
+.FileSend td a{margin:10px;background-color:#ff0000;color:#ffffff;font-family:Bhom;padding-left:10px;padding-right:10px;}
+
+.FileRes{width:100%;background-color:#fdedff;direction:ltr;}
+.FileRes td{text-align:right;direction:ltr;}
+.FileRes td a{margin:10px;background-color:#003cff;color:#ffffff;font-family:Bhom;padding-left:10px;padding-right:10px;}
+
+
+    </style>
+
+
+    <title>فروشگاه قطعات الکترونیکی اسکای تکنولوژی</title>
+
+          <script type="text/javascript">
+
+              var StrAll;
+    function showHint(str)
+              {
+        StrAll = str;
+            var xmlhttp;
+            if (str.length==0)
+            {
+                document.getElementById("txtHint").innerHTML="";
+                return;
+            }
+            if (window.XMLHttpRequest)
+            {// code for IE7+, Firefox, Chrome, Opera, Safari
+                xmlhttp=new XMLHttpRequest();
+            }
+            else
+            {// code for IE6, IE5
+                xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            xmlhttp.onreadystatechange=function()
+            {
+                if (xmlhttp.readyState==4 && xmlhttp.status==200)
+                {
+                    document.getElementById("txtHint").innerHTML=xmlhttp.responseText;
+                }
+            }
+            var str = str;
+            var res1 = str.replace("<span>", "%60");
+            var res2 = res1.replace("</span>", "%62");
+            xmlhttp.open("GET", "GetData.aspx?username=" + res2, true);
+            xmlhttp.send();
+
+     }
+
+
+ 
+
+// key press events
+
+current_row = 1;
+var firsttime;
+	nn=(document.layers)?true:false;
+	ie=(document.all)?true:false;
+	function keyDown(e) {
+	    LinkButton1.Text=e
+		var evt=(e)?e:(window.event)?window.event:null;
+		if(evt){
+			var key=(evt.charCode)?evt.charCode: ((evt.keyCode)?evt.keyCode:((evt.which)?evt.which:0));
+			if (key == 38) {
+			    
+			    id1 = document.getElementById('xx' + current_row);
+			    if (id1) {
+			        id2 = document.getElementById('xx' + parseInt(current_row - 1));
+			        if (id2) {
+			            current_row = current_row - 1;
+			            id1.className = 'row';
+			            id2.className = 'highlight';
+			            document.getElementById('txtName').blur();
+
+			        }
+			    }
+			}
+			else if (key == 40) {
+			    id1 = document.getElementById('xx' + current_row);
+			   
+			    if (id1) {
+			        
+			            if (current_row == 1 && firsttime == undefined) {
+			                id1.className = 'highlight';
+			                document.getElementById('txtName').blur();
+			                current_row = current_row - 1;
+			                firsttime = 1;
+			            }
+			            else {
+			                id2 = document.getElementById('xx' + parseInt(current_row + 1));
+			              
+			                if (id2) {
+			                document.getElementById('xx1').className='row';
+			                id1.className = 'row';
+			                id2.className = 'highlight';
+			                document.getElementById('txtName').blur();
+			                
+			            }
+
+			        }
+			        current_row = current_row + 1;
+			    }
+			}
+
+			else if (key == 13 || key == 9) {
+			    id1 = document.getElementById('xx' + current_row);
+			    if (id1) {
+			        //test(id1.innerHTML);
+			        window.location = 'SearchPart.aspx?Part_Name=' + StrAll;
+			    }
+			}
+			else if (key == 8) {
+			current_row = 1;
+			firsttime = undefined;
+			}
+			
+		}
+	}
+document.onkeydown=keyDown;
+if(nn) document.captureEvents(Event.KEYDOWN);
+//place the selected value into text box and hide the result set table
+function test(rname) {
+
+    var str = rname;
+    var res1 = str.replace("<span>", "");
+    var res2 = res1.replace("</span>", "");
+
+    document.getElementById('txtName').value = res2;
+    var tbl = document.getElementById('tblAuto');
+    tbl.style.display = 'none';
+    HiddenField2.value = res2;
+    Session("SearchText") = res2;
+}
+
+
+function disableautocompletion(id) {
+    var passwordControl = document.getElementById(id);
+    passwordControl.setAttribute("autocomplete", "off");
+}
+
+
+
+
+function LoadDatasearch() {
+   
+    //if (NameData != "") {
+    Response.Redirect("SearchPart.aspx?Part_Name=" + txtName.Text.Trim(' '));
+    //}
+}
+
+function sayHello() {
+    var res1 = HiddenField2.value.replace("<span>", "");
+    var res2 = res1.replace("</span>", "");
+    if (res2 != "") {
+        window.location = 'SearchPart.aspx?Part_Name=' + res2.replace("%", "");
+    }
+    else {
+        window.location = 'SearchPart.aspx?Part_Name=' + StrAll.replace("%", "");
+    }
+}
+
+ 
+    
+    </script>
+
+
+     <meta charset="utf-8" />
+     <meta name="generator" content="Vs.net Asp MVC  DataBase Sqlserver" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+     <meta http-equiv="content-language" content="fa"/>
+     <meta name="author" content="فروشگاه اینترنتی آسمان فن آوری - Programer: Eng habibi "/>
+     <meta name="language" content="fa"/>
+     <meta name="document-type" content="Public"/>
+     <meta name="document-rating" content="General"/>
+     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+     <meta name="resource-type" content="document"/>  
+     <meta name="robots" content="index,follow"/>
+     
+     <meta property="business:contact_data:street_address" content="تهران - خیابان جمهوری - قبل از پل حافظ -کوچه یغما پلاک 13 واحد 11"/>
+     <meta property="business:contact_data:locality" content="تهران - Tehran"/>
+     <meta property="business:contact_data:country_name" content="ایران - Iran"/>
+     <meta property="business:contact_data:phone_number" content="+98 21 66742004"/>
+     <meta property="business:contact_data:website" content="http://www.skytech.ir"/>
+     <meta property="business:contact_data:postal_code" content="1139-744335"/>
+     <meta property="business:contact_data:email" content="info@skytech.ir"/>
+     <meta name="keywords" content="فروشگاه اینترنتی,خرید آنلاین،سفارش خارج،آی سی,ای سی,ماژول,مقاومت,خازن,ترانزیستور,فروش اینترنتی,اسکای,الکترونیک,خرید,فروش,ال سی دی,LCD,Arduino,آردوینو,رباتیک,میکروکنترلر,قطعات الکترونیک,فروش"/>
+     <meta name="description" content="فروش اینترنتی قطعات الکترونیک,فروش,Atmel,Analog Devices,Micro Controller,Robatic,ARM,Arduino,Arm"/>
+
+
+     <meta property="og:site_name" content="فروشگاه آنلاین اسکایتک"/>
+     <meta property="og:description" content="فروش اینترنتی قطعات الکترونیک,فروش,Atmel,Analog Devices,Micro Controller,Robatic,ARM,Arduino,Arm" />
+     
+     <link rel="icon" sizes="192x192" href="themes/images/ico/apple-touch-icon-144-precomposed 192.png"/> 
+     <!-- آیکون برای مرورگر سافاری --> 
+     <link rel="apple-touch-icon" href="themes/images/ico/apple-touch-icon-57-precomposed.png"/> 
+     <!-- آیکون کاشی برای اینترنت اکسپلورر --> 
+     <meta name="msapplication-square310x310logo" content="themes/images/ico/apple-touch-icon-144-precomposed 192.png"/>
+
+
+      <meta property="og:image" content="bootstrap/img/Icon/S2.jpg"/>
+      <meta property="og:secure_url" content="bootstrap/img/Icon/S2.jpg"/>
+      <meta property="og:image:width" content="600"/>
+      <meta property="og:image:height" content="600"/>
+
+       <meta name="msapplication-TileImage" content="bootstrap/img/Icon/favicon.ico"/>
+       <meta name="theme-color" content="#fb3449"/>
+       <meta name="msapplication-navbutton-color" content="#fb3449"/>
+       <meta name="apple-mobile-web-app-status-bar-style" content="#fb3449"/>
+       <meta name="twitter:card" content="product"/>
+       <meta name="twitter:site" content="@Skytechir"/>
+       <meta name="twitter:app:id:googleplay" content="com.skytech"/>
+       <meta name="twitter:creator" content="اسکای تک"/>
+       <meta name="twitter:title" content="فروش قطعات الکترونیکی"/>
+       <meta name="twitter:image" content="bootstrap/img/Icon/S2.jpg" />
+       <meta property="og:type" content="product"/>
+       <meta property="og:title" content="فروش قطعات الکترونیکی"/>
+
+
+	
+<!-- Bootstrap style --> 
+    <link id="callCss" rel="stylesheet" href="themes/bootshop/bootstrap.min2.css" media="screen"/>
+    <link href="bootstrap/css/base.css" rel="stylesheet" media="screen"/>
+<!-- Bootstrap style responsive -->	
+	<link href="bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet"/>
+	<link href="bootstrap/css/font-awesome.css" rel="stylesheet" type="text/css"/>
+    <link href="bootstrap/css/fonts.css" rel="stylesheet" type="text/css"/>
+<!-- Google-code-prettify -->	
+	<link href="bootstrap/js/google-code-prettify/prettify.css" rel="stylesheet"/>
+<!-- fav and touch icons -->
+      <link rel="shortcut icon" href="bootstrap/img/Icon/favicon.ico"/>
+      <link rel="apple-touch-icon-precomposed" sizes="144x144" href="themes/images/ico/apple-touch-icon-144-precomposed.png"/>
+      <link rel="apple-touch-icon-precomposed" sizes="114x114" href="themes/images/ico/apple-touch-icon-114-precomposed.png"/>
+      <link rel="apple-touch-icon-precomposed" sizes="72x72" href="themes/images/ico/apple-touch-icon-72-precomposed.png"/>
+      <link rel="apple-touch-icon-precomposed" href="themes/images/ico/apple-touch-icon-57-precomposed.png"/>
+     
+  </head>
+<body onkeydown = "return(event.keyCode!=13)">
+     <form method="post" action="./SearchPart.aspx?Part_Name=NE555" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9FE3B5BB" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="5y1bB/T6KgMj+CmnaSPIvq9X58ZsszoH18anuiLwVxAWk6J5Bp1BBWLDgeUMMrZO/G1dRQ7geBoMhMsO7cmR9YY45JB39rPX0XqHES+xkpd4NonUC4gdQloxsoH4d09j1tMZDIT+BSyNIlglu8g1T7VdUaHlpI7JEDnaOzfIkASHZd5Ni5ypYCb5euzmQc/8Jd/Xv6TNBme7Yw3OfXNxDi8Epr5jTlYoqPrKHyGVA/sRf6d0ddVNAE+c5b6QYfRSHpwpyBbhBiWmLwFCcrryKC+GTQMnjHpIIMj6BbcKcUBrAbkVafTCxhOJxgV7OQUFBdA2lud8AoRqx8ZHkW1iLmQg9qhAxzaK4Fwfp7JFFHFVFN5CmohuVeMI1+8ykYl17RkRJNtlErc2Cc3vOPBfCJrseAYFPI4w+aMtEoXRokwlD86kwLz3vYPX6OrNserRIXrEwmDVMxIt4ZKQ+c4PQku86nQaBmT06g+wKf4/UzlMJJC+pntMOk6J56F+3BBSehdmPNcHfHQtlmCS2aYCB4LQh/uezCJrRrjlfTKFap6yOfKFLrkbW3scxGSDMAUbqjuSJ+Rwg5+9AB3wsXR4ju0rqgY5qaEUhMOdNPYKnZJjyY4vgF1dN3bzB1Vq9HPm0NqJxubUNXxTwHuBFcqMWhICG/nygsuA4QYdVsgFUfNTlYpSeVuT68fCuzgqFFyexmL4tNLMCYhllBQXWoeMvdNXmw766byjVpCcUSaH9F8iGV8lbzwGRcViZ4jfYcwtoM+Nft66X6xZeHhh/5M+aA59SH7eg4gkKnOZZXxX61uTAZTrSihwGeghOaXDmCx55nXYcAXDUmmrxySOqqQvQA==" />
+</div>
+
+                   <script>
+                       var Scrin = screen.width;
+                       if (Scrin <= 900) {
+                           let text = window.location.href;
+                           const myArray = text.replace(".ir/", ".ir/M_");
+                           window.location = myArray;
+                       }
+                   </script>
+
+
+<div id="header">
+<div class="container">
+    <img src="bootstrap\img\Site\Free.jpg" alt="پست رایگان" style="width:100%;"/>
+<div id="welcomeLine" class="row">
+	<div class="span6" style="font-family: 'BHom'; font-weight: normal;width:30%;">
+        <strong style="padding-left:20px;"> 
+        <a id="LinkButton1" UseSubmitBehavior="False" AutoPostBack="False" href="javascript:__doPostBack(&#39;ctl00$LinkButton1&#39;,&#39;&#39;)"> کاربر عزیز </a></strong> خوش آمدید!</div>
+	 <div class="span6" style="width:65%;">
+	<div class="pull-right" dir ="rtl" style="font-family:'BYekan';font-size:16px;">
+        
+        <input type="image" name="ctl00$ImageButton1" id="ImageButton1" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/FA.jpg" /> &nbsp;
+        <input type="image" name="ctl00$ImageButton2" id="ImageButton2" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/EN.jpg" /> &nbsp;
+        <input type="image" name="ctl00$ImageButton3" id="ImageButton3" UseSubmitBehavior="False" AutoPostBack="False" src="bootstrap/img/Flag/CH.jpg" /> &nbsp;
+		
+        
+        <div style="float:left;padding-left:5px;padding-right:5px;">
+                            <a href="#"><span class="btn btn-mini btn-warning"  style="font-size:14px;"><i class="icon-shopping-cart icon-white"></i>
+                                 
+                            </span></a>
+        </div>
+
+         <div style="float:left;padding-left:5px;padding-right:5px;">
+        <a href="Foreign_Order_Tab4.aspx"><span class="btn btn-mini btn-danger"  style="font-size:14px;"><i class="icon-shopping-cart icon-white"></i>
+           
+       </span></a>
+           </div>
+
+        <div style="float:left;padding-left:5px;padding-right:5px;">
+		<a href="Cart.aspx"><span class="btn btn-mini btn-primary"  style="font-size:14px;"><i class="icon-shopping-cart icon-white"></i>
+         
+         </span> </a> 
+        </div>
+       
+	</div>
+	</div>
+</div>
+<!-- Navbar ================================================== -->
+<div id="logoArea" class="navbar">
+<a id="smallScreen" data-target="#topMenu" data-toggle="collapse" class="btn btn-navbar">
+	<span class="icon-bar"></span>
+	<span class="icon-bar"></span>
+	<span class="icon-bar"></span>
+</a>
+  <div class="navbar-inner">
+    <a class="brand" href="Default.aspx"><img src="bootstrap/img/Icon/logo.png" alt="Bootsshop"/></a>
+	
+
+       <div style="float: left; padding-top: 7px; text-align: center; font-family: 'BHom'; padding-right: 10px;">
+                            <input id="Button1" type="button" value="جستجو" class="btn btn-primary" style="height:45px;width:150px;font-family:'BHom';font-size:16px;"  onclick="sayHello();"/>
+                      </div>
+      &nbsp;&nbsp;
+       <div style="float: left; padding-top: 10px; padding-right: 10px; text-align: center;">
+          
+          <input name="ctl00$txtName" type="text" id="txtName" PlaceHolder="Search ... " class="srchTxt" autocomplete="off" onkeyup="showHint(this.value);" style="height:30px;width:300px;" />
+         <span id="txtHint" style="display:block;position:absolute;z-index:3;padding:0px;margin:0px;width:500px;line-height:30px;" ></span>
+          
+           <div style="width:1px;height:1px;position:absolute;left:-50px;top:-50px;">
+               <div id="Panel2" style="height:1px;width:1px;">
+	
+             <input name="ctl00$TextBox123" type="text" id="TextBox123" class="srchTxt" style="height:1px;width:1px;" />
+              <div style="width:1px;height:1px;position:absolute;display:block;top:-50px;left:-50px;"><input name="ctl00$TextBox4" type="text" id="TextBox4" style="background-color:White;width:1px;" />
+             <input name="ctl00$TextBox5" type="text" id="TextBox5" PlaceHolder="Enter Your Name" autocomplete="off" style="height:1px;width:1px;" />
+             </div>
+             
+</div>
+          </div>
+         
+      </div>
+     
+
+
+
+    <ul id="topMenu1" class="nav pull-right"  style="text-align:center;font-family:'BHom';font-weight:normal;">
+	
+	 <li class="">
+
+	         <div id="Panel1" style="height:100%;">
+	 
+               <div style="padding-bottom:8px;padding-top:5px;">
+                    <input type="button" name="ctl00$Button8" value="ورود به سیستم" onclick="javascript:__doPostBack(&#39;ctl00$Button8&#39;,&#39;&#39;)" id="Button8" class="btn btn-large btn-success" AutoPostBack="False" style="font-family:BHom;font-size:16pt;height:50px;width:150px;" />
+                                              
+                                  
+                </div>
+            
+</div>
+
+	</li>
+    </ul>
+   <div style="display:block;text-align:center;font-family:'BHom';font-weight:normal;" dir="rtl">
+     <ul id="topMenu2" class="nav pull-right"  dir="rtl">
+	     <li style="float:right;width:90px;text-align:center;"><a href="Default.aspx"> صفحه اصلی</a></li>
+	     <li style="float:right;width:100px;text-align:center;"><a href="Foreign_Order.aspx">سفارش خارجی</a></li>
+         <li style="float:right;width:100px; text-align: center;"><a href="InsertPCB.aspx">سفارش PCB</a></li>
+         <li style="float:right;width:90px; text-align: center;"><a href="Transport_Save.aspx">مرسوله</a></li>
+         <li style="float:right;width:110px; text-align: center;"><a href="https://skyinfo.ir/">وبلاگ</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="About.aspx">درباره ما</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="Contact_us.aspx">تماس با ما</a></li>
+         <li style="float:right;width:90px;text-align:center;"><a href="Criticism.aspx?ID=4">پیشنهادات</a></li>
+         <li style="float:right;width:90px; text-align: center;"><a href="enrollment.aspx">ثبت نام</a></li>
+    </ul>
+   </div>
+      
+
+
+
+
+
+  </div>
+</div>
+</div>
+</div>
+
+<!-- Header End====================================================================== -->
+<div id="mainBody">
+    
+
+         <div class="container">
+            <div class="row">
+            <div class="span12">
+	
+    <div class="tab-pane  active" id="blockView" dir="rtl" style="font-family:'BYekan';font-weight:normal;padding-right:10px;">
+ 
+     <span style="padding-right:15px;">
+        <input type="button" name="ctl00$ContentPlaceHolder1$Button1" value=" موجودی انبار " onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Button1&#39;,&#39;&#39;)" id="ContentPlaceHolder1_Button1" class="BTNS" AutoPostBack="False" style="background-color:#B4B4B4;border-color:#CCCCCC;font-family:BHom;height:35px;width:18%;" />  &nbsp; 
+        <input type="button" name="ctl00$ContentPlaceHolder1$Button2" value=" کمترین قیمت " onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Button2&#39;,&#39;&#39;)" id="ContentPlaceHolder1_Button2" class="BTNS" AutoPostBack="False" style="border-color:#CCCCCC;font-family:BHom;height:35px;width:18%;" />   &nbsp;   
+        <input type="button" name="ctl00$ContentPlaceHolder1$Button3" value=" بیشترین قیمت " onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Button3&#39;,&#39;&#39;)" id="ContentPlaceHolder1_Button3" class="BTNS" AutoPostBack="False" style="border-color:#CCCCCC;font-family:BHom;height:35px;width:18%;" />    &nbsp;  
+        <select name="ctl00$ContentPlaceHolder1$DropDownList1" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$DropDownList1\&#39;,\&#39;\&#39;)&#39;, 0)" id="ContentPlaceHolder1_DropDownList1" class="BTNS" style="font-family:BHom;height:35px;width:18%;">
+	<option selected="selected" value="0">همه کالاها</option>
+	<option value="1">کالاهای موجود</option>
+
+</select></span>
+        <br />        <br />
+        
+
+
+         <table style="width:100%;direction:ltr;text-align:center;background-color:#484d52;border-top-left-radius:20px;border-top-right-radius:20px;">
+                        <tr>
+                            <td style="width:15%;font-family:BYekan;">
+                               <p style="font-size:18px;color:#ffffff;">عکس</p>
+                            </td>
+                            <td>
+                                <p style="font-size:18px;color:#ffffff;">نام و پکیج</p>
+                            </td>
+                            <td style ="width:20%;">
+                                <p style="font-size:18px;color:#ffffff;">قیمت</p>
+                            </td>
+                            <td style="width:15%;">
+                                <p style="font-size:18px;color:#ffffff;">موجودی</p>
+                            </td>
+                            <td style="width:20%;">
+                                <p style="font-size:18px;color:#ffffff;">ثبت سفارش</p>
+                            </td>
+                        </tr>
+                   </table>
+
+               
+            <table id="ContentPlaceHolder1_DataList1" cellspacing="0" style="width:100%;border-collapse:collapse;">
+	<tr>
+		<td>
+                
+			  <div class="thumbnail">
+
+                   <table style="width:100%;direction:ltr;">
+                        <tr>
+                            <td rowspan="2" style="width:15%;">
+                                <a href="product_details.aspx?ID_Parts=441&NE555DR">
+                                   <div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/1.png" alt="" /></div><div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/ORIGINAL(distributor).png" alt=""/></div>
+                                   <img src="images/Parts/441.jpg" alt=""/></a>
+                            </td>
+                            <td rowspan="2" style="padding-left:10px;padding-right:10px;">
+                                <a href='product_details.aspx?ID_Parts=441&NE555DR' style="text-decoration:none;font-family:'Times New Roman';font-size:16px;">
+                                   <p style="text-align:right;"><span id="ContentPlaceHolder1_DataList1_Label5_0" dir="ltr" style="color:#009933;font-family:BHom;">تراشه تایمر</span></p>
+                                    <span id="ContentPlaceHolder1_DataList1_Label3_0" dir="ltr" style="color:#3333FF;">NE555DR</span><br /><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label4_0" dir="ltr">Precision Timers</span><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label6_0" dir="ltr" style="color:#666666;">SOIC-8</span><br />
+                                </a>
+                            </td>
+                            <td rowspan="2" style="width:20%;direction:rtl;">
+                                <table style="width:100%;">
+                                    <tr>
+                                         <td>
+                                             <h5>1:</h5>
+                                             <h5>10:</h5>
+                                             <h5>100:</h5>
+                                             <h5>1000:</h5>
+                                         </td>
+                                         <td>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_Pre_PRICELabel_0" style="color:#030303;">349,020</span></h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New_PRICELabel_0" style="color:#030303;">333,900</span>  </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New2_PRICELabel_0" style="color:#030303;">327,852</span> </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New3_PRICELabel_0" style="color:#030303;">324,828</span> </h5>
+                                         </td>
+                                         <td>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                         </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td rowspan="2"  style="width:15%;">
+                                <h5><span id="ContentPlaceHolder1_DataList1_Label1_0" style="color:#030303;">9930</span> </h5><br />
+                               <span id="ContentPlaceHolder1_DataList1_ID_PartsLabel2_0" style="color:#030303;font-size:0pt;">441</span>
+                            </td>
+                            <td style="width:20%;text-align:center;">
+                                <input name="ctl00$ContentPlaceHolder1$DataList1$ctl00$TextBox6" type="text" id="ContentPlaceHolder1_DataList1_TextBox6_0" autocomplete="off" style="width:150px;text-align:center;" /><br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl00$Button4" value="اضافه به سبد" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl00$Button4&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button4_0" AutoPostBack="False" class="btn btn-primary" style="font-family:BHom;width:150px;" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:20%;text-align:center;">
+                                
+                                
+                                
+                                <br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl00$Button9" value="سفارش از خارج" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl00$Button9&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button9_0" AutoPostBack="False" class="btn btn-success" style="font-family:BHom;width:150px;" />
+                                
+                            </td>
+                        </tr>
+                   </table>
+                                                     				
+			  </div>
+	 
+                </td>
+	</tr><tr>
+		<td>
+                
+			  <div class="thumbnail">
+
+                   <table style="width:100%;direction:ltr;">
+                        <tr>
+                            <td rowspan="2" style="width:15%;">
+                                <a href="product_details.aspx?ID_Parts=27796&NE555N">
+                                   <div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/1.png" alt="" /></div><div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/ORIGINAL(distributor).png" alt=""/></div>
+                                   <img src="images/Parts/27796.jpg" alt=""/></a>
+                            </td>
+                            <td rowspan="2" style="padding-left:10px;padding-right:10px;">
+                                <a href='product_details.aspx?ID_Parts=27796&NE555N' style="text-decoration:none;font-family:'Times New Roman';font-size:16px;">
+                                   <p style="text-align:right;"><span id="ContentPlaceHolder1_DataList1_Label5_1" dir="ltr" style="color:#009933;font-family:BHom;">تراشه تایمر</span></p>
+                                    <span id="ContentPlaceHolder1_DataList1_Label3_1" dir="ltr" style="color:#3333FF;">NE555N</span><br /><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label4_1" dir="ltr">555 Type, Timer/Oscillator (Single) IC 500kHz </span><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label6_1" dir="ltr" style="color:#666666;">8-DIP</span><br />
+                                </a>
+                            </td>
+                            <td rowspan="2" style="width:20%;direction:rtl;">
+                                <table style="width:100%;">
+                                    <tr>
+                                         <td>
+                                             <h5>1:</h5>
+                                             <h5>10:</h5>
+                                             <h5>100:</h5>
+                                             <h5>1000:</h5>
+                                         </td>
+                                         <td>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_Pre_PRICELabel_1" style="color:#030303;">2,826,900</span></h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New_PRICELabel_1" style="color:#030303;">2,692,500</span>  </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New2_PRICELabel_1" style="color:#030303;">2,638,740</span> </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New3_PRICELabel_1" style="color:#030303;">2,611,860</span> </h5>
+                                         </td>
+                                         <td>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                         </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td rowspan="2"  style="width:15%;">
+                                <h5><span id="ContentPlaceHolder1_DataList1_Label1_1" style="color:#030303;">1070</span> </h5><br />
+                               <span id="ContentPlaceHolder1_DataList1_ID_PartsLabel2_1" style="color:#030303;font-size:0pt;">27796</span>
+                            </td>
+                            <td style="width:20%;text-align:center;">
+                                <input name="ctl00$ContentPlaceHolder1$DataList1$ctl01$TextBox6" type="text" id="ContentPlaceHolder1_DataList1_TextBox6_1" autocomplete="off" style="width:150px;text-align:center;" /><br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl01$Button4" value="اضافه به سبد" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl01$Button4&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button4_1" AutoPostBack="False" class="btn btn-primary" style="font-family:BHom;width:150px;" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:20%;text-align:center;">
+                                
+                                
+                                
+                                <br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl01$Button9" value="سفارش از خارج" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl01$Button9&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button9_1" AutoPostBack="False" class="btn btn-success" style="font-family:BHom;width:150px;" />
+                                
+                            </td>
+                        </tr>
+                   </table>
+                                                     				
+			  </div>
+	 
+                </td>
+	</tr><tr>
+		<td>
+                
+			  <div class="thumbnail">
+
+                   <table style="width:100%;direction:ltr;">
+                        <tr>
+                            <td rowspan="2" style="width:15%;">
+                                <a href="product_details.aspx?ID_Parts=2860&NE555P">
+                                   <div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/1.png" alt="" /></div><div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/ORIGINAL(distributor).png" alt=""/></div>
+                                   <img src="images/Parts/2860.jpg" alt=""/></a>
+                            </td>
+                            <td rowspan="2" style="padding-left:10px;padding-right:10px;">
+                                <a href='product_details.aspx?ID_Parts=2860&NE555P' style="text-decoration:none;font-family:'Times New Roman';font-size:16px;">
+                                   <p style="text-align:right;"><span id="ContentPlaceHolder1_DataList1_Label5_2" dir="ltr" style="color:#009933;font-family:BHom;">تراشه تایمر</span></p>
+                                    <span id="ContentPlaceHolder1_DataList1_Label3_2" dir="ltr" style="color:#3333FF;">NE555P</span><br /><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label4_2" dir="ltr">Precision time delays or oscillation producer</span><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label6_2" dir="ltr" style="color:#666666;">PDIP-8</span><br />
+                                </a>
+                            </td>
+                            <td rowspan="2" style="width:20%;direction:rtl;">
+                                <table style="width:100%;">
+                                    <tr>
+                                         <td>
+                                             <h5>1:</h5>
+                                             <h5>10:</h5>
+                                             <h5>100:</h5>
+                                             <h5>1000:</h5>
+                                         </td>
+                                         <td>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_Pre_PRICELabel_2" style="color:#030303;">583,920</span></h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New_PRICELabel_2" style="color:#030303;">560,400</span>  </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New2_PRICELabel_2" style="color:#030303;">550,992</span> </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New3_PRICELabel_2" style="color:#030303;">546,288</span> </h5>
+                                         </td>
+                                         <td>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                         </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td rowspan="2"  style="width:15%;">
+                                <h5><span id="ContentPlaceHolder1_DataList1_Label1_2" style="color:#030303;">591</span> </h5><br />
+                               <span id="ContentPlaceHolder1_DataList1_ID_PartsLabel2_2" style="color:#030303;font-size:0pt;">2860</span>
+                            </td>
+                            <td style="width:20%;text-align:center;">
+                                <input name="ctl00$ContentPlaceHolder1$DataList1$ctl02$TextBox6" type="text" id="ContentPlaceHolder1_DataList1_TextBox6_2" autocomplete="off" style="width:150px;text-align:center;" /><br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl02$Button4" value="اضافه به سبد" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl02$Button4&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button4_2" AutoPostBack="False" class="btn btn-primary" style="font-family:BHom;width:150px;" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:20%;text-align:center;">
+                                
+                                
+                                
+                                <br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl02$Button9" value="سفارش از خارج" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl02$Button9&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button9_2" AutoPostBack="False" class="btn btn-success" style="font-family:BHom;width:150px;" />
+                                
+                            </td>
+                        </tr>
+                   </table>
+                                                     				
+			  </div>
+	 
+                </td>
+	</tr><tr>
+		<td>
+                
+			  <div class="thumbnail">
+
+                   <table style="width:100%;direction:ltr;">
+                        <tr>
+                            <td rowspan="2" style="width:15%;">
+                                <a href="product_details.aspx?ID_Parts=6983&NE555-Module">
+                                   <div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/0.99.png" alt="" /></div><div style="position:absolute;width:15%;"><img src="bootstrap/img/Icon/ORIGINAL(distributor).png" alt=""/></div>
+                                   <img src="images/Parts/6983.jpg" alt=""/></a>
+                            </td>
+                            <td rowspan="2" style="padding-left:10px;padding-right:10px;">
+                                <a href='product_details.aspx?ID_Parts=6983&NE555-Module' style="text-decoration:none;font-family:'Times New Roman';font-size:16px;">
+                                   <p style="text-align:right;"><span id="ContentPlaceHolder1_DataList1_Label5_3" dir="ltr" style="color:#009933;font-family:BHom;">ماژول تایمر NE555</span></p>
+                                    <span id="ContentPlaceHolder1_DataList1_Label3_3" dir="ltr" style="color:#3333FF;">NE555 Module</span><br /><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label4_3" dir="ltr">Timer and Clock Module with NE555</span><br />
+                                    <span id="ContentPlaceHolder1_DataList1_Label6_3" dir="ltr" style="color:#666666;">Module</span><br />
+                                </a>
+                            </td>
+                            <td rowspan="2" style="width:20%;direction:rtl;">
+                                <table style="width:100%;">
+                                    <tr>
+                                         <td>
+                                             <h5>1:</h5>
+                                             <h5>10:</h5>
+                                             <h5>100:</h5>
+                                             <h5>1000:</h5>
+                                         </td>
+                                         <td>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_Pre_PRICELabel_3" style="color:#030303;">2,151,360</span></h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New_PRICELabel_3" style="color:#030303;">2,068,200</span>  </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New2_PRICELabel_3" style="color:#030303;">2,034,936</span> </h5>
+                                             <h5><span id="ContentPlaceHolder1_DataList1_New3_PRICELabel_3" style="color:#030303;">2,018,304</span> </h5>
+                                         </td>
+                                         <td>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                             <h5>ریال</h5>
+                                         </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td rowspan="2"  style="width:15%;">
+                                <h5><span id="ContentPlaceHolder1_DataList1_Label1_3" style="color:#030303;">1</span> </h5><br />
+                               <span id="ContentPlaceHolder1_DataList1_ID_PartsLabel2_3" style="color:#030303;font-size:0pt;">6983</span>
+                            </td>
+                            <td style="width:20%;text-align:center;">
+                                <input name="ctl00$ContentPlaceHolder1$DataList1$ctl03$TextBox6" type="text" id="ContentPlaceHolder1_DataList1_TextBox6_3" autocomplete="off" style="width:150px;text-align:center;" /><br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl03$Button4" value="اضافه به سبد" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl03$Button4&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button4_3" AutoPostBack="False" class="btn btn-primary" style="font-family:BHom;width:150px;" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width:20%;text-align:center;">
+                                
+                                
+                                
+                                <br />
+                                <input type="button" name="ctl00$ContentPlaceHolder1$DataList1$ctl03$Button9" value="سفارش از خارج" onclick="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$DataList1$ctl03$Button9&#39;,&#39;&#39;)" id="ContentPlaceHolder1_DataList1_Button9_3" AutoPostBack="False" class="btn btn-success" style="font-family:BHom;width:150px;" />
+                                
+                            </td>
+                        </tr>
+                   </table>
+                                                     				
+			  </div>
+	 
+                </td>
+	</tr>
+</table>            
+            
+         
+		
+        
+			 
+		
+	<hr class="soft"/>
+	</div>
+ 
+
+	                 <div style="margin-top: 20px;font-family:BYekan;" dir="rtl">
+                         
+                    </div>
+
+
+			<br class="clr"/>
+ </div></div></div>
+
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField1" id="ContentPlaceHolder1_HiddenField1" value="0" />
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField3" id="ContentPlaceHolder1_HiddenField3" />
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField4" id="ContentPlaceHolder1_HiddenField4" value="https://www.skytech.ir/SearchPart.aspx?Part_Name=NE555" />
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField5" id="ContentPlaceHolder1_HiddenField5" value="|1" />
+    <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField6" id="ContentPlaceHolder1_HiddenField6" value="1" />
+         <br />
+         <input type="hidden" name="ctl00$ContentPlaceHolder1$HiddenField7" id="ContentPlaceHolder1_HiddenField7" />
+
+</div>
+<!-- MainBody End ============================= -->
+<!-- Footer ================================================================== -->
+<div  id="footerSection" dir="rtl">
+	<div class="container">
+		<div class="row">
+			<div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">گروه بازرگانی اسکایتک</h5>
+				<p style="font-family:'BYekan';font-weight:normal;font-size:14px;text-align:justify;">وارد كننده قطعات الکترونیک و نیمه هادی با بیش از پنج سال تجربه افتخار دارد با عرضه محصولات اصلی ، با كیفیت و استاندارد جهت ارج نهادن به سلیقه توزیع كنندگان متعهد در راستای حفاظت از منافع و مصالح مصرف كنندگان نهایی گام بردارد.<br />
+               فروشگاه اسکای تک با حمایت كم نظیر مشتریان خوش نام و فعال به عنوان گروهی پیشرو در ایران ، موفق به اخذ نمایندگی انحصاری و توزیع بسیاری از كمپانی های معتبر جهان  در یك مجموعه گردیده است . استقبال چشمگیر مشتریان صادق و مصرف كنندگان فهیم از خرید قطعات الکترونیک با كیفیت در مقابل قطعات نامرغوب و غیر استاندارد وارداتی، موجب گردآوری طیف وسیعی (بالغ بر 40000 قلم كالا)‌ از قطعات الکترونیک گوناگون دراین فروشگاه شده است.
+               </p>
+			 </div>
+            <div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">قوانین </h5>
+                <a href="Criticism.aspx?ID=1" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با فروشگاه</a>
+				<a href="Criticism.aspx?ID=2" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با واحد فروش</a>
+				<a href="Criticism.aspx?ID=3" style="font-family:'BHom';font-weight:normal;font-size:16px;">ارتباط با واحد پشتیبانی فنی</a>
+                <a href="Criticism.aspx?ID=4" style="font-family:'BHom';font-weight:normal;font-size:16px;">انتقادات و پیشنهادات</a> 
+				<a href="Rule.aspx" style="font-family: 'BHom'; font-weight: normal; font-size: 16px;">قوانین سفارش سایت</a>
+
+			 </div>
+			<div class="span3">
+				<h5 style="text-align:center;font-family:'BHom';font-weight:normal;">دسترسی های سایت </h5>
+			    <a href="404.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">نقشه سایت</a>
+                <a href="About.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">درباره ما</a>
+                <a href="404.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">سوالات متداول</a>
+				<a href="iban.aspx" style="font-family:'BHom';font-weight:normal;font-size:16px;">شماره حساب ها</a>   		 
+			</div>
+
+	        <div id="socialMedia" class="span3 pull-right">
+                        <h5 style="text-align: center; font-family: 'BHom'; font-weight: normal;">لینک های ما</h5>
+                        
+                        <a href="https://www.aparat.com/SKYTECH" target="_blank" style="font-family:BYekan;font-size:16px;"> <img width="55" height="60" src="bootstrap/img/Icon/Aparat.png" title="Aparat" alt="Aparat" /> آپارات فروشگاه اسکایتک </a><br />
+                         
+
+           </div>
+		 </div>
+
+      
+		
+	</div><!-- Container End -->
+        
+	</div>
+        <p style="text-align:center;direction:rtl;font-family:'B Davat';font-size:18px;">کلیه حقوق این سایت متعلق به <a href="https://www.skytech.ir/" style="color:blue;"> فروشگاه Skytech </a> می باشد</p>
+<!-- Placed at the end of the document so the pages load faster ============================================= -->
+	<script src="themes/js/jquery.js" type="text/javascript"></script>
+	<script src="themes/js/bootstrap.min.js" type="text/javascript"></script>
+	<script src="themes/js/google-code-prettify/prettify.js"></script>
+	
+	<script src="themes/js/bootshop.js"></script>
+    <script src="themes/js/jquery.lightbox-0.5.js"></script>
+	
+	<!-- Themes switcher section ============================================================================================= -->
+         <input type="hidden" name="ctl00$HiddenField1" id="HiddenField1" value="0" />
+         <input type="hidden" name="ctl00$HiddenField2" id="HiddenField2" />
+         </form>
+<span id="themesBtn"></span>
+
+    
+  <script type="text/javascript">//!function(){function t(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,localStorage.getItem("rayToken")?t.src="https://app.raychat.io/scripts/js/"+o+"?rid="+localStorage.getItem("rayToken")+"&href="+window.location.href:t.src="https://app.raychat.io/scripts/js/"+o;var e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(t,e)}var e=document,a=window,o="78397e72-372e-4b0f-889f-08d7dd533915";"complete"==e.readyState?t():a.attachEvent?a.attachEvent("onload",t):a.addEventListener("load",t,!1)}();</script>
+
+
+</body>
+</html>

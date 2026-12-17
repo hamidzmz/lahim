@@ -1,0 +1,14 @@
+qty,part,description
+1,Arduino Uno R3,main board (DIP ATmega328P version)
+1,ATMEGA328P-PU,spare MCU for a standalone build
+1,16MHz crystal,HC-49 crystal for standalone ATmega
+2,22pF,ceramic capacitor for the crystal
+1,DHT22,temperature and humidity sensor module
+1,BMP280,barometric pressure sensor module
+1,LCD 1602 I2C,16x2 character LCD with I2C backpack
+1,DS3231,real-time clock module
+1,LM2596,DC-DC buck converter module 12V to 5V
+2,10k,resistor 1/4W
+1,7805,linear 5V regulator TO-220
+2,100uF 25V,electrolytic capacitor
+1,breadboard 830,830-point breadboard

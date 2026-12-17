@@ -1,0 +1,12 @@
+qty,part,description
+1,LM2596,DC-DC buck module adjustable
+1,L7805CV,5V linear regulator TO-220
+1,LM317T,adjustable linear regulator TO-220
+2,1N5819,Schottky diode
+1,KBP307,bridge rectifier 3A
+2,2200uF 25V,electrolytic capacitor
+2,100nF,ceramic capacitor
+1,IRFZ44N,N-channel MOSFET TO-220
+1,NE555,timer IC DIP-8
+1,LM358,dual op-amp DIP-8
+1,heatsink TO-220,aluminum heatsink

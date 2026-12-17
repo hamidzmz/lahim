@@ -1,0 +1,12 @@
+qty,part,description
+1,ESP32 DevKit,ESP32-WROOM-32 dev board, 30 or 38 pin
+1,AMS1117-3.3,3.3V LDO regulator
+1,TP4056,Li-ion charger module with protection
+1,BME280,temperature/humidity/pressure sensor module
+1,HC-SR501,PIR motion sensor module
+1,SSD1306,0.96 inch OLED I2C display
+1,relay module 1 channel 5V,1-channel 5V relay module
+2,2N2222,NPN transistor TO-92
+2,1N4007,rectifier diode
+4,10k,resistor 1/4W
+2,100nF,ceramic capacitor
