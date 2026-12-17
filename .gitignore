@@ -8,3 +8,4 @@ data/jobs/
 graft/
 graphify-out/
 .env
+data/imgcache/

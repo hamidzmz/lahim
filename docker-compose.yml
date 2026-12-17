@@ -11,6 +11,8 @@ services:
     volumes:
       # Built on a workstation by the crawler + `partscan.matching.build` + `partscan.search.index`.
       - ./data/parts.db:/data/parts.db:ro
+      # Product photos fetched from the shops once, then served from here (GET /api/img).
+      - img_cache:/cache/img
     networks: [lahim]
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
@@ -35,3 +37,6 @@ services:
 
 networks:
   lahim: {}
+
+volumes:
+  img_cache: {}

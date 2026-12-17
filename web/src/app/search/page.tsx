@@ -77,7 +77,7 @@ function EmptyResult({ q, filtered }: { q: string; filtered: boolean }) {
         {filtered && (
           <li>
             فیلترها را بردارید:{" "}
-            <Link className="font-semibold text-link underline" href={`/search?q=${encodeURIComponent(q)}`}>
+            <Link className="font-semibold text-ink underline underline-offset-4" href={`/search?q=${encodeURIComponent(q)}`}>
               همهٔ نتایج
             </Link>
           </li>

@@ -19,6 +19,7 @@ export interface PartSummary {
   from_any: number | null;
   flagged_offers: number;
   confidence: number;
+  image_url: string;
 }
 
 export interface Variant {
@@ -136,7 +137,7 @@ function base(): string {
   return typeof window === "undefined" ? process.env.API_URL ?? "http://127.0.0.1:8000" : "";
 }
 
-async function get<T>(path: string, revalidate = 300): Promise<T> {
+async function get<T>(path: string, revalidate = 60): Promise<T> {
   const res = await fetch(`${base()}${path}`, { next: { revalidate } });
   if (!res.ok) throw new ApiError(res.status);
   return res.json() as Promise<T>;

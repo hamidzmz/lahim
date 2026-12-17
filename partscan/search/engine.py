@@ -22,7 +22,7 @@ from partscan.normalize import package as detect_package
 _TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-./+]*")
 _VALUE_TOKEN = re.compile(r"^\d+(\.\d+)?(K|M|R|Ω|OHM|UF|NF|PF|V|W|A|MA|MHZ|KHZ|HZ|MM)$", re.I)
 _STAT_COLS = ("part_key, form, name, family, package, offers, shops, in_stock_offers, in_stock_shops, "
-              "from_original, from_copy, from_unknown, from_any, flagged_offers, confidence")
+              "from_original, from_copy, from_unknown, from_any, flagged_offers, confidence, image_url")
 
 
 @dataclass

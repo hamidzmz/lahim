@@ -16,10 +16,12 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from partscan.api import images
 from partscan.bom.optimize import BomOptimizer
 from partscan.bom.parse import parse_bom
 from partscan.search.engine import Filters, SearchEngine
@@ -63,6 +65,16 @@ def part(part_key: str) -> dict:
     if result is None:
         raise HTTPException(404, "part not found")
     return result
+
+
+@app.get("/api/img")
+async def image(url: str = Query(..., max_length=1000)) -> Response:
+    try:
+        body, content_type = await run_in_threadpool(images.fetch, url)
+    except images.ImageError as error:
+        raise HTTPException(error.status, "image unavailable") from None
+    return Response(body, media_type=content_type,
+                    headers={"Cache-Control": "public, max-age=2592000, immutable"})
 
 
 @app.get("/api/stats")

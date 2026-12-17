@@ -102,9 +102,17 @@ export function describePart(name: string, form: Form): { code: string; text: st
       .replace(/\bTHT\b/i, "پایه‌دار")
       .replace(/\baxial\b/i, "پایه‌دار")
       .replace(/(\d+\/\d+|\d+(?:\.\d+)?)w\b/i, "$1 وات");
-    return { code: "", text };
+    return { code: "", text: faDigitsOutsideCodes(text) };
   }
-  return { code: "", text: base };
+  return { code: "", text: faDigitsOutsideCodes(base) };
+}
+
+/** Persian digits in Persian text, but Latin part-number tokens (NE555, 1N4007, 10kΩ) stay as written. */
+function faDigitsOutsideCodes(s: string): string {
+  return s
+    .split(/(\s+)/)
+    .map((tok) => (/[A-Za-zΩ]/.test(tok) ? tok : toFa(tok)))
+    .join("");
 }
 
 function toFa(s: string): string {

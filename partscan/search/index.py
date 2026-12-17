@@ -45,6 +45,12 @@ CREATE VIRTUAL TABLE part_fts USING fts5(part_key UNINDEXED, name, family, title
 """
 
 
+_REAL_IMAGE = ("s.image_url <> '' AND s.image_url NOT LIKE '%.svg%' AND s.image_url NOT LIKE '%lazy%' "
+               "AND s.image_url NOT LIKE '%placeholder%' AND s.image_url NOT LIKE '%no-image%'")
+_SHOP_IMAGE_RANK = ("CASE s.shop WHEN 'ickala' THEN 0 WHEN 'roboeq' THEN 1 WHEN 'voltatech' THEN 2 WHEN 'eca' THEN 3 "
+                    "WHEN 'electrohertz' THEN 4 WHEN 'skytech' THEN 5 ELSE 6 END")
+
+
 def alnum(text: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", clean_text(text).upper())
 
@@ -95,6 +101,17 @@ def build(db: str) -> dict:
         key_text = "" if form in ("unknown", "accessory") else (family or name)
         conn.execute("UPDATE part_stats SET alnum = ? WHERE part_key = ?", (alnum(key_text), key))
     conn.execute("CREATE INDEX part_stats_alnum ON part_stats (alnum)")
+
+    # One representative product photo per part: in-stock first, shops with clean product shots first,
+    # never a lazy-load placeholder or an svg.
+    conn.execute("ALTER TABLE part_stats ADD COLUMN image_url TEXT DEFAULT ''")
+    conn.execute(f"""
+        UPDATE part_stats SET image_url = COALESCE((
+            SELECT s.image_url FROM search_offers s
+            WHERE s.part_key = part_stats.part_key AND {_REAL_IMAGE}
+            ORDER BY (s.in_stock = 1) DESC, {_SHOP_IMAGE_RANK}
+            LIMIT 1), '')
+    """)
 
     # Full-text index: one document per part, with every offer title (normalized) as searchable text.
     docs = conn.execute("""

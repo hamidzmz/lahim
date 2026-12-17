@@ -6,6 +6,7 @@ import { ArrowDownWideNarrow, ExternalLink, FileText, TriangleAlert } from "luci
 import type { Offer } from "@/lib/api";
 import { formatAgo, formatToman, toFaDigits } from "@/lib/format";
 import { AUTH_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES, authBand, type AuthBand } from "@/lib/labels";
+import { PartImage } from "./part-image";
 
 type Filter = "all" | AuthBand;
 type Sort = "price" | "stock" | "shop";
@@ -96,7 +97,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
           با این فیلتر پیشنهاد موجودی نمانده است.
         </p>
       ) : (
-        <div className="mt-3 overflow-hidden rounded-[var(--radius-label)] bg-label shadow-label ring-1 ring-line">
+        <div className="mt-3 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
           <table className="w-full border-collapse text-sm">
             <thead className="hidden bg-ground text-xs text-ink-3 sm:table-header-group">
               <tr>
@@ -127,10 +128,15 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
   return (
     <tr className={`grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 border-t border-line p-3 first:border-t-0 sm:table-row sm:p-0 ${o.in_stock ? "" : "bg-ground/60"}`}>
       <td className="sm:px-4 sm:py-3">
+        <div className="flex items-center gap-3">
+        <span className="hidden sm:block"><PartImage src={o.image_url} size="sm" /></span>
+        <div className="min-w-0">
         <div className="font-bold text-ink">{shop}</div>
         {o.seller && <div className="text-xs text-ink-3">فروشنده: {o.seller}</div>}
         <div className="mt-0.5 line-clamp-1 max-w-[34ch] text-xs text-ink-3" title={o.title}>
           {o.title}
+        </div>
+        </div>
         </div>
       </td>
       <td className="row-start-2 sm:row-auto sm:px-3 sm:py-3">
@@ -152,10 +158,10 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
           </span>
         ) : (
           <span className="flex flex-col items-end sm:items-start">
-            <span className={`num text-base font-extrabold ${best ? "text-orig" : "text-ink"}`}>
+            <span className="num text-base font-extrabold text-ink">
               {formatToman(o.unit_price_toman)}
             </span>
-            {best && <span className="text-xs font-bold text-orig">ارزان‌ترین</span>}
+            {best && <span className="rounded-[4px] bg-ink px-1.5 text-xs font-bold leading-5 text-white">ارزان‌ترین</span>}
             {breaks.length > 0 && (
               <span className="text-xs text-ink-3">
                 از {toFaDigits(breaks[0].min_qty)} عدد: <span className="num">{formatToman(breaks[0].unit_price_toman)}</span>
@@ -178,7 +184,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
             href={o.datasheet_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-semibold text-link hover:underline"
+            className="inline-flex min-h-10 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
           >
             <FileText className="size-4" aria-hidden />
             دیتاشیت

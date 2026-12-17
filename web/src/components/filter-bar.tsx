@@ -37,11 +37,8 @@ export function FilterBar({ params, facets }: { params: Params; facets: SearchRe
             {FORM_NAMES[form as keyof typeof FORM_NAMES] ?? form}
           </Toggle>
         ))}
-      </div>
-      {packages.length > 1 && (
-        <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-          <span className="shrink-0 text-xs font-semibold text-ink-3">پکیج</span>
-          {packages.map(([pkg, count]) => (
+        {packages.length > 1 &&
+          packages.map(([pkg, count]) => (
             <Toggle
               key={pkg}
               on={params.package === pkg}
@@ -52,12 +49,11 @@ export function FilterBar({ params, facets }: { params: Params; facets: SearchRe
               {pkg}
             </Toggle>
           ))}
-        </div>
-      )}
+      </div>
       {active.length > 0 && (
         <Link
           href={href({ form: undefined, package: undefined, in_stock: undefined, original_only: undefined })}
-          className="flex w-fit items-center gap-1 text-sm font-semibold text-link underline-offset-4 hover:underline"
+          className="flex w-fit items-center gap-1 text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
         >
           <X className="size-4" aria-hidden />
           حذف همهٔ فیلترها

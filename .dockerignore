@@ -11,3 +11,4 @@ data/jobs
 data/eval
 data/torob_baseline
 tests
+data/imgcache

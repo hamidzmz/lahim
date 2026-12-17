@@ -5,14 +5,16 @@ FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     TZ=UTC \
-    PARTSCAN_DB=/data/parts.db
+    PARTSCAN_DB=/data/parts.db \
+    PARTSCAN_IMG_CACHE=/cache/img
 
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 app \
-    && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app
+    && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app \
+    && mkdir -p /cache/img && chown -R app:app /cache
 
 COPY requirements-api.txt /app/requirements-api.txt
 # Try each index in turn so a build does not depend on one registry (same pattern as the ParsPardaz

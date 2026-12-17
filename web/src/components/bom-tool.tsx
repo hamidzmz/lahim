@@ -50,7 +50,7 @@ export function BomTool() {
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
-      <form onSubmit={submit} className="flex flex-col gap-4 rounded-[var(--radius-label)] bg-label p-4 shadow-label ring-1 ring-line lg:sticky lg:top-20">
+      <form onSubmit={submit} className="flex flex-col gap-4 rounded-[var(--radius-label)] border border-line bg-label p-4 lg:sticky lg:top-20">
         <div>
           <label htmlFor="bom-text" className="font-bold text-ink">
             لیست قطعات
@@ -64,7 +64,7 @@ export function BomTool() {
             aria-describedby="bom-help"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            rows={11}
+            rows={6}
             dir="auto"
             style={{ unicodeBidi: "plaintext" }}
             spellCheck={false}
@@ -220,7 +220,7 @@ function Parcel({
 }) {
   const name = SHOP_NAMES[shop] ?? shop;
   return (
-    <section aria-label={`بستهٔ ${name}`} className="overflow-hidden rounded-[var(--radius-label)] bg-label shadow-label ring-1 ring-line">
+    <section aria-label={`بستهٔ ${name}`} className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-ground px-4 py-3">
         <h3 className="flex items-center gap-2 font-extrabold text-ink">
           <Package className="size-[18px] text-ink-2" aria-hidden />

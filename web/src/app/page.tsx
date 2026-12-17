@@ -67,7 +67,7 @@ export default async function Home() {
             </section>
           )}
 
-          <section aria-labelledby="bom-h" className="mt-10 grid gap-4 rounded-[var(--radius-label)] bg-label p-5 ring-1 ring-line sm:grid-cols-[1fr_auto] sm:items-center">
+          <section aria-labelledby="bom-h" className="mt-10 grid gap-4 rounded-[var(--radius-label)] border border-line bg-label p-5 sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
               <h2 id="bom-h" className="text-lg font-extrabold text-ink">
                 لیست قطعات یک پروژه یا تعمیر را دارید؟

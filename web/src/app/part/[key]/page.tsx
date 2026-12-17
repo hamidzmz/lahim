@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 
 import { BackLink } from "@/components/back-link";
 import { OffersTable } from "@/components/offers-table";
+import { PartImage } from "@/components/part-image";
 import { PartName } from "@/components/part-name";
 import { PriceField } from "@/components/price-field";
 import { SiteHeader } from "@/components/site-header";
@@ -51,12 +52,15 @@ export default async function PartPage({ params }: { params: Params }) {
       <main id="main" className="mx-auto max-w-6xl px-4 pb-20 pt-3">
         <BackLink href={`/search?q=${encodeURIComponent(part.family || title)}`}>نتایج جست‌وجو</BackLink>
 
-        <section className="mt-2 rounded-[var(--radius-label)] bg-label p-4 shadow-label ring-1 ring-line sm:p-6">
-          {/* Phones read: part number, price + buy, then the facts. Wide screens: facts under the name, prices beside. */}
+        <section className="mt-2 rounded-[var(--radius-label)] border border-line bg-label p-4 sm:p-6">
+          {/* Phones read: photo + part number, price + buy, then the facts. Wide screens: facts under the name, prices beside. */}
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-x-6">
-            <h1 className="min-w-0 lg:col-start-1 lg:row-start-1">
-              <PartName name={part.name} form={part.form} size="lg" />
-            </h1>
+            <div className="flex min-w-0 items-center gap-4 lg:col-start-1 lg:row-start-1">
+              <PartImage src={part.image_url} fallback={part.package} size="lg" />
+              <h1 className="min-w-0">
+                <PartName name={part.name} form={part.form} size="lg" />
+              </h1>
+            </div>
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-4">
                 <Fact label="نوع" value={FORM_NAMES[part.form]} />
@@ -97,6 +101,11 @@ export default async function PartPage({ params }: { params: Params }) {
                     caption={bestUnk ? SHOP_NAMES[bestUnk.shop] ?? bestUnk.shop : undefined} />
                 )}
               </div>
+              {(bestOrig || bestCopy) && bestUnk &&
+                bestUnk.unit_price_toman! < Math.min(...[bestOrig, bestCopy].filter(Boolean).map((o) => o!.unit_price_toman!)) && (
+                  <PriceField band="unk" price={bestUnk.unit_price_toman}
+                    caption={`ارزان‌ترین پیشنهاد، ${SHOP_NAMES[bestUnk.shop] ?? bestUnk.shop}؛ اصل یا کپی بودنش را فروشنده نگفته`} />
+                )}
               {best ? (
                 <a
                   href={best.url}
@@ -124,11 +133,6 @@ export default async function PartPage({ params }: { params: Params }) {
         </section>
 
         <OffersTable offers={part.offers} />
-
-        <p className="mt-6 text-xs leading-6 text-ink-3">
-          قیمت‌ها از صفحهٔ فروشگاه‌ها خوانده شده و ممکن است تغییر کرده باشد؛ پیش از خرید در خود فروشگاه بررسی کنید. قیمت
-          بسته‌ها بر تعداد تقسیم شده تا قیمت هر عدد قابل مقایسه باشد.
-        </p>
       </main>
     </>
   );
