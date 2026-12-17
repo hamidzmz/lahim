@@ -94,7 +94,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
           {/* Phones: photo + name, then the price decision, then the facts (display:contents reorders the
               identity column's children into the grid). Wide screens: three columns. */}
           <div className="order-1 flex justify-center lg:order-none lg:block">
-            <Gallery images={images} fallback={part.package} />
+            <Gallery images={images} fallback={part.package} form={part.form} />
           </div>
 
           <div className="contents min-w-0 lg:block">

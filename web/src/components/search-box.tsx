@@ -123,7 +123,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="search"
-          placeholder={big ? "شمارهٔ قطعه، مثل IRF3205 یا «مقاومت ۱۰ کیلو»" : "جست‌وجوی قطعه، مثل IRF3205"}
+          placeholder={big ? "شمارهٔ قطعه، مثل IRF3205 یا «مقاومت ۱۰ کیلو»" : "شمارهٔ قطعه"}
           className={`min-w-0 flex-1 bg-transparent px-2.5 text-ink outline-none ${big ? "text-lg" : "text-base"}`}
         />
         {!big && (

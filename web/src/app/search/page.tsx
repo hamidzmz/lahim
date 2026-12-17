@@ -52,15 +52,22 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
           <div className="min-w-0">
             <div className="flex items-center justify-between gap-x-3">
-              <div className="flex min-w-0 items-baseline gap-2 sm:block">
-                <h1 className="truncate text-base font-extrabold text-ink sm:text-xl" dir="auto">
-                  {title}
+              <div className="flex min-w-0 flex-1 items-baseline gap-2 sm:block">
+                <h1 className="min-w-0 truncate text-base font-extrabold text-ink sm:text-xl" dir="auto">
+                  {/* Phones: the query alone ("«lm2596»") so it is never cut; wider screens: "نتایج «…»". */}
+                  {state.q ? (
+                    <>
+                      <span className="hidden sm:inline">نتایج </span>«{state.q}»
+                    </>
+                  ) : (
+                    title
+                  )}
                 </h1>
                 <p className="shrink-0 text-xs text-ink-3 sm:text-sm">
                   {result.total ? `${toFaDigits(result.total)} قطعه` : "قطعه‌ای پیدا نشد"}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <FilterSheet active={chips.length}>
                   <FacetPanel state={state} result={result} />
                 </FilterSheet>

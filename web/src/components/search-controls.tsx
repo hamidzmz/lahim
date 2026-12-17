@@ -16,7 +16,7 @@ export function SortSelect({ state }: { state: SearchState }) {
       <select
         value={state.sort ?? (state.q ? "relevance" : "shops")}
         onChange={(e) => router.push(searchHref(state, { sort: e.target.value }), { scroll: false })}
-        className="min-h-10 rounded-[var(--radius-control)] border border-line-strong bg-label px-2 font-semibold text-ink"
+        className="min-h-10 max-w-[8.5rem] rounded-[var(--radius-control)] border border-line-strong bg-label px-1.5 text-sm font-semibold text-ink sm:max-w-none sm:px-2"
       >
         {state.q && <option value="relevance">مرتبط‌ترین</option>}
         <option value="shops">بیشترین فروشگاه</option>
@@ -46,10 +46,10 @@ export function FilterSheet({ active, children }: { active: number; children: Re
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-bold text-ink lg:hidden"
+        className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-2.5 text-sm font-bold text-ink lg:hidden"
       >
         <SlidersHorizontal className="size-4" aria-hidden />
-        فیلترها
+        <span className="sr-only sm:not-sr-only">فیلترها</span>
         {active > 0 && (
           <span className="num rounded-full bg-ink px-1.5 text-xs leading-5 text-white">{toFaDigits(active)}</span>
         )}

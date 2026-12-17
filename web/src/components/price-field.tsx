@@ -37,7 +37,7 @@ export function PriceField({
       <div className={`px-2 text-xs font-bold text-white ${b.band} ${size === "lg" ? "leading-6" : "leading-5"}`}>
         {b.text}
       </div>
-      <div className={`px-2 ${size === "lg" ? "pb-1.5 pt-1" : "pb-0.5 pt-0.5"}`}>
+      <div className={`px-2 ${size === "lg" ? "pb-1.5 pt-1" : "py-0.5 leading-7"}`}>
         <span className={`num font-extrabold text-ink ${size === "lg" ? "text-2xl" : "text-lg"}`}>
           {formatToman(price)}
           <span className="ms-1 text-xs font-semibold text-ink-3">تومان</span>

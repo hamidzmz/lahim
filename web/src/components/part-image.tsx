@@ -1,36 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import type { Form } from "@/lib/api";
 
 /**
  * A shop's product photo, shown on white like the photo on a parts-bin label. Photos come through our
- * API's cached image proxy (/api/img), never hot-linked. The package outline is always drawn underneath and
- * the photo fades in over it once loaded, so a frame is never blank: not while loading, not when the shop's
- * image fails, not when there is none.
+ * API's cached image proxy (/api/img), never hot-linked. The part's outline (by package, else by part type)
+ * is always drawn underneath and the photo fades in over it once loaded, so a frame is never blank.
  */
 export function PartImage({
   src,
   fallback,
+  form,
   size = "md",
+  priority = false,
 }: {
   src?: string | null;
   fallback?: string;
+  form?: Form;
   size?: "sm" | "md" | "lg";
+  priority?: boolean;
 }) {
   const [state, setState] = useState<"loading" | "ok" | "failed">("loading");
+  const img = useRef<HTMLImageElement>(null);
+  // A cached photo can finish loading before React attaches onLoad (server-rendered <img>): check once.
+  useEffect(() => {
+    const el = img.current;
+    if (el?.complete) setState(el.naturalWidth > 0 ? "ok" : "failed");
+  }, []);
   const box = size === "lg" ? "size-24 sm:size-36" : size === "md" ? "size-12 sm:size-20" : "size-10";
   return (
     <div
       className={`${box} relative flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-label)] border border-line bg-white`}
     >
-      {state !== "ok" && <PackageGlyph pkg={fallback ?? ""} />}
+      {state !== "ok" && <PartGlyph pkg={fallback ?? ""} form={form} />}
       {src && state !== "failed" && (
         // Remote shop images of unknown size: a plain img keeps them out of the Next image optimizer.
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={img}
           src={`/api/img?url=${encodeURIComponent(src)}`}
           alt=""
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onLoad={() => setState("ok")}
           onError={() => setState("failed")}
@@ -41,8 +54,8 @@ export function PartImage({
   );
 }
 
-/** Package outlines drawn from the package family: DIP, TO-220, TO-92, SMD/SOIC/TQFP, or a module board. */
-function PackageGlyph({ pkg }: { pkg: string }) {
+/** Outline by package (DIP, TO-220, TO-92, SMD family); without a package, by part type. */
+function PartGlyph({ pkg, form }: { pkg: string; form?: Form }) {
   const p = pkg.toUpperCase();
   const stroke = { stroke: "#9aa4af", strokeWidth: 1.5, fill: "none", strokeLinecap: "round" as const };
   let body: React.ReactNode;
@@ -62,7 +75,8 @@ function PackageGlyph({ pkg }: { pkg: string }) {
         {[19, 24, 29].map((x) => <line key={x} x1={x} y1="28" x2={x} y2="42" {...stroke} />)}
       </>
     );
-  } else if (p === "DIP") {
+  } else if (p === "DIP" || (!p && form === "chip")) {
+    // DIP, and the generic IC outline for a chip whose package is not stated.
     body = (
       <>
         <rect x="12" y="12" width="24" height="24" rx="2" {...stroke} />
@@ -91,8 +105,17 @@ function PackageGlyph({ pkg }: { pkg: string }) {
         ))}
       </>
     );
+  } else if (form === "passive") {
+    // An axial resistor/capacitor body with leads.
+    body = (
+      <>
+        <line x1="4" y1="24" x2="14" y2="24" {...stroke} />
+        <rect x="14" y="18" width="20" height="12" rx="5" {...stroke} />
+        <line x1="34" y1="24" x2="44" y2="24" {...stroke} />
+      </>
+    );
   } else {
-    // No package: a small board with mounting holes and one IC.
+    // Modules, boards and anything else: a small board with mounting holes and one IC.
     body = (
       <>
         <rect x="6" y="11" width="36" height="26" rx="2.5" {...stroke} />

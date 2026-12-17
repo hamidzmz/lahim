@@ -23,9 +23,9 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
     <li>
       <Link
         href={href}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 rounded-[var(--radius-label)] border border-line bg-label p-2.5 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
       >
-        <PartImage src={hit.image_url} fallback={hit.package} size="md" />
+        <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -54,6 +54,12 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
               <dt>پیشنهاد</dt>
               <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
             </div>
+            {unknownCheaper && (
+              <div className="flex items-baseline gap-1 sm:ps-3">
+                <dt className="text-ink-3">نامشخص از</dt>
+                <dd className="num text-sm font-bold text-ink">{formatToman(hit.from_unknown)}</dd>
+              </div>
+            )}
             {hit.flagged_offers > 0 && (
               <div className="flex items-center gap-1 text-flag sm:ps-3">
                 <TriangleAlert className="size-3.5" aria-hidden />
@@ -78,11 +84,6 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
                   <PriceField band="unk" price={hit.from_unknown} />
                 )}
               </div>
-              {unknownCheaper && (
-                <p className="mt-1 text-xs text-ink-2">
-                  اصالت نامشخص از <span className="num font-bold text-ink">{formatToman(hit.from_unknown)}</span> تومان
-                </p>
-              )}
             </>
           )}
         </div>

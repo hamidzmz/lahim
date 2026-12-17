@@ -12,9 +12,9 @@ export async function SiteHeader({ query = "", compact = false }: { query?: stri
   return (
     <header className="sticky top-0 z-30 bg-shell text-shell-ink shadow-[0_1px_0_rgb(255_255_255/0.06)]">
       <div className="mx-auto flex max-w-7xl items-center gap-x-2 px-3 py-2 sm:gap-x-3 sm:px-4 sm:py-2.5">
-        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md py-1" aria-label="لحیم، صفحهٔ اصلی">
+        <Link href="/" className="flex shrink-0 items-center gap-1.5 rounded-md py-1 sm:gap-2" aria-label="لحیم، صفحهٔ اصلی">
           <Mark />
-          <span className={`text-xl font-black tracking-tight ${compact ? "" : "hidden sm:inline"}`}>لحیم</span>
+          <span className="text-lg font-black tracking-tight sm:text-xl">لحیم</span>
         </Link>
 
         {categories.length > 0 && (
