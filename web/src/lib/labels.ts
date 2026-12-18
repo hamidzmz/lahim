@@ -37,6 +37,25 @@ export function authBand(a: Authenticity): AuthBand {
   return "unk";
 }
 
+/** Short name of each authenticity class, as printed on status badges and price tags. */
+export const BAND_NAMES: Record<AuthBand, string> = { orig: "اصل", copy: "کپی", unk: "نامشخص" };
+
+/**
+ * The single price a compact card or suggestion shows: the cheapest trusted original, else the cheapest of
+ * unknown authenticity, else the cheapest copy, always named with its own class (L2: never the blended
+ * `from_any`, which can be a copy price).
+ */
+export function headlinePrice(p: {
+  from_original: number | null;
+  from_copy: number | null;
+  from_unknown: number | null;
+}): { band: AuthBand; price: number } | null {
+  if (p.from_original != null) return { band: "orig", price: p.from_original };
+  if (p.from_unknown != null) return { band: "unk", price: p.from_unknown };
+  if (p.from_copy != null) return { band: "copy", price: p.from_copy };
+  return null;
+}
+
 /** Package names stay as engineers write them; only "unknown" is translated. */
 export function packageName(pkg: string): string {
   return pkg || "پکیج نامشخص";

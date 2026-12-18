@@ -2,14 +2,14 @@ import Link from "next/link";
 
 import { partHref, type PartSummary } from "@/lib/api";
 import { formatToman, toFaDigits } from "@/lib/format";
-import { describePart } from "@/lib/labels";
+import { BAND_NAMES, describePart, headlinePrice } from "@/lib/labels";
 import { PartImage } from "./part-image";
 import { PartNumber } from "./part-number";
 
 /** Compact tile for popular / related parts: photo, identity, lowest trusted price. */
 export function PartCard({ part }: { part: PartSummary }) {
   const { code, text } = describePart(part.name, part.form);
-  const price = part.from_original ?? part.from_any;
+  const head = headlinePrice(part);
   return (
     <Link
       href={partHref(part.part_key)}
@@ -27,10 +27,10 @@ export function PartCard({ part }: { part: PartSummary }) {
       </div>
       <div className="mt-auto flex items-end justify-between gap-2 border-t border-line pt-2">
         <span className="text-xs text-ink-3">{toFaDigits(part.in_stock_shops)} فروشگاه</span>
-        {price != null ? (
+        {head ? (
           <span className="text-end text-xs text-ink-3">
-            {part.from_original != null ? "اصل از" : "نامشخص از"}{" "}
-            <span className="num text-sm font-extrabold text-ink">{formatToman(price)}</span>
+            {BAND_NAMES[head.band]} از{" "}
+            <span className="num text-sm font-extrabold text-ink">{formatToman(head.price)}</span>
           </span>
         ) : (
           <span className="text-xs text-ink-3">ناموجود</span>

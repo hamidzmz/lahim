@@ -17,9 +17,29 @@ import { PartName } from "./part-name";
 type Mode = "list" | "paste" | "upload";
 
 /** My list (saved in this browser) or a pasted BOM, both ending in the same optimized plan. */
+const MODES: Mode[] = ["list", "paste", "upload"];
+
 export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
   const items = useMyList();
-  const [mode, setMode] = useState<Mode>(initialMode);
+  const [mode, setModeState] = useState<Mode>(initialMode);
+  // The open tab lives in the URL (L3), so a shared link or the back button returns to it.
+  function setMode(next: Mode) {
+    setModeState(next);
+    const url = new URL(window.location.href);
+    if (next === "list") url.searchParams.delete("mode");
+    else url.searchParams.set("mode", next);
+    window.history.replaceState(window.history.state, "", url);
+  }
+  function onTabKey(e: React.KeyboardEvent) {
+    // Tab-list keyboard pattern; in RTL the next tab is to the left.
+    const step = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
+    const at = MODES.indexOf(mode);
+    const next = e.key === "Home" ? 0 : e.key === "End" ? MODES.length - 1 : step ? (at + step + MODES.length) % MODES.length : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setMode(MODES[next]);
+    document.getElementById(`tab-${MODES[next]}`)?.focus();
+  }
   const [policy, setPolicy] = useState<BomPlan["policy"]>("any");
   const [plan, setPlan] = useState<BomPlan | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "error">("idle");
@@ -42,17 +62,22 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
 
   return (
     <div className="mt-5">
-      <div className="flex gap-1 border-b border-line" role="tablist" aria-label="روش ساختن لیست">
-        <Tab on={mode === "list"} onClick={() => setMode("list")}>
+      <div className="flex border-b border-line sm:gap-1" role="tablist" aria-label="روش ساختن لیست" onKeyDown={onTabKey}>
+        <Tab id="list" on={mode === "list"} onClick={() => setMode("list")}>
           لیست من {items.length > 0 && <span className="num text-xs">({toFaDigits(items.length)})</span>}
         </Tab>
-        <Tab on={mode === "paste"} onClick={() => setMode("paste")}>
-          چسباندن لیست قطعات
+        <Tab id="paste" on={mode === "paste"} onClick={() => setMode("paste")}>
+          <span className="sm:hidden">چسباندن لیست</span>
+          <span className="hidden sm:inline">چسباندن لیست قطعات</span>
         </Tab>
-        <Tab on={mode === "upload"} onClick={() => setMode("upload")}>
+        <Tab id="upload" on={mode === "upload"} onClick={() => {
+                      setMode("upload");
+                      requestAnimationFrame(() => document.getElementById("tab-upload")?.focus());
+                    }}>
           بارگذاری فایل
         </Tab>
       </div>
+      <div role="tabpanel" id={`panel-${mode}`} aria-labelledby={`tab-${mode}`}>
 
       {mode === "upload" ? (
         <BomUpload />
@@ -64,12 +89,28 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
             {items.length === 0 ? (
               <div className="text-sm leading-7 text-ink-2">
                 <p className="font-bold text-ink">لیست شما خالی است.</p>
-                <p>
-                  در صفحهٔ هر قطعه «افزودن به لیست من» را بزنید، یا اگر لیست آماده دارید از تب «چسباندن لیست قطعات»
-                  استفاده کنید.
-                </p>
+                <p>در صفحهٔ هر قطعه «افزودن به لیست من» را بزنید. اگر لیست آماده دارید، آن را بچسبانید یا فایلش را بارگذاری کنید.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode("paste");
+                      requestAnimationFrame(() => document.getElementById("tab-paste")?.focus());
+                    }}
+                    className="flex min-h-11 items-center rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark sm:min-h-10"
+                  >
+                    چسباندن لیست
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode("upload")}
+                    className="flex min-h-11 items-center rounded-[var(--radius-control)] border border-line-strong bg-label px-4 font-bold text-ink-2 transition-colors duration-150 hover:border-brand hover:text-brand sm:min-h-10"
+                  >
+                    بارگذاری فایل
+                  </button>
+                </div>
                 <Link href="/search?sort=shops" className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4">
-                  دیدن قطعات پرطرفدار
+                  دیدن قطعه‌های پرتکرار
                 </Link>
               </div>
             ) : (
@@ -144,7 +185,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                 </div>
                 <PlanView plan={plan} />
               </>
-            ) : (
+            ) : items.length === 0 ? null : (
               <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
                 <p className="font-bold text-ink">سفارش اینجا ساخته می‌شود.</p>
                 <p>برای هر فروشگاه یک بستهٔ ارسالی، قطعه‌هایی که از آن می‌خرید، قیمت هر ردیف و دلیل انتخابش.</p>
@@ -153,18 +194,22 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
 
-function Tab({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+function Tab({ id, on, onClick, children }: { id: string; on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
       role="tab"
+      id={`tab-${id}`}
       aria-selected={on}
+      aria-controls={on ? `panel-${id}` : undefined}
+      tabIndex={on ? 0 : -1}
       onClick={onClick}
-      className={`-mb-px flex min-h-11 items-center gap-1.5 border-b-2 px-4 text-sm font-bold ${
+      className={`-mb-px flex min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-2 text-sm font-bold transition-colors duration-150 sm:flex-none sm:px-4 ${
         on ? "border-brand text-ink" : "border-transparent text-ink-3 hover:text-ink"
       }`}
     >

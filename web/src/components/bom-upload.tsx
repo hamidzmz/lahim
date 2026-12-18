@@ -317,7 +317,8 @@ export function BomUpload() {
                     />
                     {c.samples.length > 0 && (
                       <p className="mt-2 truncate text-xs text-ink-3" title={c.samples.join(" | ")} dir="auto">
-                        {c.samples.join(" ، ")}
+                        {/* Plain numbers from the file (quantities) read in Persian digits; part numbers stay Latin. */}
+                        {c.samples.map((v) => (/^[\d.,\s]+$/.test(v) ? toFaDigits(v) : v)).join(" ، ")}
                       </p>
                     )}
                   </li>

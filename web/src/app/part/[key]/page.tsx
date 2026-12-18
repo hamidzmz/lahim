@@ -155,7 +155,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
             </div>
             {showUnknown && (
               <PriceField band="unk" price={bestUnk!.unit_price_toman}
-                caption={`ارزان‌ترین پیشنهاد، ${SHOP_NAMES[bestUnk!.shop] ?? bestUnk!.shop}؛ اصالتش اعلام نشده`} />
+                caption={`تومان، در ${SHOP_NAMES[bestUnk!.shop] ?? bestUnk!.shop}؛ ارزان‌تر است ولی اصالتش اعلام نشده`} />
             )}
             {best ? (
               <a
@@ -164,7 +164,13 @@ export default async function PartPage({ params, searchParams }: { params: Param
                 rel="noopener noreferrer nofollow"
                 className="flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
               >
-                خرید {authBand(best.authenticity) === "orig" ? "ارزان‌ترین اصل" : "ارزان‌ترین"} از {SHOP_NAMES[best.shop] ?? best.shop}
+                {
+                  {
+                    orig: `خرید ارزان‌ترین اصل از ${SHOP_NAMES[best.shop] ?? best.shop}`,
+                    copy: `خرید ارزان‌ترین کپی از ${SHOP_NAMES[best.shop] ?? best.shop}`,
+                    unk: `خرید از ${SHOP_NAMES[best.shop] ?? best.shop}، اصالت نامشخص`,
+                  }[authBand(best.authenticity)]
+                }
                 <ExternalLink className="size-4" aria-hidden />
               </a>
             ) : (

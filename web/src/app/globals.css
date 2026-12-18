@@ -94,6 +94,10 @@
   input, textarea, select, button, kbd { font: inherit; }
   input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
   a { text-underline-offset: 0.25em; }
+
+  /* Headings break into even lines (no one-word orphan); body copy avoids a lone last word. */
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
 }
 
 /* Latin codes (part numbers, URLs) stay left-to-right inside RTL text. */

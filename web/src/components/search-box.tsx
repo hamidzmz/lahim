@@ -6,7 +6,7 @@ import { CornerDownLeft, LayoutGrid, Search } from "lucide-react";
 
 import { partHref, suggest, type Suggestions } from "@/lib/api";
 import { formatToman, toFaDigits } from "@/lib/format";
-import { describePart } from "@/lib/labels";
+import { BAND_NAMES, describePart, headlinePrice } from "@/lib/labels";
 import { PartImage } from "./part-image";
 
 /**
@@ -123,7 +123,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="search"
-          placeholder={big ? "شمارهٔ قطعه، مثل IRF3205 یا «مقاومت ۱۰ کیلو»" : "شمارهٔ قطعه"}
+          placeholder={big ? "شمارهٔ قطعه یا نام آن" : "شمارهٔ قطعه"}
           className={`min-w-0 flex-1 bg-transparent px-2.5 text-ink outline-none ${big ? "text-lg" : "text-base"}`}
         />
         {!big && (
@@ -185,7 +185,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
 
 function SuggestPart({ part }: { part: Suggestions["parts"][number] }) {
   const { code, text } = describePart(part.name, part.form);
-  const price = part.from_original ?? part.from_any;
+  const head = headlinePrice(part);
   return (
     <>
       <PartImage src={part.image_url} fallback={part.package} size="sm" />
@@ -199,10 +199,10 @@ function SuggestPart({ part }: { part: Suggestions["parts"][number] }) {
         </span>
         <span className="block text-xs text-ink-3">
           {part.in_stock_shops ? `${toFaDigits(part.in_stock_shops)} فروشگاه` : "ناموجود"}
-          {price != null && (
+          {head && (
             <>
-              {" · از "}
-              <span className="num font-semibold text-ink-2">{formatToman(price)}</span> تومان
+              {` · ${BAND_NAMES[head.band]} از `}
+              <span className="num font-semibold text-ink-2">{formatToman(head.price)}</span> تومان
             </>
           )}
         </span>

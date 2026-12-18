@@ -439,7 +439,7 @@ async function main() {
     await click(`document.querySelector('#cats-h')?.closest('section').querySelector('a[href*="category="]')`);
     check("Home category tile opens that category", (await waitFor(`location.search.includes('category=')`)) !== false, await url());
     await go("/");
-    await click(`document.querySelector('[aria-label="پرفروش‌ترین قطعه‌ها"] a[href^="/part/"]')`);
+    await click(`document.querySelector('#top-h')?.closest('section').querySelector('a[href^="/part/"]')`);
     check("Home popular row opens the part page", (await waitFor(`location.pathname.startsWith('/part/')`)) !== false, await url());
     await go("/");
     await click(`window.__a.find('ساختن سفارش بهینه','a')`);

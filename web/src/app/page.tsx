@@ -25,7 +25,7 @@ import { SearchBox } from "@/components/search-box";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories, getEvidence, getPopular, getStats, partHref } from "@/lib/api";
 import { formatDate, formatNumber, formatPercent, formatTimes, formatToman, toFaDigits } from "@/lib/format";
-import { SHOP_NAMES, describePart } from "@/lib/labels";
+import { BAND_NAMES, SHOP_NAMES, describePart, headlinePrice } from "@/lib/labels";
 
 const EXAMPLES = ["IRF3205", "LM2596", "NE555", "ATMEGA328P-PU", "ESP32", "مقاومت ۱۰ کیلو"];
 const FEATURED = ["mcu", "power-ic", "power-module", "sensor", "transistor", "analog", "board", "logic", "driver", "diode", "resistor", "capacitor"];
@@ -48,11 +48,13 @@ export default async function Home() {
   const [stats, categories, popular, evidence] = await Promise.all([
     getStats().catch(() => null),
     getCategories().catch(() => []),
-    getPopular(12).catch(() => []),
+    getPopular(16).catch(() => []),
     getEvidence().catch(() => null),
   ]);
   const featured = FEATURED.map((s) => categories.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
+  // The four parts stocked by the most shops lead the hero; the grid below continues the same list.
   const preview = popular.slice(0, 4);
+  const more = popular.slice(4);
 
   return (
     <>
@@ -63,7 +65,7 @@ export default async function Home() {
           <div className="flex flex-col justify-center">
             <h1 className="text-[clamp(1.75rem,4.2vw,2.75rem)] font-black leading-[1.45] tracking-tight text-ink">
               قیمت واقعی هر قطعهٔ الکترونیکی،
-              <br className="hidden sm:block" /> <span className="text-brand">اصل و کپی جدا</span>، به‌ازای یک عدد
+              <br className="hidden sm:block" /> اصل و کپی جدا، به‌ازای یک عدد
             </h1>
             <p className="mt-3 max-w-[56ch] text-base leading-8 text-ink-2">
               شمارهٔ قطعه را از روی برد بخوانید و بنویسید. پیشنهاد همهٔ فروشگاه‌ها برای همان شماره و همان پکیج کنار هم
@@ -72,34 +74,37 @@ export default async function Home() {
             <div className="mt-6 max-w-2xl">
               <SearchBox size="lg" />
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-ink-3">نمونه:</span>
+            <div className="-mx-5 mt-3 flex items-center gap-2 overflow-x-auto px-5 pb-1 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+              <span className="shrink-0 text-ink-3">نمونه:</span>
               {EXAMPLES.map((q) => (
                 <Link
                   key={q}
                   href={`/search?q=${encodeURIComponent(q)}`}
-                  className="flex min-h-11 sm:min-h-9 items-center rounded-full border border-brand-line bg-brand-soft px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-line"
+                  className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-brand-line bg-brand-soft px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-line sm:min-h-9"
                 >
                   <span className={/[A-Za-z]/.test(q) ? "ltr" : ""}>{q}</span>
                 </Link>
               ))}
             </div>
+            {stats && (
+              <p className="mt-4 text-sm text-ink-3">
+                <span className="num font-semibold text-ink-2">{formatNumber(stats.offers)}</span> پیشنهاد قیمت،{" "}
+                <span className="num font-semibold text-ink-2">{formatNumber(stats.parts)}</span> قطعه از{" "}
+                <span className="num font-semibold text-ink-2">{toFaDigits(stats.shops)}</span> فروشگاه؛ به‌روز تا{" "}
+                <span className="font-semibold text-ink-2">{formatDate(stats.last_crawl)}</span>
+              </p>
+            )}
           </div>
 
           {preview.length > 0 && (
-            <div className="rounded-[var(--radius-label)] border border-line bg-ground/70" aria-label="پرفروش‌ترین قطعه‌ها">
-              <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3.5">
-                <h2 className="font-extrabold text-ink">پرفروش‌ترین‌ها</h2>
-                {stats && (
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-2 text-xs font-semibold leading-6 text-brand-dark">
-                    <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-                    به‌روز تا {formatDate(stats.last_crawl)}
-                  </span>
-                )}
+            <section className="self-center rounded-[var(--radius-label)] border border-line bg-ground/70" aria-labelledby="top-h">
+              <div className="px-4 pb-1 pt-3.5">
+                <h2 id="top-h" className="font-extrabold text-ink">موجود در بیشترین فروشگاه‌ها</h2>
               </div>
               <ul className="px-2 pb-2">
                 {preview.map((p) => {
                   const { code, text } = describePart(p.name, p.form);
+                  const head = headlinePrice(p);
                   return (
                     <li key={p.part_key}>
                       <Link
@@ -116,30 +121,23 @@ export default async function Home() {
                             موجود در <b className="num font-bold text-ink-2">{toFaDigits(p.in_stock_shops)}</b> فروشگاه
                           </span>
                         </span>
-                        <span className="shrink-0 text-end">
-                          <span className="block text-xs text-ink-3">{p.from_original != null ? "اصل از" : "نامشخص از"}</span>
-                          <span className="num block text-base font-extrabold text-ink">
-                            {formatToman(p.from_original ?? p.from_any)}
-                            <span className="ms-1 text-xs font-semibold text-ink-3">تومان</span>
+                        {head && (
+                          <span className="shrink-0 text-end">
+                            <span className="block text-xs text-ink-3">{BAND_NAMES[head.band]} از</span>
+                            <span className="num block text-base font-extrabold text-ink">
+                              {formatToman(head.price)}
+                              <span className="ms-1 text-xs font-semibold text-ink-3">تومان</span>
+                            </span>
                           </span>
-                        </span>
+                        )}
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-            </div>
+            </section>
           )}
         </section>
-
-        {stats && (
-          <dl className="mt-4 grid grid-cols-2 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label sm:grid-cols-4">
-            <Metric label="پیشنهاد قیمت" value={formatNumber(stats.offers)} />
-            <Metric label="قطعهٔ گروه‌بندی‌شده" value={formatNumber(stats.parts)} />
-            <Metric label="فروشگاه" value={toFaDigits(stats.shops)} />
-            <Metric label="آخرین بررسی قیمت" value={formatDate(stats.last_crawl)} small />
-          </dl>
-        )}
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <section aria-labelledby="cats-h" className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
@@ -212,11 +210,11 @@ export default async function Home() {
           </div>
         </div>
 
-        {popular.length > 0 && (
+        {more.length > 0 && (
           <section aria-labelledby="pop-h" className="mt-6 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
-            <SectionHead id="pop-h" title="موجود در بیشترین فروشگاه‌ها" sub="قطعه‌هایی که تقریباً همه‌جا پیدا می‌شوند" href="/search?sort=shops" link="بیشتر" />
+            <SectionHead id="pop-h" title="قطعه‌های پرتکرار دیگر" sub="به ترتیب تعداد فروشگاه‌هایی که موجود دارند" href="/search?sort=shops" link="همه" />
             <ul className="grid grid-cols-2 gap-3 border-t border-line bg-ground/50 p-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-              {popular.map((p) => (
+              {more.map((p) => (
                 <li key={p.part_key}>
                   <PartCard part={p} />
                 </li>
@@ -250,15 +248,6 @@ export default async function Home() {
         </section>
       </main>
     </>
-  );
-}
-
-function Metric({ label, value, small = false }: { label: string; value: string; small?: boolean }) {
-  return (
-    <div className="border-line px-5 py-4 [&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-t-0 sm:[&:not(:first-child)]:border-s [&:nth-child(even)]:border-s">
-      <dt className="text-sm text-ink-3">{label}</dt>
-      <dd className={`num mt-0.5 font-black text-ink ${small ? "text-xl leading-9" : "text-2xl"}`}>{value}</dd>
-    </div>
   );
 }
 

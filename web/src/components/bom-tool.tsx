@@ -7,7 +7,8 @@ import { ExternalLink, Package, TriangleAlert } from "lucide-react";
 import { optimizeBom, partHref, type BomChoice, type BomLine, type BomPlan, type Form } from "@/lib/api";
 import { messageForError } from "@/lib/errors";
 import { formatToman, formatTomanShort, toAsciiDigits, toFaDigits } from "@/lib/format";
-import { AUTH_NAMES, SHOP_NAMES, authBand } from "@/lib/labels";
+import { SHOP_NAMES } from "@/lib/labels";
+import { AuthBadge } from "./auth-badge";
 import { FieldLabel, RequiredLegend } from "./field-label";
 import { LatinText } from "./latin-text";
 import { PartName } from "./part-name";
@@ -277,7 +278,6 @@ function Parcel({
 }
 
 function LineRow({ line, choice }: { line: BomLine; choice: BomChoice }) {
-  const band = authBand(choice.authenticity);
   const title = (line.part_name ?? line.line.query).split(" · ")[0];
   const form = (line.part_key?.split(":")[0] ?? "unknown") as Form;
   return (
@@ -292,13 +292,7 @@ function LineRow({ line, choice }: { line: BomLine; choice: BomChoice }) {
           ) : (
             <span className="font-bold">{title}</span>
           )}
-          <span
-            className={`rounded-[4px] px-1.5 text-xs font-bold leading-5 ${
-              band === "orig" ? "bg-orig text-white" : band === "copy" ? "bg-copy text-white" : "bg-unk-tint text-ink-2 ring-1 ring-line-strong"
-            }`}
-          >
-            {AUTH_NAMES[choice.authenticity]}
-          </span>
+          <AuthBadge authenticity={choice.authenticity} />
           {choice.seller && <span className="text-xs text-ink-3">فروشنده: {choice.seller}</span>}
         </div>
         <p className="mt-1 text-xs leading-6 text-ink-3">
