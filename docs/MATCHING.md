@@ -58,3 +58,37 @@ as interchangeable on a BOM line without re-checking the design.
   packs, passives).
 - Labels are fixed before the matcher is tuned; a held-out part is never used for tuning; the user
   spot-checks labels.
+
+## Grouping rules added 2026-12-18 (audit fix)
+
+Source of evidence: `docs/reports/2026-12-18-grouping-audit.md` (six defect kinds, found on the owner's
+snapshot) and the labelled titles in `data/eval/`. Each rule below is pinned by a title in
+`tests/test_matching_grouping.py`.
+
+| Kind | Rule (in `partscan/matching/canon.py` unless named) |
+|---|---|
+| Mega 2560 variants | Mega ADK, MultiWii MWC, Mega 2560 + WiFi (ESP8266) and Mega 2560 Pro Mini have their own board keys, checked before the plain Mega. Persian `مگا 2560` / `آردوینو مگا` is read as Mega. A bare "ARDUINO MEGA" stays with the Mega 2560 (the only Mega in production). |
+| Board families | Persian model names (`یونو`, `نانو`, `پرو مینی`, `پرو میکرو`, `لئوناردو`, `دیجی اسپارک`) are read; new models Pro Micro, Due, LilyPad, Digispark, LGT8F328P Pro Mini; Pro Mini 3.3 V and 5 V split when the title states it; `ATmega328P+ESP8266` is the Uno WiFi. |
+| 1. Board or kit in a chip group | A board whose model is not recognized never falls back to its chip's key; it keeps a title key, like an unnamed module. `هدربرد`, `development board`, Digispark and LilyPad mark a board. `کیت` (not `کیت توسعه`) marks an accessory kit. A charger board is a module. A title that starts with a display (`نمایشگر`, `LCD`, `TFT`, `OLED`) and names a board is an accessory. |
+| 2. Mixed packages | `TO-3` and `قابلمه` are a package (`partscan/normalize.py`); suffix K on LM317/LM338/LM350 means TO-3; TO-252 (DPAK) keeps its own key instead of joining `SMD`. |
+| 3. Passives | Capacitor keys carry the dielectric when stated (mylar, polyester/MKT, polypropylene/MKP, ceramic, electrolytic, tantalum), kV ratings (`1KV`), and the SMD size or the word SMD when stated. A line/EMI filter is not a capacitor. |
+| 4a. Non-part keys | `is_spec_token` (`partscan/normalize.py`) rejects values and sizes such as `220VAC`, `12VDC`, `150UH`, `20X20MM` as part numbers, including in a shop's own part-number field. |
+| 4b. Outlier flags | `partscan/search/index.py`: when fewer than 4 offers of a part are in stock, the outlier median is taken over all priced offers instead of skipping the part. Thresholds unchanged (below median/4, above median*6). |
+
+Not decided (reported to the owner): whether CH340 clone boards and original R3 boards stay one Arduino
+group. The rules above do not change that, and authenticity values are untouched.
+
+### Measured effect (titles only, `python -m partscan.matching.evaluate`)
+
+The snapshot `data/parts.db` and the audit CSVs were not available in the cloud session, so the numbers
+below are from the labelled titles, scored with the new `our_data_from_titles` section (package
+resolution runs inside the sample only). Re-run the audit and the snapshot score after the next build.
+
+| Measure | Before | After |
+|---|---|---|
+| Our sample, dev (314 labelled): wrong merges | 17 | 15 |
+| Our sample, dev: B-cubed precision / recall | 0.932 / 0.922 | 0.940 / 0.926 |
+| Our sample, heldout (125 labelled) | 2 wrong; 0.984 / 0.976 | unchanged |
+| Our matcher on Torob titles (668 labelled) | 10 wrong; 0.971 / 0.920 | unchanged |
+| Titles keyed `board:Arduino Mega 2560` (all eval files) | 10, of 5 different gold parts | 6, all Mega 2560 R3 |
+| Board or accessory titles given a `chip:` key (all eval files) | 16 | 4 |

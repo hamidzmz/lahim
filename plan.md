@@ -4,6 +4,56 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Grouping fix (Mega 2560 and the audit's defect kinds) — Implementation Plan
+
+- **Branch**: `claude/grouping-fix-oh2nk6` (from `feat/excel-bom-import` at `4488830`, which holds the audit)
+- **Intent Record**: `docs/intent/2026-12-18-grouping-fix.md`
+- **Spec Reference**: `docs/MATCHING.md`, section "Grouping rules added 2026-12-18"; evidence in `docs/reports/2026-12-18-grouping-audit.md`
+- **Status**: IMPLEMENTED, awaiting the owner's review; not merged
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "continue from where i hit my usage limit on them in the claude desktop"
+
+## 1. Scope
+
+Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.py`), and a titles-only score in `evaluate.py`. No UI, price or authenticity change; no shop contact.
+
+## 2. Steps
+
+- [x] Locate the board, chip and passive key rules (`canon.py`: `_BOARD_MODELS`, the chip fallback in `identify`, `passive_identity`).
+- [x] Mega 2560 variants and Persian board names; unrecognized boards never take a chip key; kits and board displays are accessories.
+- [x] TO-3 package and K suffix; TO-252 own key; capacitor dielectric, kV and SMD size; EMI filters out; spec tokens never part numbers.
+- [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
+- [x] `tests/test_matching_grouping.py` (105 tests); evaluation before and after recorded in `docs/MATCHING.md`.
+- [ ] Rebuild the snapshot (`partscan.matching.build`, `partscan.search.index`) on the owner's machine to a temp path, re-run `scripts/audit_grouping.py`, record before and after counts per kind. Not possible in the cloud session: `data/parts.db` and the crawl output are not in the repository.
+
+## 3. Verification Gate (Verifier Agent)
+
+Run 1, commit `fdb5ebf`, verifier agent: **FAIL**.
+- Passed: `.venv/bin/python -m pytest -q --continue-on-collection-errors` `653 passed, 12 skipped, 1 error` (parent `4488830`: `592 passed, 12 skipped, 1 error`; the error is `tests/test_bom_import_api.py` without `data/parts.db`, INFRA_FAILURE on both). Evaluation: no metric worse (dev wrong merges 17 to 15). 61 of 1,951 eval titles changed key: about 52 better, 7 neutral, 1 slightly worse (a thermal switch labelled TO-3 by "قابلمه"). Levels 2 to 5 not applicable (no `web/` change).
+- Findings (PRODUCT_FAILURE, adversarial titles): F1 capacitor ratings written `50VDC` / `400VAC` dropped; F2 Persian "مگا" inside مگاهرتز / مگابایت read as Mega; F3 chip titles that name a board ("آی سی CH340G مناسب برد آردوینو نانو") left their chip group; F4 "ماژول کیت شارژر" became a kit; F5 "15V" read as Pro Mini 5V. S5 gap: no separate spec or `REVIEW.md` entry (`docs/MATCHING.md` section serves as the spec).
+- Fixes in `297871e`: VDC/VAC accepted; `_MEGA_FA` guard; a title opening with a chip or passive word is never a board; a title opening with "ماژول" is never a kit; left boundary on the Pro Mini voltage. 12 regression tests. After the fixes: `665 passed, 12 skipped, 1 error`; evaluation unchanged from run 1 (dev 15 wrong, 0.940 / 0.926).
+Run 2, commit `cf471f3`, verifier agent: **FAIL (narrow)**. `665 passed, 12 skipped, 1 error` (INFRA, as above); evaluation identical to run 1; F1 to F5 confirmed fixed; 0 eval keys moved between runs 1 and 2. Findings: V2-1 PRODUCT_FAILURE, a title that opens with a chip word but names a dev board outright ("میکروکنترلر ESP32 برد توسعه 30 پین") became a chip; V2-2 low, a VAC rating shared a key with the same V rating; V2-3 low and pre-existing, Persian "پرو" not read in Mega Pro titles.
+- Fixes: the chip-lead guard yields to `_STRONG_BOARD` wording unless the title says the part fits a board (`مناسب`, `برای`, `for`); `VAC` kept in capacitor keys; "مگا پرو" / "مگاپرو" read as Mega Pro Mini. 6 regression tests. `671 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
+Run 3, commit `0737907`, verifier agent: **FAIL**. `671 passed, 12 skipped, 1 error` (INFRA); evaluation identical; 0 keys moved across the 1,951 eval titles and 1,424 Torob baseline titles; V2 fixes confirmed. Findings: F1 the strong-board override pulled chip and passive titles that name a board in Latin script or with جهت / مخصوص / قابل استفاده into board groups ("آی سی CH340G Arduino Nano", "مقاومت 220 اهم Arduino Uno"); F2 passives naming "برد توسعه" became title-keyed boards.
+- Fixes: passive-lead titles are never boards; the override for chip-lead titles fires only when the title gives no part number of its own beyond a board family (ESP32, ESP8266, RP2040, STM32); fit words widened (جهت, مخصوص, ویژه, استفاده, بوت لودر, bootloader). 14 regression tests. `685 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
+Run 4, commit `22f2d4d`, verifier agent: **FAIL (narrow)**. `685 passed, 12 skipped, 1 error` (INFRA); evaluation identical; 0 keys moved since run 3; against the parent, 64 of 1,869 eval and Torob-baseline titles changed key, 60 with gold: the parent matched gold on none of them, this branch on 13, no regressions. Run-3 titles confirmed fixed. Finding F1 (medium): a chip-word title that sells a board and names its USB bridge ("میکروکنترلر آردوینو نانو Arduino Nano CH340") became chip:CH340 (0 such titles in the corpus). Low: fit words like جهت in board marketing text ("... جهت پروژه های IoT"); a full MCU number before the board wording ("میکروکنترلر STM32F103 برد توسعه Blue Pill") stays a chip.
+- Fixes: position rule. A chip-word title is a board when its board wording comes before its first own part number (board families ESP32, ESP8266, RP2040, STM32 do not count) and no fit word comes before the board wording. 6 regression tests. `691 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved. The two low items stay open: they are titles where the part number comes first, which the rule reads as the part.
+Run 5, commit `54c4bfa`, verifier agent: **FAIL (narrow)**. `691 passed, 12 skipped, 1 error` (INFRA); evaluation identical; run-4 finding confirmed fixed. Findings: F1 chip titles that name a Raspberry Pi board ("میکروکنترلر RP2040 رزبری پای") became boards; F2 chip titles sold with a bootloader after the word Arduino ("میکروکنترلر آردوینو ATMEGA328P-PU با بوت لودر") became boards. Low, accepted: "مقاومت 220 اهم Arduino Uno" keeps a stray "board" word in its resistor key (same on the parent).
+- Fixes: the chip-lead override now needs explicit dev-board wording (`_STRONG_BOARD`, with Persian model names), not any board word; a bootloader anywhere in the title keeps the chip. 6 regression tests. `697 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5.
+Run 6, merge commit `d7c55e0` (after updating from `feat/excel-bom-import`, which brought in web/ files only), verifier agent: **FAIL (narrow)**. `697 passed, 12 skipped, 1 error` (INFRA); evaluation against the parent: dev 17 to 15 wrong, 0.932 / 0.922 to 0.940 / 0.926, heldout and Torob unchanged; 61 of 1,951 eval keys changed, none away from gold; run-5 findings and the five Mega titles confirmed. Findings (adversarial, no such title in the corpus): F1 "میکروکنترلر ESP32-S3 DevKitC-1 N16R8" became chip:DEVKITC-1 (board wording and part number start at the same place); F2 chip-word titles naming NodeMCU, Wemos or Raspberry Pi Pico became chips. Low, accepted: "میکروکنترلر ESP32-WROOM-32 برد توسعه 30 پین" stays a chip (part number first, as at run 4).
+- Fixes: the board wording may start at the first part number; NodeMCU, Wemos and Raspberry Pi Pico (Latin and Persian) count as explicit board wording; RP2040 counts as a part number of its own, so "آی سی RP2040 رزبری پای پیکو" stays a chip; Persian names for the NodeMCU, Wemos and Pico models. 7 regression tests. `704 passed, 12 skipped, 1 error`; evaluation unchanged; 0 of 1,951 eval keys moved since run 5.
+Run 7, commit `991798b`, verifier agent: **FAIL (narrow)**. `704 passed, 12 skipped, 1 error` (INFRA); evaluation unchanged; 0 keys moved over 2,010 eval title runs; the پیکو (picofarad) guard holds; fit-word and bootloader chip titles stay chips. Findings: F1 (medium) treating RP2040 as a part number turned RP2040 dev-board titles ("میکروکنترلر RP2040 برد توسعه", "میکروکنترلر RP2040 Dev Board") into chip:RP2040; F2 (low) "Raspberry Pi Pico H" merged with the plain Pico. Gap, not a regression: Persian-only NodeMCU naming after a chip word still reads as a chip.
+- Fixes: RP2040 is a board family again; only the Latin "Raspberry Pi Pico" counts as explicit board wording, so "آی سی RP2040 رزبری پای پیکو" stays a chip through the board-family rule; Pico H and Pico WH are models of their own. 2 more regression tests. `706 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5.
+Run 8, commit `9d9896e`, verifier agent: **FAIL (narrow)**. `706 passed, 12 skipped, 1 error` (INFRA); evaluation unchanged; 0 keys moved over the eval titles; run-7 findings confirmed fixed. Finding R1 (medium): Persian Pico 2 and Pico H titles ("برد رزبری پای پیکو 2", "برد رزبری پای پیکو 2W", "برد رزبری پای پیکو اچ") merged into the plain Pico; Latin "Pico 2" already did so on the parent.
+- Fixes: Pico 2 and Pico 2 W (Latin, Persian, or RP2350) are models of their own; Persian اچ / دبلیو اچ read as Pico H / WH. 6 regression tests. `712 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5. This last change only adds board model names and was checked by the test suite, the evaluation and the key diff, not by a ninth verifier run.
+
+## 4. Review and Merge Readiness
+
+Owner instruction 2026-12-18: merge into `feat/excel-bom-import` (the repository has no `main`; that branch is the default and the one the owner's PC pulls). Open question for the owner: whether CH340 clones and original R3 boards stay one group. Known low item: "قابلمه" is read as TO-3 for any part, so a thermal switch gets a TO-3 label (its group is unchanged).
+
+---
+
 # Excel and CSV BOM import — Implementation Plan
 
 - **Branch**: `feat/excel-bom-import`

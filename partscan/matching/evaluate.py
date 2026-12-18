@@ -1,6 +1,6 @@
 """Score product grouping against gold labels (docs/MATCHING.md).
 
-    uv run python -m partscan.matching.evaluate
+    uv run python -m partscan.matching.evaluate [--db data/parts.db] [--report data/eval/report.json]
 
 Metrics (B-cubed, standard for clustering, independent of how keys are spelled):
 - precision: for each offer, the share of offers in its predicted group that truly are the same part.
@@ -16,6 +16,7 @@ import collections
 import csv
 import json
 
+import argparse
 import sqlite3
 from pathlib import Path
 
@@ -125,7 +126,33 @@ def torob_splits() -> dict:
     return out
 
 
+def _score(pred: list[str], gold: list[str]) -> dict:
+    p, rec = bcubed(pred, gold)
+    w, t = wrong_merges(pred, gold)
+    return {"offers": len(pred), "labelled": t, "wrong_merges": w,
+            "bcubed_precision": round(p, 3), "bcubed_recall": round(rec, 3)}
+
+
+def our_sample_titles() -> dict:
+    """Our sample scored from its titles alone (no snapshot needed).
+
+    The matcher runs on the sample's own titles and categories, with package resolution inside the
+    sample. It is not identical to the snapshot score (there, package resolution sees every offer),
+    but it is deterministic and lets a rule change be compared before and after without a crawl.
+    """
+    rows = read_tsv(EVAL / "our_sample.tsv")
+    idents = [identify(r["title"], "", "", r["category"]) for r in rows]
+    resolve_packages(idents)
+    result = {}
+    for split in ("dev", "heldout"):
+        idx = [i for i, r in enumerate(rows) if r["split"] == split]
+        result[split] = _score([idents[i].key for i in idx], [rows[i]["gold_key"].strip() for i in idx])
+    return result
+
+
 def our_sample(db: str = "data/parts.db") -> dict:
+    if not Path(db).exists():
+        return {"skipped": f"{db} not found; see our_data_from_titles"}
     rows = read_tsv(EVAL / "our_sample.tsv")
     keys = {r["id"]: r for r in read_tsv(EVAL / "our_sample_keys.tsv")}
     conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
@@ -140,16 +167,18 @@ def our_sample(db: str = "data/parts.db") -> dict:
                                (k["shop"], k["url"], k["seller"])).fetchone()
             pred.append(got[0] if got else "missing")
             gold.append(r["gold_key"].strip())
-        p, rec = bcubed(pred, gold)
-        w, t = wrong_merges(pred, gold)
-        result[split] = {"offers": len(pred), "labelled": t, "wrong_merges": w,
-                         "bcubed_precision": round(p, 3), "bcubed_recall": round(rec, 3)}
+        result[split] = _score(pred, gold)
     return result
 
 
 def main() -> None:
-    report = {"torob_clusters": torob_clusters(), "torob_search_splits": torob_splits(), "our_data": our_sample()}
-    (EVAL / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", default="data/parts.db")
+    parser.add_argument("--report", default=str(EVAL / "report.json"), help="where to write the JSON report")
+    args = parser.parse_args()
+    report = {"torob_clusters": torob_clusters(), "torob_search_splits": torob_splits(),
+              "our_data": our_sample(args.db), "our_data_from_titles": our_sample_titles()}
+    Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=True, indent=1))
 
 
