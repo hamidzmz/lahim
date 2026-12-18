@@ -30,7 +30,7 @@ query	page	idx	card_title	price_toman	shop_count_text	gold_key	gold_note
 0	1	2	هدفون بی سیم مدل P47	248000	در ۳۷۱ فروشگاه	other:wireless headphone P47	irrelevant hit
 0	1	3	میکرو کنترلر اتمگا 328 اورجینال	750000	در فلزجو ایران	chip:ATMEGA328:?	literal "328" (no P); original; package not stated; may be sloppy 328P
 0	1	4	میکروکنترلر اتمل مدل Atmega328P-UEL	750000	در دلبای	chip:ATMEGA328P:?	suffix "UEL" unknown
-0	1	5	برد آردوینو NANO با تراشه CH340 و پورت USB Type-C	950000	در الکترونیک شریعت شاپ	board:Arduino Nano V3 (CH340)	CH340, Type-C
+0	1	5	برد آردوینو NANO با تراشه CH340 و پورت USB Type-C	950000	در الکترونیک شریعت شاپ	board:Arduino Nano V3	CH340, Type-C
 0	1	6	برد آردوینو UNO R3 با میکروکنترلر ATmega328P	950000	در ۱۴ فروشگاه	board:Arduino Uno R3	
 0	1	7	برد آردوینو مدل UNO R3	925000	در ۸۷ فروشگاه	board:Arduino Uno R3	
 0	1	8	میکروکنترلر مدل ATMEGA328P-PU دیپ	750000	در دلبای	chip:ATMEGA328P:DIP	PU
@@ -372,9 +372,9 @@ query	page	idx	card_title	price_toman	shop_count_text	gold_key	gold_note
 5	0	0	برد آردوینو UNO Q ظرفیت ۲ گیگابایت	23790000	در قطعات الکترونیک ای نبض	board:Arduino Uno Q 2GB	
 5	0	1	برد آردوینو مدل UNO R3	925000	در ۸۷ فروشگاه	board:Arduino Uno R3	
 5	0	2	برد آردوینو UNO R3 با میکروکنترلر ATmega328P	950000	در ۱۴ فروشگاه	board:Arduino Uno R3	
-5	0	3	برد آردوینو UNO SMD با تراشه CH340 و پردازنده ATMEGA328P	719000	در ۶۵ فروشگاه	board:Arduino Uno R3 (CH340)	SMD ATmega328P, CH340
+5	0	3	برد آردوینو UNO SMD با تراشه CH340 و پردازنده ATMEGA328P	719000	در ۶۵ فروشگاه	board:Arduino Uno R3	SMD ATmega328P, CH340
 5	0	4	برد آردوینو پرومینی مدل 3.3 ولت	425700	در ۲۲ فروشگاه	board:Arduino Pro Mini 3.3V	
-5	0	5	برد آردوينو نانو Arduino Nano CH340G	641	در ۴۹ فروشگاه	board:Arduino Nano V3 (CH340)	CH340G; price 641 placeholder-like
+5	0	5	برد آردوينو نانو Arduino Nano CH340G	641	در ۴۹ فروشگاه	board:Arduino Nano V3	CH340G; price 641 placeholder-like
 5	0	6	برد آردوینو مدل MEGA2560+WIFI R3	11772000	در شرکت امیر استور	board:Arduino Mega 2560+WiFi R3	
 5	0	7	پک ۳۷ عددی ماژول های کاربردی آردوینو	3300000	در ۱۲ فروشگاه	accessory:Arduino 37-module sensor pack	
 5	0	8	مجموعه آموزشی آردوینو استارتر کیت با برد UNO	6800000	در ۳ فروشگاه	accessory:Arduino starter kit with Uno	
@@ -382,25 +382,25 @@ query	page	idx	card_title	price_toman	shop_count_text	gold_key	gold_note
 5	0	10	برد آردوینو نانو ESP32	9150000	در قطعات الکترونیک ای نبض	board:Arduino Nano ESP32	
 5	0	11	آردوینو UNO مونتاژ نشده Arduino UNO R3	553000	در دانشجو کیت	accessory:Arduino Uno R3 unassembled kit	
 5	0	12	برد آردوینو NANO LGT8F328P	515500	در آوا الکترونیک	board:Arduino Nano LGT8F328P	different MCU
-5	0	13	آردوینو UNO R3 SMD CH340	980000	در کرج الکترونیک	board:Arduino Uno R3 (CH340)	SMD, CH340
+5	0	13	آردوینو UNO R3 SMD CH340	980000	در کرج الکترونیک	board:Arduino Uno R3	SMD, CH340
 5	0	14	کتاب آموزش کامل آردوینو براساس پروژه‌های کاربردی انتشارات دانشگاهی کیان	395000	در ۱۸ فروشگاه	other:Arduino book (Kian)	
 5	0	15	مدار آردوینو نانو	300000	در وایا تراشه	board:Arduino Nano V3	"Arduino Nano circuit"; low price, could be bare PCB
 5	0	16	شیلد نمایشگر ۳٫۵ اینچ لمسی آردوینو درایور ILI9488	2783000	در ۴ فروشگاه	accessory:Arduino 3.5in TFT touch shield ILI9488	
 5	0	17	جادوی آردوینو (مسیر حرفه‌ای شدن)	3800000	در بابا رباتی	other:Arduino course (Magic of Arduino)	
 5	0	18	برد آردوینو نانو مدل V3.0 با رابط USB Type-C	620500	در ۲۶ فروشگاه	board:Arduino Nano V3	Type-C
-5	0	19	برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C	2988000	در ۳۴ فروشگاه	board:Arduino Mega 2560 R3 (CH340)	CH340, Type-C
+5	0	19	برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C	2988000	در ۳۴ فروشگاه	board:Arduino Mega 2560 R3	CH340, Type-C
 5	0	20	برد آردوینو Mega 2560 WIFI با پردازنده ATmega2560 و ESP8266	3322000	در ۲۶ فروشگاه	board:Arduino Mega 2560+WiFi R3	
 5	0	21	برد آردوینو مدل Due R3	3951	در ۲۷ فروشگاه	board:Arduino Due R3	price 3951 placeholder-like
-5	0	22	برد آردوینو UNO R3 CH340 SMD	898000	در ۱۱ فروشگاه	board:Arduino Uno R3 (CH340)	SMD, CH340
+5	0	22	برد آردوینو UNO R3 CH340 SMD	898000	در ۱۱ فروشگاه	board:Arduino Uno R3	SMD, CH340
 5	0	23	برد آردوینو مدل Mega 2560 R3	3135000	در ۴۹ فروشگاه	board:Arduino Mega 2560 R3	
 5	0	24	ماژول وای فای WeMos D1 Mini با هسته ESP8266	511200	در ۲۵ فروشگاه	board:WeMos D1 Mini ESP8266	
-5	0	25	آردوینو نانو مدل V3.0 با تراشه FT232	699000	در ۱۱ فروشگاه	board:Arduino Nano V3 (FT232)	FT232
+5	0	25	آردوینو نانو مدل V3.0 با تراشه FT232	699000	در ۱۱ فروشگاه	board:Arduino Nano V3	FT232
 5	1	0	شیلد CNC ورژن ۴ مخصوص آردوینو نانو	440000	در ۲۱ فروشگاه	accessory:CNC shield V4 for Nano	
 5	1	1	شیلد CNC ورژن ۳ سازگار با آردوینو UNO	402412	در ۳۲ فروشگاه	accessory:CNC shield V3 for Uno	
 5	1	2	برد دیجی اسپارک Digispark USB	627	در ۱۳ فروشگاه	board:Digispark ATtiny85	price 627 placeholder-like
 5	1	3	کیس آردوینو UNO R3 پلاستیکی شفاف	231	در ۲۴ فروشگاه	accessory:Arduino Uno R3 case plastic	transparent
-5	1	4	برد ARDUINO UNO SMD درایور CH340 با ورودی Type-C	862430	در ۵ فروشگاه	board:Arduino Uno R3 (CH340)	SMD, CH340, Type-C
-5	1	5	آردوینو نانو مینی CH340 با رابط USB Type-C	613000	در ۱۲ فروشگاه	board:Arduino Nano V3 (CH340)	"Nano mini" CH340 Type-C
+5	1	4	برد ARDUINO UNO SMD درایور CH340 با ورودی Type-C	862430	در ۵ فروشگاه	board:Arduino Uno R3	SMD, CH340, Type-C
+5	1	5	آردوینو نانو مینی CH340 با رابط USB Type-C	613000	در ۱۲ فروشگاه	board:Arduino Nano V3	"Nano mini" CH340 Type-C
 5	1	6	برد آردوینو لئوناردو مدل R3 با کابل	1100000	در ۱۲ فروشگاه	board:Arduino Leonardo R3	with cable
 5	1	7	برد آردوینو UNO R4 Minima با پردازنده RA4M1	1380000	در ۲۵ فروشگاه	board:Arduino Uno R4 Minima	
 5	1	8	برد آردوینو پرو مینی مدل 5 ولت	447300	در ۱۹ فروشگاه	board:Arduino Pro Mini 5V	
@@ -420,26 +420,26 @@ query	page	idx	card_title	price_toman	shop_count_text	gold_key	gold_note
 5	1	22	ماژول آردوينو ARDUINO NANO TYPE - C	567100	در نیوتک الکترونیک شاپ	board:Arduino Nano V3	Type-C
 5	1	23	کیت آردوینو Arduino BOX	5782000	در دانشجو کیت	accessory:Arduino BOX kit	
 5	2	0	برد آردوینو Mega 2560 Pro Mini	3212000	در ۵ فروشگاه	board:Arduino Mega 2560 Pro Mini	
-5	2	1	آردوینو نانو ARDUINO NANO MINI USB CH340	669329	در ۶ فروشگاه	board:Arduino Nano V3 (CH340)	mini-USB CH340
+5	2	1	آردوینو نانو ARDUINO NANO MINI USB CH340	669329	در ۶ فروشگاه	board:Arduino Nano V3	mini-USB CH340
 5	2	2	فول پک آردوینو (از مبتدی تا حرفه ای) با ویدیو آموزش	11164000	در دانشجو کیت	accessory:Arduino full pack with videos	
 5	2	3	آردوینو پرو مینی LGT8F328P MINI EVB	350700	در ۷ فروشگاه	board:LGT8F328P Pro Mini EVB	
 5	2	4	شیلد آردوینو نانو مدل NANO V3.0	304000	در ۱۸ فروشگاه	accessory:Arduino Nano IO expansion shield	assumed IO expansion shield
 5	2	5	شیلد پروتوتایپ آردوینو UNO	180000	در ۱۵ فروشگاه	accessory:Arduino Uno proto shield	
 5	2	6	ماژول آردوينو ARDUINO UNO R3 مدل DIP	952300	در نیوتک الکترونیک شاپ	board:Arduino Uno R3	DIP
-5	2	7	ماژول آردوینو Nano CH340	577800	در نیوتک الکترونیک شاپ	board:Arduino Nano V3 (CH340)	CH340
+5	2	7	ماژول آردوینو Nano CH340	577800	در نیوتک الکترونیک شاپ	board:Arduino Nano V3	CH340
 5	2	8	برد آردوینو Pro Mini 5V	420000	در ۴ فروشگاه	board:Arduino Pro Mini 5V	
 5	2	9	شیلد چند کاره XD-203 ویژه آردوینو	450000	در ۹ فروشگاه	accessory:Arduino multifunction shield	XD-203
 5	2	10	شیلد USB Host آردوینو با قابلیت پشتیبانی از Android ADK	1612000	در ۵ فروشگاه	accessory:Arduino USB Host shield	
 5	2	11	شیلد تبدیل پین به ترمینال پیچی HW-152 ویژه آردوینو NANO	355100	در آوا الکترونیک	accessory:Arduino Nano screw terminal shield HW-152	
-5	2	12	آردوینو NANO با تراشه CH340 و پورت USB TYPE-C	735000	در ۳ فروشگاه	board:Arduino Nano V3 (CH340)	CH340 Type-C
+5	2	12	آردوینو NANO با تراشه CH340 و پورت USB TYPE-C	735000	در ۳ فروشگاه	board:Arduino Nano V3	CH340 Type-C
 5	2	13	شیلد توسعه پایه های IO آردوینو نانو	298700	در پیشرو تلاشگران	accessory:Arduino Nano IO expansion shield	
 5	2	14	آردوینو نانو RF-Nano مدل CH340G با NRF24L01 و پورت Type-C	1192353	در ۶ فروشگاه	board:Arduino RF-Nano NRF24L01	
 5	2	15	ماژول آردوينو مگا ARDUINO MEGA2560 R3	3199300	در نیوتک الکترونیک شاپ	board:Arduino Mega 2560 R3	
 5	2	16	مجموعه آموزشی آردوینو استارتر کیت ARDUINO STARTER KIT - با برد MEGA2560	11304150	در مجتمع الکترونیک ایران میکرو	accessory:Arduino starter kit with Mega2560	
 5	2	17	شیلد مولتی فانکشن آردوینو	518719	در ۶ فروشگاه	accessory:Arduino multifunction shield	
-5	2	18	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	995000	در آلا الکترونیک	board:Arduino Nano V3 (CH340)	CH340 Type-C
+5	2	18	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	995000	در آلا الکترونیک	board:Arduino Nano V3	CH340 Type-C
 5	2	19	برد آردوینو مدل LilyPad 328 با پردازنده Atmega328P	410000	در ۹ فروشگاه	board:Arduino LilyPad 328	
-5	2	20	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	843000	در میس کوالا	board:Arduino Nano V3 (CH340)	CH340 Type-C
+5	2	20	برد آردوینو نانو (Arduino Nano) با تراشه USB CH340 و پورت Type-C	843000	در میس کوالا	board:Arduino Nano V3	CH340 Type-C
 5	2	21	برد آردوینو WeMos D1 R32 با هسته ESP-WROOM-32 دارای بلوتوث و وای فای داخلی	1450000	در ۵ فروشگاه	board:WeMos D1 R32 ESP32	
 5	2	22	شیلد نمایشگر رنگی آردوینو Mega سایز ۳٫۲ اینچ با تاچ	2032700	در آوا الکترونیک	accessory:Arduino Mega 3.2in TFT touch shield	
 5	2	23	آردوینو نانو R3	749000	در ۱۰ فروشگاه	board:Arduino Nano V3	R3

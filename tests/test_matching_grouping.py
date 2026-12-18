@@ -280,9 +280,9 @@ def test_passive_title_naming_a_board_stays_a_passive(title):
 
 # --- Regressions found by the independent verifier (run 4) ---------------------------------------
 @pytest.mark.parametrize("title, expected", [
-    ("میکروکنترلر آردوینو نانو Arduino Nano CH340", "board:Arduino Nano (CH340)"),
-    ("میکروکنترلر Arduino Uno R3 DIP CH340", "board:Arduino Uno (CH340)"),
-    ("میکروکنترلر آردوینو مگا Arduino Mega 2560 CH340", "board:Arduino Mega 2560 (CH340)"),
+    ("میکروکنترلر آردوینو نانو Arduino Nano CH340", "board:Arduino Nano"),
+    ("میکروکنترلر Arduino Uno R3 DIP CH340", "board:Arduino Uno"),
+    ("میکروکنترلر آردوینو مگا Arduino Mega 2560 CH340", "board:Arduino Mega 2560"),
     ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102", "board:ESP32 dev board 30-pin"),
     ("میکروکنترلر آردوینو اونو Arduino Uno R3 ATMEGA328P", "board:Arduino Uno"),
     ("میکروکنترلر ESP32 برد توسعه 30 پین جهت پروژه های IoT", "board:ESP32 dev board 30-pin"),
@@ -298,7 +298,7 @@ def test_chip_word_title_that_sells_a_board_is_a_board(title, expected):
     ("میکروکنترلر آردوینو ATMEGA328P-PU با بوت لودر", "chip:ATMEGA328P:DIP"),
     ("میکروکنترلر Arduino ATmega328P-PU (بوت لودر شده)", "chip:ATMEGA328P:DIP"),
     ("آی سی آردوینو ATMEGA328P-AU", "chip:ATMEGA328P:TQFP"),
-    ("میکروکنترلر آردوینو نانو CH340", "board:Arduino Nano (CH340)"),
+    ("میکروکنترلر آردوینو نانو CH340", "board:Arduino Nano"),
 ])
 def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(title, expected):
     assert key(title) == expected
@@ -326,20 +326,24 @@ def test_chip_word_titles_that_name_a_known_dev_board_first(title, expected):
     assert key(title) == expected
 
 
-# --- Decision 2026-12-18: the USB bridge named in the title is part of the board (docs/MATCHING.md) ---
-@pytest.mark.parametrize("title, expected", [
-    ("برد آردوینو مگا Arduino MEGA2560 CH340G", "board:Arduino Mega 2560 (CH340)"),
-    ("برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C", "board:Arduino Mega 2560 (CH340)"),
-    ("بردآردوینو SMD Arduino UNO CH340G", "board:Arduino Uno (CH340)"),
-    ("برد آردوینو SMD Arduino UNO FTDI", "board:Arduino Uno (FT232)"),
-    ("آردوینو نانو Arduino Nano V3.0 با تراشه FT232", "board:Arduino Nano (FT232)"),
-    ("ARDUINO NANO (CH340)", "board:Arduino Nano (CH340)"),
-    ("برد آردوینو Arduino UNO R3 اصل ایتالیا", "board:Arduino Uno"),  # genuine: ATmega16U2, no bridge named
-    ("برد آردوینو Uno R3 با پردازنده ATmega328P", "board:Arduino Uno"),
-    ("ARDUINO UNO R3 16U2", "board:Arduino Uno"),
+# --- Decision 2026-12-18 (owner): the USB bridge is an attribute, not part of the board key ---
+@pytest.mark.parametrize("title, expected, bridge", [
+    ("برد آردوینو مگا Arduino MEGA2560 CH340G", "board:Arduino Mega 2560", "CH340"),
+    ("برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C", "board:Arduino Mega 2560", "CH340"),
+    ("بردآردوینو SMD Arduino UNO CH340G", "board:Arduino Uno", "CH340"),
+    ("برد آردوینو SMD Arduino UNO FTDI", "board:Arduino Uno", "FT232"),
+    ("آردوینو نانو Arduino Nano V3.0 با تراشه FT232", "board:Arduino Nano", "FT232"),
+    ("ARDUINO NANO (CH340)", "board:Arduino Nano", "CH340"),
+    ("برد آردوینو Arduino UNO R3 اصل ایتالیا", "board:Arduino Uno", None),
+    ("برد آردوینو Uno R3 با پردازنده ATmega328P", "board:Arduino Uno", None),
+    ("ARDUINO UNO R3 16U2", "board:Arduino Uno", "16U2"),
+    ("برد توسعه آردینو ARDUINO MEGA2560 R3 CH340", "board:Arduino Mega 2560", "CH340"),
+    ("برد آردوینو Arduino MEGA2560 R3", "board:Arduino Mega 2560", None),
 ])
-def test_usb_bridge_named_in_the_title_splits_the_classic_arduino_boards(title, expected):
-    assert key(title) == expected
+def test_usb_bridge_is_an_attribute_and_does_not_split_the_classic_arduino_boards(title, expected, bridge):
+    ident = identify(title, "", "", "")
+    assert ident.key == expected
+    assert ident.attrs.get("usb_chip") == bridge
 
 
 # --- Found on the real snapshot (2026-12-18): other products under classic board names -----------
@@ -393,6 +397,26 @@ def test_wemos_and_nodemcu_variants_found_on_the_real_snapshot(title, expected):
 
 
 @pytest.mark.parametrize("title", [
+    "Arduino Nano RP2040 Connect",
+    "برد آردوینو نانو Arduino Nano RP2040 Connect با وای فای و بلوتوث",
+    "Arduino Nano RP2040 Connect 133MHz",  # "33" inside 133MHz must not read as a Nano 33
+])
+def test_nano_rp2040_connect_is_not_the_plain_nano(title):
+    # Another MCU (RP2040 + u-blox WiFi) and other sketches: a part of its own, not "Arduino Nano".
+    assert key(title) == "board:Arduino Nano RP2040 Connect"
+
+
+def test_dev_board_with_a_usb_bridge_converter_is_not_a_converter_module():
+    # Real roboeq title: "مبدل CH340" is the board's USB-serial bridge. The title names no Wemos model,
+    # so it keeps its own title key instead of joining the mixed "module:ESP8266 MODULE" group.
+    title = "برد توسعه WEMOS دارای هسته وای فای ESP8266 و مبدل CH340"
+    assert key(title).startswith("board:")
+    assert key(title) != key("برد توسعه WeMos D1 Mini دارای هسته ESP8266 WiFi")
+    # A converter board sold as such is still a module.
+    assert key("برد مبدل CH340").startswith("module:")
+
+
+@pytest.mark.parametrize("title", [
     "برد توسعه Arduino Nano به ترمینال پیچی",
     "ARDUINO UNO R3 BOX",
     "ARDUINO MEGA2560 R3 BOX",
@@ -418,7 +442,7 @@ def test_genuine_board_at_a_clone_price_can_still_be_flagged_too_low():
 
 
 @pytest.mark.parametrize("title, expected", [
-    ("برد نانو V3 با تراشه CH340G", "board:Arduino Nano (CH340)"),
+    ("برد نانو V3 با تراشه CH340G", "board:Arduino Nano"),
     ("برد یونو R3 DIP", "board:Arduino Uno"),
     ("LilyPad Arduino 328 Main Board", "board:Arduino LilyPad"),
 ])

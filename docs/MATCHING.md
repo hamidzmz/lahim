@@ -75,7 +75,7 @@ snapshot) and the labelled titles in `data/eval/`. Each rule below is pinned by 
 | 4a. Non-part keys | `is_spec_token` (`partscan/normalize.py`) rejects values and sizes such as `220VAC`, `12VDC`, `150UH`, `20X20MM` as part numbers, including in a shop's own part-number field. |
 | 4b. Outlier flags | `partscan/search/index.py`: when fewer than 4 offers of a part are in stock, the outlier median is taken over all priced offers instead of skipping the part. Thresholds unchanged (below median/4, above median*6). |
 
-The CH340 question is decided below ("Decision: the USB bridge is part of an Arduino board"). Authenticity
+The CH340 question is decided below ("Decision: the USB bridge stays an attribute"). Authenticity
 values are untouched.
 
 ### Measured effect (titles only, `python -m partscan.matching.evaluate`)
@@ -93,29 +93,25 @@ resolution runs inside the sample only). Re-run the audit and the snapshot score
 | Titles keyed `board:Arduino Mega 2560` (all eval files) | 10, of 5 different gold parts | 6, all Mega 2560 R3 |
 | Board or accessory titles given a `chip:` key (all eval files) | 16 | 4 |
 
-### Decision: the USB bridge is part of an Arduino board (2026-12-18)
+### Decision: the USB bridge stays an attribute (2026-12-18, owner)
 
-The owner left the choice to best practice. Decision: for the Uno, Nano and Mega 2560, a USB-to-serial chip
-named in the title is part of the board's identity. `Arduino Uno (CH340)`, `Arduino Nano (CH340)`,
-`Arduino Nano (FT232)` and `Arduino Mega 2560 (CH340)` are their own parts, and so is any other named bridge
-(CP2102, CH9102); a title that names no bridge, or names the ATmega16U2 of the reference design, stays in `Arduino Uno` / `Arduino Nano` / `Arduino Mega 2560`.
+The first version of this work split the Uno, Nano and Mega 2560 by the USB-to-serial chip named in the
+title (`Arduino Uno (CH340)`, `Arduino Nano (FT232)`, ...). The owner reviewed it and chose **one group**:
+a CH340 board and an original-design R3 board are the same part, as the rubric above says ("USB chip on a
+dev board ... attribute"). The split and its relabelled gold rows were removed. What stays true:
 
-Evidence:
-- Design. Arduino's own Uno Rev3 (SKU A000066) uses an ATmega16U2 as its USB-to-serial converter
-  (store.arduino.cc, product page, read 2026-12-18). A CH340 board is a different circuit that needs its own
-  driver, so a technician choosing between them is choosing between two products, the way a package is.
-- Torob, the reference for one-page-per-product. In `data/eval/torob_search_cards.tsv` Torob lists the CH340
-  boards as their own cards: "UNO SMD با تراشه CH340" (65 shops) beside "UNO R3" (87 shops), "Nano CH340G"
-  (49 shops) beside "Nano V3.0 با تراشه FT232" (11 shops), "مگا 2560 مدل CH340" (34 shops) beside
-  "Mega 2560 R3" (49 shops). Torob's UNO R3 cluster (`torob_cluster_offers.tsv`, 123 offers) holds no CH340 title.
-- Price. On the real snapshot the CH340 Uno offers start at 719,000 toman, the bridge-not-named Uno at
-  935,000 and genuine Italian boards at 13.2 million; one "from" price over all of them misleads (L2).
-- Honesty (L2). The split uses only what the title states. An unstated bridge is not guessed, and
-  genuine versus clone stays a per-offer authenticity fact, not a group, as for chips.
-
-The gold labels for these titles in `data/eval/our_sample.tsv` (10 rows) and `data/eval/torob_search_cards.tsv`
-(14 rows) now carry the bridge, e.g. `board:Arduino Uno R3 (CH340)`. Before and after below are both scored
-against the relabelled gold. NodeMCU and ESP32 boards are not split by bridge (not asked; Torob evidence mixed).
+- `partscan/matching/canon.py` `board_identity` records the bridge in `attrs["usb_chip"]` (CH340, CP2102,
+  FT232, 16U2, CH9102) for filters; it is not part of `part_key`.
+- `data/eval/our_sample.tsv` and `data/eval/torob_search_cards.tsv` carry their original gold labels again
+  (24 rows edited by the first version were restored from before that change). Labels are never edited to fit
+  a rule.
+- Authenticity (original, copy, unknown) is a per-offer fact from the shop's own label. Some shops call a
+  CH340 board "اصل" and skytech prices its CH340 copy (4,418,280) above another shop's original
+  (3,400,000), so a group's original "from" price can be lower than its copy "from" price. That is the
+  shops' pricing and labelling, not a grouping error, and the page keeps the classes separate (L2).
+- Arguments for the split that the owner weighed and did not adopt: Arduino's Uno Rev3 uses an ATmega16U2
+  bridge, so a CH340 board needs another driver; Torob lists CH340 boards as separate cards. Revisit only
+  with the owner (it changes the rubric).
 
 A genuine board (authenticity `genuine`: made in Italy, arduino.cc) is no longer part of the outlier basis
 and is never flagged too high, because its price is many times its clones' by nature; it can still be
@@ -134,6 +130,8 @@ flagged too low (`partscan/search/index.py`).
 | D-Link "Pico USB Adapter", RP2040-Zero and "خازن پیکو" packs in `Raspberry Pi Pico` | Pico models need Raspberry Pi or RP2040/RP2350 in the title; RP2040-Zero is its own model. |
 | "ماژول ... Buzzer ... LilyPad" in `Arduino LilyPad`; ProMega 128 in `Mega 2560 Pro Mini` | LilyPad needs "Arduino LilyPad" or "LilyPad 328/USB/Main"; ProMega 128 (ATmega128) is its own model. |
 | ESP32-S2 boards in the generic ESP32 bucket | Own model `ESP32-S2 dev board`; NodeMCU-32S is read as the 38-pin layout. |
+| "Arduino Nano RP2040 Connect" read as `Arduino Nano` (found by the verifier, not in the snapshot) | Own model `Arduino Nano RP2040 Connect` (RP2040 + WiFi, other sketches). |
+| roboeq "برد توسعه WEMOS ... ESP8266 و مبدل CH340" in the mixed `module:ESP8266 MODULE` group | "و / با / دارای مبدل CH340 (CP210x, FT232, CH9102)" on a dev board is its USB bridge, not a converter board, so the title is no longer read as a module; it names no Wemos model and keeps its own title key. "برد مبدل CH340" is still a converter module. On the snapshot this moves exactly that one offer. |
 
 ### Measured effect on the real snapshot
 
@@ -147,22 +145,28 @@ twice: with the code before this work (`4488830`) and with this branch (`partsca
 | 2. Chip group mixing package families | 11 | 4 (3 are TO-252 titles that also say "SMD", which is the same package; 1 is MAX232 where roboeq's package field says DIP and its title says SMD) |
 | 3. Passive mixing type or rating | 26 | 0 |
 | 4. Unflagged price outlier | 10 | 1 (the two genuine Italian Uno boards, by design) |
-| 5. Copy dearer than original by more than 15% | 6 | 3 (IRF640N, C945 SMD, 470 µF 10 V: one shop's copy priced above another shop's original; real pricing, not grouping) |
+| 5. Copy dearer than original by more than 15% | 6 | 5 (Arduino Uno and Mega 2560, which are one group again by the owner's CH340 decision, plus IRF640N, C945 SMD and 470 µF 10 V: one shop's copy priced above another shop's original; real pricing and shop labels, not grouping) |
 | 6. Pack sizes mixed in one group | 227 | 224 (not a grouping defect; pack prices are normalized per piece) |
 
-| Evaluation (`python -m partscan.matching.evaluate --db <copy>`, relabelled gold) | Before | After |
+| Evaluation (`python -m partscan.matching.evaluate`, original gold labels, run on the rebuilt copies) | Before | After |
 |---|---|---|
-| Our sample, dev (314 labelled): wrong merges | 23 | 12 |
-| Our sample, dev: B-cubed precision / recall | 0.911 / 0.926 | 0.954 / 0.936 |
-| Our sample, heldout (125 labelled) | 4 wrong; 0.965 / 0.976 | 1 wrong; 0.992 / 0.976 |
-| Titles only, dev / heldout (`our_data_from_titles`) | 22 wrong / 4 wrong | 12 wrong / 1 wrong |
+| Our sample, dev (314 labelled): wrong merges | 18 | 12 |
+| Our sample, dev: B-cubed precision / recall | 0.927 / 0.926 | 0.953 / 0.936 |
+| Our sample, heldout (125 labelled) | 2 wrong; 0.984 / 0.976 | 1 wrong; 0.992 / 0.976 |
 | Our matcher on Torob titles (668 labelled) | 10 wrong; 0.971 / 0.920 | unchanged |
 
-Arduino Mega 2560 group (`part_stats`):
+Arduino Mega 2560 group (`part_stats`; before = rebuild at `1b45f5c`, after = this branch, both from the owner's snapshot):
 
 | | Before | After |
 |---|---|---|
-| `board:Arduino Mega 2560` | 34 offers, 6 shops; from original 3,400,000; from copy 4,418,280 (copy dearer); 2 flagged | 13 offers, 5 shops; from original 3,400,000; from unknown 1,980,000; no copy offer; 0 flagged |
-| Split out | | `Mega 2560 (CH340)` 8 offers; `Mega 2560 + WiFi (ESP8266)` 5; `Mega 2560 Pro Mini` 3; `Mega ADK` 2; MultiWii MWC 1; the LCD shield is an accessory; the "R3 BOX" listing is kept apart |
+| `board:Arduino Mega 2560` offers / shops | 34 / 6 | 21 / 5 |
+| from_original | 3,400,000 | 3,400,000 |
+| from_copy | 4,418,280 | 4,418,280 (skytech CH340 clone; the shop's own label) |
+| from_unknown | 1,980,000 | 1,980,000 (ickala "ARDUINO MEGA", model not stated in the title or the product page slug) |
+| flagged offers | 2 | 0 |
+| Split out | | `Mega 2560 + WiFi (ESP8266)` 5 offers; `Mega 2560 Pro Mini` 3; `Mega ADK` 2; MultiWii MWC 1; the LCD shield is an accessory; the "R3 BOX" listing (about a fifth of a board's price, so a case) is kept apart |
 
-Parts in total went from 30,915 to 32,006; flagged offers from 699 to 581.
+The bare "ARDUINO MEGA" listing stays in the group because its title and url name no other model;
+that is a known gap, not a claim that it is a Mega 2560.
+
+Parts in total went from 30,915 to 32,001; flagged offers from 699 to 582.

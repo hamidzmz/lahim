@@ -66,6 +66,7 @@ _MODULE = re.compile(
     r"ماژول|\bmodule\b|بریک ?اوت|breakout|(?:^|\s)(شارژر|کاهنده|افزاینده|مبدل)(?:\s|$)|step[- ]?(down|up)|\bbuck\b|\bboost\b",
     re.I,
 )
+_USB_BRIDGE_WORD = re.compile(r"(?:^|\s)(?:و|با|دارای)\s*مبدل\s*(?:usb\s*(?:به|to)?\s*(?:سریال|serial|ttl)?\s*)?(?:ch340|cp210\d|ft232|ch9102)\w*", re.I)
 _CHIP_WORDS = re.compile(r"آی ?سی|تراشه|\bIC\b|میکروکنترلر|ترانزیستور|ماسفت|دیود|رگولاتور", re.I)
 _PASSIVE = re.compile(
     r"مقاومت|resistor|خازن|capacitor|سلف|inductor|\bLED\b|ال ای دی|کریستال|crystal|اسیلاتور|oscillator"
@@ -245,6 +246,9 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\buno\b[^+]{0,12}\+(?!\s*(?:cable|کابل|usb|یو ?اس ?بی))", re.I), ""),
     (re.compile(r"\buno\b|یونو", re.I), "Arduino Uno"),
     (re.compile(r"(?:\bnano\b|نانو).{0,20}every", re.I), "Arduino Nano Every"),
+    # The Nano RP2040 Connect has another MCU (RP2040 + u-blox WiFi) and runs other sketches than the Nano.
+    (re.compile(r"(?:\bnano\b|نانو).{0,20}rp\s*-?2040|rp\s*-?2040.{0,20}(?:\bnano\b|نانو)", re.I),
+     "Arduino Nano RP2040 Connect"),
     (re.compile(r"(?:\bnano\b|نانو).{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
     # Other makers' "nano" boards (RF-Nano, Bluno Nano) are their own products.
     (re.compile(r"rf-?\s*nano|bluno", re.I), ""),
@@ -327,9 +331,6 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
                 return "", attrs, 0.3, f"{model} named without Arduino"
             if model.startswith("Raspberry Pi Pico") and not re.search(r"raspberry|رزبری|rp20[45]0", text, re.I):
                 return "", attrs, 0.3, "Pico named without Raspberry Pi"
-            if model in _ARDUINO_CLASSICS and attrs.get("usb_chip") not in (None, "16U2"):
-                # The USB bridge is part of the board's design (driver, price); see docs/MATCHING.md.
-                model = f"{model} ({attrs['usb_chip']})"
             if model == "ESP32 dev board":
                 if not pins:  # 30- vs 38-pin boards are not interchangeable; unknown pin count is unresolved
                     return f"{model} (pin count unknown)", attrs, 0.45, "ESP32 board without a pin count"
@@ -516,7 +517,9 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         model, attrs, conf, reason = board_identity(title)
         if model:
             return Identity("board", f"board:{model}", model, model, "", conf, f"{form_reason}; {reason}", attrs)
-        if _MODULE.search(clean_text(title)) or re.search(r"شارژ|charger", clean_text(title), re.I):
+        # "مبدل CH340" on a dev board is its USB-serial bridge, not a converter board ("برد توسعه WEMOS ... و مبدل CH340").
+        module_text = _USB_BRIDGE_WORD.sub(" ", clean_text(title))
+        if _MODULE.search(module_text) or re.search(r"شارژ|charger", module_text, re.I):
             # "برد کاهنده ولتاژ LM2596", "برد ماژول شارژ TP4056": a converter or charger board is a module
             form, form_reason = "module", "converter/charger board without a dev-board model"
         else:
