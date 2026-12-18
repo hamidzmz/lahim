@@ -1,12 +1,17 @@
 """Read-only audit of part groups that mix different products (docs/reports/2026-12-18-grouping-audit.md).
 
-    python scripts/audit_grouping.py     # writes artifacts/qa/<date>/grouping-audit-<kind>.csv
+    python scripts/audit_grouping.py [--db data/parts.db] [--out artifacts/qa/<date>]
+    # writes <out>/grouping-audit-<kind>.csv
 """
 
-import csv, os, re, sqlite3, statistics
+import argparse, csv, datetime, os, re, sqlite3, statistics
 from collections import defaultdict, Counter
 
-c = sqlite3.connect("file:data/parts.db?mode=ro", uri=True)
+ap = argparse.ArgumentParser()
+ap.add_argument("--db", default="data/parts.db")
+ap.add_argument("--out", default=os.path.join("artifacts", "qa", datetime.date.today().isoformat()))
+args = ap.parse_args()
+c = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
 c.row_factory = sqlite3.Row
 parts = {r["part_key"]: dict(r) for r in c.execute("select * from part_stats")}
 offers = defaultdict(list)
@@ -20,7 +25,7 @@ PKG = {
     "DIP": re.compile(r"\bDIP\b|DIP-?\d+", re.I), "SMD": re.compile(r"\bSMD\b|SOIC|SOP-?\d|SOT-?\d|TQFP|LQFP|QFN|0603|0805|1206|0402", re.I),
 }
 KIND_WORD = re.compile(r"مایلار|mylar|پلی ?استر|polyester|سرامیک|ceramic|الکترولیت|electrolytic|تانتالیوم|tantalum|فیلتر|filter|EMI|smd|\d+\s?kv|کیلو ?ولت", re.I)
-OUT = r"M:\Torob-AI Product Engineer\artifacts\qa\2026-12-18"
+OUT = args.out
 os.makedirs(OUT, exist_ok=True)
 
 found = defaultdict(list)

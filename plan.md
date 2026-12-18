@@ -25,7 +25,9 @@ Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.p
 - [x] TO-3 package and K suffix; TO-252 own key; capacitor dielectric, kV and SMD size; EMI filters out; spec tokens never part numbers.
 - [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
 - [x] `tests/test_matching_grouping.py` (105 tests); evaluation before and after recorded in `docs/MATCHING.md`.
-- [ ] Rebuild the snapshot (`partscan.matching.build`, `partscan.search.index`) on the owner's machine to a temp path, re-run `scripts/audit_grouping.py`, record before and after counts per kind. Not possible in the cloud session: `data/parts.db` and the crawl output are not in the repository.
+- [x] Rebuild the snapshot to temporary copies (before: code at `4488830`; after: this branch) from the owner's `data/parts.db` (Git LFS, commit `0bc38e5`), re-run `scripts/audit_grouping.py` (now takes `--db` and `--out`), evaluate with `--db`; numbers in `docs/MATCHING.md`. The repository's `data/parts.db` is unchanged.
+- [x] CH340 question (owner delegated it): the USB bridge named in the title splits Uno, Nano and Mega 2560; evidence and relabelled gold rows in `docs/MATCHING.md`.
+- [x] Real-snapshot defects fixed: non-Arduino "nano" boards, Uno Q and bundles, adapters and cases, ESP32 boards in NodeMCU / Wemos groups, Wemos D1 R2 / Mini Pro, NodeMCU with OLED, Pico look-alikes, LilyPad modules, ProMega 128; genuine boards no longer flagged too high.
 
 ## 3. Verification Gate (Verifier Agent)
 
@@ -47,6 +49,7 @@ Run 7, commit `991798b`, verifier agent: **FAIL (narrow)**. `704 passed, 12 skip
 - Fixes: RP2040 is a board family again; only the Latin "Raspberry Pi Pico" counts as explicit board wording, so "آی سی RP2040 رزبری پای پیکو" stays a chip through the board-family rule; Pico H and Pico WH are models of their own. 2 more regression tests. `706 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5.
 Run 8, commit `9d9896e`, verifier agent: **FAIL (narrow)**. `706 passed, 12 skipped, 1 error` (INFRA); evaluation unchanged; 0 keys moved over the eval titles; run-7 findings confirmed fixed. Finding R1 (medium): Persian Pico 2 and Pico H titles ("برد رزبری پای پیکو 2", "برد رزبری پای پیکو 2W", "برد رزبری پای پیکو اچ") merged into the plain Pico; Latin "Pico 2" already did so on the parent.
 - Fixes: Pico 2 and Pico 2 W (Latin, Persian, or RP2350) are models of their own; Persian اچ / دبلیو اچ read as Pico H / WH. 6 regression tests. `712 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5. This last change only adds board model names and was checked by the test suite, the evaluation and the key diff, not by a ninth verifier run.
+- Real snapshot work (after the owner uploaded `data/parts.db`): see the checklist above. `800 passed, 1 warning` (the snapshot is present, so `tests/test_bom_import_api.py` now runs). Run 9: pending.
 
 ## 4. Review and Merge Readiness
 

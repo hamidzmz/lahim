@@ -233,12 +233,21 @@ def chip_identity(mpn: str, title_package: str) -> tuple[str, str, float, str]:
 _MEGA_FA = r"مگا(?![\u0600-\u06FF])(?!\s*(?:هرتز|بایت|پیکسل|اهم|وات|ولت|فاراد))"
 
 _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
+    # Adapters, shields and cases named after a board are other products ("Arduino Nano به ترمینال پیچی",
+    # "ARDUINO UNO R3 BOX"); a model of "" keeps the title apart.
+    (re.compile(r"(?:\buno\b|\bnano\b|نانو|\bmega(?:\s*2560)?\b|مگا).{0,25}(?:به\s*ترمینال|screw\s*terminal|terminal\s*adapter"
+                r"|\bshield\b|شیلد|\bbox\b|\bcase\b|کیس|جعبه)", re.I), ""),
     (re.compile(r"uno\s*r4\s*wifi", re.I), "Arduino Uno R4 WiFi"),
     (re.compile(r"uno\s*r4", re.I), "Arduino Uno R4 Minima"),
-    (re.compile(r"uno.{0,15}wi-?fi|atmega328p?\s*\+\s*esp8266", re.I), "Arduino Uno WiFi (ESP8266)"),
+    (re.compile(r"uno.{0,15}(?:wi-?fi|esp8266)|atmega328p?\s*\+\s*esp8266", re.I), "Arduino Uno WiFi (ESP8266)"),
+    (re.compile(r"\buno[- ]?q\b|(?:uno|اونو|یونو)\s*کیو", re.I), "Arduino Uno Q"),
+    # An Uno sold together with another board ("UNO + FT800") is a bundle, not the board; a cable is fine.
+    (re.compile(r"\buno\b[^+]{0,12}\+(?!\s*(?:cable|کابل|usb|یو ?اس ?بی))", re.I), ""),
     (re.compile(r"\buno\b|یونو", re.I), "Arduino Uno"),
     (re.compile(r"(?:\bnano\b|نانو).{0,20}every", re.I), "Arduino Nano Every"),
     (re.compile(r"(?:\bnano\b|نانو).{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
+    # Other makers' "nano" boards (RF-Nano, Bluno Nano) are their own products.
+    (re.compile(r"rf-?\s*nano|bluno", re.I), ""),
     (re.compile(r"\bnano\b|(?:^|\s)نانو(?!\s*فاراد)(?:\s|$)", re.I), "Arduino Nano"),
     # Mega variants with another board, another MCU wiring or another size are different products; checked
     # before the plain Mega. "ATmega2560" in a description must not read as a Mega variant, hence (?<!at).
@@ -247,6 +256,7 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?<!at)(?:mega|"+_MEGA_FA+r").{0,40}(?:wi-?fi|esp8266|وای ?فای)|(?:wi-?fi|esp8266).{0,40}(?<!at)mega"
                 r"|atmega2560\s*\+\s*esp8266", re.I),
      "Arduino Mega 2560 + WiFi (ESP8266)"),
+    (re.compile(r"pro\s*mega\s*128", re.I), "ProMega 128 (ATmega128)"),
     (re.compile(r"(?<!at)(?:mega|"+_MEGA_FA+r").{0,20}(?:\bpro\b|پرو)|\bpro\s*(?:mini\s*)?mega|مگا ?پرو", re.I), "Arduino Mega 2560 Pro Mini"),
     (re.compile(r"mega\s*2560|\bmega\b|مگا\s*2560|آردوینو\s*مگا", re.I), "Arduino Mega 2560"),
     (re.compile(r"lgt8f328p", re.I), "LGT8F328P Pro Mini EVB"),
@@ -255,22 +265,40 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"pro\s*micro|پرو ?میکرو", re.I), "Arduino Pro Micro"),
     (re.compile(r"leonardo|لئوناردو", re.I), "Arduino Leonardo"),
     (re.compile(r"\bdue\b", re.I), "Arduino Due"),
-    (re.compile(r"lilypad", re.I), "Arduino LilyPad"),
+    (re.compile(r"(?:arduino|آردوینو)\s*lilypad|lilypad\s*(?:328|usb|main)", re.I), "Arduino LilyPad"),
     (re.compile(r"digispark|دیجی ?اسپارک|attiny85.{0,25}usb", re.I), "Digispark ATtiny85"),
     (re.compile(r"esp32[- ]?cam", re.I), "ESP32-CAM"),
     (re.compile(r"esp32[- ]?s3", re.I), "ESP32-S3 dev board"),
     (re.compile(r"esp32[- ]?c3", re.I), "ESP32-C3 dev board"),
-    (re.compile(r"esp32", re.I), "ESP32 dev board"),
+    (re.compile(r"esp32[- ]?s2", re.I), "ESP32-S2 dev board"),
+    # Wemos D1 Mini boards built on ESP32 are another product than the ESP8266 D1 Mini.
+    # The Uno-sized Wemos D1 built on ESP32 is sold as "D1 R32" or "WeMos D1 ... ESP32".
+    (re.compile(r"d1\s*r32|wemos\s*d1(?!\s*mini).{0,40}esp-?(?:wroom-?)?32", re.I), "Wemos D1 R32 (ESP32)"),
+    (re.compile(r"lolin\s*32", re.I), "Wemos Lolin32 (ESP32)"),
+    (re.compile(r"(?:d1\s*mini|mini\s*d1).{0,40}esp-?(?:wroom-?)?32|esp-?(?:wroom-?)?32.{0,40}(?:d1\s*mini|mini\s*d1)", re.I), "Wemos D1 Mini ESP32"),
+    (re.compile(r"esp-?32|esp-?wroom-?32", re.I), "ESP32 dev board"),
+    (re.compile(r"(?:nodemcu|نود ?ام ?سی ?یو).{0,60}(?:oled|نمایشگر)", re.I), "NodeMCU ESP8266 with OLED"),
     (re.compile(r"nodemcu|نود ?ام ?سی ?یو|esp8266.{0,20}(board|برد)|esp-?12e.{0,10}(board|برد)", re.I), "NodeMCU ESP8266"),
-    (re.compile(r"wemos|ویموس|d1\s*mini", re.I), "Wemos D1 Mini"),
+    (re.compile(r"d1\s*mini\s*pro", re.I), "Wemos D1 Mini Pro"),
+    (re.compile(r"d1\s*mini|mini\s*d1", re.I), "Wemos D1 Mini"),
+    # The Uno-sized Wemos D1 (R2) is another board than the D1 Mini; a "Wemos" title naming neither is kept apart.
+    (re.compile(r"(?:wemos|وموس|ویموس)\s*d1|\bd1\s*r2\b", re.I), "Wemos D1 R2 (ESP8266)"),
+    (re.compile(r"wemos|ویموس|وموس", re.I), ""),
     (re.compile(r"(?:pico|پیکو)\s*2\s*(?:w\b|دبلیو)|rp2350.{0,25}\bw\b", re.I), "Raspberry Pi Pico 2 W"),
     (re.compile(r"(?:pico|پیکو)\s*2(?![\d.])|rp2350", re.I), "Raspberry Pi Pico 2"),
     (re.compile(r"pico\s*wh\b|پیکو\s*(?:wh\b|دبلیو\s*اچ)", re.I), "Raspberry Pi Pico WH"),
     (re.compile(r"pico\s*h\b|پیکو\s*(?:h\b|اچ(?![\u0600-\u06FF]))", re.I), "Raspberry Pi Pico H"),
     (re.compile(r"pico\s*w\b|پیکو(?![\u0600-\u06FF])\s*(?:w\b|دبلیو)", re.I), "Raspberry Pi Pico W"),
+    (re.compile(r"rp2040[- ]?zero", re.I), "Waveshare RP2040-Zero"),
     (re.compile(r"\bpico\b|پیکو(?![\u0600-\u06FF])(?!\s*فاراد)", re.I), "Raspberry Pi Pico"),
     (re.compile(r"blue\s*pill|stm32f103c8.{0,20}(board|برد)", re.I), "STM32 Blue Pill"),
 ]
+
+
+_ARDUINO_CLASSICS = {"Arduino Uno", "Arduino Nano", "Arduino Mega 2560"}
+_ARDUINO_WORD = re.compile(
+    r"arduino|ardino|ardiuno|آردوینو|آردینو|اردینو|آردیونو|اردوینو"
+    r"|(?:nano|uno|mega)[\s-]*(?:ch340|ft232|16u2|v3\.0|r3)|mega\s*2560|مگا\s*2560", re.I)
 
 
 def board_identity(title: str) -> tuple[str, dict, float, str]:
@@ -279,6 +307,8 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
     for usb in ("CH340", "CP2102", "FT232", "16U2", "CH9102"):
         if usb.lower() in text.lower():
             attrs["usb_chip"] = usb
+    if "usb_chip" not in attrs and re.search(r"\bftdi\b", text, re.I):
+        attrs["usb_chip"] = "FT232"
     if re.search(r"type[- ]?c|تایپ ?سی", text, re.I):
         attrs["connector"] = "USB-C"
     if re.search(r"\bsmd\b", text, re.I):
@@ -286,10 +316,20 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
     elif re.search(r"\bdip\b", text, re.I):
         attrs["mcu_package"] = "DIP"
     pins = re.search(r"(30|32|36|38)\s*(?:pin|پایه|پین)", text, re.I)
-    if not pins and re.search(r"devkit\s*-?c|devkitc|dev kit c", text, re.I):
+    if not pins and re.search(r"devkit\s*-?c|devkitc|dev kit c|nodemcu-?32s", text, re.I):
         pins = re.match(r"(38)", "38")  # Espressif DevKitC is the 38-pin layout
     for pattern, model in _BOARD_MODELS:
         if pattern.search(text):
+            if not model:
+                return "", attrs, 0.3, "board kept apart: another maker's board or a bundle"
+            if model in _ARDUINO_CLASSICS and not _ARDUINO_WORD.search(text):
+                # "Nano" and "Uno" alone also name NanoPi, Jetson Nano, Tang Nano, solder and SIM sockets.
+                return "", attrs, 0.3, f"{model} named without Arduino"
+            if model.startswith("Raspberry Pi Pico") and not re.search(r"raspberry|رزبری|rp20[45]0", text, re.I):
+                return "", attrs, 0.3, "Pico named without Raspberry Pi"
+            if model in _ARDUINO_CLASSICS and attrs.get("usb_chip") not in (None, "16U2"):
+                # The USB bridge is part of the board's design (driver, price); see docs/MATCHING.md.
+                model = f"{model} ({attrs['usb_chip']})"
             if model == "ESP32 dev board":
                 if not pins:  # 30- vs 38-pin boards are not interchangeable; unknown pin count is unresolved
                     return f"{model} (pin count unknown)", attrs, 0.45, "ESP32 board without a pin count"

@@ -23,10 +23,8 @@ MEGA = "board:Arduino Mega 2560"
 
 @pytest.mark.parametrize("title", [
     "برد آردوینو Arduino MEGA2560 R3",
-    "برد آردوینو مگا Arduino MEGA2560 CH340G",
     "برد آردوینو مدل Mega 2560 R3",
     "ماژول آردوينو مگا ARDUINO MEGA2560 R3",
-    "برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C",  # was chip:CH340 (Persian "مگا" not read)
     "ARDUINO MEGA",  # bare listing: the only Mega in production is the 2560
 ])
 def test_genuine_mega_2560_stays_one_part(title):
@@ -282,9 +280,9 @@ def test_passive_title_naming_a_board_stays_a_passive(title):
 
 # --- Regressions found by the independent verifier (run 4) ---------------------------------------
 @pytest.mark.parametrize("title, expected", [
-    ("میکروکنترلر آردوینو نانو Arduino Nano CH340", "board:Arduino Nano"),
-    ("میکروکنترلر Arduino Uno R3 DIP CH340", "board:Arduino Uno"),
-    ("میکروکنترلر آردوینو مگا Arduino Mega 2560 CH340", "board:Arduino Mega 2560"),
+    ("میکروکنترلر آردوینو نانو Arduino Nano CH340", "board:Arduino Nano (CH340)"),
+    ("میکروکنترلر Arduino Uno R3 DIP CH340", "board:Arduino Uno (CH340)"),
+    ("میکروکنترلر آردوینو مگا Arduino Mega 2560 CH340", "board:Arduino Mega 2560 (CH340)"),
     ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102", "board:ESP32 dev board 30-pin"),
     ("میکروکنترلر آردوینو اونو Arduino Uno R3 ATMEGA328P", "board:Arduino Uno"),
     ("میکروکنترلر ESP32 برد توسعه 30 پین جهت پروژه های IoT", "board:ESP32 dev board 30-pin"),
@@ -300,7 +298,7 @@ def test_chip_word_title_that_sells_a_board_is_a_board(title, expected):
     ("میکروکنترلر آردوینو ATMEGA328P-PU با بوت لودر", "chip:ATMEGA328P:DIP"),
     ("میکروکنترلر Arduino ATmega328P-PU (بوت لودر شده)", "chip:ATMEGA328P:DIP"),
     ("آی سی آردوینو ATMEGA328P-AU", "chip:ATMEGA328P:TQFP"),
-    ("میکروکنترلر آردوینو نانو CH340", "board:Arduino Nano"),
+    ("میکروکنترلر آردوینو نانو CH340", "board:Arduino Nano (CH340)"),
 ])
 def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(title, expected):
     assert key(title) == expected
@@ -326,3 +324,94 @@ def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(titl
 ])
 def test_chip_word_titles_that_name_a_known_dev_board_first(title, expected):
     assert key(title) == expected
+
+
+# --- Decision 2026-12-18: the USB bridge named in the title is part of the board (docs/MATCHING.md) ---
+@pytest.mark.parametrize("title, expected", [
+    ("برد آردوینو مگا Arduino MEGA2560 CH340G", "board:Arduino Mega 2560 (CH340)"),
+    ("برد آردوینو مگا 2560 مدل CH340 با کانکتور USB Type-C", "board:Arduino Mega 2560 (CH340)"),
+    ("بردآردوینو SMD Arduino UNO CH340G", "board:Arduino Uno (CH340)"),
+    ("برد آردوینو SMD Arduino UNO FTDI", "board:Arduino Uno (FT232)"),
+    ("آردوینو نانو Arduino Nano V3.0 با تراشه FT232", "board:Arduino Nano (FT232)"),
+    ("ARDUINO NANO (CH340)", "board:Arduino Nano (CH340)"),
+    ("برد آردوینو Arduino UNO R3 اصل ایتالیا", "board:Arduino Uno"),  # genuine: ATmega16U2, no bridge named
+    ("برد آردوینو Uno R3 با پردازنده ATmega328P", "board:Arduino Uno"),
+    ("ARDUINO UNO R3 16U2", "board:Arduino Uno"),
+])
+def test_usb_bridge_named_in_the_title_splits_the_classic_arduino_boards(title, expected):
+    assert key(title) == expected
+
+
+# --- Found on the real snapshot (2026-12-18): other products under classic board names -----------
+@pytest.mark.parametrize("title", [
+    "برد چهار هسته ای نانو پای NanoPi NEO با رم 512MB",
+    "برد هسته پردازشی NVIDIA Jetson Nano B01",
+    "برد توسعه Tang Nano 9K FPGA با تراشه GW1NR-LV9",
+    "برد کنترلر پرینتر سه بعدی MKS Robin Nano V3.1 به همراه نمایشگر لمسی TS35 V2",
+    "برد لیچی پای نانو LicheePi Nano",
+    "برد آردوینو Arduino Bluno Nano با پورت Micro USB",
+    "برد آردوینو نانو Arduino RF-Nano مدل CH340G+NRF24L01",
+    "برد آردوینو UNO + FT800",
+])
+def test_other_nano_and_uno_products_leave_the_arduino_groups(title):
+    assert not key(title).startswith(("board:Arduino Nano", "board:Arduino Uno"))
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد آردوینو کیو Arduino UNO Q 2GB", "board:Arduino Uno Q"),
+    ("ARDUINO UNO WITH ESP8266 32MB", "board:Arduino Uno WiFi (ESP8266)"),
+    ("برد آردوینو Arduino UNO R3 + کابل USB با پردازنده ATmega328P", "board:Arduino Uno"),
+    ("برد توسعه ESP32 S2 Mini دارای حافظه فلش 4MB", "board:ESP32-S2 dev board"),
+    ("ESP-32 DEVKITV1. Module Micro-USB Port CP2102", "board:ESP32 dev board (pin count unknown)"),
+    ("برد WeMos mini D1 با هسته ESP-WROOM-32 دارای بلوتوث", "board:Wemos D1 Mini ESP32"),
+    ("برد آردوینو WeMos D1 R32 با هسته ESP-WROOM-32", "board:Wemos D1 R32 (ESP32)"),
+    ("برد رزبری پای پیکو RP2040-Zero برند Waveshare", "board:Waveshare RP2040-Zero"),
+    ("برد آردوینو ProMega 128 با پورت Micro USB", "board:ProMega 128 (ATmega128)"),
+    ("برد آردوینو Arduino LilyPad 328", "board:Arduino LilyPad"),
+])
+def test_board_models_found_on_the_real_snapshot(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title", [
+    "DWA-121 Wireless N150 Pico USB Adapter DLink",
+    "ماژول SMD Buzzer بازر پسیو LilyPad",
+])
+def test_names_shared_with_boards_do_not_pull_other_products_in(title):
+    assert not key(title).startswith(("board:Raspberry Pi Pico", "board:Arduino LilyPad"))
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد Wemos D1 Mini Pro با درایور CP2104 و 16Mb حافظه داخلی", "board:Wemos D1 Mini Pro"),
+    ("برد توسعه WeMos D1 دارای هسته ESP8266 WiFi", "board:Wemos D1 R2 (ESP8266)"),
+    ("برد توسعه WeMos D1 Mini دارای هسته ESP8266 WiFi", "board:Wemos D1 Mini"),
+    ("برد توسعه NodeMCU با نمایشگر OLED دارای هسته وایفای ESP-12F و مبدل CP2102", "board:NodeMCU ESP8266 with OLED"),
+    ("برد توسعه NodeMcu دارای هسته ESP8266 و مبدل CH340G", "board:NodeMCU ESP8266"),
+])
+def test_wemos_and_nodemcu_variants_found_on_the_real_snapshot(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title", [
+    "برد توسعه Arduino Nano به ترمینال پیچی",
+    "ARDUINO UNO R3 BOX",
+    "ARDUINO MEGA2560 R3 BOX",
+    "پک کامل خازن پیکو",
+])
+def test_adapters_cases_and_packs_named_after_a_board_are_kept_apart(title):
+    assert not key(title).startswith(("board:Arduino", "board:Raspberry Pi Pico"))
+
+
+def test_genuine_board_is_not_flagged_too_high_against_its_clones():
+    items = [(1, 900_000, 1, "unknown"), (2, 950_000, 1, "unknown"), (3, 1_100_000, 1, "original"),
+             (4, 1_200_000, 1, "unknown"), (5, 13_200_000, 1, "genuine"), (6, 99_000_000, 1, "unknown")]
+    flags = dict((rowid, flag) for flag, rowid in outlier_flags(items))
+    assert 5 not in flags          # genuine, made in Italy: its premium is real
+    assert flags.get(6) == "too_high"  # a non-genuine offer at that price is still flagged
+
+
+def test_genuine_board_at_a_clone_price_can_still_be_flagged_too_low():
+    items = [(1, 13_000_000, 1, "unknown"), (2, 14_000_000, 1, "unknown"), (3, 15_000_000, 1, "unknown"),
+             (4, 16_000_000, 1, "unknown"), (5, 17_000_000, 1, "genuine"), (6, 1_000_000, 1, "genuine")]
+    flags = dict((rowid, flag) for flag, rowid in outlier_flags(items))
+    assert flags.get(6) == "too_low"
