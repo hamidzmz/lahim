@@ -45,7 +45,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       <SiteHeader query={state.q} />
       <main id="main" className="mx-auto max-w-[1360px] px-4 pb-10 pt-3 sm:px-5 sm:pt-6">
         <div className="grid gap-5 lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <aside className="hidden lg:block" aria-label="پالایش نتایج">
+          <aside className="hidden lg:block" aria-label="فیلتر نتایج">
             <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pe-1">
               <div className="rounded-[var(--radius-label)] border border-line bg-label p-4"><FacetPanel state={state} result={result} hideStatus /></div>
             </div>
@@ -96,7 +96,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                   </Link>
                 ))}
               </div>
-              <p className="ms-auto text-xs text-ink-3">قیمت‌ها برای هر عدد و به تومان؛ اصل، کپی و نامشخص جدا</p>
+              <p className="ms-auto text-xs text-ink-3">قیمت هر عدد به تومان؛ اصل، کپی و نامشخص جدا از هم</p>
             </div>
 
             {chips.length > 0 && (
@@ -115,16 +115,16 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 ))}
                 <Link
                   href={searchHref({ q: state.q, sort: state.sort })}
-                  className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
+                  className="btn-quiet !rounded-full"
                 >
-                  حذف همه
+                  پاک کردن همه
                 </Link>
               </div>
             )}
 
             {result.results.length > 0 ? (
               <>
-                <p className="mt-2.5 text-xs text-ink-3 sm:hidden">قیمت‌ها برای هر عدد و به تومان</p>
+                <p className="mt-2.5 text-xs text-ink-3 sm:hidden">قیمت هر عدد به تومان</p>
                 <ol className="mt-1.5 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
                   {result.results.map((hit) => (
                     <PartRow key={hit.part_key} hit={hit} from={searchHref(state)} />
@@ -197,23 +197,20 @@ function EmptyResult({ state, filtered }: { state: SearchState; filtered: boolea
             برای «<span dir="auto">{state.q}</span>» چیزی در فروشگاه‌ها پیدا نکردیم.
           </>
         ) : (
-          "با این فیلترها قطعه‌ای نیست."
+          "با این فیلترها قطعه‌ای پیدا نشد."
         )}
       </h2>
       <ul className="mt-2 list-disc ps-5 text-sm leading-7 text-ink-2">
-        {filtered && (
-          <li>
-            فیلترها را بردارید:{" "}
-            <Link className="font-semibold text-ink underline underline-offset-4" href={searchHref({ q: state.q })}>
-              همهٔ نتایج
-            </Link>
-          </li>
-        )}
         <li>
-          <LatinText>شمارهٔ قطعه را بدون پسوند بنویسید؛ مثلاً ATMEGA328P به‌جای ATMEGA328P-PU-TR.</LatinText>
+          <LatinText>شمارهٔ قطعه را بدون پسوند جست‌وجو کنید؛ مثلاً ATMEGA328P به‌جای ATMEGA328P-PU-TR.</LatinText>
         </li>
-        <li>برای قطعات پسیو مقدار را بنویسید؛ مثلاً «خازن ۱۰۰ نانو».</li>
+        <li>برای قطعات پسیو، مقدار را بنویسید؛ مثلاً «خازن ۱۰۰ نانو».</li>
       </ul>
+      {filtered && (
+        <Link className="btn-soft mt-4" href={searchHref({ q: state.q })}>
+          حذف فیلترها و نمایش همهٔ نتایج
+        </Link>
+      )}
     </div>
   );
 }

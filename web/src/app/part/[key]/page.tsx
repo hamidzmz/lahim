@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ExternalLink, FileText, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ExternalLink, FileText, TriangleAlert } from "lucide-react";
 
 import { AddToList } from "@/components/add-to-list";
 import { BackLink } from "@/components/back-link";
@@ -105,8 +105,8 @@ export default async function PartPage({ params, searchParams }: { params: Param
               {part.form === "chip" && <Fact label="پکیج" value={packageName(part.package)} ltr={!!part.package} />}
               {part.form === "chip" && part.family && <Fact label="خانوادهٔ قطعه" value={part.family} ltr />}
               <Fact label="موجود در" value={`${toFaDigits(part.in_stock_shops)} از ${toFaDigits(part.shops)} فروشگاه`} />
-              <Fact label="پیشنهادها" value={`${toFaDigits(part.offers.length)} پیشنهاد`} />
-              <Fact label="آخرین بررسی قیمت" value={formatDate(lastSeen)} />
+              <Fact label="قیمت‌های ثبت‌شده" value={`${toFaDigits(part.offers.length)} قیمت`} />
+              <Fact label="آخرین به‌روزرسانی قیمت" value={formatDate(lastSeen)} />
               {Object.entries(attrs)
                 .filter(([k]) => USB[k])
                 .map(([k, v]) => (
@@ -155,7 +155,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
             </div>
             {showUnknown && (
               <PriceField band="unk" price={bestUnk!.unit_price_toman}
-                caption={`تومان، در ${SHOP_NAMES[bestUnk!.shop] ?? bestUnk!.shop}؛ ارزان‌تر است ولی اصالتش اعلام نشده`} />
+                caption={`تومان در ${SHOP_NAMES[bestUnk!.shop] ?? bestUnk!.shop}؛ ارزان‌تر است، ولی اصالتش مشخص نیست`} />
             )}
             {best ? (
               <a
@@ -174,13 +174,13 @@ export default async function PartPage({ params, searchParams }: { params: Param
                 <ExternalLink className="size-4" aria-hidden />
               </a>
             ) : (
-              <p className="rounded-[var(--radius-control)] bg-ground p-3 text-sm text-ink-2">الان هیچ فروشگاهی این قطعه را موجود ندارد.</p>
+              <p className="rounded-[var(--radius-control)] bg-ground p-3 text-sm text-ink-2">این قطعه فعلاً در هیچ فروشگاهی موجود نیست.</p>
             )}
             <AddToList part={listItem} />
             {part.flagged_offers > 0 && (
               <p className="flex gap-1.5 text-xs leading-6 text-ink-2">
                 <TriangleAlert className="mt-1 size-3.5 shrink-0 text-flag" aria-hidden />
-                {toFaDigits(part.flagged_offers)} قیمت با بقیه فاصلهٔ غیرعادی داشت و در «ارزان‌ترین» حساب نشد.
+                {toFaDigits(part.flagged_offers)} قیمت با بقیه فاصلهٔ زیادی داشت و برای همین در ارزان‌ترین قیمت حساب نشد.
               </p>
             )}
           </div>
@@ -197,10 +197,11 @@ export default async function PartPage({ params, searchParams }: { params: Param
           <section aria-labelledby="related-h" className="mt-10">
             <div className="flex items-center justify-between">
               <h2 id="related-h" className="text-xl font-extrabold text-ink">
-                دیگر قطعات {part.category_name}
+                قطعه‌های دیگر در {part.category_name}
               </h2>
-              <Link href={`/search?category=${part.category}`} className="inline-flex min-h-11 min-w-11 items-center text-sm font-semibold text-brand hover:underline">
-                همه
+              <Link href={`/search?category=${part.category}`} className="btn-soft">
+                مشاهدهٔ همه
+                <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </div>
             <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">

@@ -1,14 +1,15 @@
 import { formatToman } from "@/lib/format";
 import type { AuthBand } from "@/lib/labels";
+import { AuthIcon } from "./auth-badge";
 
 /**
- * Price for one authenticity class: a status-badge label (dot + name, the platform's status language) over
+ * Price for one authenticity class: a status-badge label (icon + name, the platform's status language) over
  * the per-piece price on a tint of that status. With no offer in the class it collapses to one quiet line.
  */
-const BAND: Record<AuthBand, { tint: string; line: string; text: string; dot: string; name: string; short: string }> = {
-  orig: { tint: "bg-orig-tint", line: "border-orig-line", text: "text-orig", dot: "bg-orig", name: "اصل", short: "اصل" },
-  copy: { tint: "bg-copy-tint", line: "border-copy-line", text: "text-copy", dot: "bg-copy", name: "کپی", short: "کپی" },
-  unk: { tint: "bg-unk-tint", line: "border-unk-line", text: "text-unk", dot: "bg-unk", name: "اصالت نامشخص", short: "نامشخص" },
+const BAND: Record<AuthBand, { tint: string; line: string; text: string; name: string; short: string }> = {
+  orig: { tint: "bg-orig-tint", line: "border-orig-line", text: "text-orig", name: "اصل", short: "اصل" },
+  copy: { tint: "bg-copy-tint", line: "border-copy-line", text: "text-copy", name: "کپی", short: "کپی" },
+  unk: { tint: "bg-unk-tint", line: "border-unk-line", text: "text-unk", name: "اصالت نامشخص", short: "نامشخص" },
 };
 
 export function PriceField({
@@ -29,7 +30,7 @@ export function PriceField({
       // while the column stays in place and the word says it plainly.
       <div className="flex min-h-12 min-w-0 flex-col justify-center rounded-[var(--radius-control)] bg-ground px-2.5 py-1">
         <span className="flex items-center gap-1.5 text-xs font-bold text-ink-3">
-          <span className="size-1.5 shrink-0 rounded-full bg-line-strong" aria-hidden />
+          <AuthIcon band={band} className="size-3.5 !text-line-strong" />
           {size === "md" ? b.short : b.name}
         </span>
         <span className="text-sm leading-5 text-ink-3">ندارد</span>
@@ -42,7 +43,7 @@ export function PriceField({
     return (
       <div className={`flex min-h-12 min-w-0 flex-col justify-center rounded-[var(--radius-control)] border px-2.5 py-1 ${b.line} ${b.tint}`}>
         <span className={`flex min-w-0 items-center gap-1.5 text-xs font-bold ${b.text}`}>
-          <span className={`size-1.5 shrink-0 rounded-full ${b.dot}`} aria-hidden />
+          <AuthIcon band={band} />
           {b.short}
         </span>
         <span className="num text-[0.9375rem] font-bold leading-5 text-ink sm:text-base sm:leading-6">{formatToman(price)}</span>
@@ -53,7 +54,7 @@ export function PriceField({
   return (
     <div className={`rounded-[var(--radius-control)] border ${b.line} ${b.tint} px-3.5 py-2.5`}>
       <div className={`flex items-center gap-1.5 text-xs font-bold ${b.text}`}>
-        <span className={`size-1.5 rounded-full ${b.dot}`} aria-hidden />
+        <AuthIcon band={band} className="size-4" />
         {b.name}
       </div>
       <div className="mt-0.5 leading-9">

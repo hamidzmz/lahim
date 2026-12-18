@@ -15,12 +15,12 @@ export async function SiteFooter() {
         <div>
           <div className="text-lg font-black text-ink">لحیم</div>
           <p className="mt-2 text-sm leading-7 text-ink-2">
-            موتور جست‌وجوی قطعات الکترونیکی: یک صفحه برای هر قطعهٔ واقعی، قیمت اصل و کپی جدا، به‌ازای هر عدد.
+            جست‌وجو و مقایسهٔ قیمت قطعات الکترونیکی؛ برای هر قطعه یک صفحه، با قیمت هر عدد و اصل و کپی جدا از هم.
           </p>
           {stats && (
             <p className="mt-3 text-xs leading-6 text-ink-3">
-              <span className="num">{formatNumber(stats.offers)}</span> پیشنهاد از {toFaDigits(stats.shops)} فروشگاه؛ به‌روز
-              تا {formatDate(stats.last_crawl)}
+              <span className="num">{formatNumber(stats.offers)}</span> قیمت از {toFaDigits(stats.shops)} فروشگاه، به‌روزشده در{" "}
+              {formatDate(stats.last_crawl)}
             </p>
           )}
         </div>
@@ -43,8 +43,8 @@ export async function SiteFooter() {
         </FooterCol>
         <FooterCol title="لحیم">
           <FooterLink href="/how">روش گروه‌بندی و مقایسه با ترب</FooterLink>
-          <FooterLink href="/list">لیست من و سفارش بهینه</FooterLink>
-          <FooterLink href="/shops">پوشش فروشگاه‌ها</FooterLink>
+          <FooterLink href="/list">لیست قطعات و ارزان‌ترین خرید</FooterLink>
+          <FooterLink href="/shops">فروشگاه‌ها</FooterLink>
         </FooterCol>
       </div>
     </footer>
@@ -63,7 +63,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="inline-flex min-h-11 min-w-11 items-center text-sm leading-7 sm:min-h-9 text-ink-2 hover:text-ink hover:underline">
+      <Link href={href} className="inline-flex min-h-11 min-w-11 items-center text-sm leading-7 sm:min-h-9 text-ink-2 transition-colors duration-150 hover:text-brand">
         {children}
       </Link>
     </li>

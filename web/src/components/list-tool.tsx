@@ -55,14 +55,14 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
       setPlan(await optimizeBom(text, policy, keys));
       setState("idle");
     } catch (e) {
-      setMessage(messageForError(e, "ساختن سفارش انجام نشد. دوباره امتحان کنید."));
+      setMessage(messageForError(e, "محاسبه انجام نشد. دوباره امتحان کنید."));
       setState("error");
     }
   }
 
   return (
     <div className="mt-5">
-      <div className="flex border-b border-line sm:gap-1" role="tablist" aria-label="روش ساختن لیست" onKeyDown={onTabKey}>
+      <div className="flex border-b border-line sm:gap-1" role="tablist" aria-label="روش وارد کردن لیست" onKeyDown={onTabKey}>
         <Tab id="list" on={mode === "list"} onClick={() => setMode("list")}>
           لیست من {items.length > 0 && <span className="num text-xs">({toFaDigits(items.length)})</span>}
         </Tab>
@@ -89,7 +89,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
             {items.length === 0 ? (
               <div className="text-sm leading-7 text-ink-2">
                 <p className="font-bold text-ink">لیست شما خالی است.</p>
-                <p>در صفحهٔ هر قطعه «افزودن به لیست من» را بزنید. اگر لیست آماده دارید، آن را بچسبانید یا فایلش را بارگذاری کنید.</p>
+                <p>از صفحهٔ هر قطعه، دکمهٔ «افزودن به لیست من» را بزنید. اگر لیست آماده دارید، متنش را بچسبانید یا فایلش را بارگذاری کنید.</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -109,8 +109,8 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                     بارگذاری فایل
                   </button>
                 </div>
-                <Link href="/search?sort=shops" className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4">
-                  دیدن قطعه‌های پرتکرار
+                <Link href="/search?sort=shops" className="btn-soft mt-3">
+                  مشاهدهٔ قطعه‌های رایج
                 </Link>
               </div>
             ) : (
@@ -156,9 +156,9 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                   disabled={state === "busy"}
                   className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:border disabled:border-line disabled:bg-ground disabled:text-ink-3"
                 >
-                  {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
+                  {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "محاسبهٔ ارزان‌ترین خرید"}
                 </button>
-                <button type="button" onClick={() => myList.clear()} className="text-sm font-semibold text-ink-3 underline underline-offset-4 hover:text-flag">
+                <button type="button" onClick={() => myList.clear()} className="btn-quiet hover:!border-flag hover:!text-flag">
                   پاک کردن لیست
                 </button>
                 {state === "error" && (
@@ -180,15 +180,15 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                     className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-brand hover:text-ink"
                   >
                     <Download className="size-4" aria-hidden />
-                    خروجی CSV سفارش
+                    دریافت فایل CSV
                   </button>
                 </div>
                 <PlanView plan={plan} />
               </>
             ) : items.length === 0 ? null : (
               <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
-                <p className="font-bold text-ink">سفارش اینجا ساخته می‌شود.</p>
-                <p>برای هر فروشگاه یک بستهٔ ارسالی، قطعه‌هایی که از آن می‌خرید، قیمت هر ردیف و دلیل انتخابش.</p>
+                <p className="font-bold text-ink">نتیجه اینجا نمایش داده می‌شود.</p>
+                <p>برای هر فروشگاه، قطعه‌هایی را که باید از آن بخرید با قیمت و دلیل انتخابشان می‌بینید.</p>
               </div>
             )}
           </div>

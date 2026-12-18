@@ -41,9 +41,9 @@ export function AddToList({
         {flash ? (
           <span className="flex items-center gap-1.5 font-semibold text-brand-dark motion-safe:animate-[toast-in_200ms_ease-out]">
             <Check className="size-4" aria-hidden />
-            اضافه شد؛
-            <Link href="/list" className="text-ink underline underline-offset-4">
-              دیدن لیست
+            به لیست اضافه شد
+            <Link href="/list" className="btn-soft ms-1 !px-3">
+              مشاهدهٔ لیست
             </Link>
           </span>
         ) : inList ? (

@@ -442,7 +442,7 @@ async function main() {
     await click(`document.querySelector('#top-h')?.closest('section').querySelector('a[href^="/part/"]')`);
     check("Home popular row opens the part page", (await waitFor(`location.pathname.startsWith('/part/')`)) !== false, await url());
     await go("/");
-    await click(`window.__a.find('ساختن سفارش بهینه','a')`);
+    await click(`window.__a.find('وارد کردن لیست قطعات','a')`);
     check("Home BOM call-to-action opens /list", (await waitFor(`location.pathname==='/list'`)) !== false, await url());
     await go("/");
     await click(`document.querySelector('#shops-h')?.closest('section').querySelector('a[href*="shop="]')`);
@@ -571,8 +571,8 @@ async function main() {
     check("List tabs expose aria-selected", tabs.length === 3 && tabs.includes("true"), tabs);
     await click(`document.querySelector('ul.divide-y button[aria-label="یکی بیشتر"]')`);
     check("My list stepper changes the quantity", /۲|2/.test(await c.ev(`document.querySelector('ul.divide-y input[aria-label="تعداد"]')?.value`)));
-    await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن'))`);
-    const planned = await waitFor(`document.querySelector('section[aria-label="جمع سفارش"]')?.textContent.trim()`, 8000);
+    await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('محاسبهٔ ارزان‌ترین خرید'))`);
+    const planned = await waitFor(`document.querySelector('section[aria-label="جمع خرید"]')?.textContent.trim()`, 8000);
     check("Building the optimal order renders a plan with a total", !!planned, planned);
     const csvEscaped = await c.ev(`(async()=>{
       let blobText=''; const orig=URL.createObjectURL; URL.createObjectURL=b=>{blobText=b; return 'blob:x'};
@@ -597,7 +597,7 @@ async function main() {
     await click(`document.querySelector('button.rounded-full[type=button]')`);
     check("BOM example button fills the textarea", (await c.ev(`document.getElementById('bom-text').value.length`)) > 5);
     await click(`document.getElementById('bom-text').closest('form').querySelector('button[type=submit]')`);
-    const bomPlan = await waitFor(`document.querySelector('section[aria-label="جمع سفارش"]')?.textContent.trim()`, 10000);
+    const bomPlan = await waitFor(`document.querySelector('section[aria-label="جمع خرید"]')?.textContent.trim()`, 10000);
     check("Pasted BOM builds a plan", !!bomPlan, bomPlan);
     // Over the 100-line cap: a Persian error, never English or a raw code.
     await c.ev(`(()=>{const t=document.getElementById('bom-text');const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;set.call(t,Array.from({length:301},(_,i)=>'NE555').join('\\n'));t.dispatchEvent(new Event('input',{bubbles:true}))})()`);
@@ -635,7 +635,7 @@ async function main() {
     const upload = (id, lang = "en") => uploadFile(fixtureFile(id, lang));
     const alertText = () => c.ev(`document.querySelector('section[aria-labelledby=up-file-h] [role=alert]')?.textContent.trim()||''`);
     const lineCount = () => c.ev(`document.querySelectorAll('${LIST} > li').length`);
-    const buildDisabled = () => c.ev(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن ارزان‌ترین سفارش'))?.disabled`);
+    const buildDisabled = () => c.ev(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('محاسبهٔ ارزان‌ترین خرید'))?.disabled`);
     // Options live in a popup: scrolling them into view moves the page under it, so click where they already are.
     const pickOption = async (text) => {
       await waitFor(`document.querySelectorAll('[role=option]').length`, 3000);
@@ -682,8 +682,8 @@ async function main() {
       check("Upload: the boards multiplier shows on the lines" + tag, await c.ev(`document.body.textContent.includes('بُرد =')`));
       // build the order
       await upload("F-01", "en");
-      await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن ارزان‌ترین سفارش'))`);
-      const plan = await waitFor(`document.querySelector('section[aria-label="جمع سفارش"]')?.textContent.trim()`, 20000);
+      await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('محاسبهٔ ارزان‌ترین خرید'))`);
+      const plan = await waitFor(`document.querySelector('section[aria-label="جمع خرید"]')?.textContent.trim()`, 20000);
       check("Upload: the order is built from the file and names it" + tag, !!plan && (await c.ev(`document.body.textContent.includes('از فایل')`)), plan);
       // lines that need fixing block the build until fixed or removed
       await upload("Q-05", "en");

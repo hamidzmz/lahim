@@ -35,7 +35,7 @@ export function RequiredLegend() {
       <span className="text-flag" aria-hidden="true">
         *
       </span>{" "}
-      یعنی پر کردنِ این بخش الزامی است.
+      یعنی پر کردن این بخش لازم است.
     </p>
   );
 }

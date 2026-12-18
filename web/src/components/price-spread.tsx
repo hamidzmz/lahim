@@ -7,7 +7,7 @@ import { SHOP_NAMES, authBand } from "@/lib/labels";
  * drawn hollow and outside the trusted range, so the "cheapest" a shop advertises can be seen for what it is.
  * Log scale: copy and original prices often differ by 5-20x.
  */
-const COLOR = { orig: "var(--color-orig)", copy: "var(--color-copy)", unk: "var(--color-unk)" } as const;
+const COLOR = { orig: "var(--color-orig-mark)", copy: "var(--color-copy-mark)", unk: "var(--color-unk-mark)" } as const;
 
 export function PriceSpread({ offers }: { offers: Offer[] }) {
   const points = offers.filter((o) => o.in_stock && o.unit_price_toman && o.unit_price_toman > 0);
@@ -25,11 +25,11 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
     <section aria-labelledby="spread-h" className="rounded-[var(--radius-label)] border border-line bg-label p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="spread-h" className="font-extrabold text-ink">
-          پراکندگی قیمت هر عدد
+          بازهٔ قیمت هر عدد
         </h2>
         {ratio >= 1.5 && (
           <p className="text-sm text-ink-2">
-            گران‌ترین پیشنهاد معتبر{" "}
+            گران‌ترین قیمت معتبر{" "}
             <b className="num text-ink">{formatDecimal(ratio)}</b> برابر
             ارزان‌ترین است
           </p>

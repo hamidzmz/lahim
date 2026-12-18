@@ -57,7 +57,7 @@ export function FacetPanel({ state, result, hideStatus = false }: { state: Searc
         </Group>
       ) : null}
       {shops.length > 1 || state.shop ? (
-        <Group title="فروشگاه (موجود)">
+        <Group title="فروشگاه (تعداد موجود)">
           {shops.map(([shop, n]) => (
             <Option key={shop} on={state.shop === shop} href={searchHref(state, { shop: state.shop === shop ? "" : shop })} count={n}>
               {SHOP_NAMES[shop] ?? shop}

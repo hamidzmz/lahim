@@ -22,19 +22,20 @@ All tokens are CSS variables in `web/src/app/globals.css` (Tailwind 4 `@theme`).
 | Secondary text | `--color-ink-2` | at least 4.5:1 on its background (aim for 7:1) |
 | Caption text | `--color-ink-3` | at least 4.5:1 |
 | Action | `--color-brand` | CRM blue `#1d4ed8`: primary buttons, links, focus ring. Actions only; never a status |
-| Original | `--color-orig` + tint + line | green. **Reserved for "original" and nothing else** |
-| Copy | `--color-copy` + tint + line | amber |
-| Unknown | `--color-unk` + tint + line | neutral grey |
+| Original | `--color-orig` + `-mark` + tint + line | teal-green, with the BadgeCheck icon. **Reserved for "original" and nothing else** |
+| Copy | `--color-copy` + `-mark` + tint + line | orange, with the Copy icon |
+| Unknown | `--color-unk` + `-mark` + tint + line | slate grey, with the CircleHelp icon |
 | Flagged | `--color-flag` + tint | red. Only for flagged (suspicious) prices and for errors |
 | Controls | `--radius-control` | rounded controls, consistent across the app |
 
-Values present in `globals.css` when this foundation was adopted (2026-12-18, during the redesign): ink `#1b2540`, secondary `#334155`, caption `#4d5d72`, original `#1c654b`, copy `#8b5c16`, flagged `#a93949`, deep panel `#1e2858`. If `globals.css` and this table disagree on a locked value, the locked value wins and `globals.css` is the defect.
+Values present in `globals.css` when this foundation was adopted (2026-12-18, during the redesign): ink `#1b2540`, secondary `#334155`, caption `#4d5d72`, flagged `#a93949`, deep panel `#1e2858`. The authenticity colours were replaced the same day at the owner's request ("the colors for نامشخص, کپی and اصل are not very good"): original text `#115e59`, mark `#0d9488`, tint `#e6f6f2`, line `#a6dccf`; copy text `#9a3412`, mark `#ea580c`, tint `#fff1e6`, line `#fcc9a0`; unknown text `#475569`, mark `#7a8a9e`, tint `#eef2f6`, line `#cfd8e3`. Teal and orange sit on the blue-yellow axis, so they stay apart for red-green colour blindness; badge text is at least 6.6:1 on its tint and every mark at least 3:1 on white. The site has no dark mode. If `globals.css` and this table disagree on a locked value, the locked value wins and `globals.css` is the defect.
 
 ## Color semantics
 
-- **Green means "original" only.** Do not use green for "in stock", "success", "cheapest" or any other positive state. Use the brand blue or neutral styling for those.
-- Amber means "copy". Grey means "unknown". Red means a flagged price or an error.
-- Status is shown as a **status badge**, in the ParsPardaz family style: a tint background, a matching line, a colored text, with a short Persian word (اصل، کپی، نامشخص، قیمت مشکوک). Color is never the only signal.
+- **Teal-green means "original" only.** Do not use green or teal for "in stock", "success", "cheapest" or any other positive state. Use the brand blue or neutral styling for those.
+- Orange means "copy". Slate grey means "unknown". Red means a flagged price or an error.
+- Status is shown as a **status badge** (`auth-badge.tsx`): a tint background, a matching line, a colored word and the class icon (BadgeCheck, Copy, CircleHelp), with a short Persian word (اصل، کپی، نامشخص، قیمت مشکوک). Color is never the only signal.
+- **No underlined text as a control.** A secondary action is a `.btn-quiet` (bordered) or `.btn-soft` (blue tint) button from `globals.css`; navigation links in lists change colour on hover instead of underlining.
 - The brand blue is the only action color. A destructive-looking red button is not used; Lahim has no destructive actions.
 
 ## Typography
@@ -73,7 +74,8 @@ At 390x844, the search results page shows **four full result rows** (the top of 
 ## Do not
 
 - Do not add a color, radius, shadow or font that is not in `globals.css`.
-- Do not use green for anything but original.
+- Do not use green or teal for anything but original.
+- Do not style an action as underlined text.
 - Do not render confidence scores, "evidence" labels or disclaimers (L2).
 - Do not ship a detail route without a BackLink, a page without loading/empty/error states, or a form without visible labels (L10).
 - Do not use English words in the interface, or Latin digits for figures that are not part of a part number (L4).

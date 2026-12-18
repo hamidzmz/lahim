@@ -37,16 +37,21 @@
   --color-brand-line: #c9d8fb;
   --color-link: #1d4ed8;
 
-  /* Authenticity is status colour: tint, dot and text, like the platform's status badges. */
-  --color-orig: #1c654b;
-  --color-orig-tint: #e9f5ee;
-  --color-orig-line: #bfe0cd;
-  --color-copy: #8b5c16;
-  --color-copy-tint: #fff4dd;
-  --color-copy-line: #f0d9a4;
-  --color-unk: #4d5d72;
+  /* Authenticity is status colour. Teal, orange and slate stay apart for red-green colour blindness
+     (blue-yellow axis), and each class also carries its own icon, so colour is never the only cue.
+     *-mark is the vivid fill for dots, icons and chart marks; the plain token is text (7:1 on white). */
+  --color-orig: #115e59;
+  --color-orig-mark: #0d9488;
+  --color-orig-tint: #e6f6f2;
+  --color-orig-line: #a6dccf;
+  --color-copy: #9a3412;
+  --color-copy-mark: #ea580c;
+  --color-copy-tint: #fff1e6;
+  --color-copy-line: #fcc9a0;
+  --color-unk: #475569;
+  --color-unk-mark: #7a8a9e;
   --color-unk-tint: #eef2f6;
-  --color-unk-line: #d5dde7;
+  --color-unk-line: #cfd8e3;
 
   --color-flag: #a93949;
   --color-flag-tint: #fff0f0;
@@ -102,6 +107,24 @@
 
 /* Latin codes (part numbers, URLs) stay left-to-right inside RTL text. */
 .ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Secondary actions look like controls, never like underlined text. */
+.btn-quiet {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: 2.5rem; padding-inline: 0.875rem; border-radius: var(--radius-control);
+  border: 1px solid var(--color-line-strong); background: var(--color-label);
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.btn-quiet:hover { border-color: var(--color-brand); color: var(--color-brand); }
+.btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: 2.5rem; padding-inline: 0.875rem; border-radius: var(--radius-control);
+  background: var(--color-brand-soft); font-size: var(--text-sm); font-weight: 700; color: var(--color-brand);
+  transition: background-color 0.15s ease;
+}
+.btn-soft:hover { background: var(--color-brand-line); }
+@media (max-width: 850px), (pointer: coarse) { .btn-quiet, .btn-soft { min-height: 44px; } }
 
 /* Figures that get compared line up. */
 .num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1; }

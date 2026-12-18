@@ -53,7 +53,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
               </dd>
             </div>
             <div className="hidden items-baseline gap-1 ps-3 sm:flex">
-              <dt>پیشنهاد</dt>
+              <dt>قیمت</dt>
               <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
             </div>
             {hit.flagged_offers > 0 && (
@@ -67,7 +67,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
 
         <div className="col-span-2 sm:col-span-1">
           {nothingInStock ? (
-            <p className="text-sm text-ink-3">الان هیچ فروشگاهی موجود ندارد.</p>
+            <p className="text-sm text-ink-3">فعلاً در هیچ فروشگاهی موجود نیست.</p>
           ) : (
             <div className="grid grid-cols-3 gap-2">
               <PriceField band="orig" price={hit.from_original} />

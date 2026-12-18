@@ -31,7 +31,7 @@ export const EXAMPLES: { label: string; text: string }[] = [
 export const POLICIES: { value: BomPlan["policy"]; label: string; hint: string }[] = [
   { value: "any", label: "هر کدام ارزان‌تر", hint: "اصل، کپی یا نامشخص" },
   { value: "no_copy", label: "بدون کپی", hint: "اصل یا نامشخص" },
-  { value: "original", label: "فقط اصل", hint: "فقط پیشنهادهای اصل" },
+  { value: "original", label: "فقط اصل", hint: "فقط قطعهٔ اصل" },
 ];
 
 const MAX_LINES = 300;
@@ -57,7 +57,7 @@ export function BomTool() {
       setPlan(await optimizeBom(toAsciiDigits(text), policy));
       setState("idle");
     } catch (e) {
-      setMessage(messageForError(e, "ساختن سفارش انجام نشد. اتصال را بررسی کنید و دوباره امتحان کنید."));
+      setMessage(messageForError(e, "محاسبه انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید."));
       setState("error");
     }
   }
@@ -71,8 +71,8 @@ export function BomTool() {
           </FieldLabel>
           <p id="bom-help" className="text-xs leading-6 text-ink-3">
             <LatinText>
-              هر قطعه در یک خط، با تعداد اگر بیش از یکی است؛ مثل «2x NE555» یا «۳ عدد LM7805». فایل CSV با ستون‌های qty و
-              part هم قبول است.
+              هر قطعه را در یک خط بنویسید و اگر بیش از یک عدد لازم دارید، تعدادش را هم بنویسید؛ مثل «2x NE555» یا «۳ عدد
+          LM7805». متن CSV با ستون‌های qty و part هم قابل قبول است.
             </LatinText>
           </p>
           <textarea
@@ -134,12 +134,12 @@ export function BomTool() {
           disabled={!text.trim() || state === "busy"}
           className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-ground disabled:text-ink-3"
         >
-          {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
+          {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "محاسبهٔ ارزان‌ترین خرید"}
         </button>
         {state === "toolong" && (
           <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
-            لیست بیش از حد بلند است. حداکثر {toFaDigits(MAX_LINES)} ردیف و {toFaDigits(MAX_CHARS)} نویسه پذیرفته می‌شود؛ لیست را کوتاه‌تر کنید یا
-            در چند بخش بفرستید.
+            لیست طولانی است. حداکثر {toFaDigits(MAX_LINES)} ردیف و {toFaDigits(MAX_CHARS)} کاراکتر قابل قبول است؛ لیست را کوتاه‌تر کنید
+            یا در چند بخش وارد کنید.
           </p>
         )}
         {state === "error" && (
@@ -157,10 +157,10 @@ export function BomTool() {
 function EmptyPlan() {
   return (
     <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
-      <p className="font-bold text-ink">سفارش اینجا ساخته می‌شود.</p>
+      <p className="font-bold text-ink">نتیجه اینجا نمایش داده می‌شود.</p>
       <p>
-        برای هر فروشگاه یک بستهٔ ارسالی می‌بینید با قطعه‌هایی که از آن می‌خرید، قیمت هر ردیف و دلیل انتخاب آن. یکی از
-        نمونه‌ها را بزنید تا ببینید.
+        برای هر فروشگاه، قطعه‌هایی را که باید از آن بخرید با قیمت و دلیل انتخابشان می‌بینید. برای امتحان، یکی از
+            نمونه‌ها را بزنید.
       </p>
     </div>
   );
@@ -173,10 +173,10 @@ export function PlanView({ plan }: { plan: BomPlan }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <section aria-label="جمع سفارش" className="rounded-[var(--radius-label)] bg-shell p-5 text-shell-ink">
+      <section aria-label="جمع خرید" className="rounded-[var(--radius-label)] bg-shell p-5 text-shell-ink">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-sm text-shell-muted">جمع کل با ارسال</div>
+            <div className="text-sm text-shell-muted">جمع کل با هزینهٔ ارسال</div>
             <div className="num text-[clamp(1.75rem,5vw,2.5rem)] font-black leading-tight">
               {formatToman(plan.total)} <span className="text-base font-bold text-shell-muted">تومان</span>
             </div>
@@ -184,12 +184,12 @@ export function PlanView({ plan }: { plan: BomPlan }) {
           <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
             <Stat label="قطعه‌ها" value={formatTomanShort(plan.items_total)} />
             <Stat label="ارسال" value={formatTomanShort(plan.shipping_total)} />
-            <Stat label="بستهٔ ارسالی" value={toFaDigits(byShop.length)} />
+            <Stat label="مرسوله" value={toFaDigits(byShop.length)} />
           </dl>
         </div>
         {naive && saved > 0 && (
           <p className="mt-3 border-t border-white/15 pt-3 text-sm text-shell-muted">
-            اگر هر قطعه را از ارزان‌ترین فروشگاهش بخرید، {toFaDigits(naive.shops)} بستهٔ جدا و{" "}
+            اگر هر قطعه را از ارزان‌ترین فروشگاهش بخرید، {toFaDigits(naive.shops)} مرسولهٔ جدا دارید و جمعش{" "}
             <span className="num font-bold text-shell-ink">{formatToman(naive.total)}</span> تومان می‌شود؛ این ترکیب{" "}
             <span className="num font-bold text-shell-ink">{formatToman(saved)}</span> تومان ارزان‌تر است.
           </p>
@@ -200,7 +200,7 @@ export function PlanView({ plan }: { plan: BomPlan }) {
         <div className="flex gap-2 rounded-[var(--radius-label)] bg-flag-tint p-4 text-sm text-ink">
           <TriangleAlert className="mt-1 size-4 shrink-0 text-flag" aria-hidden />
           <p>
-            این ردیف‌ها در هیچ فروشگاهی موجود نبود و در جمع حساب نشده‌اند:{" "}
+            این قطعه‌ها در هیچ فروشگاهی موجود نبودند و در جمع حساب نشده‌اند:{" "}
             {plan.unavailable.map((u, i) => (
               <span key={u}>
                 {i > 0 && "، "}
@@ -223,9 +223,9 @@ export function PlanView({ plan }: { plan: BomPlan }) {
       ))}
 
       <p className="text-xs leading-6 text-ink-3">
-        هزینهٔ ارسال هر فروشگاه {formatToman(plan.shipping_default)} تومان فرض شده (بیشتر فروشگاه‌ها هزینه را اعلام
-        نکرده‌اند)؛ آی‌سی‌کالا از ۵ میلیون و ECA از ۱۰ میلیون تومان به بالا رایگان می‌فرستند. فروشنده‌های داخل یک فروشگاه
-        یک بسته حساب شده‌اند. قیمت‌ها را پیش از خرید در خود فروشگاه بررسی کنید.
+        هزینهٔ ارسال هر فروشگاه {formatToman(plan.shipping_default)} تومان در نظر گرفته شده، چون بیشتر فروشگاه‌ها آن را
+        اعلام نکرده‌اند. آی‌سی‌کالا برای خرید بالای ۵ میلیون و ECA بالای ۱۰ میلیون تومان ارسال رایگان دارند. خرید از چند
+        فروشندهٔ یک فروشگاه یک مرسوله حساب شده است. پیش از خرید، قیمت را در سایت خود فروشگاه هم ببینید.
       </p>
     </div>
   );
@@ -246,7 +246,7 @@ function Parcel({
 }) {
   const name = SHOP_NAMES[shop] ?? shop;
   return (
-    <section aria-label={`بستهٔ ${name}`} className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
+    <section aria-label={`مرسولهٔ ${name}`} className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-ground px-4 py-3">
         <h3 className="flex items-center gap-2 font-extrabold text-ink">
           <Package className="size-[18px] text-ink-2" aria-hidden />
@@ -262,7 +262,7 @@ function Parcel({
             <span>
               ارسال <span className="num">{formatToman(shipping)}</span>
               {freeOver && items < freeOver ? (
-                <span className="text-ink-3"> (رایگان از {formatTomanShort(freeOver)})</span>
+                <span className="text-ink-3"> (رایگان برای خرید بالای {formatTomanShort(freeOver)})</span>
               ) : null}
             </span>
           )}
@@ -323,14 +323,14 @@ function LineRow({ line, choice }: { line: BomLine; choice: BomChoice }) {
 function Why({ line, choice }: { line: BomLine; choice: BomChoice }) {
   const bits: string[] = [];
   if (line.why?.cheapest) {
-    bits.push(`ارزان‌ترین از بین ${toFaDigits(line.why.offers_compared)} پیشنهاد`);
+    bits.push(`ارزان‌ترین بین ${toFaDigits(line.why.offers_compared)} قیمت`);
   } else if (line.why) {
     bits.push(
-      `${SHOP_NAMES[line.why.cheaper_shop] ?? line.why.cheaper_shop} برای این ردیف ${formatToman(line.why.cheaper_by)} تومان ارزان‌تر است، ولی خرید از همین بسته هزینهٔ ارسال بیشتری را حذف می‌کند`,
+      `${SHOP_NAMES[line.why.cheaper_shop] ?? line.why.cheaper_shop} برای این قطعه ${formatToman(line.why.cheaper_by)} تومان ارزان‌تر است، ولی خرید از همین فروشگاه در هزینهٔ ارسال بیشتر صرفه‌جویی می‌کند`,
     );
   }
   for (const n of choice.notes) {
-    if (n.kind === "pack") bits.push(`فروش در بستهٔ ${toFaDigits(n.value)} عددی`);
+    if (n.kind === "pack") bits.push(`فروش در بسته‌های ${toFaDigits(n.value)} عددی`);
     if (n.kind === "break") bits.push(`قیمت عمده از ${toFaDigits(n.value)} عدد`);
     if (n.kind === "min_order") bits.push(`حداقل سفارش ${toFaDigits(n.value)} ${n.packs ? "بسته" : "عدد"}`);
     if (n.kind === "extra") bits.push(`${toFaDigits(n.value)} عدد اضافه می‌ماند`);

@@ -64,18 +64,18 @@ export default async function Home() {
         <section className="grid grid-cols-1 gap-6 overflow-hidden rounded-2xl border border-line bg-label p-5 sm:p-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 [&>*]:min-w-0">
           <div className="flex flex-col justify-center">
             <h1 className="text-[clamp(1.75rem,4.2vw,2.75rem)] font-black leading-[1.45] tracking-tight text-ink">
-              قیمت واقعی هر قطعهٔ الکترونیکی،
-              <br className="hidden sm:block" /> اصل و کپی جدا، به‌ازای یک عدد
+              قیمت قطعات الکترونیکی در همهٔ فروشگاه‌ها،
+              <br className="hidden sm:block" /> اصل و کپی جدا از هم
             </h1>
             <p className="mt-3 max-w-[56ch] text-base leading-8 text-ink-2">
-              شمارهٔ قطعه را از روی برد بخوانید و بنویسید. پیشنهاد همهٔ فروشگاه‌ها برای همان شماره و همان پکیج کنار هم
-              می‌آید؛ قیمت‌های نمایشی و مشکوک کنار گذاشته می‌شوند.
+              شمارهٔ قطعه را همان‌طور که روی برد نوشته شده جست‌وجو کنید. قیمت همهٔ فروشگاه‌ها برای همان قطعه و همان پکیج
+              کنار هم می‌آید و قیمت‌های غیرواقعی در مقایسه حساب نمی‌شوند.
             </p>
             <div className="mt-6 max-w-2xl">
               <SearchBox size="lg" />
             </div>
             <div className="-mx-5 mt-3 flex items-center gap-2 overflow-x-auto px-5 pb-1 text-sm [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-              <span className="shrink-0 text-ink-3">نمونه:</span>
+              <span className="shrink-0 text-ink-3">مثلاً:</span>
               {EXAMPLES.map((q) => (
                 <Link
                   key={q}
@@ -88,9 +88,9 @@ export default async function Home() {
             </div>
             {stats && (
               <p className="mt-4 text-sm text-ink-3">
-                <span className="num font-semibold text-ink-2">{formatNumber(stats.offers)}</span> پیشنهاد قیمت،{" "}
+                <span className="num font-semibold text-ink-2">{formatNumber(stats.offers)}</span> قیمت برای{" "}
                 <span className="num font-semibold text-ink-2">{formatNumber(stats.parts)}</span> قطعه از{" "}
-                <span className="num font-semibold text-ink-2">{toFaDigits(stats.shops)}</span> فروشگاه؛ به‌روز تا{" "}
+                <span className="num font-semibold text-ink-2">{toFaDigits(stats.shops)}</span> فروشگاه، به‌روزشده در{" "}
                 <span className="font-semibold text-ink-2">{formatDate(stats.last_crawl)}</span>
               </p>
             )}
@@ -99,7 +99,7 @@ export default async function Home() {
           {preview.length > 0 && (
             <section className="self-center rounded-[var(--radius-label)] border border-line bg-ground/70" aria-labelledby="top-h">
               <div className="px-4 pb-1 pt-3.5">
-                <h2 id="top-h" className="font-extrabold text-ink">موجود در بیشترین فروشگاه‌ها</h2>
+                <h2 id="top-h" className="font-extrabold text-ink">موجود در بیشتر فروشگاه‌ها</h2>
               </div>
               <ul className="px-2 pb-2">
                 {preview.map((p) => {
@@ -141,7 +141,7 @@ export default async function Home() {
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <section aria-labelledby="cats-h" className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
-            <SectionHead id="cats-h" title="دسته‌بندی قطعات" sub="بر اساس موجودی همین حالا" href="/search" link="همهٔ قطعات" />
+            <SectionHead id="cats-h" title="دسته‌بندی قطعات" sub="با تعداد قطعه‌های موجود در هر دسته" href="/search" link="همهٔ قطعات" />
             <ul className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-3 xl:grid-cols-4">
               {featured.map((c) => {
                 const Icon = ICONS[c.slug] ?? Boxes;
@@ -172,15 +172,15 @@ export default async function Home() {
               <span className="flex size-10 items-center justify-center rounded-[10px] bg-label text-brand">
                 <ListChecks className="size-5" aria-hidden />
               </span>
-              <h2 className="mt-3 text-lg font-extrabold text-ink">لیست قطعات یک پروژه یا تعمیر</h2>
+              <h2 className="mt-3 text-lg font-extrabold text-ink">لیست قطعات دارید؟</h2>
               <p className="mt-1 text-sm leading-7 text-ink-2">
-                لیست را بچسبانید؛ ارزان‌ترین سفارش کامل را با هزینهٔ ارسال، حداقل سفارش و تخفیف تعدادی می‌سازیم.
+                لیست قطعات پروژه یا تعمیرتان را وارد کنید تا ارزان‌ترین راه خریدش را پیدا کنیم؛ با حساب هزینهٔ ارسال، حداقل سفارش و قیمت عمده.
               </p>
               <Link
                 href="/list"
                 className="mt-4 flex min-h-12 w-fit items-center gap-2 rounded-[var(--radius-control)] bg-brand px-5 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
               >
-                ساختن سفارش بهینه
+                وارد کردن لیست قطعات
                 <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </section>
@@ -193,16 +193,16 @@ export default async function Home() {
                 <div className="mt-3 flex items-end gap-6">
                   <Figure
                     value={formatPercent(evidence.splits.duplicate_cards_same_pack / evidence.splits.cards)}
-                    label="کارت تکراری در جست‌وجوی ترب"
+                    label="کارت تکراری در نتایج ترب"
                   />
                   <Figure
                     value={formatTimes(evidence.torob.lenient_rate / Math.max(evidence.ours.lenient_rate, 0.001))}
-                    label="ادغام اشتباه کمتر"
+                    label="خطای ادغام کمتر از ترب"
                   />
                 </div>
-                <p className="mt-3 text-sm leading-7 text-shell-muted">روی همان عنوان‌های ترب سنجیدیم؛ روش و اعداد را ببینید.</p>
-                <span className="mt-1 inline-flex items-center gap-1 text-sm font-bold underline underline-offset-4">
-                  روش کار
+                <p className="mt-3 text-sm leading-7 text-shell-muted">این اعداد را روی همان محصولات ترب سنجیده‌ایم.</p>
+                <span className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-white/10 px-3.5 text-sm font-bold transition-colors duration-150 group-hover:bg-white/20">
+                  روش و جزئیات
                   <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
                 </span>
               </Link>
@@ -212,7 +212,7 @@ export default async function Home() {
 
         {more.length > 0 && (
           <section aria-labelledby="pop-h" className="mt-6 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
-            <SectionHead id="pop-h" title="قطعه‌های پرتکرار دیگر" sub="به ترتیب تعداد فروشگاه‌هایی که موجود دارند" href="/search?sort=shops" link="همه" />
+            <SectionHead id="pop-h" title="قطعه‌های رایج دیگر" sub="به ترتیب تعداد فروشگاه‌هایی که موجود دارند" href="/search?sort=shops" link="مشاهدهٔ همه" />
             <ul className="grid grid-cols-2 gap-3 border-t border-line bg-ground/50 p-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
               {more.map((p) => (
                 <li key={p.part_key}>
@@ -226,10 +226,10 @@ export default async function Home() {
         <section aria-labelledby="shops-h" className="mt-6 rounded-[var(--radius-label)] border border-line bg-label p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="shops-h" className="font-extrabold text-ink">
-              فروشگاه‌های زیر نظر
+              فروشگاه‌هایی که بررسی می‌کنیم
             </h2>
-            <Link href="/shops" className="inline-flex min-h-11 sm:min-h-9 items-center gap-1 text-sm font-semibold text-brand hover:underline">
-              پوشش و تازگی قیمت‌ها
+            <Link href="/shops" className="btn-soft">
+              جزئیات فروشگاه‌ها
               <ArrowLeft className="size-4" aria-hidden />
             </Link>
           </div>
@@ -269,7 +269,7 @@ function SectionHead({ id, title, sub, href, link }: { id: string; title: string
         </h2>
         {sub && <p className="text-sm text-ink-3">{sub}</p>}
       </div>
-      <Link href={href} className="inline-flex min-h-11 sm:min-h-9 shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+      <Link href={href} className="btn-soft shrink-0">
         {link}
         <ArrowLeft className="size-4" aria-hidden />
       </Link>

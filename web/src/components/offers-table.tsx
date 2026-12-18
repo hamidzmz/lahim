@@ -46,13 +46,14 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
     <section aria-labelledby="offers-h" className="mt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="offers-h" className="text-xl font-extrabold text-ink">
-          پیشنهاد فروشگاه‌ها
+                      قیمت در فروشگاه‌ها
+
         </h2>
         <div className="flex items-center gap-2 text-sm text-ink-2">
           <ArrowDownWideNarrow className="size-4" aria-hidden />
           مرتب‌سازی
           <AppSelect
-            label="مرتب‌سازی پیشنهادها"
+            label="مرتب‌سازی قیمت‌ها"
             value={sort}
             onValueChange={(v) => setSort(v as Sort)}
             options={[
@@ -85,14 +86,14 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
         {outCount > 0 && (
           <label className="ms-auto flex min-h-11 sm:min-h-10 items-center gap-2 text-sm text-ink-2">
             <input type="checkbox" checked={showOut} onChange={(e) => setShowOut(e.target.checked)} className="size-4" />
-            ناموجودها هم ({toFaDigits(outCount)})
+            نمایش ناموجودها ({toFaDigits(outCount)})
           </label>
         )}
       </div>
 
       {rows.length === 0 ? (
         <p className="mt-4 rounded-[var(--radius-label)] bg-label p-4 text-ink-2 ring-1 ring-line">
-          با این فیلتر پیشنهاد موجودی نمانده است.
+          با این فیلتر کالای موجودی پیدا نشد.
         </p>
       ) : (
         <div className="mt-3 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
@@ -101,8 +102,8 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
               <tr>
                 <th scope="col" className="px-4 py-2.5 text-start font-semibold">فروشگاه</th>
                 <th scope="col" className="px-3 py-2.5 text-start font-semibold">اصالت</th>
-                <th scope="col" className="px-3 py-2.5 text-start font-semibold">هر عدد (تومان)</th>
-                <th scope="col" className="px-3 py-2.5 text-start font-semibold">حداقل / بسته</th>
+                <th scope="col" className="px-3 py-2.5 text-start font-semibold">قیمت هر عدد (تومان)</th>
+                <th scope="col" className="px-3 py-2.5 text-start font-semibold">حداقل خرید / بسته</th>
                 <th scope="col" className="px-3 py-2.5 text-start font-semibold">موجودی</th>
                 <th scope="col" className="px-4 py-2.5"><span className="sr-only">خرید</span></th>
               </tr>
@@ -167,7 +168,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
       </td>
       <td className="row-start-2 text-xs text-ink-2 sm:row-auto sm:px-3 sm:py-3 sm:text-sm">
         {o.pack_qty > 1 && <div>بستهٔ {toFaDigits(o.pack_qty)} عددی</div>}
-        <div>{o.min_qty > 1 ? `حداقل ${toFaDigits(o.min_qty)}` : "تک‌فروشی"}</div>
+        <div>{o.min_qty > 1 ? `حداقل ${toFaDigits(o.min_qty)} عدد` : "تک‌فروشی"}</div>
       </td>
       <td className="col-start-2 row-start-2 text-end text-xs text-ink-2 sm:col-auto sm:row-auto sm:px-3 sm:py-3 sm:text-start sm:text-sm">
         {o.in_stock ? (o.stock_qty != null ? `${toFaDigits(o.stock_qty)} عدد` : "موجود") : "ناموجود"}
@@ -179,7 +180,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
             href={o.datasheet_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 sm:min-h-10 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
+            className="btn-quiet !px-2.5 !text-xs"
           >
             <FileText className="size-4" aria-hidden />
             دیتاشیت

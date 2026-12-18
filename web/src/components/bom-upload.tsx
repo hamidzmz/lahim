@@ -198,19 +198,19 @@ export function BomUpload() {
               />
               <label htmlFor={inputId} className="flex cursor-pointer flex-col items-center gap-2 px-4 py-6 text-center">
                 <Upload className="size-7 text-brand" aria-hidden />
-                <span className="font-bold text-ink">فایل را اینجا رها کنید یا انتخاب کنید</span>
+                <span className="font-bold text-ink">فایل را اینجا بکشید و رها کنید</span>
                 <span className="flex min-h-11 items-center rounded-[var(--radius-control)] bg-brand px-4 text-sm font-bold text-white">انتخاب فایل</span>
               </label>
             </div>
             <p id={`${inputId}-help`} className="mt-2 text-xs leading-6 text-ink-3">
-              <LatinText>اکسل (xlsx) یا csv، تا ۵ مگابایت. فایل فقط خوانده می‌شود و ذخیره نمی‌شود.</LatinText>
+              <LatinText>اکسل (xlsx) یا csv تا ۵ مگابایت. فایل شما فقط خوانده می‌شود و جایی ذخیره نمی‌شود.</LatinText>
             </p>
-            <div className="mt-1 flex flex-wrap gap-x-4">
-              <a href="/bom-template.xlsx" download className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:underline sm:min-h-9">
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a href="/bom-template.xlsx" download className="btn-quiet">
                 <Download className="size-4" aria-hidden />
                 فایل نمونه (اکسل)
               </a>
-              <a href="/bom-template.csv" download className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:underline sm:min-h-9">
+              <a href="/bom-template.csv" download className="btn-quiet">
                 <Download className="size-4" aria-hidden />
                 فایل نمونه (csv)
               </a>
@@ -246,8 +246,8 @@ export function BomUpload() {
         </p>
         {!preview ? (
           <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
-            <p className="font-bold text-ink">اینجا می‌بینید فایل را چطور خواندیم.</p>
-            <p>ستون‌ها را خودکار تشخیص می‌دهیم، نشان می‌دهیم چه خوانده‌ایم و چه ردیف‌هایی کنار گذاشته شده، و شما قبل از ساختن سفارش همه‌چیز را اصلاح می‌کنید.</p>
+            <p className="font-bold text-ink">پیش‌نمایش فایل اینجا نمایش داده می‌شود.</p>
+            <p>ستون‌ها خودکار تشخیص داده می‌شوند. پیش از محاسبه می‌بینید چه چیزی خوانده شده و کدام ردیف‌ها کنار گذاشته شده‌اند و می‌توانید هر کدام را اصلاح کنید.</p>
           </div>
         ) : (
           <div className="flex flex-col gap-5">
@@ -272,15 +272,15 @@ export function BomUpload() {
               <h2 id="up-cols-h" ref={stepTwo} tabIndex={-1} className="text-lg font-extrabold text-ink outline-none">
                 ۲. ستون‌ها
               </h2>
-              <p className="mt-1 text-sm text-ink-2">نقش هر ستون را بررسی کنید. اگر چیزی اشتباه بود، اینجا درستش کنید.</p>
+              <p className="mt-1 text-sm text-ink-2">نقش هر ستون را بررسی کنید و اگر درست تشخیص داده نشده، تغییرش دهید.</p>
               <div className="mt-3 flex flex-wrap gap-4">
                 {visibleSheets.length > 1 && (
                   <div className="w-56">
                     <span id="up-sheet-l" className="text-sm font-bold text-ink">
-                      برگه
+                      شیت
                     </span>
                     <AppSelect
-                      label="برگه"
+                      label="شیت"
                       value={preview.sheets.find((s) => s.chosen)?.name ?? ""}
                       onValueChange={(v) => change({ sheet: v, headerRow: null, mapping: {} })}
                       options={visibleSheets.map((s) => ({ value: s.name, label: s.name }))}
@@ -289,9 +289,9 @@ export function BomUpload() {
                   </div>
                 )}
                 <div className="w-56">
-                  <span className="text-sm font-bold text-ink">ردیف عنوان</span>
+                  <span className="text-sm font-bold text-ink">ردیف سرستون‌ها</span>
                   <AppSelect
-                    label="ردیف عنوان"
+                    label="ردیف سرستون‌ها"
                     value={String(preview.header_row ?? 1)}
                     onValueChange={(v) => change({ headerRow: Number(v), mapping: {} })}
                     options={Array.from({ length: 30 }, (_, i) => ({ value: String(i + 1), label: `ردیف ${toFaDigits(i + 1)}` }))}
@@ -329,7 +329,7 @@ export function BomUpload() {
             {/* ---- step 3: review and build */}
             <section aria-labelledby="up-review-h" className="rounded-[var(--radius-label)] border border-line bg-label p-4">
               <h2 id="up-review-h" className="text-lg font-extrabold text-ink">
-                ۳. بررسی و ساخت سفارش
+                ۳. بررسی و محاسبه
               </h2>
               <p className="mt-1 text-sm text-ink-2">
                 {toFaDigits(lines.length)} ردیف خوانده شد
@@ -337,7 +337,7 @@ export function BomUpload() {
               </p>
               {skippedTotal > 0 && (
                 <details className="mt-2 text-sm text-ink-2">
-                  <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-brand sm:min-h-9">جزئیات ردیف‌های کنار گذاشته‌شده</summary>
+                  <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-brand sm:min-h-9">ردیف‌های کنار گذاشته‌شده</summary>
                   <ul className="mt-1 list-disc ps-5 leading-7">
                     {Object.entries(preview.skipped)
                       .filter(([, n]) => n > 0)
@@ -371,19 +371,19 @@ export function BomUpload() {
                 {(preview.skipped.hidden || preview.params.include_hidden) && (
                   <label className="flex min-h-11 items-center gap-2 text-sm text-ink-2 sm:min-h-9">
                     <input type="checkbox" checked={!!opts.includeHidden} onChange={(e) => change({ includeHidden: e.target.checked })} className="size-4" />
-                    ردیف‌های مخفی هم باشند
+                    ردیف‌های مخفی هم حساب شوند
                   </label>
                 )}
                 {(preview.skipped.dnp || preview.params.include_dnp) && (
                   <label className="flex min-h-11 items-center gap-2 text-sm text-ink-2 sm:min-h-9">
                     <input type="checkbox" checked={!!opts.includeDnp} onChange={(e) => change({ includeDnp: e.target.checked })} className="size-4" />
-                    ردیف‌های «نصب نشود» هم باشند
+                    ردیف‌های «نصب نشود» هم حساب شوند
                   </label>
                 )}
               </div>
 
               {lines.length === 0 ? (
-                <p className="mt-4 rounded-[var(--radius-control)] bg-ground p-3 text-sm text-ink-2">ردیفی برای سفارش پیدا نشد. نقش ستون‌ها را بالا بررسی کنید.</p>
+                <p className="mt-4 rounded-[var(--radius-control)] bg-ground p-3 text-sm text-ink-2">ردیفی برای محاسبه پیدا نشد. نقش ستون‌ها را در بخش بالا بررسی کنید.</p>
               ) : (
                 <ul className="mt-4 flex flex-col gap-2" aria-label="ردیف‌های لیست">
                   {lines.map((l, n) => {
@@ -449,8 +449,8 @@ export function BomUpload() {
                               </li>
                             ))}
                             {bad && l.qty !== null && l.qty * boards > MAX_QTY && <li className="text-flag">تعداد نهایی بیش از ۱۰۰٬۰۰۰ می‌شود.</li>}
-                            {bad && (l.qty === null || l.qty < 1) && <li className="text-flag">برای این ردیف تعداد بنویسید.</li>}
-                            {bad && !l.query.trim() && <li className="text-flag">برای این ردیف نام یا شمارهٔ قطعه بنویسید.</li>}
+                            {bad && (l.qty === null || l.qty < 1) && <li className="text-flag">تعداد را وارد کنید.</li>}
+                            {bad && !l.query.trim() && <li className="text-flag">نام یا شمارهٔ قطعه را وارد کنید.</li>}
                           </ul>
                         )}
                       </li>
@@ -483,13 +483,13 @@ export function BomUpload() {
                 disabled={!canBuild}
                 className="mt-4 min-h-12 rounded-[var(--radius-control)] bg-brand px-5 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-ground disabled:text-ink-3"
               >
-                {building ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
+                {building ? "در حال مقایسهٔ فروشگاه‌ها…" : "محاسبهٔ ارزان‌ترین خرید"}
               </button>
               {!canBuild && !building && lines.length > 0 && (
                 <p role="alert" className="mt-2 text-sm leading-7 text-flag">
                   {tooMany
-                    ? `لیست ${toFaDigits(lines.length)} ردیف است و هر سفارش حداکثر ${toFaDigits(limit)} ردیف می‌گیرد؛ ${toFaDigits(lines.length - limit)} ردیف را حذف کنید.`
-                    : `${toFaDigits(needsFix.length)} ردیف هنوز نیاز به اصلاح دارد (علامت قرمز).`}
+                    ? `لیست ${toFaDigits(lines.length)} ردیف دارد و هر بار حداکثر ${toFaDigits(limit)} ردیف محاسبه می‌شود؛ ${toFaDigits(lines.length - limit)} ردیف را حذف کنید.`
+                    : `${toFaDigits(needsFix.length)} ردیف هنوز نیاز به اصلاح دارد (با علامت قرمز).`}
                 </p>
               )}
               {buildError && (

@@ -14,8 +14,8 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         </div>
       </header>
       <main id="main" className="mx-auto max-w-3xl px-4 py-16">
-        <h1 className="text-2xl font-black text-ink">اطلاعات قیمت الان در دسترس نیست</h1>
-        <p className="mt-2 text-ink-2">ارتباط با سرویس قیمت برقرار نشد. چند لحظه بعد دوباره امتحان کنید.</p>
+        <h1 className="text-2xl font-black text-ink">فعلاً نمی‌توانیم قیمت‌ها را نشان دهیم</h1>
+        <p className="mt-2 text-ink-2">ارتباط با سرور برقرار نشد. چند لحظهٔ دیگر دوباره امتحان کنید.</p>
         <button
           type="button"
           onClick={reset}

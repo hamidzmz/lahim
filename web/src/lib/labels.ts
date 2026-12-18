@@ -139,8 +139,8 @@ function toFa(s: string): string {
 }
 
 export const PRICE_FLAG_TEXT: Record<string, string> = {
-  too_low: "قیمت غیرعادی پایین؛ احتمالاً قیمت نمایشی یا کالای دیگر",
-  too_high: "قیمت غیرعادی بالا نسبت به بقیهٔ فروشگاه‌ها",
+  too_low: "قیمت به‌طور غیرعادی پایین است؛ احتمالاً قیمت نمایشی است یا کالای دیگری است",
+  too_high: "قیمت از بقیهٔ فروشگاه‌ها خیلی بالاتر است",
 };
 
 // ------------------------------------------------------------------------------------------------ BOM file import
@@ -165,22 +165,22 @@ export const FLAG_LABELS: Record<string, string> = {
   qty_missing: "تعداد نوشته نشده؛ ۱ در نظر گرفته شد",
   qty_invalid: "تعداد معتبر نیست",
   qty_fractional: "تعداد اعشاری بود؛ به بالا گرد شد",
-  qty_ambiguous_separator: "جداکنندهٔ تعداد مبهم بود؛ هزارگان خوانده شد",
+  qty_ambiguous_separator: "جداکنندهٔ عدد مبهم بود؛ جداکنندهٔ هزارگان در نظر گرفته شد",
   qty_from_designators: "تعداد از شمارهٔ مرجع‌ها شمرده شد",
-  qty_designator_mismatch: "تعداد با شمارهٔ مرجع‌ها نمی‌خواند",
+  qty_designator_mismatch: "تعداد با شمارهٔ مرجع‌ها جور نیست",
   qty_formula_not_calculated: "مقدار فرمول هنوز محاسبه نشده",
   qty_large: "تعداد خیلی زیاد است",
   cell_error: "سلول خطا دارد",
   cell_truncated: "متن سلول بلند بود و کوتاه شد",
   multi_part_cell: "چند قطعه در یک سلول است؛ جدایشان کنید",
   optional: "اختیاری",
-  part_date_cell: "اکسل شمارهٔ قطعه را تاریخ کرده است",
-  part_numeric_cell: "اکسل شمارهٔ قطعه را عدد کرده است",
-  supplier_code_only: "فقط کد فروشنده هست، نه شمارهٔ سازنده",
+  part_date_cell: "اکسل شمارهٔ قطعه را به تاریخ تبدیل کرده است",
+  part_numeric_cell: "اکسل شمارهٔ قطعه را به عدد تبدیل کرده است",
+  supplier_code_only: "فقط کد فروشنده آمده، نه شمارهٔ قطعهٔ سازنده",
   designator_duplicate: "شمارهٔ مرجع تکراری",
-  designator_mixed_prefixes: "شمارهٔ مرجع‌های ترکیبی",
-  digits_normalized: "ارقام فارسی به لاتین تبدیل شد",
-  merged_rows: "چند ردیف جمع شد",
+  designator_mixed_prefixes: "پیشوند شمارهٔ مرجع‌ها یکی نیست",
+  digits_normalized: "ارقام فارسی به انگلیسی تبدیل شد",
+  merged_rows: "چند ردیف یکسان با هم جمع شد",
   dnp: "نصب نشود",
 };
 
@@ -195,12 +195,12 @@ export const SKIP_LABELS: Record<string, string> = {
 };
 
 export const IMPORT_WARNING_LABELS: Record<string, string> = {
-  macro_ignored: "فایل ماکرو دارد؛ ماکرو نادیده گرفته شد.",
-  external_links_ignored: "فایل به فایل دیگری لینک دارد؛ لینک دنبال نشد.",
-  hidden_sheets: "برگه‌های مخفی نادیده گرفته شدند.",
-  sheets_truncated: "فقط ۲۰ برگهٔ اول فهرست شد.",
-  hidden_rows_skipped: "ردیف‌های مخفی نادیده گرفته شدند.",
-  dnp_skipped: "ردیف‌های «نصب نشود» نادیده گرفته شدند.",
-  formula_not_calculated: "بعضی فرمول‌ها در فایل محاسبه نشده بودند. فایل را در اکسل باز و دوباره ذخیره کنید.",
+  macro_ignored: "فایل ماکرو داشت که اجرا نشد.",
+  external_links_ignored: "فایل به فایل دیگری لینک داشت که باز نشد.",
+  hidden_sheets: "شیت‌های مخفی خوانده نشدند.",
+  sheets_truncated: "فقط ۲۰ شیت اول نمایش داده شد.",
+  hidden_rows_skipped: "ردیف‌های مخفی خوانده نشدند.",
+  dnp_skipped: "ردیف‌های «نصب نشود» خوانده نشدند.",
+  formula_not_calculated: "بعضی فرمول‌های فایل محاسبه نشده بودند. فایل را در اکسل باز کنید و دوباره ذخیره کنید.",
   no_identifying_column: "ستونی برای شمارهٔ قطعه پیدا نشد. نقش ستون‌ها را خودتان انتخاب کنید.",
 };

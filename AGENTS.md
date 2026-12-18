@@ -94,7 +94,8 @@ Full text: `.claude/rules/background-processing-law.md`.
 The design follows the ParsPardaz product family (the monitoring and CRM platforms). The full contract, with tokens, is `.claude/rules/design-system.md`. In short:
 
 - Canvas `#f5f7fa`; white surfaces with 12px radius; navy ink; CRM blue `#1d4ed8` for actions only.
-- Green means "original" and nothing else. Amber means "copy". Red means "flagged". Status badges follow the family badge style.
+- Teal-green means "original" and nothing else. Orange means "copy". Slate grey means "unknown". Red means "flagged". Status badges carry an icon per class (`auth-badge.tsx`), so color is never the only cue.
+- Secondary actions are real buttons (`.btn-quiet`, `.btn-soft`), never underlined text.
 - Yekan Bakh is the only typeface. Persian digits through `web/src/lib/format.ts`.
 - A BackLink is mandatory on every detail route (`web/src/components/back-link.tsx`).
 - Phone contract: four full result rows per viewport at 390x844, 44px touch targets.

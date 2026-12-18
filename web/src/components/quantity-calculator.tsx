@@ -33,7 +33,7 @@ export function QuantityCalculator({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="qty-h" className="flex items-center gap-2 font-extrabold text-ink">
           <Calculator className="size-[18px] text-ink-2" aria-hidden />
-          قیمت برای تعداد شما
+          قیمت برای تعداد دلخواه
         </h2>
         <div className="flex items-center gap-2">
           <div className="flex items-stretch overflow-hidden lg:h-10 rounded-[var(--radius-control)] border border-line-strong">
@@ -111,7 +111,7 @@ function notes(q: ReturnType<typeof quotes>[number], qty: number): string {
   const bits: string[] = [];
   if (q.offer.pack_qty > 1) bits.push(`${toFaDigits(q.units)} بستهٔ ${toFaDigits(q.offer.pack_qty)} عددی`);
   if (q.breakAt) bits.push(`قیمت عمده از ${toFaDigits(q.breakAt)} عدد`);
-  if (q.offer.min_qty > 1 && q.units > Math.ceil(qty / Math.max(1, q.offer.pack_qty))) bits.push(`حداقل سفارش ${toFaDigits(q.offer.min_qty)}`);
+  if (q.offer.min_qty > 1 && q.units > Math.ceil(qty / Math.max(1, q.offer.pack_qty))) bits.push(`حداقل سفارش ${toFaDigits(q.offer.min_qty)} عدد`);
   if (q.extra > 0) bits.push(`${toFaDigits(q.extra)} عدد اضافه`);
   return bits.join(" · ") || "دقیقاً همین تعداد";
 }

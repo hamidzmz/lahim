@@ -8,9 +8,9 @@ import { SiteFooter } from "@/components/site-footer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { default: "لحیم | جست‌وجوی قطعات الکترونیکی", template: "%s | لحیم" },
+  title: { default: "لحیم | مقایسهٔ قیمت قطعات الکترونیکی", template: "%s | لحیم" },
   description:
-    "قیمت هر قطعهٔ الکترونیکی در فروشگاه‌های ایران، جدا برای اصل و کپی، به‌ازای هر عدد؛ و ارزان‌ترین سفارش کامل برای لیست قطعات.",
+    "قیمت قطعات الکترونیکی را در فروشگاه‌های ایران مقایسه کنید: قیمت هر عدد، اصل و کپی جدا از هم، و ارزان‌ترین راه خرید یک لیست کامل قطعات.",
 };
 
 export const viewport: Viewport = {
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:font-bold"
         >
-          رفتن به محتوا
+          پرش به محتوای اصلی
         </a>
         {children}
         <SiteFooter />
