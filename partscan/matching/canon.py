@@ -46,6 +46,7 @@ _STRONG_BOARD = re.compile(
 )
 _FITS = re.compile(r"مناسب|برای|سازگار|جهت|مخصوص|ویژه|استفاده|بوت ?لودر|\bfor\b|\bcompatible\b|bootloader", re.I)
 # Tokens that name a board family rather than a part to buy on its own.
+_PART_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-.+#]*[A-Za-z0-9]")
 _BOARD_FAMILY_TOKEN = re.compile(r"^(ESP32|ESP8266|ESP32-?S[23]|ESP32-?C[36]|RP2040|STM32)$")
 _DISPLAY_LEAD = re.compile(r"^\s*(?:ماژول\s*)?(?:نمایشگر|صفحه ?نمایش|ال ?سی ?دی|lcd|tft|oled|display)", re.I)
 # Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
@@ -70,7 +71,18 @@ _PASSIVE = re.compile(
 )
 
 
-def detect_form(title: str, category: str, package: str, mpn: str = "") -> tuple[str, str]:
+def _first_part_number_at(text: str) -> int:
+    """Position of the first token that is a part number of its own (not a board family, value or package)."""
+    for m in _PART_TOKEN.finditer(text):
+        token = m.group(0).upper()
+        if (re.search(r"[A-Z]", token) and re.search(r"\d", token) and len(token) >= 4
+                and not is_spec_token(token) and not _PKG_TOKEN.match(token)
+                and not _BOARD_FAMILY_TOKEN.match(token) and not re.match(r"^(R\d|V\d(\.\d)?)$", token)):
+            return m.start()
+    return len(text)
+
+
+def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
     text = clean_text(title)
     cat = clean_text(category)
     if _ACCESSORY.search(text):
@@ -81,12 +93,14 @@ def detect_form(title: str, category: str, package: str, mpn: str = "") -> tuple
         return "accessory", "title sells a display made for a board"
     # A title that opens with a chip or passive word sells that part, even when it names the board it fits
     # ("آی سی CH340G Arduino Nano", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو"). The one exception: a
-    # chip-word title that names a development board outright and gives no part number of its own, only a
-    # board family ("میکروکنترلر ESP32 برد توسعه 30 پین", "میکروکنترلر آردوینو اونو Arduino UNO R3").
+    # chip-word title whose board wording comes before any part number of its own (a board family such as
+    # ESP32 does not count) and is not introduced by a fit word ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102",
+    # "میکروکنترلر آردوینو نانو Arduino Nano CH340").
     part_lead = bool(_PASSIVE.match(text) or _CHIP_WORDS.match(text))
-    if (_CHIP_WORDS.match(text) and _STRONG_BOARD.search(text) and not _FITS.search(text)
-            and (not mpn or _BOARD_FAMILY_TOKEN.match(_clean_mpn(mpn)))):
-        part_lead = False
+    if _CHIP_WORDS.match(text) and not _PASSIVE.match(text):
+        board_at = min((m.start() for m in (_STRONG_BOARD.search(text), _BOARD.search(text)) if m), default=-1)
+        if board_at >= 0 and board_at < _first_part_number_at(text) and not _FITS.search(text[:board_at]):
+            part_lead = False
     if (package == "BOARD" or _BOARD.search(text)) and not part_lead:
         return "board", "title names a dev board"
     if package == "MODULE" or (_MODULE.search(text) and not _CHIP_WORDS.match(text)):
@@ -448,7 +462,7 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
 def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
     mpn = _pick_mpn(title, mpn)
     title_pkg = package or detect_package(title, mpn)
-    form, form_reason = detect_form(title, category, title_pkg, mpn)
+    form, form_reason = detect_form(title, category, title_pkg)
 
     if form == "board":
         model, attrs, conf, reason = board_identity(title)

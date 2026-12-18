@@ -278,3 +278,16 @@ def test_chip_for_a_dev_board_is_not_a_board(title):
 ])
 def test_passive_title_naming_a_board_stays_a_passive(title):
     assert identify(title, "", "", "").form == "passive"
+
+
+# --- Regressions found by the independent verifier (run 4) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر آردوینو نانو Arduino Nano CH340", "board:Arduino Nano"),
+    ("میکروکنترلر Arduino Uno R3 DIP CH340", "board:Arduino Uno"),
+    ("میکروکنترلر آردوینو مگا Arduino Mega 2560 CH340", "board:Arduino Mega 2560"),
+    ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102", "board:ESP32 dev board 30-pin"),
+    ("میکروکنترلر آردوینو اونو Arduino Uno R3 ATMEGA328P", "board:Arduino Uno"),
+    ("میکروکنترلر ESP32 برد توسعه 30 پین جهت پروژه های IoT", "board:ESP32 dev board 30-pin"),
+])
+def test_chip_word_title_that_sells_a_board_is_a_board(title, expected):
+    assert key(title) == expected
