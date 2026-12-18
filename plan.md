@@ -4,6 +4,35 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# BOM upload: full style test, xls and ods, detection fixes — Implementation Plan
+
+- **Branch**: `feat/bom-xls-ods` (from `feat/excel-bom-import` at `6b4d4e9`)
+- **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md` (existing; delta in section 16 of the spec)
+- **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`, section 16
+- **Status**: IN_PROGRESS (code, tests and browser run done; verifier pending)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "make sure you test the BOM excel file uploading that we made in full make sure it works for different kind of style of excel files and it correctly detects the BOM this is a very important feature"
+
+## 1. Scope
+
+`partscan/bom/spreadsheet/` (reader, detect, lines), `web/src/components/bom-upload.tsx` (accepted types, help text), `web/src/lib/labels.ts` (one warning text), tests and fixtures. No price, matching or optimizer change.
+
+## 2. Steps
+
+- [x] Run the existing corpus (205 files, 8 random seeds) and the API tests: green before any change.
+- [x] 18 hand-written styles (Persian invoice with merged title and totals, Persian-digit and text quantities, Altium, one column of part numbers, header on row 7, cover sheet, DNP, values only, caps headers, Windows-1256 CSV, UTF-8 BOM CSV, TSV, blank columns, remarks in the part cell, 40 columns, merged group column, hidden row, thousands separators): 14 of 18 read as expected; 4 defects found.
+- [x] Fix the 4 detection defects and accept `.xls` and `.ods`; 18 of 18 now read as expected.
+- [x] Browser run at 1280x800 (Playwright, built web app on :3001, new backend on :8000): Persian invoice `.xlsx` uploaded, columns detected, 6 lines, 1 subtotal row skipped, plan computed (2 shops, total with shipping); `.xls` (10 lines) and the single-column file (6 lines, quantity assumed 1 with the notice) uploaded. Screenshots in `artifacts/qa/2026-12-18/` (not committed).
+- [x] `npx tsc --noEmit` and `npm run lint` clean; full `pytest` 838 passed.
+- [ ] Independent verifier run; record the verdict here.
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending.
+
+---
+
 # Grouping fix (Mega 2560 and the audit's defect kinds) — Implementation Plan
 
 - **Branch**: `claude/grouping-fix-oh2nk6` (from `feat/excel-bom-import` at `4488830`, which holds the audit)

@@ -56,8 +56,6 @@ def test_import_returns_a_preview_that_matches_the_labels() -> None:
         ("F-11b", 400, "import_unsupported_type"),
         ("F-12b", 400, "import_too_many_rows"),
         ("F-12c", 400, "import_too_many_rows"),
-        ("F-01x", 400, "import_unsupported_type"),
-        ("F-01o", 400, "import_unsupported_type"),
     ],
 )
 @pytest.mark.parametrize("lang", ["en", "fa"])

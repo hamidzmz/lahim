@@ -22,7 +22,7 @@ NEEDS_HEADER = ("mpn", "value", "package", "description", "manufacturer")
 _ALIASES: dict[str, list[str]] = {
     "row": ["no", "item", "line", "index", "ردیف", "شماره"],
     "mpn": ["mpn", "manufacturer part number", "mfr part number", "mfr no", "part number", "part no", "part", "pn", "p n", "model", "partnumber",
-            "شماره قطعه", "نام قطعه", "مدل", "کد قطعه", "پارت نامبر", "شماره قطعه سازنده", "قطعه"],
+            "شماره قطعه", "نام قطعه", "مدل", "کد قطعه", "پارت نامبر", "شماره قطعه سازنده", "قطعه", "نام", "نام کالا", "کالا", "نام کالا", "name", "part name", "item name", "component", "components"],
     "manufacturer": ["manufacturer", "mfr", "brand", "maker", "سازنده", "برند", "شرکت"],
     "description": ["description", "desc", "details", "توضیحات", "شرح", "مشخصات"],
     "value": ["value", "comment", "val", "ظرفیت", "مشخصه", "مقدار قطعه"],
@@ -35,7 +35,7 @@ _ALIASES: dict[str, list[str]] = {
     "price": ["unit price", "price", "price usd", "ext usd", "extended price", "cost", "total price", "قیمت", "فی"],
     "url": ["url", "link", "datasheet", "لینک"],
 }
-_WEAK = {"no", "item", "line", "index", "part", "model", "count", "case", "ref", "amount", "val", "pn", "شماره", "مقدار", "مدل", "شرکت", "device", "price", "قطعه"}
+_WEAK = {"نام", "name", "no", "item", "line", "index", "part", "model", "count", "case", "ref", "amount", "val", "pn", "شماره", "مقدار", "مدل", "شرکت", "device", "price", "قطعه"}
 ALIAS: dict[str, tuple[str, float]] = {}
 for _role, _names in _ALIASES.items():
     for _name in _names:
@@ -207,6 +207,18 @@ def classify(rows: list[list[Any]], header_row: int | None, overrides: dict[int,
             continue
         assigned[c] = role
         taken.add(role)
+    # "Item" over a column of part numbers is the part column, not a row counter ("Item", "Qty", "Notes" sheets)
+    if not any(r in assigned.values() for r in ("mpn", "description", "value")):
+        for c in range(width):
+            if assigned.get(c) == "row" and content_scores([row[c] for row in data if c < len(row)]).get("mpn", 0.0) >= 0.5 \
+                    and "mpn" not in assigned.values():
+                assigned[c] = "mpn"
+    # "مقدار" is both "quantity" and "value" in Persian: over cells like 10k or 100nF it is the value column
+    if "value" not in assigned.values():
+        for c in range(width):
+            if norm_header(headers[c]) == "مقدار" and assigned.get(c, "ignore") in ("ignore", "qty") and                     content_scores([row[c] for row in data if c < len(row)]).get("value", 0.0) >= 1.0:  # units (k, nF, uF), not a plain number
+                assigned[c] = "value"
+                break
     # a second column that looks like a part-number column (a distributor's own number) is the supplier code
     for c in range(width):
         if c not in assigned and header_candidates(headers[c]).get("mpn", 0) >= 0.7:

@@ -1,0 +1,4 @@
+Qty	Part
+10	NE555P
+5	LM7805
+2	IRF3205
