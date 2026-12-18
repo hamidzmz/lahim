@@ -12,11 +12,9 @@ import { PriceField } from "./price-field";
  * identity, a captioned field strip, prices, chevron.
  */
 export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
-  const hasKnown = hit.from_original != null || hit.from_copy != null;
-  // Original, copy and unknown are three separate prices, each shown as its own tag (never blended).
-  const showUnknown = hasKnown && hit.from_unknown != null;
-  const tags = hasKnown ? (showUnknown ? 3 : 2) : 1;
-  const nothingInStock = !hasKnown && hit.from_unknown == null;
+  // Original, copy and unknown are three separate prices, each in its own tag and always in the same column,
+  // so a class can be compared down the list (never blended). The unit is printed once, above the list.
+  const nothingInStock = hit.from_original == null && hit.from_copy == null && hit.from_unknown == null;
   const href = from ? `${partHref(hit.part_key)}?from=${encodeURIComponent(from)}` : partHref(hit.part_key);
 
   return (
@@ -58,12 +56,6 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
               <dt>پیشنهاد</dt>
               <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
             </div>
-            {!nothingInStock && (
-              <div className="flex items-baseline gap-1 sm:ps-3">
-                <dt className="sr-only">واحد قیمت</dt>
-                <dd className="text-xs text-ink-3">قیمت هر عدد، تومان</dd>
-              </div>
-            )}
             {hit.flagged_offers > 0 && (
               <div className="flex items-center gap-1 text-flag sm:ps-3">
                 <TriangleAlert className="size-3.5" aria-hidden />
@@ -77,19 +69,11 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
           {nothingInStock ? (
             <p className="text-sm text-ink-3">الان هیچ فروشگاهی موجود ندارد.</p>
           ) : (
-            <>
-              <div className={`grid gap-2 ${tags === 3 ? "grid-cols-3" : tags === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
-                {hasKnown ? (
-                  <>
-                    <PriceField band="orig" price={hit.from_original} />
-                    <PriceField band="copy" price={hit.from_copy} />
-                    {showUnknown && <PriceField band="unk" price={hit.from_unknown} />}
-                  </>
-                ) : (
-                  <PriceField band="unk" price={hit.from_unknown} />
-                )}
-              </div>
-            </>
+            <div className="grid grid-cols-3 gap-2">
+              <PriceField band="orig" price={hit.from_original} />
+              <PriceField band="copy" price={hit.from_copy} />
+              <PriceField band="unk" price={hit.from_unknown} />
+            </div>
           )}
         </div>
 

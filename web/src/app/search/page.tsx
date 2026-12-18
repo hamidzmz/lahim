@@ -96,7 +96,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                   </Link>
                 ))}
               </div>
-              <p className="ms-auto hidden text-xs text-ink-3 md:block">قیمت هر عدد، به تومان، اصل و کپی جدا</p>
+              <p className="ms-auto text-xs text-ink-3">قیمت‌ها برای هر عدد و به تومان؛ اصل، کپی و نامشخص جدا</p>
             </div>
 
             {chips.length > 0 && (
@@ -124,7 +124,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
             {result.results.length > 0 ? (
               <>
-                <ol className="mt-3 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
+                <p className="mt-2.5 text-xs text-ink-3 sm:hidden">قیمت‌ها برای هر عدد و به تومان</p>
+                <ol className="mt-1.5 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
                   {result.results.map((hit) => (
                     <PartRow key={hit.part_key} hit={hit} from={searchHref(state)} />
                   ))}

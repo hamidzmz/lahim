@@ -25,7 +25,9 @@ export function PriceField({
   const b = BAND[band];
   if (price == null) {
     return (
-      <div className="flex min-h-12 min-w-0 flex-col justify-center rounded-[var(--radius-control)] border border-dashed border-line-strong bg-label px-3 py-1.5">
+      // A class with no offer is a quiet slot (no tint, no line) so the classes that do have a price stand out,
+      // while the column stays in place and the word says it plainly.
+      <div className="flex min-h-12 min-w-0 flex-col justify-center rounded-[var(--radius-control)] bg-ground px-2.5 py-1">
         <span className="flex items-center gap-1.5 text-xs font-bold text-ink-3">
           <span className="size-1.5 shrink-0 rounded-full bg-line-strong" aria-hidden />
           {size === "md" ? b.short : b.name}
@@ -44,6 +46,7 @@ export function PriceField({
           {b.short}
         </span>
         <span className="num text-[0.9375rem] font-bold leading-5 text-ink sm:text-base sm:leading-6">{formatToman(price)}</span>
+        {caption && <span className="text-xs leading-5 text-ink-3">{caption}</span>}
       </div>
     );
   }

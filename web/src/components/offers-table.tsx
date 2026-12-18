@@ -6,17 +6,12 @@ import { ArrowDownWideNarrow, ExternalLink, FileText, TriangleAlert } from "luci
 import { AppSelect } from "@/components/app-select";
 import type { Offer } from "@/lib/api";
 import { formatAgo, formatToman, toFaDigits } from "@/lib/format";
-import { AUTH_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES, authBand, type AuthBand } from "@/lib/labels";
+import { PRICE_FLAG_TEXT, SHOP_NAMES, authBand, type AuthBand } from "@/lib/labels";
+import { AuthBadge } from "./auth-badge";
 import { PartImage } from "./part-image";
 
 type Filter = "all" | AuthBand;
 type Sort = "price" | "stock" | "shop";
-
-const BAND_CHIP: Record<AuthBand, string> = {
-  orig: "bg-orig text-white",
-  copy: "bg-copy text-white",
-  unk: "bg-unk-tint text-ink-2 ring-1 ring-line-strong",
-};
 
 /** Every offer for one part. Rows on phones, a table from the sm breakpoint; same data, same order. */
 export function OffersTable({ offers }: { offers: Offer[] }) {
@@ -125,7 +120,6 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
 }
 
 function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
-  const band = authBand(o.authenticity);
   const shop = SHOP_NAMES[o.shop] ?? o.shop;
   const breaks = o.price_breaks.filter((b) => b.min_qty > 1);
   return (
@@ -143,9 +137,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
         </div>
       </td>
       <td className="row-start-2 sm:row-auto sm:px-3 sm:py-3">
-        <span className={`inline-block rounded-[4px] px-2 text-xs font-bold leading-6 ${BAND_CHIP[band]}`}>
-          {AUTH_NAMES[o.authenticity]}
-        </span>
+        <AuthBadge authenticity={o.authenticity} />
       </td>
       <td className="col-start-2 row-start-1 text-end sm:col-auto sm:row-auto sm:px-3 sm:py-3 sm:text-start">
         {o.unit_price_toman == null ? (

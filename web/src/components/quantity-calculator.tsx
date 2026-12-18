@@ -5,7 +5,8 @@ import { Calculator, Minus, Plus } from "lucide-react";
 
 import type { Offer } from "@/lib/api";
 import { formatToman, toAsciiDigits, toFaDigits } from "@/lib/format";
-import { AUTH_NAMES, SHOP_NAMES, authBand } from "@/lib/labels";
+import { SHOP_NAMES } from "@/lib/labels";
+import { AuthBadge } from "./auth-badge";
 import { quotes } from "@/lib/quote";
 import { AddToList } from "./add-to-list";
 
@@ -73,7 +74,6 @@ export function QuantityCalculator({
       ) : (
         <ol className="mt-3 divide-y divide-line">
           {top.map((q, i) => {
-            const band = authBand(q.offer.authenticity);
             return (
               <li key={`${q.offer.url}-${q.offer.seller}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
                 <span className={`num flex size-6 items-center justify-center rounded-full text-xs font-bold ${i === 0 ? "bg-brand text-white" : "bg-ground text-ink-2"}`}>
@@ -82,12 +82,8 @@ export function QuantityCalculator({
                 <span className="min-w-0 flex-1">
                   <span className="font-bold text-ink">{SHOP_NAMES[q.offer.shop] ?? q.offer.shop}</span>
                   {q.offer.seller && <span className="text-xs text-ink-3"> · {q.offer.seller}</span>}
-                  <span
-                    className={`ms-2 rounded-[4px] px-1.5 text-xs font-bold leading-5 ${
-                      band === "orig" ? "bg-orig text-white" : band === "copy" ? "bg-copy text-white" : "bg-unk-tint text-ink-2"
-                    }`}
-                  >
-                    {AUTH_NAMES[q.offer.authenticity]}
+                  <span className="ms-2 align-middle">
+                    <AuthBadge authenticity={q.offer.authenticity} />
                   </span>
                   <span className="block text-xs text-ink-3">
                     {notes(q, qty)}
