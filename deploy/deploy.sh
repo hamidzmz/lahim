@@ -29,7 +29,15 @@ DB_SIZE="$(wc -c < "$DB" | tr -d ' ')"
 if [ "$DB_SIZE" -lt 10000000 ]; then
   echo "$DB is $DB_SIZE bytes: that is the LFS pointer. Run 'git lfs pull' or set LAHIM_DB to the real file." >&2; exit 1
 fi
-DB_SHA="$(sha256sum "$DB" | cut -d' ' -f1)"
+
+# The snapshot is in WAL mode, and SQLite cannot open a WAL database from a read-only mount (it must create a
+# -shm file next to it): the API fails with "unable to open database file". Ship a copy switched to the
+# rollback journal: same data pages, only the file header changes. The hash below is of the shipped copy.
+SHIP_DB="data/parts.ship.db"   # git-ignored (data/*.db)
+trap 'rm -f "$SHIP_DB"' EXIT
+cp "$DB" "$SHIP_DB"
+python -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); print('journal_mode:', c.execute('PRAGMA journal_mode=DELETE').fetchone()[0]); c.close()" "$SHIP_DB"
+DB_SHA="$(sha256sum "$SHIP_DB" | cut -d' ' -f1)"
 
 docker info >/dev/null 2>&1 || { echo "Docker is not running on this machine." >&2; exit 1; }
 "${SSH[@]}" true || { echo "Cannot reach $LAHIM_SERVER with key $KEY." >&2; exit 1; }
@@ -52,7 +60,7 @@ echo "==> database snapshot"
 REMOTE_SHA="$("${SSH[@]}" "sha256sum $APP_DIR/data/parts.db 2>/dev/null | cut -d' ' -f1" || true)"
 DB_CHANGED=0
 if [ "$REMOTE_SHA" != "$DB_SHA" ]; then
-  "${SCP[@]}" "$DB" "$LAHIM_SERVER:$APP_DIR/data/parts.db.new"
+  "${SCP[@]}" "$SHIP_DB" "$LAHIM_SERVER:$APP_DIR/data/parts.db.new"
   "${SSH[@]}" "echo '$DB_SHA  $APP_DIR/data/parts.db.new' | sha256sum -c - && mv $APP_DIR/data/parts.db.new $APP_DIR/data/parts.db"
   DB_CHANGED=1
 else
