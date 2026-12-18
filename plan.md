@@ -4,6 +4,18 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Snapshot release 2 (ESP32, 1N4007, BOM upload merged) — Implementation Plan
+
+- **Branch**: `chore/data-snapshot-showcase` (from `feat/excel-bom-import` at `9c56825`)
+- **Status**: IMPLEMENTED
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "Yes, push it", answering "Commit and push the rebuilt snapshot to GitHub too?"
+
+`data/parts.db` (Git LFS) rebuilt from the same crawl (51,115 offers) with the merged matcher (`9c56825`): `partscan.matching.build`, then `partscan.search.index`, WAL checkpointed. SHA-256 `5bef05fb4c8bad9126bdc2bac0d201f790c425d92afb26a9d85e0b1caee1bdcd`, 126,648,320 bytes, 32,032 parts, 573 flagged offers, `pragma integrity_check` ok. `board:Arduino Mega 2560` 21 offers / 5 shops; `chip:1N4007:THT` 33 and `:SMD` 19; largest plain ESP32 group 13 offers. Previous file kept locally at `data/backup/parts.pre-showcase-2026-12-18.db` (not committed). Checked on the running API (:8000) after the swap; `.xls` import returns 10 lines.
+
+---
+
 # Showcase grouping: ESP32 and 1N4007 searches — Implementation Plan
 
 - **Branch**: `fix/esp32-1n4007-grouping` (from `feat/excel-bom-import` at `6b4d4e9`)
