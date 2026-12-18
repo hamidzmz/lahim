@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ExternalLink, Package, TriangleAlert } from "lucide-react";
 
 import { optimizeBom, partHref, type BomChoice, type BomLine, type BomPlan, type Form } from "@/lib/api";
+import { messageForError } from "@/lib/errors";
 import { formatToman, formatTomanShort, toAsciiDigits, toFaDigits } from "@/lib/format";
 import { AUTH_NAMES, SHOP_NAMES, authBand } from "@/lib/labels";
 import { FieldLabel, RequiredLegend } from "./field-label";
@@ -40,6 +41,7 @@ export function BomTool() {
   const [policy, setPolicy] = useState<BomPlan["policy"]>("any");
   const [plan, setPlan] = useState<BomPlan | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "error" | "toolong">("idle");
+  const [message, setMessage] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -53,7 +55,8 @@ export function BomTool() {
     try {
       setPlan(await optimizeBom(toAsciiDigits(text), policy));
       setState("idle");
-    } catch {
+    } catch (e) {
+      setMessage(messageForError(e, "ساختن سفارش انجام نشد. اتصال را بررسی کنید و دوباره امتحان کنید."));
       setState("error");
     }
   }
@@ -140,7 +143,7 @@ export function BomTool() {
         )}
         {state === "error" && (
           <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
-            ساختن سفارش انجام نشد. اتصال را بررسی کنید و دوباره امتحان کنید.
+            {message}
           </p>
         )}
       </form>

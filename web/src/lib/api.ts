@@ -168,8 +168,22 @@ export interface BomPlan {
 }
 
 export class ApiError extends Error {
-  constructor(public status: number) {
-    super(`api ${status}`);
+  constructor(
+    public status: number,
+    public code: string | null = null,
+    public field: string | null = null,
+  ) {
+    super(`api ${status}${code ? ` ${code}` : ""}`);
+  }
+}
+
+/** Build an ApiError from a failed response, reading the stable `code` the API sends (never its English message). */
+async function apiError(res: Response): Promise<ApiError> {
+  try {
+    const body = (await res.json()) as { code?: string; field?: string | null };
+    return new ApiError(res.status, typeof body.code === "string" ? body.code : null, body.field ?? null);
+  } catch {
+    return new ApiError(res.status);
   }
 }
 
@@ -180,7 +194,7 @@ function base(): string {
 
 async function get<T>(path: string, revalidate = 60): Promise<T> {
   const res = await fetch(`${base()}${path}`, { next: { revalidate } });
-  if (!res.ok) throw new ApiError(res.status);
+  if (!res.ok) throw await apiError(res);
   return res.json() as Promise<T>;
 }
 
@@ -227,7 +241,7 @@ export function getEvidence(): Promise<Evidence> {
 
 export async function suggest(q: string, signal?: AbortSignal): Promise<Suggestions> {
   const res = await fetch(`/api/suggest?q=${encodeURIComponent(q)}`, { signal });
-  if (!res.ok) throw new ApiError(res.status);
+  if (!res.ok) throw await apiError(res);
   return res.json() as Promise<Suggestions>;
 }
 
@@ -249,10 +263,82 @@ export async function optimizeBom(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, policy, part_keys: partKeys }),
   });
-  if (!res.ok) throw new ApiError(res.status);
+  if (!res.ok) throw await apiError(res);
   return res.json() as Promise<BomPlan>;
 }
 
 export function partHref(key: string): string {
   return `/part/${encodeURIComponent(key)}`;
+}
+
+// ------------------------------------------------------------------------------------------------ BOM from a file
+export interface ImportColumn {
+  index: number;
+  header: string;
+  role: string;
+  alternatives: string[];
+  samples: string[];
+}
+
+export interface ImportLine {
+  qty: number | null;
+  query: string | null;
+  note: string;
+  source_row: number;
+  flags: string[];
+  excluded: boolean;
+}
+
+export interface ImportPreview {
+  file: { kind: string; size: number };
+  sheets: { name: string; rows: number; visible: boolean; chosen: boolean }[];
+  header_row: number | null;
+  columns: ImportColumn[];
+  lines: ImportLine[];
+  skipped: Record<string, number>;
+  warnings: { code: string }[];
+  limits: { max_lines: number; max_import_lines: number; max_rows: number; max_bytes: number };
+  params: { boards: number; include_hidden: boolean; include_dnp: boolean };
+}
+
+export interface ImportOptions {
+  sheet?: string;
+  headerRow?: number | null;
+  mapping?: Record<number, string>;
+  includeHidden?: boolean;
+  includeDnp?: boolean;
+}
+
+/** Upload a spreadsheet or CSV; the server reads it in memory and returns what it understood. Nothing is stored. */
+export async function importBom(file: File, opts: ImportOptions = {}): Promise<ImportPreview> {
+  const form = new FormData();
+  form.append("file", file);
+  if (opts.sheet) form.append("sheet", opts.sheet);
+  if (opts.headerRow) form.append("header_row", String(opts.headerRow));
+  if (opts.mapping && Object.keys(opts.mapping).length) form.append("mapping", JSON.stringify(opts.mapping));
+  if (opts.includeHidden) form.append("include_hidden", "true");
+  if (opts.includeDnp) form.append("include_dnp", "true");
+  const res = await fetch(`${base()}/api/bom/import`, { method: "POST", body: form });
+  if (!res.ok) throw await apiError(res);
+  return res.json() as Promise<ImportPreview>;
+}
+
+export interface BomLineInput {
+  qty: number;
+  query: string;
+  note?: string;
+}
+
+export async function optimizeBomLines(
+  lines: BomLineInput[],
+  policy: BomPlan["policy"],
+  partKeys: Record<number, string> = {},
+): Promise<BomPlan> {
+  const res = await fetch(`${base()}/api/bom`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ lines, policy, part_keys: partKeys }),
+  });
+  if (!res.ok) throw await apiError(res);
+  return res.json() as Promise<BomPlan>;
 }

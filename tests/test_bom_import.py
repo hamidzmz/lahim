@@ -108,3 +108,20 @@ def test_random_corpora_match_their_labels(tmp_path: Path, seed: int) -> None:
         if problems:
             failures.append(f"{entry['file']}: {problems[0]}")
     assert not failures, f"{len(failures)} files differ for seed {seed}:\n" + "\n".join(failures[:15])
+
+
+def test_a_sheet_without_a_part_column_returns_the_columns_to_choose_from() -> None:
+    data = b"alpha,beta,gamma\r\nfoo,bar,baz\r\n"
+    got = import_bom(data)
+    assert got["lines"] == [] and [w["code"] for w in got["warnings"]] == ["no_identifying_column"]
+    assert len(got["columns"]) == 3
+    fixed = import_bom(data, mapping={0: "mpn", 1: "qty"}, header_row=1)
+    assert [ln["query"] for ln in fixed["lines"]] == ["foo"] and fixed["lines"][0]["flags"] == ["qty_invalid"]
+
+
+@pytest.mark.parametrize("name", ["bom-template.xlsx", "bom-template.csv"])
+def test_the_downloadable_templates_import_cleanly(name: str) -> None:
+    got = import_bom((Path(__file__).parent.parent / "web" / "public" / name).read_bytes())
+    assert [(ln["qty"], ln["query"], ln["flags"]) for ln in got["lines"]] == [
+        (2, "NE555P", []), (1, "LM7805", []), (1, "ATMEGA328P-PU", []), (4, "IRF3205", []), (10, "BC547", [])]
+    assert {c["role"] for c in got["columns"]} == {"row", "mpn", "description", "qty"} and got["warnings"] == []

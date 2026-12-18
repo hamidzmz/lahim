@@ -18,7 +18,7 @@ export default async function ListPage({ searchParams }: { searchParams: Search 
           برای هر ردیف همهٔ فروشگاه‌ها را می‌سنجیم و ترکیبی را انتخاب می‌کنیم که جمع قیمت و هزینهٔ ارسال کمترین شود؛ گاهی
           خرید یک قطعهٔ کمی گران‌تر از همان فروشگاه، یک بستهٔ ارسالی را حذف می‌کند.
         </p>
-        <ListTool initialMode={mode === "paste" ? "paste" : "list"} />
+        <ListTool initialMode={mode === "paste" ? "paste" : mode === "upload" ? "upload" : "list"} />
       </main>
     </>
   );

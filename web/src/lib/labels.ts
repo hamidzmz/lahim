@@ -123,3 +123,65 @@ export const PRICE_FLAG_TEXT: Record<string, string> = {
   too_low: "قیمت غیرعادی پایین؛ احتمالاً قیمت نمایشی یا کالای دیگر",
   too_high: "قیمت غیرعادی بالا نسبت به بقیهٔ فروشگاه‌ها",
 };
+
+// ------------------------------------------------------------------------------------------------ BOM file import
+export const ROLE_LABELS: Record<string, string> = {
+  mpn: "شمارهٔ قطعه",
+  qty: "تعداد",
+  value: "مقدار (مثل 10k)",
+  package: "پکیج",
+  description: "توضیحات",
+  manufacturer: "سازنده",
+  designators: "شمارهٔ مرجع",
+  supplier: "کد فروشنده",
+  row: "شمارهٔ ردیف",
+  dnp: "نصب نشود",
+  note: "یادداشت",
+  price: "قیمت",
+  url: "لینک",
+  ignore: "نادیده بگیر",
+};
+
+export const FLAG_LABELS: Record<string, string> = {
+  qty_missing: "تعداد نوشته نشده؛ ۱ در نظر گرفته شد",
+  qty_invalid: "تعداد معتبر نیست",
+  qty_fractional: "تعداد اعشاری بود؛ به بالا گرد شد",
+  qty_ambiguous_separator: "جداکنندهٔ تعداد مبهم بود؛ هزارگان خوانده شد",
+  qty_from_designators: "تعداد از شمارهٔ مرجع‌ها شمرده شد",
+  qty_designator_mismatch: "تعداد با شمارهٔ مرجع‌ها نمی‌خواند",
+  qty_formula_not_calculated: "مقدار فرمول هنوز محاسبه نشده",
+  qty_large: "تعداد خیلی زیاد است",
+  cell_error: "سلول خطا دارد",
+  cell_truncated: "متن سلول بلند بود و کوتاه شد",
+  multi_part_cell: "چند قطعه در یک سلول است؛ جدایشان کنید",
+  optional: "اختیاری",
+  part_date_cell: "اکسل شمارهٔ قطعه را تاریخ کرده است",
+  part_numeric_cell: "اکسل شمارهٔ قطعه را عدد کرده است",
+  supplier_code_only: "فقط کد فروشنده هست، نه شمارهٔ سازنده",
+  designator_duplicate: "شمارهٔ مرجع تکراری",
+  designator_mixed_prefixes: "شمارهٔ مرجع‌های ترکیبی",
+  digits_normalized: "ارقام فارسی به لاتین تبدیل شد",
+  merged_rows: "چند ردیف جمع شد",
+  dnp: "نصب نشود",
+};
+
+export const SKIP_LABELS: Record<string, string> = {
+  blank: "ردیف خالی",
+  subtotal: "ردیف جمع",
+  hidden: "ردیف مخفی",
+  dnp: "نصب‌نشده",
+  group_label: "عنوان گروه",
+  other: "ردیف نامرتبط",
+  zero_qty: "تعداد صفر",
+};
+
+export const IMPORT_WARNING_LABELS: Record<string, string> = {
+  macro_ignored: "فایل ماکرو دارد؛ ماکرو نادیده گرفته شد.",
+  external_links_ignored: "فایل به فایل دیگری لینک دارد؛ لینک دنبال نشد.",
+  hidden_sheets: "برگه‌های مخفی نادیده گرفته شدند.",
+  sheets_truncated: "فقط ۲۰ برگهٔ اول فهرست شد.",
+  hidden_rows_skipped: "ردیف‌های مخفی نادیده گرفته شدند.",
+  dnp_skipped: "ردیف‌های «نصب نشود» نادیده گرفته شدند.",
+  formula_not_calculated: "بعضی فرمول‌ها در فایل محاسبه نشده بودند. فایل را در اکسل باز و دوباره ذخیره کنید.",
+  no_identifying_column: "ستونی برای شمارهٔ قطعه پیدا نشد. نقش ستون‌ها را خودتان انتخاب کنید.",
+};

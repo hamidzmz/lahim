@@ -9,10 +9,12 @@ import { toAsciiDigits, toFaDigits } from "@/lib/format";
 import { SHOP_NAMES, describePart, AUTH_NAMES } from "@/lib/labels";
 import { myList, useMyList } from "@/lib/my-list";
 import { BomTool, PlanView, POLICIES } from "./bom-tool";
+import { BomUpload } from "./bom-upload";
+import { messageForError } from "@/lib/errors";
 import { PartImage } from "./part-image";
 import { PartName } from "./part-name";
 
-type Mode = "list" | "paste";
+type Mode = "list" | "paste" | "upload";
 
 /** My list (saved in this browser) or a pasted BOM, both ending in the same optimized plan. */
 export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
@@ -21,6 +23,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
   const [policy, setPolicy] = useState<BomPlan["policy"]>("any");
   const [plan, setPlan] = useState<BomPlan | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "error">("idle");
+  const [message, setMessage] = useState("");
 
   async function build() {
     if (!items.length) return;
@@ -31,7 +34,8 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
       const keys = Object.fromEntries(items.map((i, n) => [n, i.key]));
       setPlan(await optimizeBom(text, policy, keys));
       setState("idle");
-    } catch {
+    } catch (e) {
+      setMessage(messageForError(e, "ساختن سفارش انجام نشد. دوباره امتحان کنید."));
       setState("error");
     }
   }
@@ -45,9 +49,14 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
         <Tab on={mode === "paste"} onClick={() => setMode("paste")}>
           چسباندن لیست قطعات
         </Tab>
+        <Tab on={mode === "upload"} onClick={() => setMode("upload")}>
+          بارگذاری فایل
+        </Tab>
       </div>
 
-      {mode === "paste" ? (
+      {mode === "upload" ? (
+        <BomUpload />
+      ) : mode === "paste" ? (
         <BomTool />
       ) : (
         <div className="mt-6 grid gap-6 lg:grid-cols-[24rem_minmax(0,1fr)] lg:items-start">
@@ -113,7 +122,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                 </button>
                 {state === "error" && (
                   <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
-                    ساختن سفارش انجام نشد. دوباره امتحان کنید.
+                    {message}
                   </p>
                 )}
               </>

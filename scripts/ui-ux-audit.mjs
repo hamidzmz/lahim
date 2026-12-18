@@ -18,6 +18,10 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 
+const FIXTURES = path.resolve("tests/fixtures/bom");
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(FIXTURES, "manifest.json"), "utf8"));
+const fixtureFile = (id, lang) => path.join(FIXTURES, "files", MANIFEST.files.find((e) => e.id === id && e.lang === lang).file);
+const fixtureEntry = (id, lang) => MANIFEST.files.find((e) => e.id === id && e.lang === lang);
 const BASE = process.env.LAHIM_URL ?? "http://127.0.0.1:3001";
 const CHROME =
   process.env.CHROME_PATH ??
@@ -39,6 +43,7 @@ const ROUTES = [
   { path: PART, name: "Part page" },
   { path: "/list", name: "My list" },
   { path: "/list?mode=paste", name: "Paste BOM" },
+  { path: "/list?mode=upload", name: "Upload BOM" },
   { path: "/shops", name: "Shops" },
   { path: "/how", name: "How it works" },
   { path: "/nothing-here", name: "404" },
@@ -256,7 +261,7 @@ async function main() {
     const { targetId } = await browser.send("Target.createTarget", { url: "about:blank" });
     const c = new Cdp(`ws://127.0.0.1:${PORT}/devtools/page/${targetId}`);
     await c.ready();
-    await Promise.all(["Page.enable", "Runtime.enable", "Network.enable", "Log.enable"].map((m) => c.send(m)));
+    await Promise.all(["Page.enable", "Runtime.enable", "Network.enable", "Log.enable", "DOM.enable"].map((m) => c.send(m)));
 
     const consoleErrors = [];
     const failedReqs = [];
@@ -325,19 +330,9 @@ async function main() {
       fs.writeFileSync(path.join(OUT, name), Buffer.from(r.data, "base64"));
     };
     let lastHit = "";
-    const check = (name, cond, detail) => record("interactive", name, !!cond, cond ? "" : JSON.stringify(detail ?? "") + " lastClickHit=" + lastHit);
-
-    // ===================================================================================================
-    console.log(`\n=== Phase 1: ${ROUTES.length} routes x ${VIEWPORTS.length} viewports (static audit) ===`);
-    for (const vp of VIEWPORTS) {
-      await setVp(vp);
-      for (const r of ROUTES) {
-        consoleErrors.length = 0;
-        await go(r.path);
-        const a = await c.ev(STATIC_AUDIT);
-        const label = `${r.name} @ ${vp.name}`;
-        const issues = [];
-        const warns = [];
+    const reportStatic = (label, a) => {
+      const issues = [];
+      const warns = [];
         if (a.sideways) issues.push("horizontal scroll");
         if (a.leaks.length) issues.push("leaks: " + a.leaks.join(", "));
         if (a.small.length) issues.push(`${a.small.length} small target(s): ${a.small.slice(0, 4).join("; ")}`);
@@ -356,10 +351,23 @@ async function main() {
         if (badFonts.length) issues.push("fonts other than YekanBakh: " + badFonts.join(", "));
         if (a.lowContrastCount) issues.push(`${a.lowContrastCount}/${a.contrastChecked} low-contrast text: ${a.lowContrast.join("; ")}`);
         if (a.latinDigitCount) warns.push(`${a.latinDigitCount} text node(s) with Latin digits outside part numbers (shop titles): ${a.latinDigits.slice(0, 2).join(" | ")}`);
-        const bad = consoleErrors.filter((e) => !/\/api\/img|status of 502|status of 404/.test(e));
+        const bad = consoleErrors.filter((e) => !/\/api\/img|status of 502|status of 404|blob:x/.test(e));
         if (bad.length) issues.push("console: " + bad.slice(0, 2).join(" | "));
-        if (issues.length) record("route", label, false, issues.join(" ; "));
-        else record("route", label, warns.length ? "warn" : true, warns.join(" ; "));
+      if (issues.length) record("route", label, false, issues.join(" ; "));
+      else record("route", label, warns.length ? "warn" : true, warns.join(" ; "));
+    };
+    const check = (name, cond, detail) => record("interactive", name, !!cond, cond ? "" : JSON.stringify(detail ?? "") + " lastClickHit=" + lastHit);
+
+    // ===================================================================================================
+    console.log(`\n=== Phase 1: ${ROUTES.length} routes x ${VIEWPORTS.length} viewports (static audit) ===`);
+    for (const vp of VIEWPORTS) {
+      await setVp(vp);
+      for (const r of ROUTES) {
+        consoleErrors.length = 0;
+        await go(r.path);
+        const a = await c.ev(STATIC_AUDIT);
+        const label = `${r.name} @ ${vp.name}`;
+        reportStatic(label, a);
         if (vp.name !== "tablet") await shot(`${r.name.toLowerCase().replace(/\W+/g, "-")}-${vp.width}x${vp.height}.png`);
       }
     }
@@ -560,7 +568,7 @@ async function main() {
     const listItems = await c.ev(`document.querySelectorAll('ul.divide-y > li').length`);
     check("My list shows the part added earlier", listItems >= 1, listItems);
     const tabs = await c.ev(`[...document.querySelectorAll('[role=tab]')].map(t=>t.getAttribute('aria-selected'))`);
-    check("List tabs expose aria-selected", tabs.length === 2 && tabs.includes("true"), tabs);
+    check("List tabs expose aria-selected", tabs.length === 3 && tabs.includes("true"), tabs);
     await click(`document.querySelector('ul.divide-y button[aria-label="یکی بیشتر"]')`);
     check("My list stepper changes the quantity", /۲|2/.test(await c.ev(`document.querySelector('ul.divide-y input[aria-label="تعداد"]')?.value`)));
     await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن'))`);
@@ -610,6 +618,103 @@ async function main() {
     check("prefers-reduced-motion removes transitions", dur <= 0.001, dur);
     await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 
+    // ---- Upload a BOM file (docs/specs/2026-12-18-excel-bom-import-spec.md, section 7) ---------------------------
+    const LIST = `ul[aria-label="ردیف‌های لیست"]`;
+    const setFile = async (file) => {
+      const { root } = await c.send("DOM.getDocument", { depth: 0 });
+      const { nodeId } = await c.send("DOM.querySelector", { nodeId: root.nodeId, selector: "input[type=file]" });
+      await c.send("DOM.setFileInputFiles", { files: [file], nodeId });
+      const ok = await waitFor(`!!document.querySelector('#up-cols-h')||!!document.querySelector('section[aria-labelledby=up-file-h] [role=alert]')`, 9000);
+      await sleep(300);
+      return ok;
+    };
+    const uploadFile = async (file) => {
+      await go("/list?mode=upload");
+      return setFile(file);
+    };
+    const upload = (id, lang = "en") => uploadFile(fixtureFile(id, lang));
+    const alertText = () => c.ev(`document.querySelector('section[aria-labelledby=up-file-h] [role=alert]')?.textContent.trim()||''`);
+    const lineCount = () => c.ev(`document.querySelectorAll('${LIST} > li').length`);
+    const buildDisabled = () => c.ev(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن ارزان‌ترین سفارش'))?.disabled`);
+    // Options live in a popup: scrolling them into view moves the page under it, so click where they already are.
+    const pickOption = async (text) => {
+      await waitFor(`document.querySelectorAll('[role=option]').length`, 3000);
+      await sleep(400);
+      const b = await c.ev(`(()=>{const e=window.__a.find(${JSON.stringify(text)},'[role=option]');if(!e)return null;e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();const p=document.querySelector('[role=listbox]')?.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,popup:p&&[Math.round(p.top),Math.round(p.bottom)],vh:innerHeight}})()`);
+      lastHit = `option ${text}: ` + JSON.stringify(b) + ` options=${await c.ev("document.querySelectorAll('[role=option]').length")}`;
+      if (!b) return false;
+      await c.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: b.x, y: b.y });
+      await sleep(250);
+      await mouse(b.x, b.y);
+      await sleep(400);
+      return true;
+    };
+    const uploadJourney = async (vpName) => {
+      const tag = ` (${vpName})`;
+      consoleErrors.length = 0;
+      await go("/list?mode=upload");
+      check("Upload: the tab is selected, the file field is labelled and sample links exist" + tag,
+        await c.ev(`(()=>{const t=[...document.querySelectorAll('[role=tab]')].find(b=>b.textContent.includes('بارگذاری فایل'));const i=document.querySelector('input[type=file]');return !!t&&t.getAttribute('aria-selected')==='true'&&!!i&&!!document.querySelector('label[for="'+i.id+'"]')&&!!document.querySelector('a[href="/bom-template.xlsx"]')&&!!document.querySelector('a[href="/bom-template.csv"]')})()`));
+      // a Persian sheet with title rows
+      const loaded = await upload("H-02", "fa");
+      const want = fixtureEntry("H-02", "fa").expect.lines.length;
+      check("Upload: a file is read and the columns step takes focus" + tag, loaded && (await c.ev(`document.activeElement?.id==='up-cols-h'`)));
+      const got = await lineCount();
+      check("Upload: every expected line is listed" + tag, got === want, { got, want });
+      check("Upload: each column has a role dropdown" + tag, (await c.ev(`document.querySelectorAll('section[aria-labelledby=up-cols-h] [role=combobox]').length`)) >= 5);
+      consoleErrors.length = 0;
+      reportStatic(`Upload (file loaded) @ ${vpName}`, await c.ev(STATIC_AUDIT));
+      await shot(`upload-loaded-${vpName}.png`);
+      // change a column role: the file is read again with the override
+      await click(`[...document.querySelectorAll('section[aria-labelledby=up-cols-h] [role=combobox]')].find(b=>b.textContent.replace('▼','').trim()==='تعداد')`);
+      await pickOption('نادیده بگیر');
+      const flagged = await waitFor(`document.body.textContent.includes('تعداد نوشته نشده')`, 6000);
+      check("Upload: changing a column role re-reads the file (ignored quantity column flags every line)" + tag, !!flagged && (await lineCount()) === want);
+      // edit, remove, boards
+      await upload("H-02", "fa");
+      await click(`document.querySelector('${LIST} input[id^="up-q-"]')`);
+      await c.ev(`document.querySelector('${LIST} input[id^="up-q-"]').select()`);
+      await type("۷");
+      check("Upload: a quantity can be typed in Persian digits" + tag, (await c.ev(`document.querySelector('${LIST} input[id^="up-q-"]').value`)) === "۷");
+      await click(`document.querySelector('${LIST} button[aria-label^="حذف ردیف"]')`);
+      check("Upload: a line can be removed" + tag, (await lineCount()) === want - 1);
+      await click(`document.querySelector('button[aria-label="یکی بیشتر"]')`);
+      check("Upload: the boards multiplier shows on the lines" + tag, await c.ev(`document.body.textContent.includes('بُرد =')`));
+      // build the order
+      await upload("F-01", "en");
+      await click(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('ساختن ارزان‌ترین سفارش'))`);
+      const plan = await waitFor(`document.querySelector('section[aria-label="جمع سفارش"]')?.textContent.trim()`, 20000);
+      check("Upload: the order is built from the file and names it" + tag, !!plan && (await c.ev(`document.body.textContent.includes('از فایل')`)), plan);
+      // lines that need fixing block the build until fixed or removed
+      await upload("Q-05", "en");
+      check("Upload: lines with bad quantities disable the build and say why" + tag, (await buildDisabled()) === true && /نیاز به اصلاح/.test(await c.ev(`document.querySelector('[role=alert]')?.textContent||''`)));
+      for (let i = 0; i < 12 && (await buildDisabled()); i++) {
+        await click(`document.querySelector('${LIST} li:has([aria-invalid=true]) button[aria-label^="حذف ردیف"]')`);
+      }
+      check("Upload: removing the bad lines enables the build" + tag, (await buildDisabled()) === false);
+      // refusals are in Persian, never a code
+      for (const [id, word] of [["F-06", "رمزدار"], ["F-01x", "پشتیبانی نمی‌شود"], ["F-03", "خالی"], ["F-07", "ایمن نیست"], ["F-05", "خراب"]]) {
+        await upload(id, "en");
+        const t = await alertText();
+        check(`Upload: ${id} is refused in Persian` + tag, t.includes(word) && !/import_|[A-Za-z]{5,}/.test(t), t);
+      }
+      // a list longer than one order
+      const long = path.join(os.tmpdir(), "lahim-audit-long.csv");
+      fs.writeFileSync(long, "qty,part\r\n" + Array.from({ length: 120 }, (_, i) => `1,PART${1000 + i}X`).join("\r\n") + "\r\n");
+      await uploadFile(long);
+      check("Upload: a list over 100 lines blocks the build and says how many to remove" + tag, (await buildDisabled()) === true && /۲۰ ردیف را حذف کنید/.test(await c.ev(`document.querySelector('[role=alert]')?.textContent||''`)));
+      // no part column: the columns stay so the person can choose one
+      const odd = path.join(os.tmpdir(), "lahim-audit-odd.csv");
+      fs.writeFileSync(odd, "alpha,beta,gamma\r\nfoo,bar,baz\r\n");
+      await uploadFile(odd);
+      check("Upload: with no part column the columns are still shown with a warning" + tag, (await c.ev(`document.querySelectorAll('section[aria-labelledby=up-cols-h] [role=combobox]').length`)) >= 3 && (await c.ev(`document.body.textContent.includes('ستونی برای شمارهٔ قطعه پیدا نشد')`)));
+      await click(`[...document.querySelectorAll('section[aria-labelledby=up-cols-h] [role=combobox]')].find(b=>/نقش ستون/.test(b.getAttribute('aria-label')||''))`);
+      await pickOption('شمارهٔ قطعه');
+      check("Upload: choosing the part column produces lines" + tag, !!(await waitFor(`document.querySelectorAll('${LIST} > li').length>0`, 6000)));
+    };
+    await setVp(VIEWPORTS[2]);
+    await uploadJourney("desktop");
+
     // ---- Phone ----------------------------------------------------------------------------------------
     await setVp(VIEWPORTS[0]);
     await go("/search?q=LM2596");
@@ -639,6 +744,9 @@ async function main() {
     await go(PART);
     check("Phone part page: BackLink present and 44px tall", await c.ev(`(()=>{const a=document.querySelector('main a[href^="/search"]');return !!a&&a.getBoundingClientRect().height>=43.5})()`));
     await shot("part-390-final.png");
+
+    await setVp(VIEWPORTS[0]);
+    await uploadJourney("phone");
 
     console.log(`\n=== Network and console during the run ===`);
     const uniqueFailed = [...new Set(failedReqs)];

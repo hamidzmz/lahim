@@ -11,7 +11,7 @@ from typing import Any
 
 from .detect import IDENTIFYING, ROLES, Column, cell_text, classify, find_header
 from .guard import MAX_FILE, ImportProblem, sniff
-from .lines import extract
+from .lines import Extraction, extract
 from .reader import Book, Sheet, fill_merges, load_rows, read
 from ..quantity import looks_like_quantity
 
@@ -69,11 +69,14 @@ def import_bom(data: bytes, *, sheet: str | None = None, header_row: int | None 
         raise ImportProblem("import_no_rows")
     header = header_row if header_row else find_header(rows)
     columns = classify(rows, header, mapping)
-    if not any(c.role in IDENTIFYING for c in columns):
-        raise ImportProblem("import_no_identifying_column", field="mapping")
     boards = max(1, min(int(boards or 1), 1000))
-    ex = extract(chosen, rows, header, columns, boards=boards, include_hidden=include_hidden, include_dnp=include_dnp)
     warnings = list(book.warnings)
+    if any(c.role in IDENTIFYING for c in columns):
+        ex = extract(chosen, rows, header, columns, boards=boards, include_hidden=include_hidden, include_dnp=include_dnp)
+    else:
+        # No column says what the part is. Return the columns anyway (the person picks one), not an error that hides them.
+        ex = Extraction()
+        warnings.append("no_identifying_column")
     for w in ex.warnings:
         if w not in warnings:
             warnings.append(w)
