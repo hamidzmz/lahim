@@ -84,6 +84,8 @@ _PACKAGES: list[tuple[str, re.Pattern[str]]] = [
     ("TO-92", re.compile(r"\bTO-?92", re.I)),
     ("TO-247", re.compile(r"\bTO-?247", re.I)),
     ("TO-252", re.compile(r"\bTO-?252|\bDPAK", re.I)),
+    # TO-3 metal can ("قابلمه"): a different footprint from TO-220, never the same part. TO-3P is plastic.
+    ("TO-3", re.compile(r"\bTO-?3\b|قابلمه", re.I)),
     ("DIP", re.compile(r"\bP?DIP|دیپ", re.I)),
     ("SMD", re.compile(r"\bSMD\b|اس ام دی", re.I)),
 ]
@@ -123,7 +125,7 @@ def package(title: str, mpn: str = "") -> str:
 _TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-.+#]{2,}[A-Za-z0-9]")
 # Tokens that look like part numbers but are units, specs or marketing.
 _NOT_MPN = re.compile(
-    r"^(\d+(\.\d+)?(V|A|MA|W|MW|K|M|R|HZ|KHZ|MHZ|GHZ|UF|NF|PF|MM|CM|PIN|PCS|BIT|MB|KB|GB|RPM|DB|OHM|C|MAH)"
+    r"^(\d+(\.\d+)?(VAC|VDC|KV|UH|MH|NH|V|A|MA|W|MW|K|M|R|HZ|KHZ|MHZ|GHZ|UF|NF|PF|MM|CM|PIN|PCS|BIT|MB|KB|GB|RPM|DB|OHM|C|MAH)"
     r"(-\d+(\.\d+)?(V|A|W|K|MHZ)?)?"
     r"|USB|TYPE-C|MICRO|MINI|SMD|DIP|PDIP|TQFP|SOIC|SOP|QFN|ORIGINAL|ORGINAL|COPY|CHINA|MODULE|BOARD|ARDUINO"
     r"|WIFI|BLUETOOTH|HIGH|POWER|DC-DC|AC-DC|BUCK|BOOST|CONVERTER|DEVKIT|VERSION|SERIES|CODE|MODEL|NEW|PACK"
@@ -136,6 +138,11 @@ _NOT_MPN = re.compile(
 
 _UNIT_PREFIX = re.compile(r"^\d+(\.\d+)?(MHZ|KHZ|GHZ|V|A|W)-")
 _SUFFIX_NOISE = re.compile(r"[-_ ]?(COPY|ORIGINAL|ORGINAL|ORG|CHINA|NEW|USED)$")
+
+
+def is_spec_token(token: str) -> bool:
+    """True for a unit, value, dimension or marketing word that is never a part number ("220VAC", "20X20MM")."""
+    return bool(_NOT_MPN.match(token.strip().upper()))
 
 
 def mpn_candidates(*texts: str) -> list[str]:
