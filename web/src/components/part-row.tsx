@@ -53,8 +53,10 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
               </dd>
             </div>
             <div className="hidden items-baseline gap-1 ps-3 sm:flex">
-              <dt>قیمت</dt>
-              <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
+              <dt className="sr-only">تعداد قیمت</dt>
+              <dd className="text-sm text-ink-2">
+                <span className="num">{toFaDigits(hit.offers)}</span> قیمت
+              </dd>
             </div>
             {hit.flagged_offers > 0 && (
               <div className="flex items-center gap-1 text-flag sm:ps-3">

@@ -262,7 +262,7 @@ function Parcel({
             <span>
               ارسال <span className="num">{formatToman(shipping)}</span>
               {freeOver && items < freeOver ? (
-                <span className="text-ink-3"> (رایگان برای خرید بالای {formatTomanShort(freeOver)})</span>
+                <span className="text-ink-3"> (رایگان برای خرید از {formatTomanShort(freeOver)} به بالا)</span>
               ) : null}
             </span>
           )}

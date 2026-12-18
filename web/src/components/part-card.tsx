@@ -26,11 +26,11 @@ export function PartCard({ part }: { part: PartSummary }) {
         )}
       </div>
       <div className="mt-auto flex items-end justify-between gap-2 border-t border-line pt-2">
-        <span className="text-xs text-ink-3">{toFaDigits(part.in_stock_shops)} فروشگاه</span>
+        <span className="shrink-0 whitespace-nowrap text-xs text-ink-3">{toFaDigits(part.in_stock_shops)} فروشگاه</span>
         {head ? (
-          <span className="text-end text-xs text-ink-3">
-            {BAND_NAMES[head.band]} از{" "}
-            <span className="num text-sm font-extrabold text-ink">{formatToman(head.price)}</span>
+          <span className="flex flex-col items-end text-xs leading-5 text-ink-3">
+            <span className="whitespace-nowrap">{BAND_NAMES[head.band]} از</span>
+            <span className="num whitespace-nowrap text-sm font-extrabold text-ink">{formatToman(head.price)}</span>
           </span>
         ) : (
           <span className="text-xs text-ink-3">ناموجود</span>

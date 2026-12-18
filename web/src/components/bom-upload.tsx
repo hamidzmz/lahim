@@ -246,7 +246,7 @@ export function BomUpload() {
         </p>
         {!preview ? (
           <div className="rounded-[var(--radius-label)] border border-dashed border-line-strong p-6 text-sm leading-7 text-ink-2">
-            <p className="font-bold text-ink">پیش‌نمایش فایل اینجا نمایش داده می‌شود.</p>
+            <p className="font-bold text-ink">پیش‌نمایش فایل اینجا می‌آید.</p>
             <p>ستون‌ها خودکار تشخیص داده می‌شوند. پیش از محاسبه می‌بینید چه چیزی خوانده شده و کدام ردیف‌ها کنار گذاشته شده‌اند و می‌توانید هر کدام را اصلاح کنید.</p>
           </div>
         ) : (
