@@ -3,9 +3,9 @@
 - **Date**: 2026-12-18
 - **Author**: Claude (agent), for the Product Owner
 - **Branch**: `feat/excel-bom-import`
-- **Status**: Design validated by the owner on 2026-12-18 (recommended options); not implemented
-- **Authorized-By**: pending
-- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a plan and spec first, to validate before implementation.
+- **Status**: Phase 1 implemented on the branch; verification run 2 pending
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization Evidence**: chat of 2026-12-18: "Take recommended" on the spec's open questions, "Yes, start Phase 0", "Approve, start Phase 1".
 
 ---
 

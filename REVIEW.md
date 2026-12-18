@@ -108,4 +108,10 @@ This checklist is authoritative for human reviewers and AI verification agents r
 
 Add one dated entry per reviewed change below. Keep the checklist above unchanged; record the checked items that apply to that change only, with links to the evidence.
 
-*(No reviews recorded yet.)*
+### 2026-12-18 — Excel and CSV BOM import, Phase 1 (`feat/excel-bom-import`)
+
+- Intent: `docs/intent/2026-12-18-excel-bom-import.md`; spec: `docs/specs/2026-12-18-excel-bom-import-spec.md`; plan entry in `plan.md`.
+- Commits: `c162147` (importer), `bc5ac62` (API), `ec475d2` (web), `54847ad` (verifier fixes).
+- Verifier run 1 on `ec475d2`: FAIL (INCOMPLETE), findings fixed in `54847ad`; evidence in the plan's Verification Gate. Run 2: pending.
+- Checked and applicable: L1, L2, L4, L5, L6, L7, L8, L9, L10, L12, S1 to S5. Not applicable: L3 (a file cannot live in a URL; only `?mode=upload`), L11 beyond the counts-only import log.
+- Authorized-By: the Product Owner (chat of 2026-12-18). Merge: only on the owner's instruction.

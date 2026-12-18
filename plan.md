@@ -6,7 +6,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 # Excel and CSV BOM import — Implementation Plan
 
-- **Branch**: `feat/excel-bom-import` (not yet created)
+- **Branch**: `feat/excel-bom-import`
 - **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md`
 - **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`
 - **Status**: IN_PROGRESS, Phase 1 (design validated; Phase 0 recommendations approved 2026-12-18)
@@ -27,18 +27,24 @@ Reuses the optimizer, the plan view, `parse_bom` rules, `clean_text`, `AppSelect
 - [x] Owner validated the spec and chose the recommended option for Q1 to Q10 (2026-12-18).
 - [x] Fixture corpus generator and corpus (done 2026-12-18 on the owner's request): `tests/bomgen`, `tests/fixtures/bom` (205 files, 207 manifest entries, English and Persian), `tests/test_bom_fixtures.py` (329 checks; full suite 384 passed). Dev dependencies added for it: `openpyxl`, `python-calamine`, `xlwt`, `odfpy`, `msoffcrypto-tool`. No importer code yet.
 - [x] Phase 0 prototype done 2026-12-18: `docs/reports/2026-12-18-excel-import-phase0.md` (calamine as the one reader, own defusedxml scanner for xlsx extras, guard first; openpyxl dropped from the product plan). Recommendations await the owner's approval (spec section 15).
-- [ ] Phase 1 (in progress, scope per owner decision Q2: xlsx, xlsm and CSV/TSV/TXT; xls and ods answer `import_unsupported_type` until phase 2): shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
+- [x] Phase 1 implemented (scope per owner decision Q2: xlsx, xlsm and CSV/TSV/TXT; xls and ods answer `import_unsupported_type` until phase 2): shared error helper and BOM `code`s (`c162147`, `bc5ac62`); reader and pipeline; import endpoint; upload UI steps 1 to 3 and the downloadable templates (`ec475d2`); verifier fixes (`54847ad`). Spec deltas decided while building: a file with no identifying column returns its columns plus the warning `no_identifying_column` (not an error); one order holds at most 100 lines (optimizer cost, Phase 0 report) while a preview holds at most 300, and a file over 300 lines answers `import_too_many_lines`; the boards multiplier is applied in the importer and the UI.
 - [ ] Phase 2: `.xls`, `.ods`, boards multiplier, saved mappings, combine sheets.
-- [ ] Extend `scripts/ui-ux-audit.mjs` with the upload journeys.
+- [x] Extend `scripts/ui-ux-audit.mjs` with the upload journeys (real file selection through the browser protocol, phone and desktop; 142 checks).
 - [ ] Independent verifier run on the final commit; `REVIEW.md` entry; merge only on the owner's instruction.
 
 ## 4. Verification Gate (Verifier Agent)
 
-pending (nothing implemented)
+Run 1, commit `ec475d2`, verifier agent: **FAIL (INCOMPLETE)**.
+- Passed: `.venv/Scripts/python -m pytest -q` `634 passed`; `npm run lint` and `npx tsc --noEmit` exit 0; `node scripts/ui-ux-audit.mjs` exit 0, `Checks: 142 Passed: 133 Warnings: 9 Failed: 0`; an independent Playwright pass of the upload journey at 390x844 and 1440x900 (screenshots in `artifacts/qa/verifier5/`); invariants L1, L2, L4 to L10 checked.
+- Not run: `npm run build` (INFRA/TOOLING: the standalone server held `.next`; BUILD_ID newer than every source file was the substitute check).
+- Findings: F1 PRODUCT_FAILURE (an ascending quantity column under a clear `qty` header was read as a row counter), F2 PRODUCT_FAILURE (a 600-character section label or part text became a line the API refuses with 422), F3 PRODUCT_FAILURE (a file over 300 lines was told the 5,000-row limit), F5 PRODUCT_FAILURE (a timed-out parse kept running while its slot was freed), F6 PRODUCT_FAILURE (`requirements-api.txt` pinned `python-multipart` below `pyproject.toml`), F4 spec gap (skipped-row details show counts, not row numbers; header-row dropdown range; no sticky phone action).
+- Fixes in `54847ad`: header of strength 1.0 outweighs content that looks like a counter; `note` capped at 500 and `maxLength=500` on the part input; new code `import_too_many_lines` with its Persian message; the import slot is released when the parse really ends; pin raised to `>=0.36`; header-row dropdown 30 rows. Regression tests added (4). After the fixes: `pytest -q` `638 passed`; lint and tsc exit 0; `npm run build` exit 0; audit `Checks: 142 Passed: 133 Warnings: 9 Failed: 0`.
+- Open (low, accepted for Phase 2): F4 items.
+- Run 2 (re-verification of `54847ad`): pending.
 
 ## 5. Review and Merge Readiness
 
-pending
+pending (waits for verifier run 2 and the owner)
 
 ---
 
