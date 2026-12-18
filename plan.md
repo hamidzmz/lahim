@@ -9,7 +9,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `feat/bom-xls-ods` (from `feat/excel-bom-import` at `6b4d4e9`)
 - **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md` (existing; delta in section 16 of the spec)
 - **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`, section 16
-- **Status**: IN_PROGRESS (fixes for verifier run 14 done; re-verification pending)
+- **Status**: VERIFIED (run 18 PASS WITH CONDITIONS: F-10 and a Linux RLIMIT_AS check are follow-ups); not merged
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-18
 - **Authorization Evidence**: chat of 2026-12-18: "make sure you test the BOM excel file uploading that we made in full make sure it works for different kind of style of excel files and it correctly detects the BOM this is a very important feature"
@@ -25,7 +25,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Fix the 4 detection defects and accept `.xls` and `.ods`; 18 of 18 now read as expected.
 - [x] Browser run at 1280x800 (Playwright, built web app on :3001, new backend on :8000): Persian invoice `.xlsx` uploaded, columns detected, 6 lines, 1 subtotal row skipped, plan computed (2 shops, total with shipping); `.xls` (10 lines) and the single-column file (6 lines, quantity assumed 1 with the notice) uploaded. Screenshots in `artifacts/qa/2026-12-18/` (not committed).
 - [x] `npx tsc --noEmit` and `npm run lint` clean; full `pytest` 838 passed.
-- [ ] Independent verifier run; record the verdict here.
+- [x] Independent verifier runs 14 to 18; verdicts below.
 
 ## 3. Verification Gate (Verifier Agent)
 
@@ -43,7 +43,9 @@ Fix commit follows: each import runs in a worker process (`worker.py`, 3 workers
 
 Run 17, commit `cff8a7d`, verifier agent: **FAIL until F-7 is fixed**. `854 passed`; E1 to E7 and all older bypasses give 400 `import_too_many_rows` in 0.05 to 1.2 s with the API alive and the next upload 200 (job-object 1 GiB limit harness); no zombie growth after 50 uploads; cold pool within the 5 s deadline. Findings: F-7 (medium-high) `submit` on a just-broken pool raised `BrokenProcessPool` and ended as a codeless HTTP 500 (hit 10 of 64 requests in a 3 hostile + 5 normal burst); F-8 (low-medium) neighbours of a dead worker got `import_too_many_rows`; F-9 (medium) a pool that cannot start answered `import_too_many_rows` for every file.
 
-Fix commit follows: `submit` on a broken pool replaces the pool once; a worker death re-runs the file once on a fresh pool (a second death means the file is the cause: `import_too_many_rows`); if then a tiny known-good file cannot be read either, the answer is 503 `import_unavailable` with its Persian message. 4 new API tests (`858 passed`).
+Fix commit follows: `submit` on a broken pool replaces the pool once; a worker death re-runs the file once on a fresh pool (a second death means the file is the cause: `import_too_many_rows`); if then a tiny known-good file cannot be read either, the answer is 503 `import_unavailable` with its Persian message. 4 new API tests (`857 passed`).
+
+Run 18, commit `5ed11a4`, verifier agent: **PASS WITH CONDITIONS**. `857 passed`; `tsc` and lint clean. Burst of 3 hostile + 5 normal uploads, 8 rounds: 24 of 24 hostile 400 `import_too_many_rows`; 39 of 40 normal 200, 1 collateral `import_too_many_rows`; no codeless 500 (was 10 of 64); no 504; worst latency 1.2 s. A hostile file alone: 400 in 0.6 to 1.6 s. Workers that cannot start: 503 `import_unavailable` in under 1 s, `/api/health` 200, automatic recovery. `IMPORT_SLOTS` never leaked or double-released (range 0 to 3, back to 3). No blocker. Follow-ups: F-10 (low-medium) the slot is released when the first future fails, so a retry runs without a slot and up to 9 parses were in flight in a flood of 20 hostile uploads (each pool still has 3 workers); fix by carrying the slot to the retry future. A real Linux `RLIMIT_AS` run in Docker was not done (Windows has no per-worker limit; the verifier used a job object).
 
 
 ---
