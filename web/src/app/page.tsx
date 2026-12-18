@@ -140,9 +140,9 @@ export default async function Home() {
         </section>
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-          <section aria-labelledby="cats-h" className="overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
+          <section aria-labelledby="cats-h" className="flex flex-col overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
             <SectionHead id="cats-h" title="دسته‌بندی قطعات" sub="با تعداد قطعه‌های موجود در هر دسته" href="/search" link="همهٔ قطعات" />
-            <ul className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-3 xl:grid-cols-4">
+            <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-3 xl:grid-cols-4">
               {featured.map((c) => {
                 const Icon = ICONS[c.slug] ?? Boxes;
                 return (
