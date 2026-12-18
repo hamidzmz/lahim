@@ -50,7 +50,7 @@ export function FilterSheet({ active, children }: { active: number; children: Re
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-2.5 text-sm font-bold text-ink lg:hidden"
+        className="flex min-h-11 min-w-11 justify-center sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-2.5 text-sm font-bold text-ink lg:hidden"
       >
         <SlidersHorizontal className="size-4" aria-hidden />
         <span className="sr-only sm:not-sr-only">فیلترها</span>
@@ -64,7 +64,7 @@ export function FilterSheet({ active, children }: { active: number; children: Re
           <div className="absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-2xl bg-label shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.4)] motion-safe:animate-[sheet-in_220ms_cubic-bezier(0.16,1,0.3,1)]">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <span className="font-bold">فیلترها</span>
-              <button type="button" onClick={() => setOpen(false)} className="flex size-10 items-center justify-center rounded-md hover:bg-ground" aria-label="بستن">
+              <button type="button" onClick={() => setOpen(false)} className="flex size-11 items-center justify-center rounded-md hover:bg-ground" aria-label="بستن">
                 <X className="size-5" aria-hidden />
               </button>
             </div>

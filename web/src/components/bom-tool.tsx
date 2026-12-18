@@ -231,7 +231,7 @@ function Parcel({
           <span className="num font-bold text-ink">{formatToman(items)}</span> تومان
           <span className="mx-1.5 text-ink-3">+</span>
           {shipping === 0 ? (
-            <span className="font-semibold text-orig">ارسال رایگان</span>
+            <span className="font-semibold text-brand-dark">ارسال رایگان</span>
           ) : (
             <span>
               ارسال <span className="num">{formatToman(shipping)}</span>

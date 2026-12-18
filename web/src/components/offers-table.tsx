@@ -78,7 +78,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150 ${
+              className={`min-h-11 sm:min-h-10 rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150 ${
                 filter === f ? "border-brand bg-brand text-white" : "border-line-strong bg-label text-ink-2 hover:border-brand"
               }`}
             >
@@ -88,7 +88,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
           ) : null,
         )}
         {outCount > 0 && (
-          <label className="ms-auto flex min-h-10 items-center gap-2 text-sm text-ink-2">
+          <label className="ms-auto flex min-h-11 sm:min-h-10 items-center gap-2 text-sm text-ink-2">
             <input type="checkbox" checked={showOut} onChange={(e) => setShowOut(e.target.checked)} className="size-4" />
             ناموجودها هم ({toFaDigits(outCount)})
           </label>
@@ -187,7 +187,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
             href={o.datasheet_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
+            className="inline-flex min-h-11 sm:min-h-10 items-center gap-1 rounded-[var(--radius-control)] px-2 text-xs font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink"
           >
             <FileText className="size-4" aria-hidden />
             دیتاشیت
@@ -197,7 +197,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
           href={o.url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="ms-auto inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
+          className="ms-auto inline-flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
         >
           خرید در {shop}
           <ExternalLink className="size-3.5" aria-hidden />

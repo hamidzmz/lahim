@@ -18,7 +18,7 @@
   - A BackLink on every detail route.
   - Loading, empty and error states on every data page.
   - Evidence from tests, a build and screenshots, plus an independent verifier PASS.
-- **Non-goals**: any change to the API, the database, crawling, matching, search ranking or the BOM optimizer; new endpoints or product features; an English interface; new dependencies; changing the error-code contract (recorded as a known gap).
+- **Non-goals**: any change to the API, the database, crawling, matching, search ranking or the BOM optimizer; new endpoints or product features; an English interface; new dependencies other than `@base-ui/react`, `clsx` and `tailwind-merge` (added on the owner's request for the platform dropdown, see the intent record); changing the error-code contract (recorded as a known gap).
 
 ### Pages in scope
 

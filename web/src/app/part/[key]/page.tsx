@@ -78,9 +78,9 @@ export default async function PartPage({ params, searchParams }: { params: Param
           <BackLink href={back ?? "/search"}>بازگشت به نتایج جست‌وجو</BackLink>
         </div>
         <nav aria-label="مسیر" className="flex flex-wrap items-center gap-1 text-sm text-ink-3">
-          <Link href="/" className="hover:text-ink">لحیم</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">لحیم</Link>
           <ChevronLeft className="size-3.5" aria-hidden />
-          <Link href={`/search?category=${part.category}`} className="hover:text-ink">
+          <Link href={`/search?category=${part.category}`} className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
             {part.category_name || "قطعات"}
           </Link>
           <ChevronLeft className="size-3.5" aria-hidden />
@@ -119,7 +119,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
                   href={datasheet}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-brand hover:text-brand"
+                  className="flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-brand hover:text-brand"
                 >
                   <FileText className="size-4" aria-hidden />
                   دیتاشیت
@@ -129,7 +129,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
                 <Link
                   key={v.part_key}
                   href={partHref(v.part_key)}
-                  className="flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm text-ink-2 hover:border-brand hover:text-brand"
+                  className="flex min-h-11 sm:min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm text-ink-2 hover:border-brand hover:text-brand"
                 >
                   {v.package ? <>پکیج <b className="ltr">{v.package}</b></> : <b>پکیج نامشخص</b>}
                   <span className="text-xs text-ink-3">{toFaDigits(v.shops)} فروشگاه</span>

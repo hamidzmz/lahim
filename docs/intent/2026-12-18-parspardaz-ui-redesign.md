@@ -45,7 +45,7 @@
 
 - **REUSE**: every API endpoint and response shape; all formatting and label helpers; the route structure of `web/src/app/`.
 - **EXTEND**: the design tokens in `web/src/app/globals.css` (family palette, status colors, radii), the shell and header, the status-badge style, the Yekan Bakh weights shipped in `web/public/fonts/`. These are visual contracts, recorded in `.claude/rules/design-system.md`.
-- **Dependencies**: no new package.
+- **Dependencies**: three packages added at the Product Owner's explicit request (chat, 2026-12-18: "make sure the dropdowns are also from those two platform ... the dropdowns that we used there were good"): `@base-ui/react` (the dropdown primitive the platforms use), `clsx` and `tailwind-merge` (its `cn` helper). Versions match the monitoring platform. No other package.
 
 ---
 

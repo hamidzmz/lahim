@@ -11,7 +11,7 @@ const SIZES: Record<Size, string> = {
 export function PartNumber({ children, size = "md" }: { children: string; size?: Size }) {
   return (
     <span
-      className={`ltr inline-block shrink-0 whitespace-nowrap rounded-lg border border-[#d6deec] bg-[#eef2fa] font-extrabold tracking-[0.01em] text-ink ${SIZES[size]}`}
+      className={`ltr inline-block shrink-0 whitespace-nowrap rounded-lg border border-chip-line bg-chip font-extrabold tracking-[0.01em] text-ink ${SIZES[size]}`}
       translate="no"
     >
       {children}

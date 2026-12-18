@@ -12,7 +12,7 @@ export function ListBadge() {
   return (
     <Link
       href="/list"
-      className="relative flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-brand-soft px-3 text-sm font-bold text-brand transition-colors duration-150 hover:bg-brand-line"
+      className="relative flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-brand-soft px-3 min-w-11 justify-center text-sm font-bold text-brand transition-colors duration-150 hover:bg-brand-line"
       aria-label={count ? `لیست من، ${toFaDigits(count)} قطعه` : "لیست من"}
     >
       <ListChecks className="size-[18px]" aria-hidden />

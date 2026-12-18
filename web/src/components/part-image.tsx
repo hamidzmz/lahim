@@ -57,7 +57,7 @@ export function PartImage({
 /** Outline by package (DIP, TO-220, TO-92, SMD family); without a package, by part type. */
 function PartGlyph({ pkg, form }: { pkg: string; form?: Form }) {
   const p = pkg.toUpperCase();
-  const stroke = { stroke: "#9aa4af", strokeWidth: 1.5, fill: "none", strokeLinecap: "round" as const };
+  const stroke = { stroke: "var(--color-glyph)", strokeWidth: 1.5, fill: "none", strokeLinecap: "round" as const };
   let body: React.ReactNode;
   if (p.startsWith("TO-220") || p === "TO-247") {
     body = (
@@ -94,7 +94,7 @@ function PartGlyph({ pkg, form }: { pkg: string; form?: Form }) {
     body = (
       <>
         <rect x="13" y="13" width="22" height="22" rx="1.5" {...stroke} />
-        <circle cx="17.5" cy="17.5" r="1.3" fill="#9aa4af" />
+        <circle cx="17.5" cy="17.5" r="1.3" fill="var(--color-glyph)" />
         {[18, 24, 30].map((v) => (
           <g key={v}>
             <line x1={v} y1="8" x2={v} y2="13" {...stroke} />

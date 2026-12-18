@@ -24,7 +24,7 @@ import { PartNumber } from "@/components/part-number";
 import { SearchBox } from "@/components/search-box";
 import { SiteHeader } from "@/components/site-header";
 import { getCategories, getEvidence, getPopular, getStats, partHref } from "@/lib/api";
-import { formatDate, formatNumber, formatToman, toFaDigits } from "@/lib/format";
+import { formatDate, formatNumber, formatPercent, formatTimes, formatToman, toFaDigits } from "@/lib/format";
 import { SHOP_NAMES, describePart } from "@/lib/labels";
 
 const EXAMPLES = ["IRF3205", "LM2596", "NE555", "ATMEGA328P-PU", "ESP32", "مقاومت ۱۰ کیلو"];
@@ -78,7 +78,7 @@ export default async function Home() {
                 <Link
                   key={q}
                   href={`/search?q=${encodeURIComponent(q)}`}
-                  className="flex min-h-9 items-center rounded-full border border-brand-line bg-brand-soft px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-line"
+                  className="flex min-h-11 sm:min-h-9 items-center rounded-full border border-brand-line bg-brand-soft px-3 font-semibold text-brand transition-colors duration-150 hover:bg-brand-line"
                 >
                   <span className={/[A-Za-z]/.test(q) ? "ltr" : ""}>{q}</span>
                 </Link>
@@ -194,13 +194,11 @@ export default async function Home() {
                 </span>
                 <div className="mt-3 flex items-end gap-6">
                   <Figure
-                    value={new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 0 }).format(
-                      evidence.splits.duplicate_cards_same_pack / evidence.splits.cards,
-                    )}
+                    value={formatPercent(evidence.splits.duplicate_cards_same_pack / evidence.splits.cards)}
                     label="کارت تکراری در جست‌وجوی ترب"
                   />
                   <Figure
-                    value={`${toFaDigits((evidence.torob.lenient_rate / Math.max(evidence.ours.lenient_rate, 0.001)).toFixed(0))}×`}
+                    value={formatTimes(evidence.torob.lenient_rate / Math.max(evidence.ours.lenient_rate, 0.001))}
                     label="ادغام اشتباه کمتر"
                   />
                 </div>
@@ -232,7 +230,7 @@ export default async function Home() {
             <h2 id="shops-h" className="font-extrabold text-ink">
               فروشگاه‌های زیر نظر
             </h2>
-            <Link href="/shops" className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+            <Link href="/shops" className="inline-flex min-h-11 sm:min-h-9 items-center gap-1 text-sm font-semibold text-brand hover:underline">
               پوشش و تازگی قیمت‌ها
               <ArrowLeft className="size-4" aria-hidden />
             </Link>
@@ -242,7 +240,7 @@ export default async function Home() {
               <li key={slug}>
                 <Link
                   href={`/search?shop=${slug}`}
-                  className="flex min-h-10 items-center rounded-[10px] border border-line bg-ground px-3.5 text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-brand-line hover:bg-brand-soft hover:text-brand"
+                  className="flex min-h-11 sm:min-h-10 items-center rounded-[10px] border border-line bg-ground px-3.5 text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-brand-line hover:bg-brand-soft hover:text-brand"
                 >
                   {name}
                 </Link>
@@ -282,7 +280,7 @@ function SectionHead({ id, title, sub, href, link }: { id: string; title: string
         </h2>
         {sub && <p className="text-sm text-ink-3">{sub}</p>}
       </div>
-      <Link href={href} className="inline-flex min-h-9 shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+      <Link href={href} className="inline-flex min-h-11 sm:min-h-9 shrink-0 items-center gap-1 text-sm font-semibold text-brand hover:underline">
         {link}
         <ArrowLeft className="size-4" aria-hidden />
       </Link>

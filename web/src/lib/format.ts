@@ -18,6 +18,18 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
+const percentFormat = new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 0 });
+
+/** "۴۲٪" from a 0-1 ratio. */
+export function formatPercent(ratio: number): string {
+  return percentFormat.format(ratio);
+}
+
+/** "۳×": a ratio shown as a multiple, rounded to a whole number. */
+export function formatTimes(ratio: number): string {
+  return `${toFaDigits(Math.round(ratio))}×`;
+}
+
 /** "۶۳۸٬۷۷۰" (toman). The unit is printed once by the caller, not after every figure. */
 export function formatToman(value: number | null | undefined): string {
   return value == null ? "—" : numberFormat.format(Math.round(value));

@@ -17,26 +17,33 @@ Data is a crawl snapshot: label stale prices and assumed shipping.
 
 ## Direction contract
 
-THESIS: Every part is identified the way its reel is: a label. Part number in a black block, the facts as
-labelled fields, and an edge stripe that says original or copy before you read a word. Refuses the
-category default of product-photo cards with one blended "from" price.
+THESIS: Lahim is a sibling of the ParsPardaz monitoring and CRM platforms: a person who knows one
+recognises this one. Every part is a white row with its identity (part number, name, photo) and its
+prices split by authenticity as status badges before you read a word. Refuses the category default of
+product-photo cards with one blended "from" price.
 
-OWN-WORLD: Cool grey ground (#F1F3F5) with white label stock; slate shell bar (#111827). Part numbers in
-white bold Latin on a black block, tabular. Label fields are small captions over values, hairline
-dividers, 6px radius at most. Authenticity is colour: green stripe original (#0F7B5F), orange copy
-(#D97706), grey unknown; red (#B42318) only for a flagged price, struck through. No other accents.
+OWN-WORLD: The ParsPardaz family. Canvas #f5f7fa, white 12px surfaces with 1px hairlines, navy ink
+(#1b2540), CRM blue (#1d4ed8) as the only action colour. Yekan Bakh is the only typeface (eight weights).
+Authenticity is a status badge (tint, line, dot, Persian word): green #1c654b is original only, amber
+#8b5c16 copy, grey #4d5d72 unknown; red #a93949 only for a flagged price (struck through) or an error.
+White sticky header with a category strip; the AppSelect dropdown (shadcn Select on Base UI); one deep
+navy panel (#1e2858) for the evidence card. Part numbers are bold Latin on a cool tint chip, left-to-right.
+Token source of truth: web/src/app/globals.css; locked rules: .claude/rules/design-system.md.
 
 STORY: The technician types IRF3205 or "مقاومت 10 کیلو", reads label rows (original price, copy price,
 shops in stock), opens the part, sees the cheapest trusted offer first and every other offer in a
 sortable table with stock, tiers and flags, and taps through to the shop. A workshop pastes a BOM, picks
 a policy and gets a plan of parcels with a reason per line.
 
-FIRST VIEWPORT: Results screen. Slate bar: wordmark right, search field filling the bar, BOM tab. Under
-it a filter row (package, type, original only, in stock) as standard chips. Then label rows, ≥5 per
-phone viewport: black part-number block at the inline start with the stripe on its edge, package/type
-fields, two price columns (اصل / کپی) with per-piece toman, in-stock shop count. Primary action: open
-the part (whole row). Signature move: the authenticity edge stripe + black part-number block, repeated
-on the part page header and in BOM lines.
+FIRST VIEWPORT: Results screen at 390x844. White sticky header on one row: wordmark, search field,
+list badge. Under it the result title and count with the sort AppSelect and a filter button (facets in a
+bottom sheet); active filters as removable blue chips. Then four full result rows (top of the fifth
+visible): photo on white, one-line name with the part-number chip, blue stock badge, and the original
+and copy price fields side by side with per-piece toman. Primary action: open the part (whole row).
+Home first viewport: hero surface with the search field and example chips beside (from 1024px) a live
+list of best-stocked parts with the crawl date, then a four-figure metrics strip and category tiles.
+Signature move: the authenticity status badge on every price field, repeated on the part page and in
+the offers table.
 
 AMENDMENTS (user decisions, 2026-12-17):
 - Density: "≥5 rows per phone viewport" is amended to 4 full rows (plus the top of the 5th) at 390x844.
@@ -49,6 +56,6 @@ AMENDMENTS (user decisions, 2026-12-17):
 - Scope: the user asked for a more mature product; categories, suggestions, facets, quantity
   calculator, price spread, "my list", /shops and /how were added inside the same world.
 
-FORM: Reel label, card 1 of 3 in the user-requested safer hand (grounded). seed:ad683a59742c3c42
+FORM: ParsPardaz-family workspace (supersedes the earlier reel-label form; adopted in the 2026-12-18 redesign). seed:ad683a59742c3c42
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

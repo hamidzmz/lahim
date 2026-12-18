@@ -133,7 +133,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
         )}
         <button
           type="submit"
-          className="m-1 flex items-center gap-1.5 rounded-[9px] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
+          className="flex items-center gap-1.5 bg-brand max-sm:min-w-14 sm:m-1 sm:rounded-[9px] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
         >
           <span className={big ? "" : "sr-only sm:not-sr-only"}>جست‌وجو</span>
           {!big && <Search className="size-[18px] sm:hidden" aria-hidden />}

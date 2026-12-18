@@ -63,7 +63,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-sm leading-7 text-ink-2 hover:text-ink hover:underline">
+      <Link href={href} className="inline-flex min-h-11 items-center text-sm leading-7 sm:min-h-9 text-ink-2 hover:text-ink hover:underline">
         {children}
       </Link>
     </li>

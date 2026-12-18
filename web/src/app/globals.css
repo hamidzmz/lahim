@@ -25,6 +25,10 @@
   --color-ink-3: #4d5d72;       /* 6.6:1 captions */
   --color-line: #e1e6ed;
   --color-line-strong: #b3bfce;
+  --color-chip: #eef2fa;        /* part-number chip */
+  --color-chip-line: #d6deec;
+  --color-track: #e9eef3;       /* segmented-control track */
+  --color-glyph: #9aa4af;       /* drawn part outlines */
 
   /* Action and focus: the CRM primary. */
   --color-brand: #1d4ed8;
@@ -87,7 +91,7 @@
   :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
   * { scrollbar-width: thin; scrollbar-color: #b9c5d1 transparent; }
   input, textarea, select { caret-color: var(--color-brand); }
-  input, textarea, select, button { font: inherit; }
+  input, textarea, select, button, kbd { font: inherit; }
   input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
   a { text-underline-offset: 0.25em; }
 }

@@ -76,7 +76,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             </div>
 
             <div className="mt-4 hidden flex-wrap items-center gap-3 rounded-[var(--radius-label)] border border-line bg-label p-2.5 sm:flex">
-              <div className="flex gap-0.5 rounded-[10px] bg-[#e9eef3] p-1" role="group" aria-label="وضعیت قطعه">
+              <div className="flex gap-0.5 rounded-[10px] bg-track p-1" role="group" aria-label="وضعیت قطعه">
                 {[
                   { label: "همه", on: !state.in_stock && !state.original_only, patch: { in_stock: "", original_only: "" } },
                   { label: "فقط موجود", on: !!state.in_stock && !state.original_only, patch: { in_stock: "1", original_only: "" } },
@@ -105,7 +105,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     key={c.key}
                     href={searchHref(state, { [c.key]: "" })}
                     scroll={false}
-                    className="flex min-h-9 items-center gap-1.5 rounded-full border border-brand-line bg-brand-soft ps-3 pe-2 text-sm font-semibold text-brand hover:bg-brand-line"
+                    className="flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-full border border-brand-line bg-brand-soft ps-3 pe-2 text-sm font-semibold text-brand hover:bg-brand-line"
                     aria-label={`حذف فیلتر ${c.label}`}
                   >
                     <span className={c.ltr ? "ltr" : ""}>{c.label}</span>
@@ -159,7 +159,7 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
   return (
     <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label="صفحه‌ها">
       {page > 1 && (
-        <Link href={link(page - 1)} className="flex size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ قبل">
+        <Link href={link(page - 1)} className="flex size-11 sm:size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ قبل">
           <ChevronRight className="size-4" aria-hidden />
         </Link>
       )}
@@ -169,7 +169,7 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
           <Link
             href={link(n)}
             aria-current={n === page ? "page" : undefined}
-            className={`num flex size-10 items-center justify-center rounded-lg border text-sm font-bold ${
+            className={`num flex size-11 sm:size-10 items-center justify-center rounded-lg border text-sm font-bold ${
               n === page ? "border-brand bg-brand text-white" : "border-line bg-label text-ink-2 hover:border-brand"
             }`}
           >
@@ -178,7 +178,7 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
         </span>
       ))}
       {page < pages && (
-        <Link href={link(page + 1)} className="flex size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ بعد">
+        <Link href={link(page + 1)} className="flex size-11 sm:size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ بعد">
           <ChevronLeft className="size-4" aria-hidden />
         </Link>
       )}

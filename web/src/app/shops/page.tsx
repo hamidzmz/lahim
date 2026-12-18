@@ -30,7 +30,7 @@ export default async function ShopsPage() {
           {shops.map((s) => (
             <li key={s.shop} className="rounded-[var(--radius-label)] border border-line bg-label p-3">
               <div className="flex items-baseline justify-between gap-2">
-                <Link href={`/search?shop=${s.shop}&in_stock=1`} className="font-bold text-ink underline-offset-4 hover:underline">
+                <Link href={`/search?shop=${s.shop}&in_stock=1`} className="inline-flex min-h-11 items-center font-bold text-ink underline-offset-4 hover:underline sm:min-h-0">
                   {SHOP_NAMES[s.shop] ?? s.shop}
                 </Link>
                 <span className="ltr text-xs text-ink-3">{SITES[s.shop]}</span>
@@ -69,7 +69,7 @@ export default async function ShopsPage() {
               {shops.map((s) => (
                 <tr key={s.shop} className="border-t border-line">
                   <td className="px-4 py-3">
-                    <Link href={`/search?shop=${s.shop}&in_stock=1`} className="font-bold text-ink hover:underline">
+                    <Link href={`/search?shop=${s.shop}&in_stock=1`} className="inline-flex min-h-11 items-center font-bold text-ink hover:underline sm:min-h-0">
                       {SHOP_NAMES[s.shop] ?? s.shop}
                     </Link>
                     <div className="ltr text-start text-xs text-ink-3">{SITES[s.shop]}</div>
