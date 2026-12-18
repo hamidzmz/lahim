@@ -56,13 +56,19 @@ def alnum(text: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", clean_text(text).upper())
 
 
-def outlier_flags(items: list[tuple[int, int, int]]) -> list[tuple[str, int]]:
-    """(flag, rowid) for the outlier prices among one part's offers, given as (rowid, unit price, in stock)."""
+def outlier_flags(items: list[tuple]) -> list[tuple[str, int]]:
+    """(flag, rowid) for the outlier prices among one part's offers, given as (rowid, unit price, in stock)
+    or (rowid, unit price, in stock, authenticity)."""
+    # A board the shop sells as genuine (made in Italy, arduino.cc) costs many times its clones by nature,
+    # so it is neither part of the basis nor flagged as too high; it can still be flagged too low.
+    genuine = {it[0] for it in items if len(it) > 3 and it[3] == "genuine"}
+    rest = [it[:3] for it in items if it[0] not in genuine]
+    items = [it[:3] for it in items]
     # In-stock offers are the basis when there are enough of them; otherwise all priced offers, so a part
     # with many listings but few in stock still gets its placeholder and per-lot prices flagged.
-    basis = [p for _, p, s in items if s]
+    basis = [p for _, p, s in rest if s]
     if len(basis) < MIN_FOR_OUTLIERS:
-        basis = [p for _, p, _ in items]
+        basis = [p for _, p, _ in rest]
     if len(basis) < MIN_FOR_OUTLIERS:
         return []
     median = statistics.median(basis)
@@ -70,7 +76,7 @@ def outlier_flags(items: list[tuple[int, int, int]]) -> list[tuple[str, int]]:
     for rowid, price, _ in items:
         if price < median / LOW:
             flags.append(("too_low", rowid))
-        elif price > median * HIGH:
+        elif price > median * HIGH and rowid not in genuine:
             flags.append(("too_high", rowid))
     return flags
 
@@ -80,11 +86,11 @@ def build(db: str) -> dict:
     conn.executescript(SCHEMA)
 
     # Flag price outliers per part.
-    rows = conn.execute("SELECT rowid, part_key, unit_price_toman, in_stock FROM search_offers "
+    rows = conn.execute("SELECT rowid, part_key, unit_price_toman, in_stock, authenticity FROM search_offers "
                         "WHERE unit_price_toman IS NOT NULL").fetchall()
-    by_part: dict[str, list[tuple[int, int, int]]] = {}
-    for rowid, key, price, stock in rows:
-        by_part.setdefault(key, []).append((rowid, price, stock))
+    by_part: dict[str, list[tuple]] = {}
+    for rowid, key, price, stock, auth in rows:
+        by_part.setdefault(key, []).append((rowid, price, stock, auth))
     flags = [flag for items in by_part.values() for flag in outlier_flags(items)]
     conn.executemany("UPDATE search_offers SET price_flag = ? WHERE rowid = ?", flags)
 
