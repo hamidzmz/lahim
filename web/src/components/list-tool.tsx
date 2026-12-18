@@ -59,7 +59,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                   در صفحهٔ هر قطعه «افزودن به لیست من» را بزنید، یا اگر لیست آماده دارید از تب «چسباندن لیست قطعات»
                   استفاده کنید.
                 </p>
-                <Link href="/search?sort=shops" className="mt-2 inline-block font-semibold text-ink underline underline-offset-4">
+                <Link href="/search?sort=shops" className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4">
                   دیدن قطعات پرطرفدار
                 </Link>
               </div>
@@ -104,7 +104,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                   type="button"
                   onClick={build}
                   disabled={state === "busy"}
-                  className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:bg-line-strong"
+                  className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:border disabled:border-line disabled:bg-ground disabled:text-ink-3"
                 >
                   {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
                 </button>
@@ -166,8 +166,8 @@ function Tab({ on, onClick, children }: { on: boolean; onClick: () => void; chil
 
 function Stepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   return (
-    <div className="flex h-9 items-stretch overflow-hidden rounded-md border border-line-strong">
-      <button type="button" onClick={() => onChange(value - 1)} className="px-1.5 hover:bg-ground" aria-label="یکی کمتر">
+    <div className="flex items-stretch overflow-hidden rounded-md lg:h-9 border border-line-strong">
+      <button type="button" onClick={() => onChange(value - 1)} className="min-w-11 px-1.5 hover:bg-ground sm:min-w-0" aria-label="یکی کمتر">
         <Minus className="size-3.5" aria-hidden />
       </button>
       <input
@@ -177,7 +177,7 @@ function Stepper({ value, onChange }: { value: number; onChange: (n: number) => 
         onChange={(e) => onChange(Number(toAsciiDigits(e.target.value).replace(/\D/g, "")) || 1)}
         className="num w-10 border-x border-line-strong bg-white text-center text-sm font-bold outline-none"
       />
-      <button type="button" onClick={() => onChange(value + 1)} className="px-1.5 hover:bg-ground" aria-label="یکی بیشتر">
+      <button type="button" onClick={() => onChange(value + 1)} className="min-w-11 px-1.5 hover:bg-ground sm:min-w-0" aria-label="یکی بیشتر">
         <Plus className="size-3.5" aria-hidden />
       </button>
     </div>

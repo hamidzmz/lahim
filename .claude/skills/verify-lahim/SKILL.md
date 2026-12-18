@@ -53,3 +53,8 @@ Choose the laws the change touches and gather evidence for each:
 ## Phase 5: Report
 
 Report exact commands, exit codes, counts, screenshot paths and per-law findings. List gaps separately from failures. Never claim a check passed without having run it. If anything could not be run, say so and give its failure class.
+
+
+## Browser acceptance (scripted)
+
+With the API on :8000 and the production build on :3001, run `node scripts/ui-ux-audit.mjs` from the repository root. Report the command, the exit code and the `Checks / Passed / Warnings / Failed` line, and attach `artifacts/qa/<date>/ui-ux-audit.json`. See `.claude/rules/browser-testing.md`.

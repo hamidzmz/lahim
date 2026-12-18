@@ -35,8 +35,8 @@ export function QuantityCalculator({
           قیمت برای تعداد شما
         </h2>
         <div className="flex items-center gap-2">
-          <div className="flex h-10 items-stretch overflow-hidden rounded-[var(--radius-control)] border border-line-strong">
-            <button type="button" onClick={() => set(qty - 1)} className="px-2.5 hover:bg-ground" aria-label="یکی کمتر">
+          <div className="flex items-stretch overflow-hidden lg:h-10 rounded-[var(--radius-control)] border border-line-strong">
+            <button type="button" onClick={() => set(qty - 1)} className="min-w-11 px-2.5 hover:bg-ground" aria-label="یکی کمتر">
               <Minus className="size-4" aria-hidden />
             </button>
             <input
@@ -46,7 +46,7 @@ export function QuantityCalculator({
               onChange={(e) => set(Number(toAsciiDigits(e.target.value).replace(/\D/g, "")))}
               className="num w-16 border-x border-line-strong bg-white text-center font-bold text-ink outline-none"
             />
-            <button type="button" onClick={() => set(qty + 1)} className="px-2.5 hover:bg-ground" aria-label="یکی بیشتر">
+            <button type="button" onClick={() => set(qty + 1)} className="min-w-11 px-2.5 hover:bg-ground" aria-label="یکی بیشتر">
               <Plus className="size-4" aria-hidden />
             </button>
           </div>

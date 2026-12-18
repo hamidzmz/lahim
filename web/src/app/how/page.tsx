@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
+import { LatinText } from "@/components/latin-text";
 import { PartNumber } from "@/components/part-number";
 import { SiteHeader } from "@/components/site-header";
 import { getEvidence } from "@/lib/api";
-import { toFaDigits } from "@/lib/format";
+import { formatPercent, toFaDigits } from "@/lib/format";
 
 export const metadata: Metadata = { title: "روش گروه‌بندی قطعات" };
 
-const pct = (x: number) =>
-  new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 1 }).format(x);
+const pct = (x: number) => formatPercent(x, 1);
 
 const RULES: { same: [string, string]; verdict: "same" | "split"; why: string }[] = [
   { same: ["L7805CV", "LM7805"], verdict: "same", why: "پیشوند و پسوند سازنده؛ همان رگولاتور TO-220" },
@@ -41,7 +41,9 @@ export default async function HowPage() {
                   {r.verdict === "same" ? "یک قطعه" : "دو قطعه"}
                 </span>
                 <PartNumber size="sm">{r.same[1]}</PartNumber>
-                <span className="text-sm text-ink-2">{r.why}</span>
+                <span className="text-sm text-ink-2">
+                  <LatinText>{r.why}</LatinText>
+                </span>
               </li>
             ))}
           </ul>

@@ -32,7 +32,7 @@ export function AddToList({
           myList.add({ key: part.key, name: part.name, form: part.form, image: part.image }, qty);
           setFlash(true);
         }}
-        className="flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-brand px-4 font-bold text-ink transition-colors duration-150 hover:bg-brand hover:text-white active:bg-black"
+        className="flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-brand px-4 font-bold text-brand transition-colors duration-150 hover:bg-brand hover:text-white active:bg-brand-dark"
       >
         <ListPlus className="size-[18px]" aria-hidden />
         افزودن {toFaDigits(qty)} عدد به لیست من

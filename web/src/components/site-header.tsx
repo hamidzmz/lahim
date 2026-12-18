@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ChevronDown, Store, BookOpenText } from "lucide-react";
+import { Store, BookOpenText } from "lucide-react";
 
 import { getCategories } from "@/lib/api";
-import { toFaDigits } from "@/lib/format";
+import { CategoryMenu } from "./category-menu";
 import { ListBadge } from "./list-badge";
 import { SearchBox } from "./search-box";
 
@@ -44,20 +44,7 @@ export async function SiteHeader({ query = "", compact = false }: { query?: stri
       {categories.length > 0 && (
         <div className="hidden border-t border-line bg-ground/60 lg:block">
           <div className="mx-auto flex max-w-[1360px] items-center gap-1 px-5">
-            <details className="group relative">
-              <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 text-sm font-bold text-brand hover:bg-brand-soft [&::-webkit-details-marker]:hidden">
-                همهٔ دسته‌ها
-                <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-              </summary>
-              <div className="absolute start-0 top-full z-40 mt-1 grid w-[36rem] grid-cols-2 gap-x-2 rounded-[var(--radius-label)] border border-line bg-label p-2 text-ink shadow-[0_16px_40px_-16px_rgb(27_41_59/0.35)]">
-                {categories.map((c) => (
-                  <Link key={c.slug} href={`/search?category=${c.slug}`} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-ground">
-                    <span className="font-semibold">{c.name}</span>
-                    <span className="num text-xs text-ink-3">{toFaDigits(c.in_stock)}</span>
-                  </Link>
-                ))}
-              </div>
-            </details>
+            <CategoryMenu categories={categories} />
             <span className="mx-1 h-4 w-px bg-line-strong/60" aria-hidden />
             <ul className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto py-0.5 [scrollbar-width:none]">
               {categories.slice(0, 12).map((c) => (

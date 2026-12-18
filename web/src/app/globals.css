@@ -118,3 +118,35 @@
 /* Dropdown and popover motion, shared with the platform components. */
 .pp-pop { transition: opacity 0.14s ease, transform 0.14s ease; transform-origin: var(--transform-origin, center); }
 .pp-pop[data-starting-style], .pp-pop[data-ending-style] { opacity: 0; transform: scale(0.97); }
+
+/* Touch targets (the platform's rule): on phones, tablets and any coarse pointer, every control is at least 44px.
+   A link that is styled as a control (has a class and is not inline text) gets the same floor. */
+@media (max-width: 850px), (pointer: coarse) {
+  button:not(.sr-only),
+  [role="tab"],
+  [role="combobox"],
+  summary,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(.sr-only) {
+    min-height: 44px;
+  }
+  button:not(.sr-only),
+  [role="tab"],
+  [role="combobox"] {
+    min-width: 44px;
+  }
+  a[class] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 44px;
+  }
+  a[class].inline,
+  p a[class],
+  a[class].tap-auto {
+    min-height: 0;
+    min-width: 0;
+  }
+}

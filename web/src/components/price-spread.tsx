@@ -1,5 +1,5 @@
 import type { Offer } from "@/lib/api";
-import { formatToman } from "@/lib/format";
+import { formatDecimal, formatToman } from "@/lib/format";
 import { SHOP_NAMES, authBand } from "@/lib/labels";
 
 /**
@@ -30,7 +30,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
         {ratio >= 1.5 && (
           <p className="text-sm text-ink-2">
             گران‌ترین پیشنهاد معتبر{" "}
-            <b className="num text-ink">{new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(ratio)}</b> برابر
+            <b className="num text-ink">{formatDecimal(ratio)}</b> برابر
             ارزان‌ترین است
           </p>
         )}
@@ -39,9 +39,12 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
       <div className="relative mt-5 h-14" role="img" aria-label={`قیمت‌ها از ${formatToman(lo)} تا ${formatToman(hi)} تومان`}>
         <div className="absolute inset-x-0 top-7 h-px bg-line-strong" />
         {median != null && (
-          <div className="absolute top-2 h-10 w-px bg-ink" style={{ right: `${x(median)}%` }}>
-            <span className="absolute -top-0.5 right-1.5 whitespace-nowrap text-[0.8125rem] font-bold text-ink">میانه</span>
-          </div>
+          <>
+            <div className="absolute top-2 h-10 w-px bg-ink" style={{ right: `${x(median)}%` }} aria-hidden />
+            <span className="absolute top-1.5 whitespace-nowrap text-[0.8125rem] font-bold text-ink" style={{ right: `calc(${x(median)}% + 6px)` }}>
+              میانه
+            </span>
+          </>
         )}
         {points.map((o, i) => {
           const band = authBand(o.authenticity);

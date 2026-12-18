@@ -20,9 +20,17 @@ export function formatNumber(value: number): string {
 
 const percentFormat = new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 0 });
 
-/** "۴۲٪" from a 0-1 ratio. */
-export function formatPercent(ratio: number): string {
-  return percentFormat.format(ratio);
+const percentFormat1 = new Intl.NumberFormat("fa-IR", { style: "percent", maximumFractionDigits: 1 });
+const ratioFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
+
+/** "۴۲٪" from a 0-1 ratio; pass 1 for one decimal ("۴٫۲٪"). */
+export function formatPercent(ratio: number, digits: 0 | 1 = 0): string {
+  return (digits === 1 ? percentFormat1 : percentFormat).format(ratio);
+}
+
+/** "۲٫۵": a plain figure with at most one decimal. */
+export function formatDecimal(value: number): string {
+  return ratioFormat.format(value);
 }
 
 /** "۳×": a ratio shown as a multiple, rounded to a whole number. */

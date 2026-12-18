@@ -189,11 +189,11 @@ export default async function PartPage({ params, searchParams }: { params: Param
 
         {(part.related ?? []).length > 0 && (
           <section aria-labelledby="related-h" className="mt-10">
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-center justify-between">
               <h2 id="related-h" className="text-xl font-extrabold text-ink">
                 دیگر قطعات {part.category_name}
               </h2>
-              <Link href={`/search?category=${part.category}`} className="text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
+              <Link href={`/search?category=${part.category}`} className="inline-flex min-h-11 min-w-11 items-center text-sm font-semibold text-brand hover:underline">
                 همه
               </Link>
             </div>

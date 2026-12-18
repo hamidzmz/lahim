@@ -7,6 +7,8 @@ import { ExternalLink, Package, TriangleAlert } from "lucide-react";
 import { optimizeBom, partHref, type BomChoice, type BomLine, type BomPlan, type Form } from "@/lib/api";
 import { formatToman, formatTomanShort, toAsciiDigits, toFaDigits } from "@/lib/format";
 import { AUTH_NAMES, SHOP_NAMES, authBand } from "@/lib/labels";
+import { FieldLabel, RequiredLegend } from "./field-label";
+import { LatinText } from "./latin-text";
 import { PartName } from "./part-name";
 
 export const EXAMPLES: { label: string; text: string }[] = [
@@ -50,25 +52,29 @@ export function BomTool() {
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
-      <form onSubmit={submit} className="flex flex-col gap-4 rounded-[var(--radius-label)] border border-line bg-label p-4 lg:sticky lg:top-20">
+      <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-[var(--radius-label)] border border-line bg-label p-4 lg:sticky lg:top-20">
         <div>
-          <label htmlFor="bom-text" className="font-bold text-ink">
+          <FieldLabel htmlFor="bom-text" required>
             لیست قطعات
-          </label>
+          </FieldLabel>
           <p id="bom-help" className="text-xs leading-6 text-ink-3">
-            هر قطعه در یک خط، با تعداد اگر بیش از یکی است؛ مثل «2x NE555» یا «۳ عدد LM7805». فایل CSV با ستون‌های qty و
-            part هم قبول است.
+            <LatinText>
+              هر قطعه در یک خط، با تعداد اگر بیش از یکی است؛ مثل «2x NE555» یا «۳ عدد LM7805». فایل CSV با ستون‌های qty و
+              part هم قبول است.
+            </LatinText>
           </p>
           <textarea
             id="bom-text"
             aria-describedby="bom-help"
+            aria-required="true"
+            required
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={6}
             dir="auto"
             style={{ unicodeBidi: "plaintext" }}
             spellCheck={false}
-            className="mt-2 w-full resize-y rounded-[var(--radius-control)] border border-line-strong bg-white p-3 font-sans text-sm leading-7 text-ink outline-none focus:border-link focus:ring-2 focus:ring-link/30"
+            className="mt-2 w-full resize-y rounded-[var(--radius-control)] border border-line-strong bg-white p-3 font-sans text-sm leading-7 text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"
           />
           <div className="mt-2 flex flex-wrap gap-2">
             {EXAMPLES.map((ex) => (
@@ -76,13 +82,15 @@ export function BomTool() {
                 key={ex.label}
                 type="button"
                 onClick={() => setText(ex.text)}
-                className="min-h-9 rounded-full border border-line-strong px-3 text-xs font-semibold text-ink-2 hover:border-brand hover:text-ink"
+                className="min-h-11 rounded-full border border-line-strong bg-label px-3 text-xs font-semibold text-ink-2 hover:border-brand hover:text-brand sm:min-h-9"
               >
-                نمونه: {ex.label}
+                نمونه: <LatinText>{ex.label}</LatinText>
               </button>
             ))}
           </div>
         </div>
+
+        <RequiredLegend />
 
         <fieldset>
           <legend className="font-bold text-ink">اصالت قطعه‌ها</legend>
@@ -90,7 +98,7 @@ export function BomTool() {
             {POLICIES.map((p) => (
               <label
                 key={p.value}
-                className={`flex min-h-12 cursor-pointer flex-col items-center justify-center border-s border-line-strong px-1 text-center first:border-s-0 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
+                className={`flex min-h-12 cursor-pointer flex-col items-center justify-center border-s border-line-strong px-1 text-center first:border-s-0 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand ${
                   policy === p.value ? "bg-brand text-white" : "bg-label text-ink-2 hover:bg-ground"
                 }`}
               >
@@ -112,7 +120,7 @@ export function BomTool() {
         <button
           type="submit"
           disabled={!text.trim() || state === "busy"}
-          className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-line-strong"
+          className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-ground disabled:text-ink-3"
         >
           {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
         </button>

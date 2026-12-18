@@ -197,7 +197,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
           href={o.url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="ms-auto inline-flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
+          className="ms-auto inline-flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-brand transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
         >
           خرید در {shop}
           <ExternalLink className="size-3.5" aria-hidden />

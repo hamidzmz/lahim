@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
+import { LatinText } from "@/components/latin-text";
 import { FacetPanel } from "@/components/facet-panel";
 import { PartRow } from "@/components/part-row";
 import { FilterSheet, SortSelect } from "@/components/search-controls";
@@ -51,9 +52,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           </aside>
 
           <div className="min-w-0">
-            <div className="flex items-end justify-between gap-x-3">
-              <div className="flex min-w-0 flex-1 items-baseline gap-2 sm:block">
-                <h1 className="min-w-0 truncate text-base font-black text-ink sm:text-2xl" dir="auto">
+            <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+              <div className="flex min-w-0 basis-full items-baseline gap-2 sm:block sm:basis-0 sm:flex-1">
+                <h1 className="min-w-0 truncate text-base font-black text-ink sm:text-2xl" dir="auto" title={state.q ? `نتایج «${state.q}»` : title}>
                   {/* Phones: the query alone ("«lm2596»") so it is never cut; wider screens: "نتایج «…»". */}
                   {state.q ? (
                     <>
@@ -67,7 +68,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                   {result.total ? `${toFaDigits(result.total)} قطعه از ${toFaDigits(Object.keys(result.facets.shop ?? {}).length || 7)} فروشگاه` : "قطعه‌ای پیدا نشد"}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <div className="flex w-full shrink-0 items-center justify-between gap-1.5 sm:w-auto sm:justify-start sm:gap-2">
                 <FilterSheet active={chips.length}>
                   <FacetPanel state={state} result={result} />
                 </FilterSheet>
@@ -207,7 +208,9 @@ function EmptyResult({ state, filtered }: { state: SearchState; filtered: boolea
             </Link>
           </li>
         )}
-        <li>شمارهٔ قطعه را بدون پسوند بنویسید؛ مثلاً ATMEGA328P به‌جای ATMEGA328P-PU-TR.</li>
+        <li>
+          <LatinText>شمارهٔ قطعه را بدون پسوند بنویسید؛ مثلاً ATMEGA328P به‌جای ATMEGA328P-PU-TR.</LatinText>
+        </li>
         <li>برای قطعات پسیو مقدار را بنویسید؛ مثلاً «خازن ۱۰۰ نانو».</li>
       </ul>
     </div>

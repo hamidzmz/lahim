@@ -24,7 +24,7 @@ export function SortSelect({ state }: { state: SearchState }) {
         value={state.sort ?? (state.q ? "relevance" : "shops")}
         onValueChange={(v) => router.push(searchHref(state, { sort: v }), { scroll: false })}
         options={options}
-        className="w-[8.5rem] sm:w-44"
+        className="w-44"
       />
     </div>
   );
