@@ -233,6 +233,12 @@ def chip_identity(mpn: str, title_package: str) -> tuple[str, str, float, str]:
 # Persian "مگا" as the board name, not the prefix of مگاهرتز / مگابایت / مگاپیکسل.
 _MEGA_FA = r"مگا(?![\u0600-\u06FF])(?!\s*(?:هرتز|بایت|پیکسل|اهم|وات|ولت|فاراد))"
 
+# Control, relay and printer boards, helper boards, carriers, cases and remotes built around an ESP32.
+# The bare word "کنترلر" is not used: it is inside "میکروکنترلر".
+_ESP_SIDE_PRODUCT = re.compile(
+    r"^(?=.*esp)(?=.*(?:برد کنترل|برد کمکی|کریر|(?<![؀-ۿ])قاب(?![؀-ۿ])|ریموت|\bmks\b)).*$",
+    re.I | re.S)
+
 _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     # Adapters, shields and cases named after a board are other products ("Arduino Nano به ترمینال پیچی",
     # "ARDUINO UNO R3 BOX"); a model of "" keeps the title apart.
@@ -271,15 +277,29 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bdue\b", re.I), "Arduino Due"),
     (re.compile(r"(?:arduino|آردوینو)\s*lilypad|lilypad\s*(?:arduino|328|usb|main)", re.I), "Arduino LilyPad"),
     (re.compile(r"digispark|دیجی ?اسپارک|attiny85.{0,25}usb", re.I), "Digispark ATtiny85"),
+    # Control, relay and printer boards, carriers, cases and remotes built around an ESP32 are products of their
+    # own, not generic ESP32 dev boards; a model of "" keeps the title apart.
+    (_ESP_SIDE_PRODUCT, ""),
+    (re.compile(r"esp32[- ]?pico", re.I), "ESP32-PICO-D4 SiP"),
     (re.compile(r"esp32[- ]?cam", re.I), "ESP32-CAM"),
     (re.compile(r"esp32[- ]?s3", re.I), "ESP32-S3 dev board"),
     (re.compile(r"esp32[- ]?c3", re.I), "ESP32-C3 dev board"),
     (re.compile(r"esp32[- ]?s2", re.I), "ESP32-S2 dev board"),
+    # Different silicon is a different board (docs/MATCHING.md, "What splits", rule 3): ESP8684 is the ESP32-C2.
+    (re.compile(r"esp32[- ]?c6", re.I), "ESP32-C6 dev board"),
+    (re.compile(r"esp32[- ]?h2", re.I), "ESP32-H2 dev board"),
+    (re.compile(r"esp32[- ]?c5", re.I), "ESP32-C5 dev board"),
+    (re.compile(r"esp32[- ]?c2|esp8684", re.I), "ESP32-C2 dev board"),
+    # Maker-named boards (TTGO, LILYGO, M5Stack) are many different products under one brand.
+    (re.compile(r"t7\s*mini\s*32", re.I), "TTGO T7 Mini32 (ESP32)"),
+    (re.compile(r"ttgo|lilygo|t-energy|m5\s*stack", re.I), ""),
     # Wemos D1 Mini boards built on ESP32 are another product than the ESP8266 D1 Mini.
     # The Uno-sized Wemos D1 built on ESP32 is sold as "D1 R32" or "WeMos D1 ... ESP32".
     (re.compile(r"d1\s*r32|wemos\s*d1(?!\s*mini).{0,40}esp-?(?:wroom-?)?32", re.I), "Wemos D1 R32 (ESP32)"),
-    (re.compile(r"lolin\s*32", re.I), "Wemos Lolin32 (ESP32)"),
+    (re.compile(r"lolin[- ]?(?:d)?32", re.I), "Wemos Lolin32 (ESP32)"),
     (re.compile(r"(?:d1\s*mini|mini\s*d1).{0,40}esp-?(?:wroom-?)?32|esp-?(?:wroom-?)?32.{0,40}(?:d1\s*mini|mini\s*d1)", re.I), "Wemos D1 Mini ESP32"),
+    # A display on the board is another product than the plain dev board (as for NodeMCU with OLED).
+    (re.compile(r"esp-?32.{0,80}(?:oled|نمایشگر|display|lcd|tft)|(?:oled|نمایشگر|display|lcd|tft).{0,80}esp-?32", re.I), "ESP32 dev board with display"),
     (re.compile(r"esp-?32|esp-?wroom-?32", re.I), "ESP32 dev board"),
     (re.compile(r"(?:nodemcu|نود ?ام ?سی ?یو).{0,60}(?:oled|نمایشگر)", re.I), "NodeMCU ESP8266 with OLED"),
     (re.compile(r"nodemcu|نود ?ام ?سی ?یو|esp8266.{0,20}(board|برد)|esp-?12e.{0,10}(board|برد)", re.I), "NodeMCU ESP8266"),
@@ -320,7 +340,7 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
     elif re.search(r"\bdip\b", text, re.I):
         attrs["mcu_package"] = "DIP"
     pins = re.search(r"(30|32|36|38)\s*(?:pin|پایه|پین)", text, re.I)
-    if not pins and re.search(r"devkit\s*-?c|devkitc|dev kit c|nodemcu-?32s", text, re.I):
+    if not pins and re.search(r"devkit\s*-?c|devkitc|dev kit c|nodemcu-?(?:esp-?)?32s", text, re.I):
         pins = re.match(r"(38)", "38")  # Espressif DevKitC is the 38-pin layout
     for pattern, model in _BOARD_MODELS:
         if pattern.search(text):
@@ -508,6 +528,14 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
 
 
 # --- entry point ------------------------------------------------------------------------------
+# 1N4001-1N4007, 1N5819 and the like are axial through-hole diodes unless the title names a surface-mount case.
+# A W, WS or HW suffix (1N4148W, 1N5819WS, 1N5819HW) is the SOD-123/323 surface-mount version: not matched here.
+_AXIAL_DIODE = re.compile(r"^1N\d{3,4}[A-VX-Z]?$")
+_SMD_DIODE = re.compile(
+    r"\bSMD\b|\bSMT\b|\bSMA\b|\bSMB\b|DO-?214|\bSOD-?\d+|\bSOT-?23|\bM7\b|\bMELF\b|\bLL-?34\b|\b(?:0603|0805|1206)\b"
+    r"|اس ام دی", re.I)
+
+
 def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
     mpn = _pick_mpn(title, mpn)
     title_pkg = package or detect_package(title, mpn)
@@ -519,6 +547,10 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
             return Identity("board", f"board:{model}", model, model, "", conf, f"{form_reason}; {reason}", attrs)
         # "مبدل CH340" on a dev board is its USB-serial bridge, not a converter board ("برد توسعه WEMOS ... و مبدل CH340").
         module_text = _USB_BRIDGE_WORD.sub(" ", clean_text(title))
+        if _ESP_SIDE_PRODUCT.search(module_text):  # a helper or control board for an ESP32 module is not a module
+            name = re.sub(r"\s+", " ", clean_text(title))[:60]
+            return Identity("board", f"board:{name.lower()}", name, "", "", 0.3,
+                            f"{form_reason}; {reason}; product built around an ESP32, kept apart by title", attrs)
         if _MODULE.search(module_text) or re.search(r"شارژ|charger", module_text, re.I):
             # "برد کاهنده ولتاژ LM2596", "برد ماژول شارژ TP4056": a converter or charger board is a module
             form, form_reason = "module", "converter/charger board without a dev-board model"
@@ -550,6 +582,11 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
                             f"{form_reason}; {reason}", {})
     if mpn:
         family, pkg, conf, reason = chip_identity(mpn, title_pkg)
+        if _AXIAL_DIODE.match(family):
+            # 1N4007 sold as "DIP", "DO-41" or with no package is one through-hole axial part; only an SMD
+            # marker (M7, SMA, DO-214, SOD-123) makes it the surface-mount part.
+            smd = pkg in _SMD_FAMILY or _SMD_DIODE.search(clean_text(title))
+            pkg, reason = ("SMD" if smd else "THT"), reason + "; axial diode: through-hole unless the title says SMD"
         # TO-252 (DPAK) has its own footprint: AMS1117 in TO-252 is not the SOT-223 part.
         pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN", "TO-252") else pkg
         name = f"{family} · {pkg}" if pkg else family

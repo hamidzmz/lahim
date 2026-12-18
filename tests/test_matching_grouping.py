@@ -448,3 +448,104 @@ def test_genuine_board_at_a_clone_price_can_still_be_flagged_too_low():
 ])
 def test_persian_model_names_with_a_version_hint_still_name_the_arduino_board(title, expected):
     assert key(title) == expected
+
+
+# --- Showcase searches (2026-12-18): axial diodes and the ESP32 "pin count unknown" bucket ---------
+@pytest.mark.parametrize("title, package", [
+    ("دیود 1N4007", "DO-41"),
+    ("1N4007", ""),
+    ("1N4007 Axial", ""),
+    ("دیود 1N4007 برند MIC", "DO-41"),
+    ("دیود 1N4007ضخامت 0.5mm پکیج DIP", "DIP"),
+    ("دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1 عددی (تکی)", "DIP"),
+    ("یکسوکننده 1N4007", "DO-41"),
+])
+def test_axial_diode_is_one_through_hole_part_whatever_the_shop_calls_the_package(title, package):
+    assert key(title, package=package) == "chip:1N4007:THT"
+
+
+@pytest.mark.parametrize("title, package", [
+    ("دیود 1N4007 SMD M7 رول - بسته 2000 تایی", "SMD"),
+    ("دیود 1N4007 SMD پکیج M7 DO-214AC", "SMD"),
+    ("دیود 1N4007 SMD پکیج SOD-123", "SMD"),
+    ("یکسوکننده 1N4007 (M7)", "DO-214AC"),
+    ("1N4007 SMA-Package", ""),
+])
+def test_axial_diode_with_a_surface_mount_marker_is_the_smd_part(title, package):
+    assert key(title, package=package) == "chip:1N4007:SMD"
+
+
+def test_other_1n_diodes_follow_the_same_through_hole_rule():
+    assert key("1N5819") == "chip:1N5819:THT"
+    assert key("1N5819 SMD") == "chip:1N5819:SMD"
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد توسعه ESP32-C6 با نمایشگر LCD 1.47 inch و چراغ RGB", "board:ESP32-C6 dev board"),
+    ("برد توسعه ESP32-C6-N16 دارای کانکتور USB Type-C", "board:ESP32-C6 dev board"),
+    ("برد توسعه ESP32-H2 Super Mini پروتکل Thread/Zigbee و بلوتوث", "board:ESP32-H2 dev board"),
+    ("برد توسعه ESP32-C5 Mini V1.0 با Wi-Fi 6 و بلوتوث", "board:ESP32-C5 dev board"),
+    ("برد توسعه NodeMCU ESP32 C2 با هسته ESP8684 دارای کانکتور USB Type-C", "board:ESP32-C2 dev board"),
+    ("ESP32-PICO-D4", "board:ESP32-PICO-D4 SiP"),
+    ("پردازنده ESP32 با Wi-Fi و بلوتوث مدل ESP32-PICO-D4", "board:ESP32-PICO-D4 SiP"),
+    ("برد توسعه T7 Mini32 V1.5 با هسته ESP32-WROVER-E دارای بلوتوث", "board:TTGO T7 Mini32 (ESP32)"),
+    ("برد توسعه وای فای و بلوتوث LOLIN-D32 مبتنی بر ماژول ESP32-WROOM-32", "board:Wemos Lolin32 (ESP32)"),
+    ("برد توسعه ESP32 با مبدل CP2102 و نمایشگر 0.96 اینچ", "board:ESP32 dev board with display"),
+    ("ماژول WIFI NODEMCU-ESP-32S-KIT", "board:ESP32 dev board 38-pin"),
+])
+def test_esp32_silicon_and_named_variants_are_not_the_generic_dev_board(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title", [
+    "برد کنترل 4 رله IoT ایرانیک مبتنی بر ESP32 با WiFi و Bluetooth و تغذیه 12V",
+    "برد کنترل آفلاین CNC و دستگاه لیزر MKS DLC32 V2.1 با پشتیبانی از ESP32",
+    "برد کنترلر پرینتر سه بعدی MKS TinyBee V1.0 مبتنی بر ESP32 مارک Makerbase",
+    "برد کمکی ماژول ESP32-WROOM",
+    "کریر برد نسل دو ESP32 پرومیک",
+    "قاب محافظ برد ESP32 چاپ سه بعدی",
+    "ریموت کنترل مادون قرمز به همراه گیرنده دیجیتال مناسب آردوینو و ESP32",
+    "برد توسعه TTGO ESP32 با نمایشگر 1.14 اینچ TFT",
+    "برد توسعه M5STACK مخصوص پروژه های IOT به همراه نمایشگر و هسته ESP32",
+])
+def test_products_built_around_an_esp32_are_kept_apart_from_the_dev_boards(title):
+    assert key(title) not in {"board:ESP32 dev board (pin count unknown)", "board:ESP32 dev board 30-pin",
+                               "board:ESP32 dev board 38-pin"}
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد توسعه ESP32 WROOM-32D دارای وای فای و بلوتوث با مبدل CP2102", "board:ESP32 dev board (pin count unknown)"),
+    ("برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI", "board:ESP32 dev board (pin count unknown)"),
+    ("برد ESP-WROOM-32 با مبدل TTL به CH340 USB", "board:ESP32 dev board (pin count unknown)"),
+    ("برد توسعه ESP32 مدل DEVKIT V1 با Wi-Fi و بلوتوث و درگاه Micro USB", "board:ESP32 dev board (pin count unknown)"),
+    ("برد توسعه ESP32 DevKitC 38 پین", "board:ESP32 dev board 38-pin"),
+    ("برد توسعه ESP32 30 پین CP2102 قابل برنامه ریزی", "board:ESP32 dev board 30-pin"),
+])
+def test_plain_esp32_dev_boards_stay_together_and_keep_their_pin_count(title, expected):
+    assert key(title) == expected
+
+
+# --- Regressions found by the independent verifier (run 12) --------------------------------------
+@pytest.mark.parametrize("title", ["1N4148W", "دیود 1N4148W", "1N5819W (S4)", "دیود 1N5819WS SMD پکیج SOD-323"])
+def test_w_suffix_diodes_are_not_filed_as_through_hole(title):
+    assert not key(title).endswith(":THT")
+
+
+@pytest.mark.parametrize("title, package", [
+    ("دیود 1N4148 SOT-23", ""),
+    ("دیود 1N4148", "SOT-23"),
+    ("دیود 1N4148 0805", ""),
+    ("دیود 1N4148 LL-34", ""),
+    ("دیود 1N4007 SMT", ""),
+])
+def test_axial_diode_with_another_surface_mount_package_is_smd(title, package):
+    assert key(title, package=package).endswith(":SMD")
+
+
+@pytest.mark.parametrize("title", [
+    "برد کمکی ماژول ESP32 مناسب ماژول های ESP32-WROOM-32 , ESP32-S3-WROOM",
+    "برد کمکی ماژول ESP32-WROOM",
+])
+def test_helper_board_for_an_esp32_module_is_not_filed_with_the_modules(title):
+    ident = identify(title, "", "", "")
+    assert ident.form == "board" and ident.key.startswith("board:")
