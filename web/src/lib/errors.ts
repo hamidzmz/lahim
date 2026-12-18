@@ -17,6 +17,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   import_unsafe: "فایل ایمن نیست و خوانده نشد.",
   import_no_sheets: "برگهٔ قابل‌خواندن در فایل پیدا نشد.",
   import_no_rows: "ردیفی برای خواندن پیدا نشد.",
+  import_too_many_lines: "فایل بیش از ۳۰۰ ردیف قطعه دارد. آن را به چند فایل کوچک‌تر تقسیم کنید.",
   import_too_many_rows: "فایل بیش از حد بزرگ است (حداکثر ۵٬۰۰۰ ردیف و ۶۰ ستون).",
   import_no_identifying_column: "ستون شمارهٔ قطعه پیدا نشد. آن را از فهرست انتخاب کنید.",
   import_timeout: "خواندن فایل بیش از حد طول کشید. فایل کوچک‌تری امتحان کنید.",

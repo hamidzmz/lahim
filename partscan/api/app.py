@@ -194,15 +194,20 @@ async def bom_import(
                 cols = {int(k): str(v) for k, v in raw.items()}
             except (ValueError, AttributeError):
                 raise ApiProblem(422, "invalid_request", field="mapping", message="mapping must be a JSON object of column index to role") from None
-        async with IMPORT_SLOTS:
-            try:
-                preview = await asyncio.wait_for(
-                    run_in_threadpool(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
-                                      include_hidden=include_hidden, include_dnp=include_dnp),
-                    IMPORT_DEADLINE,
-                )
-            except asyncio.TimeoutError:
-                raise ApiProblem(504, "import_timeout", field="file", message="the file took too long to read") from None
+        try:
+            await asyncio.wait_for(IMPORT_SLOTS.acquire(), IMPORT_DEADLINE)
+        except asyncio.TimeoutError:
+            raise ApiProblem(504, "import_timeout", field="file", message="too many imports at once") from None
+        # A thread cannot be cancelled: the slot is freed when the parse really ends, not when the deadline passes.
+        work = asyncio.ensure_future(
+            run_in_threadpool(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
+                              include_hidden=include_hidden, include_dnp=include_dnp)
+        )
+        work.add_done_callback(lambda f: (IMPORT_SLOTS.release(), f.cancelled() or f.exception()))
+        try:
+            preview = await asyncio.wait_for(asyncio.shield(work), IMPORT_DEADLINE)
+        except asyncio.TimeoutError:
+            raise ApiProblem(504, "import_timeout", field="file", message="the file took too long to read") from None
         kind, lines = preview["file"]["kind"], len(preview["lines"])
         return preview
     except ImportProblem as exc:

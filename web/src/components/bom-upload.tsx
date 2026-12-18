@@ -294,7 +294,7 @@ export function BomUpload() {
                     label="ردیف عنوان"
                     value={String(preview.header_row ?? 1)}
                     onValueChange={(v) => change({ headerRow: Number(v), mapping: {} })}
-                    options={Array.from({ length: 25 }, (_, i) => ({ value: String(i + 1), label: `ردیف ${toFaDigits(i + 1)}` }))}
+                    options={Array.from({ length: 30 }, (_, i) => ({ value: String(i + 1), label: `ردیف ${toFaDigits(i + 1)}` }))}
                     className="mt-1"
                   />
                 </div>
@@ -423,6 +423,7 @@ export function BomUpload() {
                               id={`up-p-${l.id}`}
                               value={l.query}
                               dir="auto"
+                              maxLength={500}
                               spellCheck={false}
                               aria-invalid={!l.query.trim()}
                               onChange={(e) => update(l.id, { query: e.target.value })}

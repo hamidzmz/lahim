@@ -81,7 +81,7 @@ def import_bom(data: bytes, *, sheet: str | None = None, header_row: int | None 
         if w not in warnings:
             warnings.append(w)
     if len(ex.lines) > MAX_LINES:
-        raise ImportProblem("import_too_many_rows", field="file", message=f"{len(ex.lines)} lines")
+        raise ImportProblem("import_too_many_lines", field="file", message=f"{len(ex.lines)} lines")
     return {
         "file": {"kind": kind, "size": len(data)},
         "sheets": [{"name": s.name, "rows": s.row_count, "visible": s.visible, "chosen": s is chosen} for s in book.sheets],

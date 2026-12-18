@@ -156,3 +156,43 @@ def test_import_then_optimize_round_trip() -> None:
     assert res.status_code == 200, res.text
     assert len(res.json()["lines"]) == len(lines[:12])
     assert bom(text="2x NE555").status_code == 200  # the paste path still works
+
+
+def test_slot_is_held_until_a_timed_out_parse_really_ends(monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+
+    monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
+    monkeypatch.setattr(api, "IMPORT_SLOTS", asyncio.Semaphore(1))
+    monkeypatch.setattr(api, "import_bom", lambda *a, **k: time.sleep(0.5))
+    started = time.perf_counter()
+    assert upload("F-01").status_code == 504
+    # the second request cannot take the slot while the first parse still runs: it times out waiting
+    assert upload("F-01").json()["code"] == "import_timeout"
+    assert time.perf_counter() - started < 0.4
+    time.sleep(0.6)  # first parse ends and frees the slot
+    monkeypatch.setattr(api, "import_bom", lambda *a, **k: {"file": {"kind": "csv"}, "lines": []})
+    assert upload("F-01").status_code == 200
+
+
+def test_ascending_quantities_under_a_clear_header_stay_quantities() -> None:
+    from partscan.bom.spreadsheet import import_bom
+
+    for text in ("part,qty\r\nLM317,1\r\nNE555,2\r\nIRF3205,3\r\nATMEGA328P,4\r\n", "قطعه,تعداد\r\nLM317,1\r\nNE555,2\r\nIRF3205,3\r\nATMEGA328P,4\r\n"):
+        out = import_bom(text.encode("utf-8"))
+        assert [c["role"] for c in out["columns"]] == ["mpn", "qty"]
+        assert [ln["qty"] for ln in out["lines"]] == [1, 2, 3, 4]
+        assert all("qty_missing" not in ln["flags"] for ln in out["lines"])
+
+
+def test_a_long_section_label_never_makes_a_line_the_api_refuses() -> None:
+    from partscan.bom.spreadsheet import import_bom
+
+    csv = ("qty,part\r\n" + "Z" * 600 + ",\r\n1,NE555\r\n").encode("utf-8")
+    out = import_bom(csv)
+    assert out["lines"] and all(len(ln["note"] or "") <= 500 for ln in out["lines"])
+
+
+def test_a_file_with_over_300_lines_gets_its_own_code() -> None:
+    body = "qty,part\r\n" + "".join(f"1,PART{i}X\r\n" for i in range(1000, 1320))
+    res = post_bytes(body.encode("utf-8"), "long.csv")
+    assert res.status_code == 400 and res.json()["code"] == "import_too_many_lines"

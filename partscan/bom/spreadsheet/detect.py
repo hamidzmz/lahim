@@ -191,7 +191,7 @@ def classify(rows: list[list[Any]], header_row: int | None, overrides: dict[int,
             elif has_header and role in NEEDS_HEADER and not h:
                 total = 0.0  # a labelled column becomes a part, value, package or description only when its label says so
             else:
-                total = h + k if (h or k > 0) else 0.0
+                total = (h + max(k, 0.0) if h >= 1.0 else h + k) if (h or k > 0) else 0.0  # a clear header outweighs content that only looks like a counter
             if role == "mpn" and h and re.search(r"manufacturer|mfr|mpn|سازنده", norm_header(headers[c])):
                 total += 0.3  # the maker's part number beats a distributor's own number
             totals[role] = total

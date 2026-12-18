@@ -264,7 +264,7 @@ def _line(sheet: Sheet, row: list[Any], number: int, col: dict[str, int], group:
         flags.append("optional")
     if boards > 1 and qty is not None:
         qty *= boards
-    return {"qty": qty, "query": query, "note": group, "source_row": number, "flags": flags, "excluded": excluded, "_designators": designators}
+    return {"qty": qty, "query": query, "note": group[:MAX_QUERY] if isinstance(group, str) else group, "source_row": number, "flags": flags, "excluded": excluded, "_designators": designators}
 
 
 def _key(line: dict[str, Any]) -> str | None:
