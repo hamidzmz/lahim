@@ -9,7 +9,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `feat/bom-xls-ods` (from `feat/excel-bom-import` at `6b4d4e9`)
 - **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md` (existing; delta in section 16 of the spec)
 - **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`, section 16
-- **Status**: IN_PROGRESS (code, tests and browser run done; verifier pending)
+- **Status**: IN_PROGRESS (fixes for verifier run 14 done; re-verification pending)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-18
 - **Authorization Evidence**: chat of 2026-12-18: "make sure you test the BOM excel file uploading that we made in full make sure it works for different kind of style of excel files and it correctly detects the BOM this is a very important feature"
@@ -29,7 +29,10 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ## 3. Verification Gate (Verifier Agent)
 
-Pending.
+Run 14, commit `ec95a0a`, verifier agent: **FAIL**. Tests and web gates green (`838 passed`; `tsc` and lint clean); 1,863 corpus file-runs showed 0 unintended changes. Findings: F-1 (medium) a 2 KB `.ods` with a data row repeated a million times, or an `.xlsx` with one cell at BG1048576, made calamine allocate gigabytes (process abort, or an API 500); F-2 (high) the new weak aliases `name`, `نام`, `component` became the part column and hid a Value or Description column, so `Resistor 10k`, `Resistor 4.7k` merged into one generic line; F-3 (low-medium) a group label with digits (`Section2`, `Group1`) became a part line; F-4 no tests for these layouts.
+
+Fix commit follows: the weak name aliases now map to the description role (never outrank a value, part or description header); lone-cell part rows count only in a sheet that is one column throughout; a size guard reads the claimed sheet size (`xlsx` dimension, `ods` repeated rows) before calamine and refuses it with `import_too_many_rows`; calamine's cell-limit error maps to the same code; 8 new tests. `846 passed`.
+
 
 ---
 

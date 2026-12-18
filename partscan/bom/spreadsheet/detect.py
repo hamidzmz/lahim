@@ -22,9 +22,11 @@ NEEDS_HEADER = ("mpn", "value", "package", "description", "manufacturer")
 _ALIASES: dict[str, list[str]] = {
     "row": ["no", "item", "line", "index", "ردیف", "شماره"],
     "mpn": ["mpn", "manufacturer part number", "mfr part number", "mfr no", "part number", "part no", "part", "pn", "p n", "model", "partnumber",
-            "شماره قطعه", "نام قطعه", "مدل", "کد قطعه", "پارت نامبر", "شماره قطعه سازنده", "قطعه", "نام", "نام کالا", "کالا", "نام کالا", "name", "part name", "item name", "component", "components"],
+            "شماره قطعه", "نام قطعه", "مدل", "کد قطعه", "پارت نامبر", "شماره قطعه سازنده", "قطعه"],
     "manufacturer": ["manufacturer", "mfr", "brand", "maker", "سازنده", "برند", "شرکت"],
-    "description": ["description", "desc", "details", "توضیحات", "شرح", "مشخصات"],
+    "description": ["description", "desc", "details", "توضیحات", "شرح", "مشخصات",
+                    # a bare name column can hold "Resistor" as well as a part number: it never outranks a value or part column
+                    "نام", "نام کالا", "کالا", "name", "part name", "item name", "component", "components"],
     "value": ["value", "comment", "val", "ظرفیت", "مشخصه", "مقدار قطعه"],
     "package": ["footprint", "package", "case", "پکیج", "پکیج قطعه", "فوت پرینت"],
     "qty": ["qty", "quantity", "qnty", "count", "pcs", "order qty", "amount", "تعداد", "تعداد کل", "مقدار"],

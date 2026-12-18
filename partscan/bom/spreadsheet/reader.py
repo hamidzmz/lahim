@@ -57,11 +57,42 @@ def read(data: bytes, kind: str) -> Book:
     return _read_xlsx(data, kind)
 
 
+_MAX_CLAIMED_CELLS = 10_000_000  # a sheet that claims more cells than this is refused before calamine allocates it
+_XLSX_DIMENSION = re.compile(rb'<dimension ref="[A-Z]+\d+(?::([A-Z]+)(\d+))?"')
+_ODS_REPEAT = re.compile(rb'number-rows-repeated="(\d{4,})"')
+
+
+def _column_number(letters: bytes) -> int:
+    n = 0
+    for ch in letters:
+        n = n * 26 + ch - 64
+    return n
+
+
+def _sparse_guard(z: Any, kind: str) -> None:
+    """A tiny file can claim a huge sheet (one cell at BG1048576, or a data row repeated a million times); calamine would
+    try to allocate all of it and a memory failure ends the process. Read only the claim and refuse it first."""
+    if kind == "xlsx":
+        for info in z.infolist():
+            if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml"):
+                m = _XLSX_DIMENSION.search(z.open(info.filename).read(4096))
+                if m and m.group(1) and _column_number(m.group(1)) * int(m.group(2)) > _MAX_CLAIMED_CELLS:
+                    raise ImportProblem("import_too_many_rows", message="the sheet claims more cells than the limit")
+    elif kind == "ods" and "content.xml" in z.namelist():
+        content = z.read("content.xml")
+        for m in _ODS_REPEAT.finditer(content):
+            if int(m.group(1)) > MAX_ROWS:
+                row = content[m.end(): m.end() + 4000]
+                row = row[: row.find(b"</table:table-row>")] if b"</table:table-row>" in row else row
+                if b"<text:p" in row or b"office:value" in row:  # an empty trailing repeat is how LibreOffice pads a sheet
+                    raise ImportProblem("import_too_many_rows", message="a data row is repeated more often than the limit")
+
+
 def _read_xlsx(data: bytes, kind: str = "xlsx") -> Book:
     """xlsx, xlsm, xls and ods through calamine. Only xlsx has the XML scanner (hidden rows, error cells, formulas);
     xls and ods give values, merged ranges and sheet visibility, which is what the importer needs."""
     if kind != "xls":
-        open_zip(data)  # guard (entry count, size, ratio, entity declarations) before any parser
+        _sparse_guard(open_zip(data), kind)  # guard (entry count, size, ratio, entities, claimed sheet size) before any parser
     facts = scanner.scan(data) if kind == "xlsx" else scanner.Facts({}, False, False)
     try:
         wb = CalamineWorkbook.from_filelike(io.BytesIO(data))
@@ -86,7 +117,10 @@ def _read_xlsx(data: bytes, kind: str = "xlsx") -> Book:
     if book.hidden_sheets:
         book.warnings.append("hidden_sheets")
     for m in worksheets[:MAX_SHEETS]:
-        sheet = wb.get_sheet_by_name(m.name)
+        try:
+            sheet = wb.get_sheet_by_name(m.name)
+        except CalamineError as exc:  # "Cell limit exceeded": a sparse sheet that claims a huge range
+            raise ImportProblem("import_too_many_rows", message=str(exc)) from None
         start = sheet.start or (0, 0)
         total_rows, total_cols = start[0] + sheet.height, start[1] + sheet.width
         s = Sheet(m.name, [], visible=m.visible == SheetVisibleEnum.Visible, row_count=total_rows)
@@ -105,7 +139,10 @@ def _read_xlsx(data: bytes, kind: str = "xlsx") -> Book:
 def _to_rows(sheet: Any, name: str, total_rows: int, total_cols: int) -> list[list[Any]]:
     if total_rows > MAX_ROWS or total_cols > MAX_COLS:
         raise ImportProblem("import_too_many_rows", message=f"{total_rows} rows x {total_cols} columns in {name!r}")
-    return sheet.to_python(skip_empty_area=False)
+    try:
+        return sheet.to_python(skip_empty_area=False)
+    except CalamineError as exc:
+        raise ImportProblem("import_too_many_rows", message=str(exc)) from None
 
 
 # ------------------------------------------------------------------------------------------------ text files
