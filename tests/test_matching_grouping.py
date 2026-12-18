@@ -304,3 +304,17 @@ def test_chip_word_title_that_sells_a_board_is_a_board(title, expected):
 ])
 def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(title, expected):
     assert key(title) == expected
+
+
+# --- Regressions found by the independent verifier (run 6) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر ESP32-S3 DevKitC-1 N16R8", "board:ESP32-S3 dev board"),
+    ("میکروکنترلر NodeMCU ESP8266 CH340", "board:NodeMCU ESP8266"),
+    ("میکروکنترلر Wemos D1 Mini ESP8266", "board:Wemos D1 Mini"),
+    ("میکروکنترلر Raspberry Pi Pico W", "board:Raspberry Pi Pico W"),
+    ("میکروکنترلر رزبری پای پیکو RP2040", "board:Raspberry Pi Pico"),
+    ("آی سی RP2040 رزبری پای پیکو", "chip:RP2040:"),
+    ("آی سی ESP8266EX مناسب NodeMCU", "chip:ESP8266EX:"),
+])
+def test_chip_word_titles_that_name_a_known_dev_board_first(title, expected):
+    assert key(title) == expected
