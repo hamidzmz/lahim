@@ -18,7 +18,8 @@ import logging
 import os
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 from typing import Literal
@@ -33,7 +34,7 @@ from partscan.api import errors, images
 from partscan.api.errors import ApiProblem
 from partscan.bom.optimize import BomOptimizer
 from partscan.bom.parse import BomLine, parse_bom
-from partscan.bom.spreadsheet import MAX_FILE, ORDER_LINES, ImportProblem, import_bom
+from partscan.bom.spreadsheet import MAX_FILE, ORDER_LINES, ImportProblem, import_bom, worker
 from partscan.search.engine import Filters, SearchEngine
 
 DB = os.environ.get("PARTSCAN_DB", "data/parts.db")
@@ -167,9 +168,74 @@ def bom(req: BomRequest) -> dict:
     return optimizer.optimize(lines, req.policy, req.part_keys)
 
 
-IMPORT_SLOTS = threading.Semaphore(3)  # parses running at once; released when the parse thread really ends
-IMPORT_POOL = ThreadPoolExecutor(max_workers=3, thread_name_prefix="bom-import")
+IMPORT_SLOTS = threading.Semaphore(3)  # parses running at once; released when the parse really ends
 IMPORT_DEADLINE = 5.0  # seconds
+# A file can make the spreadsheet library run out of memory, which ends the whole process. Each import therefore runs in a
+# worker process: if it dies, the API answers import_too_many_rows and starts a fresh worker. Off (threads) only for tests.
+IMPORT_ISOLATED = os.environ.get("PARTSCAN_IMPORT_ISOLATION", "1") != "0"
+IMPORT_THREADS = ThreadPoolExecutor(max_workers=3, thread_name_prefix="bom-import")
+_import_procs: ProcessPoolExecutor | None = None
+_import_procs_lock = threading.Lock()
+
+
+def _procs() -> ProcessPoolExecutor:
+    global _import_procs
+    with _import_procs_lock:
+        if _import_procs is None:
+            _import_procs = ProcessPoolExecutor(max_workers=3, initializer=worker.initialize)
+        return _import_procs
+
+
+def _drop_procs(broken: ProcessPoolExecutor | None) -> None:
+    global _import_procs
+    with _import_procs_lock:
+        if _import_procs is broken:
+            _import_procs = None
+    if broken is not None:
+        broken.shutdown(wait=False, cancel_futures=True)
+
+
+def _submit_isolated(data: bytes, options: dict) -> tuple[ProcessPoolExecutor, object]:
+    """Submit one import to the worker pool; a pool that broke a moment ago (a neighbour's file killed a worker) is replaced once."""
+    for _ in range(2):
+        procs = _procs()
+        try:
+            return procs, procs.submit(worker.run, data, options)
+        except BrokenProcessPool:
+            _drop_procs(procs)
+    raise ImportProblem("import_unavailable", field=None, message="the import workers cannot start", status=503)
+
+
+HEALTH_PROBE = b"part,qty" + bytes([13, 10]) + b"NE555P,1" + bytes([13, 10])
+
+
+async def _pool_is_healthy() -> bool:
+    """A tiny known-good file through a fresh pool: tells a file that kills workers from workers that cannot start."""
+    procs = _procs()
+    try:
+        status, _ = await asyncio.wait_for(asyncio.wrap_future(procs.submit(worker.run, HEALTH_PROBE, {})), 3.0)
+        return status == "ok"
+    except (BrokenProcessPool, asyncio.TimeoutError):
+        _drop_procs(procs)
+        return False
+
+
+async def _await_isolated(procs: ProcessPoolExecutor, running: object, data: bytes, options: dict):
+    """Wait for a worker's answer. If the pool broke, run the file once more on a fresh pool (the worker may have died on a
+    neighbour's file). A second death means this file kills workers: import_too_many_rows. If a known-good file cannot be
+    read either, the workers cannot start: import_unavailable (503), so nobody is told a good file is too big."""
+    try:
+        return await asyncio.shield(asyncio.wrap_future(running))
+    except BrokenProcessPool:
+        _drop_procs(procs)
+    procs, running = _submit_isolated(data, options)
+    try:
+        return await asyncio.shield(asyncio.wrap_future(running))
+    except BrokenProcessPool:
+        _drop_procs(procs)
+        if not await _pool_is_healthy():
+            raise ImportProblem("import_unavailable", field=None, message="the import workers cannot start", status=503) from None
+        raise ImportProblem("import_too_many_rows", message="the file could not be read safely") from None
 
 
 @app.post("/api/bom/import")
@@ -203,18 +269,32 @@ async def bom_import(
             if time.monotonic() >= give_up:
                 raise ApiProblem(504, "import_timeout", field="file", message="too many imports at once")
             await asyncio.sleep(0.02)
-        # A thread cannot be cancelled: the slot is freed when the parse really ends, not when the deadline passes.
+        # A running parse cannot be cancelled: the slot is freed when it really ends, not when the deadline passes.
+        options = dict(sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
+                       include_hidden=include_hidden, include_dnp=include_dnp)
+        procs = None
         try:
-            running = IMPORT_POOL.submit(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
-                                         include_hidden=include_hidden, include_dnp=include_dnp)
+            if IMPORT_ISOLATED:
+                procs, running = _submit_isolated(data, options)
+            else:
+                running = IMPORT_THREADS.submit(import_bom, data, **options)
         except BaseException:
             slots.release()
             raise
         running.add_done_callback(lambda f: (slots.release(), f.cancelled() or f.exception()))
         try:
-            preview = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(running)), IMPORT_DEADLINE)
+            waiting = _await_isolated(procs, running, data, options) if procs else asyncio.shield(asyncio.wrap_future(running))
+            result = await asyncio.wait_for(waiting, IMPORT_DEADLINE)
         except asyncio.TimeoutError:
             raise ApiProblem(504, "import_timeout", field="file", message="the file took too long to read") from None
+        if procs:
+            status, payload = result
+            if status == "problem":
+                problem_code, problem_field, problem_message, problem_status = payload
+                raise ImportProblem(problem_code, field=problem_field, message=problem_message, status=problem_status)
+            preview = payload
+        else:
+            preview = result
         kind, lines = preview["file"]["kind"], len(preview["lines"])
         return preview
     except ImportProblem as exc:

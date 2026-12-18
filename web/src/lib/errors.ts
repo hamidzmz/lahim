@@ -21,6 +21,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   import_too_many_rows: "فایل خیلی بزرگ است (حداکثر ۵٬۰۰۰ ردیف و ۶۰ ستون).",
   import_no_identifying_column: "ستون شمارهٔ قطعه پیدا نشد. آن را از فهرست انتخاب کنید.",
   import_timeout: "خواندن فایل خیلی طول کشید. یک فایل کوچک‌تر را امتحان کنید.",
+  import_unavailable: "خواندن فایل فعلاً ممکن نیست. کمی بعد دوباره امتحان کنید.",
 };
 
 export function messageForCode(code: string | null | undefined, fallback: string = GENERIC_ERROR): string {

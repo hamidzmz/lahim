@@ -13,7 +13,7 @@ import { FieldLabel, RequiredLegend } from "./field-label";
 import { LatinText } from "./latin-text";
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const ACCEPT = ".xlsx,.xlsm,.csv,.tsv,.txt";
+const ACCEPT = ".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt";
 const MAX_QTY = 100_000;
 /** Roles that exist once per sheet: choosing one for a column frees it from the column that had it. */
 const UNIQUE_ROLES = new Set(["mpn", "qty", "value", "package", "description", "manufacturer", "designators", "row", "dnp"]);
@@ -203,7 +203,7 @@ export function BomUpload() {
               </label>
             </div>
             <p id={`${inputId}-help`} className="mt-2 text-xs leading-6 text-ink-3">
-              <LatinText>اکسل (xlsx) یا csv تا ۵ مگابایت. فایل شما فقط خوانده می‌شود و جایی ذخیره نمی‌شود.</LatinText>
+              <LatinText>اکسل (xlsx یا xls)، ods یا csv تا ۵ مگابایت. فایل شما فقط خوانده می‌شود و جایی ذخیره نمی‌شود.</LatinText>
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               <a href="/bom-template.xlsx" download className="btn-quiet">

@@ -1,6 +1,6 @@
 """The spreadsheet importer against the fixture corpus (tests/fixtures/bom): every file must produce the labelled result.
 
-Phase 1 covers xlsx, xlsm and CSV/TSV/TXT; xls and ods answer import_unsupported_type until phase 2.
+xlsx, xlsm, xls, ods and CSV/TSV/TXT.
 """
 
 from __future__ import annotations
@@ -27,14 +27,7 @@ def run(entry: dict):
 def diff(entry: dict) -> list[str]:
     """Human readable differences between the importer's result and the labels of one file (empty list means equal)."""
     exp = entry["expect"]
-    fmt = entry["format"]
     out: list[str] = []
-    if fmt in ("xls", "ods"):
-        try:
-            run(entry)
-        except ImportProblem as exc:
-            return [] if exc.code == "import_unsupported_type" else [f"expected import_unsupported_type, got {exc.code}"]
-        return ["xls/ods must be unsupported in phase 1"]
     if exp["error"]:
         want = exp["error"] if isinstance(exp["error"], list) else [exp["error"]]
         try:
@@ -46,6 +39,20 @@ def diff(entry: dict) -> list[str]:
         got = run(entry)
     except ImportProblem as exc:
         return [f"unexpected {exc.code}: {exc.message}"]
+    if entry["format"] in ("xls", "ods"):
+        # xls and ods carry no readable row visibility (spec, formats table): the file gets the warning
+        # hidden_rows_unchecked, and rows hidden in the sheet are read like the others. Every labelled line must
+        # still be there; the surplus lines are exactly the hidden rows and are not compared.
+        if exp["skipped"].get("hidden"):
+            keep = {x["source_row"] for x in exp["lines"]}
+            if not keep <= {ln["source_row"] for ln in got["lines"]}:
+                out.append("a labelled line is missing from the xls/ods result")
+            got = {**got, "lines": [ln for ln in got["lines"] if ln["source_row"] in keep],
+                   "skipped": {**got["skipped"], "hidden": exp["skipped"]["hidden"]}}
+            exp = {**exp, "warnings": [w for w in exp["warnings"] if w != "hidden_rows_skipped"]}
+            got = {**got, "warnings": [w for w in got["warnings"] if w["code"] != "hidden_rows_unchecked"]}
+        else:
+            got = {**got, "warnings": [w for w in got["warnings"] if w["code"] != "hidden_rows_unchecked"]}
     if got["header_row"] != exp["header_row"]:
         out.append(f"header_row {got['header_row']} != {exp['header_row']}")
     roles = {c["role"]: c["index"] for c in got["columns"] if c["role"] != "ignore"}
@@ -125,3 +132,20 @@ def test_the_downloadable_templates_import_cleanly(name: str) -> None:
     assert [(ln["qty"], ln["query"], ln["flags"]) for ln in got["lines"]] == [
         (2, "NE555P", []), (1, "LM7805", []), (1, "ATMEGA328P-PU", []), (4, "IRF3205", []), (10, "BC547", [])]
     assert {c["role"] for c in got["columns"]} == {"row", "mpn", "description", "qty"} and got["warnings"] == []
+
+
+@pytest.mark.parametrize("entry", [e for e in ENTRIES if e["format"] in ("xls", "ods") and not e["expect"]["error"]],
+                         ids=lambda e: e["file"])
+def test_xls_and_ods_say_that_hidden_rows_cannot_be_checked(entry: dict) -> None:
+    assert "hidden_rows_unchecked" in [w["code"] for w in run(entry)["warnings"]]
+
+
+def test_an_xls_file_is_read_through_the_api() -> None:
+    from fastapi.testclient import TestClient
+
+    from partscan.api.app import app
+
+    path = BOM / "files" / "F-01x_plain_en.xls"
+    with TestClient(app) as client:
+        r = client.post("/api/bom/import", files={"file": (path.name, path.read_bytes(), "application/vnd.ms-excel")})
+    assert r.status_code == 200 and r.json()["file"]["kind"] == "xls" and r.json()["lines"]

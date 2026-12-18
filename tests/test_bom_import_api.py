@@ -56,8 +56,6 @@ def test_import_returns_a_preview_that_matches_the_labels() -> None:
         ("F-11b", 400, "import_unsupported_type"),
         ("F-12b", 400, "import_too_many_rows"),
         ("F-12c", 400, "import_too_many_rows"),
-        ("F-01x", 400, "import_unsupported_type"),
-        ("F-01o", 400, "import_unsupported_type"),
     ],
 )
 @pytest.mark.parametrize("lang", ["en", "fa"])
@@ -102,6 +100,7 @@ def test_bad_form_values_are_invalid_requests() -> None:
 
 
 def test_a_slow_file_times_out_with_a_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(api, "IMPORT_ISOLATED", False)  # the patched parser cannot run in a worker process
     monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
     monkeypatch.setattr(api, "import_bom", lambda *a, **k: time.sleep(0.4))
     res = upload("F-01")
@@ -175,6 +174,7 @@ def test_slot_is_held_until_a_timed_out_parse_really_ends(monkeypatch: pytest.Mo
             running -= 1
         return {"file": {"kind": "csv"}, "lines": []}
 
+    monkeypatch.setattr(api, "IMPORT_ISOLATED", False)
     monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
     monkeypatch.setattr(api, "IMPORT_SLOTS", threading.Semaphore(1))
     monkeypatch.setattr(api, "import_bom", slow)
@@ -210,3 +210,94 @@ def test_a_file_with_over_300_lines_gets_its_own_code() -> None:
     body = "qty,part\r\n" + "".join(f"1,PART{i}X\r\n" for i in range(1000, 1320))
     res = post_bytes(body.encode("utf-8"), "long.csv")
     assert res.status_code == 400 and res.json()["code"] == "import_too_many_lines"
+
+
+def test_imports_run_in_a_worker_process_by_default() -> None:
+    assert api.IMPORT_ISOLATED is True
+    res = upload("F-01")
+    assert res.status_code == 200 and res.json()["lines"]
+
+
+def test_a_refusal_from_the_worker_keeps_its_code_and_status() -> None:
+    res = post_bytes(b"")
+    assert res.status_code == 400 and res.json()["code"] == "import_empty_file"
+
+
+class _Dead:
+    """A pool whose workers have died: submit hands back a future that fails like a broken ProcessPoolExecutor."""
+
+    def submit(self, *a, **k):
+        from concurrent.futures import Future
+        from concurrent.futures.process import BrokenProcessPool
+
+        f: Future = Future()
+        f.set_exception(BrokenProcessPool("a worker ran out of memory"))
+        return f
+
+
+class _Inline:
+    """A healthy pool that runs the worker function in a thread (the real pool is covered by the other tests)."""
+
+    def __init__(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+
+        self._pool = ThreadPoolExecutor(max_workers=2)
+
+    def submit(self, fn, *a, **k):
+        return self._pool.submit(fn, *a, **k)
+
+
+def _pools(monkeypatch: pytest.MonkeyPatch, *sequence) -> list:
+    """Make api._procs hand out the given pools in order (the last one repeats) and record the dropped ones."""
+    dropped: list = []
+    queue = list(sequence)
+    monkeypatch.setattr(api, "_procs", lambda: queue.pop(0) if len(queue) > 1 else queue[0])
+    monkeypatch.setattr(api, "_drop_procs", dropped.append)
+    return dropped
+
+
+def test_a_neighbours_dead_worker_does_not_fail_a_normal_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    dead, good = _Dead(), _Inline()
+    dropped = _pools(monkeypatch, dead, good)
+    res = upload("F-01")
+    assert res.status_code == 200 and res.json()["lines"]  # run again on a fresh pool
+    assert dropped == [dead]
+
+
+def test_submitting_to_a_pool_that_just_broke_is_retried_not_a_500(monkeypatch: pytest.MonkeyPatch) -> None:
+    class BrokenAtSubmit:
+        def submit(self, *a, **k):
+            from concurrent.futures.process import BrokenProcessPool
+
+            raise BrokenProcessPool("broken")
+
+    broken, good = BrokenAtSubmit(), _Inline()
+    dropped = _pools(monkeypatch, broken, good)
+    res = upload("F-01")
+    assert res.status_code == 200 and dropped == [broken]
+
+
+def test_a_file_that_kills_two_workers_is_reported_as_too_big(monkeypatch: pytest.MonkeyPatch) -> None:
+    class KillsFirstTwo(_Inline):
+        def __init__(self) -> None:
+            super().__init__()
+            self.calls = 0
+
+        def submit(self, fn, data, options):
+            self.calls += 1
+            if len(data) > 100 and self.calls <= 2:  # the real file dies; the tiny health-check file does not
+                return _Dead().submit()
+            return super().submit(fn, data, options)
+
+    pool = KillsFirstTwo()
+    _pools(monkeypatch, pool)
+    res = upload("F-01")
+    assert res.status_code == 400 and res.json()["code"] == "import_too_many_rows"
+    assert "Traceback" not in res.text
+
+
+def test_workers_that_cannot_start_say_so_instead_of_blaming_the_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    _pools(monkeypatch, _Dead())
+    res = upload("F-01")
+    assert res.status_code == 503 and res.json()["code"] == "import_unavailable"
+    assert "Traceback" not in res.text

@@ -31,6 +31,50 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 Run 12, commit `d2ecdeb`, verifier agent: **FAIL**. `206 passed` in the matching file, full suite `848 passed`; evaluation as expected. Findings (PRODUCT_FAILURE): F1 `1N4148W` / `1N5819W` (surface-mount, W suffix) filed as through-hole (4 real offers); F2 SOT-23, SMT, 0603/0805/1206, LL-34 not read as SMD; F3 a helper board for an ESP32 module fell into `module:ESP32-WROOM-32 MODULE`. Low: negated display, `M7`/`SMA` look-alikes, LOLIN D32 Pro and PICO V3 joining neighbouring models.
 
 Run 13, commit `03d5c69`, verifier agent: **PASS**. `python -X utf8 -m pytest tests/test_matching_grouping.py -q` gave `217 passed`; the full suite with a rebuilt snapshot copy as `data/parts.db` gave `859 passed, 1 warning` (the repository's `data/parts.db` is a Git LFS pointer and was restored; `git status` clean). Key-movement audit over all 51,115 offers, parent `6b4d4e9` vs HEAD: 338 offers moved in 121 groups, all ESP32 boards or `1N` diodes, 0 wrong moves; the F1 offers are back in their old keys and no helper board sits in a module group. Evaluation: dev 7 wrong, 0.972 / 0.959; heldout 1 wrong, 0.992 / 0.989; Torob titles 10 wrong, 0.971 / 0.920; `data/eval` diff empty. Audit: copy dearer 5, pack sizes 225, outlier 1, mixed package 4. Failure taxonomy: none. Residual low items: a piece count such as "1206 تایی" reads as the 1206 size, and `Minimelf` (one word) is not matched by `MELF`; no real offer is affected.
+---
+
+# BOM upload: full style test, xls and ods, detection fixes — Implementation Plan
+
+- **Branch**: `feat/bom-xls-ods` (from `feat/excel-bom-import` at `6b4d4e9`)
+- **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md` (existing; delta in section 16 of the spec)
+- **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`, section 16
+- **Status**: VERIFIED (run 18 PASS WITH CONDITIONS: F-10 and a Linux RLIMIT_AS check are follow-ups); not merged
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "make sure you test the BOM excel file uploading that we made in full make sure it works for different kind of style of excel files and it correctly detects the BOM this is a very important feature"
+
+## 1. Scope
+
+`partscan/bom/spreadsheet/` (reader, detect, lines), `web/src/components/bom-upload.tsx` (accepted types, help text), `web/src/lib/labels.ts` (one warning text), tests and fixtures. No price, matching or optimizer change.
+
+## 2. Steps
+
+- [x] Run the existing corpus (205 files, 8 random seeds) and the API tests: green before any change.
+- [x] 18 hand-written styles (Persian invoice with merged title and totals, Persian-digit and text quantities, Altium, one column of part numbers, header on row 7, cover sheet, DNP, values only, caps headers, Windows-1256 CSV, UTF-8 BOM CSV, TSV, blank columns, remarks in the part cell, 40 columns, merged group column, hidden row, thousands separators): 14 of 18 read as expected; 4 defects found.
+- [x] Fix the 4 detection defects and accept `.xls` and `.ods`; 18 of 18 now read as expected.
+- [x] Browser run at 1280x800 (Playwright, built web app on :3001, new backend on :8000): Persian invoice `.xlsx` uploaded, columns detected, 6 lines, 1 subtotal row skipped, plan computed (2 shops, total with shipping); `.xls` (10 lines) and the single-column file (6 lines, quantity assumed 1 with the notice) uploaded. Screenshots in `artifacts/qa/2026-12-18/` (not committed).
+- [x] `npx tsc --noEmit` and `npm run lint` clean; full `pytest` 838 passed.
+- [x] Independent verifier runs 14 to 18; verdicts below.
+
+## 3. Verification Gate (Verifier Agent)
+
+Run 14, commit `ec95a0a`, verifier agent: **FAIL**. Tests and web gates green (`838 passed`; `tsc` and lint clean); 1,863 corpus file-runs showed 0 unintended changes. Findings: F-1 (medium) a 2 KB `.ods` with a data row repeated a million times, or an `.xlsx` with one cell at BG1048576, made calamine allocate gigabytes (process abort, or an API 500); F-2 (high) the new weak aliases `name`, `نام`, `component` became the part column and hid a Value or Description column, so `Resistor 10k`, `Resistor 4.7k` merged into one generic line; F-3 (low-medium) a group label with digits (`Section2`, `Group1`) became a part line; F-4 no tests for these layouts.
+
+Fix commit follows: the weak name aliases now map to the description role (never outrank a value, part or description header); lone-cell part rows count only in a sheet that is one column throughout; a size guard reads the claimed sheet size (`xlsx` dimension, `ods` repeated rows) before calamine and refuses it with `import_too_many_rows`; calamine's cell-limit error maps to the same code; 8 new tests. `846 passed`.
+
+Run 15, commit `0306ce7`, verifier agent: **PASS WITH CONDITIONS**. F-2 and F-3 fixed with no regression against the parent, 1,863-run audit shows only intended differences, `846 passed`, `tsc` and lint clean. Residual F-1b (medium): the size guard trusted a `<dimension>` tag and one attribute spelling, so a crafted `.xlsx` or `.ods` (single-quoted or spaced attribute, more than 4,000 bytes between tag and text, 210 rows each repeated 4,999 times, a missing or forged dimension) still reached calamine and could abort the process.
+
+Fix commit follows: the guard now measures what the cells really span from the XML text (largest `<row r>` times largest `<c r>` column per sheet, must stay under 10 million; for `.ods`, data-bearing rows counted with their repeats, at most 20,000), tolerant of quotes, spaces and padding; 5 more tests (`851 passed`).
+
+Run 16, commit `fedad9a`, verifier agent: **PASS WITH CONDITIONS**. `851 passed`; `tsc` and lint clean; audit differences only the intended ones. Finding F-1c (medium-high): seven crafted files (E1 to E7: rows without `r`, cells without `r`, namespace-prefixed XML, a worksheet outside `xl/worksheets/`, three sheets each just under the limit, empty repeated ods rows before a data row, a `>` inside an attribute) still made calamine abort the API process; the verifier judged this a blocker for an endpoint exposed to untrusted users and recommended running the import in a child process.
+
+Fix commit follows: each import runs in a worker process (`worker.py`, 3 workers, `RLIMIT_AS` 1 GiB where available); a dead worker gives `import_too_many_rows` and a fresh pool. Measured on this PC: the E6 ods file killed the worker ("memory allocation of 1484783616 bytes failed"), the API answered 400 `import_too_many_rows` in 1.1 s and the next normal upload returned 200; live uvicorn on :8000 answers `.xlsx` in 0.2 s and `.xls` in 0.02 s. 3 new API tests (`854 passed`).
+
+Run 17, commit `cff8a7d`, verifier agent: **FAIL until F-7 is fixed**. `854 passed`; E1 to E7 and all older bypasses give 400 `import_too_many_rows` in 0.05 to 1.2 s with the API alive and the next upload 200 (job-object 1 GiB limit harness); no zombie growth after 50 uploads; cold pool within the 5 s deadline. Findings: F-7 (medium-high) `submit` on a just-broken pool raised `BrokenProcessPool` and ended as a codeless HTTP 500 (hit 10 of 64 requests in a 3 hostile + 5 normal burst); F-8 (low-medium) neighbours of a dead worker got `import_too_many_rows`; F-9 (medium) a pool that cannot start answered `import_too_many_rows` for every file.
+
+Fix commit follows: `submit` on a broken pool replaces the pool once; a worker death re-runs the file once on a fresh pool (a second death means the file is the cause: `import_too_many_rows`); if then a tiny known-good file cannot be read either, the answer is 503 `import_unavailable` with its Persian message. 4 new API tests (`857 passed`).
+
+Run 18, commit `5ed11a4`, verifier agent: **PASS WITH CONDITIONS**. `857 passed`; `tsc` and lint clean. Burst of 3 hostile + 5 normal uploads, 8 rounds: 24 of 24 hostile 400 `import_too_many_rows`; 39 of 40 normal 200, 1 collateral `import_too_many_rows`; no codeless 500 (was 10 of 64); no 504; worst latency 1.2 s. A hostile file alone: 400 in 0.6 to 1.6 s. Workers that cannot start: 503 `import_unavailable` in under 1 s, `/api/health` 200, automatic recovery. `IMPORT_SLOTS` never leaked or double-released (range 0 to 3, back to 3). No blocker. Follow-ups: F-10 (low-medium) the slot is released when the first future fails, so a retry runs without a slot and up to 9 parses were in flight in a flood of 20 hostile uploads (each pool still has 3 workers); fix by carrying the slot to the retry future. A real Linux `RLIMIT_AS` run in Docker was not done (Windows has no per-worker limit; the verifier used a job object).
 
 
 ---
