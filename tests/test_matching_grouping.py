@@ -523,3 +523,29 @@ def test_products_built_around_an_esp32_are_kept_apart_from_the_dev_boards(title
 ])
 def test_plain_esp32_dev_boards_stay_together_and_keep_their_pin_count(title, expected):
     assert key(title) == expected
+
+
+# --- Regressions found by the independent verifier (run 12) --------------------------------------
+@pytest.mark.parametrize("title", ["1N4148W", "دیود 1N4148W", "1N5819W (S4)", "دیود 1N5819WS SMD پکیج SOD-323"])
+def test_w_suffix_diodes_are_not_filed_as_through_hole(title):
+    assert not key(title).endswith(":THT")
+
+
+@pytest.mark.parametrize("title, package", [
+    ("دیود 1N4148 SOT-23", ""),
+    ("دیود 1N4148", "SOT-23"),
+    ("دیود 1N4148 0805", ""),
+    ("دیود 1N4148 LL-34", ""),
+    ("دیود 1N4007 SMT", ""),
+])
+def test_axial_diode_with_another_surface_mount_package_is_smd(title, package):
+    assert key(title, package=package).endswith(":SMD")
+
+
+@pytest.mark.parametrize("title", [
+    "برد کمکی ماژول ESP32 مناسب ماژول های ESP32-WROOM-32 , ESP32-S3-WROOM",
+    "برد کمکی ماژول ESP32-WROOM",
+])
+def test_helper_board_for_an_esp32_module_is_not_filed_with_the_modules(title):
+    ident = identify(title, "", "", "")
+    assert ident.form == "board" and ident.key.startswith("board:")
