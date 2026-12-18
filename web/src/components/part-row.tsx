@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, TriangleAlert } from "lucide-react";
 
 import { partHref, type SearchHit } from "@/lib/api";
-import { formatToman, toFaDigits } from "@/lib/format";
+import { toFaDigits } from "@/lib/format";
 import { PartImage } from "./part-image";
 import { PartName } from "./part-name";
 import { PriceField } from "./price-field";
@@ -12,10 +12,10 @@ import { PriceField } from "./price-field";
  * identity, a captioned field strip, prices, chevron.
  */
 export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
-  const known = [hit.from_original, hit.from_copy].filter((p): p is number => p != null);
-  const hasKnown = known.length > 0;
-  // An offer of unknown authenticity that undercuts both is still the real cheapest: say so, don't hide it.
-  const unknownCheaper = hasKnown && hit.from_unknown != null && hit.from_unknown < Math.min(...known);
+  const hasKnown = hit.from_original != null || hit.from_copy != null;
+  // Original, copy and unknown are three separate prices, each shown as its own tag (never blended).
+  const showUnknown = hasKnown && hit.from_unknown != null;
+  const tags = hasKnown ? (showUnknown ? 3 : 2) : 1;
   const nothingInStock = !hasKnown && hit.from_unknown == null;
   const href = from ? `${partHref(hit.part_key)}?from=${encodeURIComponent(from)}` : partHref(hit.part_key);
 
@@ -23,7 +23,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
     <li>
       <Link
         href={href}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,27rem)_auto] sm:gap-x-4 sm:p-3"
       >
         <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
@@ -58,10 +58,10 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
               <dt>پیشنهاد</dt>
               <dd className="num text-sm text-ink-2">{toFaDigits(hit.offers)}</dd>
             </div>
-            {unknownCheaper && (
+            {!nothingInStock && (
               <div className="flex items-baseline gap-1 sm:ps-3">
-                <dt className="text-ink-3">نامشخص از</dt>
-                <dd className="num text-sm font-bold text-ink">{formatToman(hit.from_unknown)}</dd>
+                <dt className="sr-only">واحد قیمت</dt>
+                <dd className="text-xs text-ink-3">قیمت هر عدد، تومان</dd>
               </div>
             )}
             {hit.flagged_offers > 0 && (
@@ -78,11 +78,12 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
             <p className="text-sm text-ink-3">الان هیچ فروشگاهی موجود ندارد.</p>
           ) : (
             <>
-              <div className={`grid gap-2 ${hasKnown ? "grid-cols-2" : "grid-cols-1"}`}>
+              <div className={`grid gap-2 ${tags === 3 ? "grid-cols-3" : tags === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
                 {hasKnown ? (
                   <>
                     <PriceField band="orig" price={hit.from_original} />
                     <PriceField band="copy" price={hit.from_copy} />
+                    {showUnknown && <PriceField band="unk" price={hit.from_unknown} />}
                   </>
                 ) : (
                   <PriceField band="unk" price={hit.from_unknown} />
