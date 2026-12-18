@@ -41,9 +41,12 @@ _KIT = re.compile(r"کیت(?!\s*توسعه)")
 # board, not the board.
 _STRONG_BOARD = re.compile(
     r"برد توسعه|dev ?kit|dev ?board|development board|arduino\s*(?:uno|nano|mega|pro|leonardo|due)"
+    r"|آردوینو\s*(?:اونو|یونو|نانو|مگا|پرو|لئوناردو)"
     r"|(?:30|38)\s*(?:pin|پایه|پین)",
     re.I,
 )
+# A chip sold with a bootloader is the chip, wherever the word stands in the title.
+_BOOTLOADER = re.compile(r"بوت ?لودر|bootloader", re.I)
 _FITS = re.compile(r"مناسب|برای|سازگار|جهت|مخصوص|ویژه|استفاده|بوت ?لودر|\bfor\b|\bcompatible\b|bootloader", re.I)
 # Tokens that name a board family rather than a part to buy on its own.
 _PART_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-.+#]*[A-Za-z0-9]")
@@ -93,13 +96,14 @@ def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
         return "accessory", "title sells a display made for a board"
     # A title that opens with a chip or passive word sells that part, even when it names the board it fits
     # ("آی سی CH340G Arduino Nano", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو"). The one exception: a
-    # chip-word title whose board wording comes before any part number of its own (a board family such as
-    # ESP32 does not count) and is not introduced by a fit word ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102",
-    # "میکروکنترلر آردوینو نانو Arduino Nano CH340").
+    # chip-word title whose explicit dev-board wording (`_STRONG_BOARD`) comes before any part number of its
+    # own (a board family such as ESP32 does not count), is not introduced by a fit word and does not mention a
+    # bootloader ("میکروکنترلر ESP32 برد توسعه 30 پین CP2102", "میکروکنترلر آردوینو نانو Arduino Nano CH340").
     part_lead = bool(_PASSIVE.match(text) or _CHIP_WORDS.match(text))
     if _CHIP_WORDS.match(text) and not _PASSIVE.match(text):
-        board_at = min((m.start() for m in (_STRONG_BOARD.search(text), _BOARD.search(text)) if m), default=-1)
-        if board_at >= 0 and board_at < _first_part_number_at(text) and not _FITS.search(text[:board_at]):
+        board = _STRONG_BOARD.search(text)
+        if (board and board.start() < _first_part_number_at(text) and not _FITS.search(text[:board.start()])
+                and not _BOOTLOADER.search(text)):
             part_lead = False
     if (package == "BOARD" or _BOARD.search(text)) and not part_lead:
         return "board", "title names a dev board"

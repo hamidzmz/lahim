@@ -291,3 +291,16 @@ def test_passive_title_naming_a_board_stays_a_passive(title):
 ])
 def test_chip_word_title_that_sells_a_board_is_a_board(title, expected):
     assert key(title) == expected
+
+
+# --- Regressions found by the independent verifier (run 5) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر RP2040 رزبری پای", "chip:RP2040:"),
+    ("آی سی RP2040 رزبری پای پیکو", "chip:RP2040:"),
+    ("میکروکنترلر آردوینو ATMEGA328P-PU با بوت لودر", "chip:ATMEGA328P:DIP"),
+    ("میکروکنترلر Arduino ATmega328P-PU (بوت لودر شده)", "chip:ATMEGA328P:DIP"),
+    ("آی سی آردوینو ATMEGA328P-AU", "chip:ATMEGA328P:TQFP"),
+    ("میکروکنترلر آردوینو نانو CH340", "board:Arduino Nano"),
+])
+def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(title, expected):
+    assert key(title) == expected

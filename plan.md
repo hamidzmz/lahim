@@ -24,7 +24,7 @@ Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.p
 - [x] Mega 2560 variants and Persian board names; unrecognized boards never take a chip key; kits and board displays are accessories.
 - [x] TO-3 package and K suffix; TO-252 own key; capacitor dielectric, kV and SMD size; EMI filters out; spec tokens never part numbers.
 - [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
-- [x] `tests/test_matching_grouping.py` (61 tests); evaluation before and after recorded in `docs/MATCHING.md`.
+- [x] `tests/test_matching_grouping.py` (111 tests); evaluation before and after recorded in `docs/MATCHING.md`.
 - [ ] Rebuild the snapshot (`partscan.matching.build`, `partscan.search.index`) on the owner's machine to a temp path, re-run `scripts/audit_grouping.py`, record before and after counts per kind. Not possible in the cloud session: `data/parts.db` and the crawl output are not in the repository.
 
 ## 3. Verification Gate (Verifier Agent)
@@ -39,7 +39,9 @@ Run 3, commit `0737907`, verifier agent: **FAIL**. `671 passed, 12 skipped, 1 er
 - Fixes: passive-lead titles are never boards; the override for chip-lead titles fires only when the title gives no part number of its own beyond a board family (ESP32, ESP8266, RP2040, STM32); fit words widened (جهت, مخصوص, ویژه, استفاده, بوت لودر, bootloader). 14 regression tests. `685 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
 Run 4, commit `22f2d4d`, verifier agent: **FAIL (narrow)**. `685 passed, 12 skipped, 1 error` (INFRA); evaluation identical; 0 keys moved since run 3; against the parent, 64 of 1,869 eval and Torob-baseline titles changed key, 60 with gold: the parent matched gold on none of them, this branch on 13, no regressions. Run-3 titles confirmed fixed. Finding F1 (medium): a chip-word title that sells a board and names its USB bridge ("میکروکنترلر آردوینو نانو Arduino Nano CH340") became chip:CH340 (0 such titles in the corpus). Low: fit words like جهت in board marketing text ("... جهت پروژه های IoT"); a full MCU number before the board wording ("میکروکنترلر STM32F103 برد توسعه Blue Pill") stays a chip.
 - Fixes: position rule. A chip-word title is a board when its board wording comes before its first own part number (board families ESP32, ESP8266, RP2040, STM32 do not count) and no fit word comes before the board wording. 6 regression tests. `691 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved. The two low items stay open: they are titles where the part number comes first, which the rule reads as the part.
-- Run 5: pending.
+Run 5, commit `54c4bfa`, verifier agent: **FAIL (narrow)**. `691 passed, 12 skipped, 1 error` (INFRA); evaluation identical; run-4 finding confirmed fixed. Findings: F1 chip titles that name a Raspberry Pi board ("میکروکنترلر RP2040 رزبری پای") became boards; F2 chip titles sold with a bootloader after the word Arduino ("میکروکنترلر آردوینو ATMEGA328P-PU با بوت لودر") became boards. Low, accepted: "مقاومت 220 اهم Arduino Uno" keeps a stray "board" word in its resistor key (same on the parent).
+- Fixes: the chip-lead override now needs explicit dev-board wording (`_STRONG_BOARD`, with Persian model names), not any board word; a bootloader anywhere in the title keeps the chip. 6 regression tests. `697 passed, 12 skipped, 1 error`; evaluation unchanged (dev 15 wrong, 0.940 / 0.926; heldout 2, 0.984 / 0.976); 0 of 1,951 eval keys moved since run 5.
+- Run 6: pending.
 
 ## 4. Review and Merge Readiness
 
