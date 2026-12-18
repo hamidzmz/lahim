@@ -92,3 +92,50 @@ def test_an_xlsx_with_one_cell_in_the_far_corner_is_refused_with_a_code() -> Non
     with pytest.raises(ImportProblem) as exc:
         import_bom(out.getvalue())
     assert exc.value.code == "import_too_many_rows"
+
+
+@pytest.mark.parametrize("attribute", [
+    'table:number-rows-repeated="1048575"',
+    "table:number-rows-repeated='1048575'",
+    'table:number-rows-repeated = "1048575"',
+])
+def test_the_ods_row_guard_does_not_depend_on_how_the_attribute_is_written(attribute: str) -> None:
+    cells = "".join('<table:table-cell office:value-type="string"><text:p>NE555P</text:p></table:table-cell>' for _ in range(59))
+    with pytest.raises(ImportProblem) as exc:
+        import_bom(_ods(f"<table:table-row {attribute}>{cells}</table:table-row>"))
+    assert exc.value.code == "import_too_many_rows"
+
+
+def test_the_ods_row_guard_ignores_whitespace_and_counts_many_repeated_rows() -> None:
+    cell = '<table:table-cell office:value-type="string"><text:p>NE555P</text:p></table:table-cell>'
+    far = '<table:table-row table:number-rows-repeated="1048575">' + " " * 6000 + cell + "</table:table-row>"
+    with pytest.raises(ImportProblem):
+        import_bom(_ods(far))
+    many = "".join(f'<table:table-row table:number-rows-repeated="4999">{cell}</table:table-row>' for _ in range(6))
+    with pytest.raises(ImportProblem):
+        import_bom(_ods(many))
+
+
+def test_the_xlsx_guard_does_not_trust_the_dimension_tag() -> None:
+    import io
+    import zipfile
+
+    import openpyxl
+
+    wb = openpyxl.Workbook()
+    wb.active["BG1048576"] = "x"
+    out = io.BytesIO()
+    wb.save(out)
+    src = zipfile.ZipFile(io.BytesIO(out.getvalue()))
+    forged = io.BytesIO()
+    with zipfile.ZipFile(forged, "w", zipfile.ZIP_DEFLATED) as z:
+        for info in src.infolist():
+            blob = src.read(info.filename)
+            if info.filename == "xl/worksheets/sheet1.xml":
+                import re
+
+                blob = re.sub(rb"<dimension[^>]*/>", b'<dimension ref="A1:B2"/>', blob)
+            z.writestr(info.filename, blob)
+    with pytest.raises(ImportProblem) as exc:
+        import_bom(forged.getvalue())
+    assert exc.value.code == "import_too_many_rows"

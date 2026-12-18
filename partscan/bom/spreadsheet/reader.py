@@ -57,35 +57,43 @@ def read(data: bytes, kind: str) -> Book:
     return _read_xlsx(data, kind)
 
 
-_MAX_CLAIMED_CELLS = 10_000_000  # a sheet that claims more cells than this is refused before calamine allocates it
-_XLSX_DIMENSION = re.compile(rb'<dimension ref="[A-Z]+\d+(?::([A-Z]+)(\d+))?"')
-_ODS_REPEAT = re.compile(rb'number-rows-repeated="(\d{4,})"')
+_MAX_CELLS = 10_000_000  # rows x columns that the cells of one sheet actually span; more is refused before calamine allocates it
+_MAX_HEAVY_ROWS = 20_000  # rows, counting repeats, that carry data in an ods sheet
+_XLSX_ROW = re.compile(rb"<row\b[^>]*?\sr\s*=\s*[\"'](\d+)[\"']")
+_XLSX_CELL = re.compile(rb"<c\b[^>]*?\sr\s*=\s*[\"']([A-Za-z]+)\d+[\"']")
+_ODS_ROW_REPEAT = re.compile(rb"number-rows-repeated\s*=\s*[\"'](\d+)[\"']")
 
 
 def _column_number(letters: bytes) -> int:
     n = 0
-    for ch in letters:
+    for ch in letters.upper():
         n = n * 26 + ch - 64
     return n
 
 
 def _sparse_guard(z: Any, kind: str) -> None:
     """A tiny file can claim a huge sheet (one cell at BG1048576, or a data row repeated a million times); calamine would
-    try to allocate all of it and a memory failure ends the process. Read only the claim and refuse it first."""
+    try to allocate all of it and a memory failure ends the process. Measure what the cells really span, from the XML
+    text and not from a dimension tag that a file can omit or falsify, and refuse it first."""
+    refused = ImportProblem("import_too_many_rows", message="the sheet spans more cells than the limit")
     if kind == "xlsx":
         for info in z.infolist():
             if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml"):
-                m = _XLSX_DIMENSION.search(z.open(info.filename).read(4096))
-                if m and m.group(1) and _column_number(m.group(1)) * int(m.group(2)) > _MAX_CLAIMED_CELLS:
-                    raise ImportProblem("import_too_many_rows", message="the sheet claims more cells than the limit")
+                xml = z.read(info.filename)
+                rows = max((int(r) for r in _XLSX_ROW.findall(xml)), default=0)
+                cols = max((_column_number(c) for c in _XLSX_CELL.findall(xml)), default=0)
+                if rows * cols > _MAX_CELLS:
+                    raise refused
     elif kind == "ods" and "content.xml" in z.namelist():
-        content = z.read("content.xml")
-        for m in _ODS_REPEAT.finditer(content):
-            if int(m.group(1)) > MAX_ROWS:
-                row = content[m.end(): m.end() + 4000]
-                row = row[: row.find(b"</table:table-row>")] if b"</table:table-row>" in row else row
-                if b"<text:p" in row or b"office:value" in row:  # an empty trailing repeat is how LibreOffice pads a sheet
-                    raise ImportProblem("import_too_many_rows", message="a data row is repeated more often than the limit")
+        heavy = 0
+        for chunk in z.read("content.xml").split(b"<table:table-row")[1:]:
+            end = chunk.find(b"</table:table-row")
+            row = chunk if end < 0 else chunk[:end]
+            if b"<text:p" in row or b"office:value" in row:  # an empty repeated row is how LibreOffice pads a sheet
+                repeat = _ODS_ROW_REPEAT.search(row[: row.find(b">") if b">" in row else len(row)])
+                heavy += int(repeat.group(1)) if repeat else 1
+                if heavy > _MAX_HEAVY_ROWS:
+                    raise refused
 
 
 def _read_xlsx(data: bytes, kind: str = "xlsx") -> Book:

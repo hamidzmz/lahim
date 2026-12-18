@@ -33,6 +33,10 @@ Run 14, commit `ec95a0a`, verifier agent: **FAIL**. Tests and web gates green (`
 
 Fix commit follows: the weak name aliases now map to the description role (never outrank a value, part or description header); lone-cell part rows count only in a sheet that is one column throughout; a size guard reads the claimed sheet size (`xlsx` dimension, `ods` repeated rows) before calamine and refuses it with `import_too_many_rows`; calamine's cell-limit error maps to the same code; 8 new tests. `846 passed`.
 
+Run 15, commit `0306ce7`, verifier agent: **PASS WITH CONDITIONS**. F-2 and F-3 fixed with no regression against the parent, 1,863-run audit shows only intended differences, `846 passed`, `tsc` and lint clean. Residual F-1b (medium): the size guard trusted a `<dimension>` tag and one attribute spelling, so a crafted `.xlsx` or `.ods` (single-quoted or spaced attribute, more than 4,000 bytes between tag and text, 210 rows each repeated 4,999 times, a missing or forged dimension) still reached calamine and could abort the process.
+
+Fix commit follows: the guard now measures what the cells really span from the XML text (largest `<row r>` times largest `<c r>` column per sheet, must stay under 10 million; for `.ods`, data-bearing rows counted with their repeats, at most 20,000), tolerant of quotes, spaces and padding; 5 more tests (`851 passed`).
+
 
 ---
 
