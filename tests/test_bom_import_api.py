@@ -100,6 +100,7 @@ def test_bad_form_values_are_invalid_requests() -> None:
 
 
 def test_a_slow_file_times_out_with_a_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(api, "IMPORT_ISOLATED", False)  # the patched parser cannot run in a worker process
     monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
     monkeypatch.setattr(api, "import_bom", lambda *a, **k: time.sleep(0.4))
     res = upload("F-01")
@@ -173,6 +174,7 @@ def test_slot_is_held_until_a_timed_out_parse_really_ends(monkeypatch: pytest.Mo
             running -= 1
         return {"file": {"kind": "csv"}, "lines": []}
 
+    monkeypatch.setattr(api, "IMPORT_ISOLATED", False)
     monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
     monkeypatch.setattr(api, "IMPORT_SLOTS", threading.Semaphore(1))
     monkeypatch.setattr(api, "import_bom", slow)
@@ -208,3 +210,35 @@ def test_a_file_with_over_300_lines_gets_its_own_code() -> None:
     body = "qty,part\r\n" + "".join(f"1,PART{i}X\r\n" for i in range(1000, 1320))
     res = post_bytes(body.encode("utf-8"), "long.csv")
     assert res.status_code == 400 and res.json()["code"] == "import_too_many_lines"
+
+
+def test_imports_run_in_a_worker_process_by_default() -> None:
+    assert api.IMPORT_ISOLATED is True
+    res = upload("F-01")
+    assert res.status_code == 200 and res.json()["lines"]
+
+
+def test_a_refusal_from_the_worker_keeps_its_code_and_status() -> None:
+    res = post_bytes(b"")
+    assert res.status_code == 400 and res.json()["code"] == "import_empty_file"
+
+
+def test_a_worker_that_dies_is_reported_and_replaced(monkeypatch: pytest.MonkeyPatch) -> None:
+    from concurrent.futures import Future
+    from concurrent.futures.process import BrokenProcessPool
+
+    dropped: list[object] = []
+
+    class Dead:
+        def submit(self, *a, **k):
+            f: Future = Future()
+            f.set_exception(BrokenProcessPool("a worker ran out of memory"))
+            return f
+
+    dead = Dead()
+    monkeypatch.setattr(api, "_procs", lambda: dead)
+    monkeypatch.setattr(api, "_drop_procs", dropped.append)
+    res = upload("F-01")
+    assert res.status_code == 400 and res.json()["code"] == "import_too_many_rows"
+    assert dropped == [dead]
+    assert "Traceback" not in res.text

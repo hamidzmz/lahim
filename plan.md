@@ -37,6 +37,10 @@ Run 15, commit `0306ce7`, verifier agent: **PASS WITH CONDITIONS**. F-2 and F-3 
 
 Fix commit follows: the guard now measures what the cells really span from the XML text (largest `<row r>` times largest `<c r>` column per sheet, must stay under 10 million; for `.ods`, data-bearing rows counted with their repeats, at most 20,000), tolerant of quotes, spaces and padding; 5 more tests (`851 passed`).
 
+Run 16, commit `fedad9a`, verifier agent: **PASS WITH CONDITIONS**. `851 passed`; `tsc` and lint clean; audit differences only the intended ones. Finding F-1c (medium-high): seven crafted files (E1 to E7: rows without `r`, cells without `r`, namespace-prefixed XML, a worksheet outside `xl/worksheets/`, three sheets each just under the limit, empty repeated ods rows before a data row, a `>` inside an attribute) still made calamine abort the API process; the verifier judged this a blocker for an endpoint exposed to untrusted users and recommended running the import in a child process.
+
+Fix commit follows: each import runs in a worker process (`worker.py`, 3 workers, `RLIMIT_AS` 1 GiB where available); a dead worker gives `import_too_many_rows` and a fresh pool. Measured on this PC: the E6 ods file killed the worker ("memory allocation of 1484783616 bytes failed"), the API answered 400 `import_too_many_rows` in 1.1 s and the next normal upload returned 200; live uvicorn on :8000 answers `.xlsx` in 0.2 s and `.xls` in 0.02 s. 3 new API tests (`854 passed`).
+
 
 ---
 
