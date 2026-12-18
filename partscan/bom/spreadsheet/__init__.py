@@ -15,9 +15,10 @@ from .lines import extract
 from .reader import Book, Sheet, fill_merges, load_rows, read
 from ..quantity import looks_like_quantity
 
-__all__ = ["ImportProblem", "MAX_FILE", "import_bom"]
+__all__ = ["ImportProblem", "MAX_FILE", "ORDER_LINES", "import_bom"]
 
-MAX_LINES = 300
+MAX_LINES = 300  # lines a preview may hold
+ORDER_LINES = 100  # lines one order may hold (the optimizer needs seconds per 100 lines: docs/reports/2026-12-18-excel-import-phase0.md)
 
 
 def _score(rows: list[list[Any]]) -> float:
@@ -86,7 +87,7 @@ def import_bom(data: bytes, *, sheet: str | None = None, header_row: int | None 
         "lines": ex.lines,
         "skipped": ex.skipped,
         "warnings": [{"code": w} for w in warnings],
-        "limits": {"max_lines": MAX_LINES, "max_rows": 5000, "max_bytes": MAX_FILE},
+        "limits": {"max_lines": ORDER_LINES, "max_import_lines": MAX_LINES, "max_rows": 5000, "max_bytes": MAX_FILE},
         "params": {"boards": boards, "include_hidden": include_hidden, "include_dnp": include_dnp},
     }
 

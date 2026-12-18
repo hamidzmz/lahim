@@ -6,31 +6,40 @@ GET /api/search?q=...&form=&package=&in_stock=1&original_only=1&shop=&limit=30
 GET /api/parts/{part_key}
 GET /api/shops
 POST /api/bom {"text": "...", "policy": "any|no_copy|original", "part_keys": {"0": "chip:..."}}
+POST /api/bom {"lines": [{"qty": 2, "query": "NE555P"}], "policy": "any"}
+POST /api/bom/import  multipart file (xlsx, xlsm, csv, tsv, txt) -> a preview of the lines found (nothing is stored)
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import os
+import time
 from pathlib import Path
 
 from typing import Literal
 
 import yaml
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from partscan.api import images
+from partscan.api import errors, images
+from partscan.api.errors import ApiProblem
 from partscan.bom.optimize import BomOptimizer
-from partscan.bom.parse import parse_bom
+from partscan.bom.parse import BomLine, parse_bom
+from partscan.bom.spreadsheet import MAX_FILE, ORDER_LINES, ImportProblem, import_bom
 from partscan.search.engine import Filters, SearchEngine
 
 DB = os.environ.get("PARTSCAN_DB", "data/parts.db")
 SHOPS = yaml.safe_load(Path("data/shops.yaml").read_text(encoding="utf-8"))
 
 app = FastAPI(title="partscan", version="0.1.0")
+errors.install(app)
+log = logging.getLogger("partscan.import")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("PARTSCAN_CORS", "http://localhost:3000").split(","),
@@ -125,17 +134,84 @@ def shops() -> dict:
     return SHOPS
 
 
+MAX_BOM_LINES = ORDER_LINES
+
+
+class BomLineIn(BaseModel):
+    qty: int = Field(..., ge=1, le=100_000)
+    query: str = Field(..., min_length=1, max_length=500)
+    note: str = Field("", max_length=500)
+
+
 class BomRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=20_000, description="CSV with qty/part columns, or one item per line")
+    text: str | None = Field(None, min_length=1, max_length=20_000, description="CSV with qty/part columns, or one item per line")
+    lines: list[BomLineIn] | None = Field(None, max_length=MAX_BOM_LINES, description="structured lines, as returned by /api/bom/import")
     policy: Literal["any", "no_copy", "original"] = "any"
     part_keys: dict[int, str] = Field(default_factory=dict, description="line index -> part_key the user picked")
 
 
 @app.post("/api/bom")
 def bom(req: BomRequest) -> dict:
-    lines = parse_bom(req.text)
+    if (req.text is None) == (req.lines is None):
+        raise ApiProblem(422, "invalid_request", field="text", message="send exactly one of text or lines")
+    if req.lines is not None:
+        lines = [BomLine(ln.qty, ln.query.strip(), ln.note, raw=ln.query) for ln in req.lines if ln.query.strip()]
+    else:
+        lines = parse_bom(req.text)
     if not lines:
-        raise HTTPException(400, "no BOM lines found")
-    if len(lines) > 100:
-        raise HTTPException(400, "at most 100 BOM lines")
+        raise ApiProblem(400, "bom_empty", field="text", message="no BOM lines found")
+    if len(lines) > MAX_BOM_LINES:
+        raise ApiProblem(400, "bom_too_many_lines", field="text", message=f"at most {MAX_BOM_LINES} BOM lines")
     return optimizer.optimize(lines, req.policy, req.part_keys)
+
+
+IMPORT_SLOTS = asyncio.Semaphore(3)
+IMPORT_DEADLINE = 5.0  # seconds
+
+
+@app.post("/api/bom/import")
+async def bom_import(
+    request: Request,
+    file: UploadFile = File(...),
+    sheet: str | None = Form(None, max_length=100),
+    header_row: int | None = Form(None, ge=1, le=100),
+    mapping: str | None = Form(None, max_length=2000, description='JSON {"<column index>": "<role>"}'),
+    boards: int = Form(1, ge=1, le=1000),
+    include_hidden: bool = Form(False),
+    include_dnp: bool = Form(False),
+) -> dict:
+    started = time.perf_counter()
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_FILE + 64 * 1024:
+        raise ApiProblem(413, "import_file_too_large", field="file")
+    data = await file.read(MAX_FILE + 1)
+    outcome, code, kind, lines = "ok", "", "", 0
+    try:
+        cols: dict[int, str] | None = None
+        if mapping:
+            try:
+                raw = json.loads(mapping)
+                cols = {int(k): str(v) for k, v in raw.items()}
+            except (ValueError, AttributeError):
+                raise ApiProblem(422, "invalid_request", field="mapping", message="mapping must be a JSON object of column index to role") from None
+        async with IMPORT_SLOTS:
+            try:
+                preview = await asyncio.wait_for(
+                    run_in_threadpool(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
+                                      include_hidden=include_hidden, include_dnp=include_dnp),
+                    IMPORT_DEADLINE,
+                )
+            except asyncio.TimeoutError:
+                raise ApiProblem(504, "import_timeout", field="file", message="the file took too long to read") from None
+        kind, lines = preview["file"]["kind"], len(preview["lines"])
+        return preview
+    except ImportProblem as exc:
+        outcome, code = "error", exc.code
+        raise ApiProblem(exc.status, exc.code, field=exc.field, message=exc.message) from None
+    except ApiProblem as exc:
+        outcome, code = "error", exc.code
+        raise
+    finally:
+        # one structured line per import: no file name, no content (law L11)
+        log.info(json.dumps({"event": "bom_import", "outcome": outcome, "code": code, "kind": kind, "bytes": len(data), "lines": lines,
+                             "ms": round((time.perf_counter() - started) * 1000)}))
