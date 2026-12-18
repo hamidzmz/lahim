@@ -22,8 +22,9 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Production compose, nginx template, `server-setup.sh`, `deploy.sh`
 - [x] Both images build locally (`lahim-web` 278 MB, `lahim-api` 254 MB); the API container started against the real snapshot answered `/api/health` and `/api/search?q=ESP32` (127 results) and reported healthy
 - [x] Server bootstrapped (Docker 26.1.5, Compose 2.26.1, nginx 1.26.3, 2 GB swap, ufw 22/80/443)
-- [ ] Commit, then run `deploy/deploy.sh` from the committed tree
-- [ ] Smoke test through nginx, then DNS, TLS and CDN
+- [x] Commit, then run `deploy/deploy.sh` from the committed tree. First deploy (`27e98728cd`) served the pages but `/api/search` returned 500 (`unable to open database file`): the snapshot is in WAL mode, which SQLite cannot open from a `:ro` mount. `deploy.sh` now ships a rollback-journal copy (same pages, header only). Redeployed as `3ffca1960a` (shipped database sha256 `34a03e564dda68465397a4ba4c5b5614bb7b3e6eb3366f6d27c6386aaa20a0dc`; source snapshot `5bef05fb4c8b...`); image ids are in `/opt/lahim/deploy.log` on the server.
+- [x] Smoke test from outside over plain HTTP on the bare IP: `/` 200, `/search?q=ESP32` 200, `/list` 200, `/api/search?q=ESP32` 127 results, `/api/search?q=IRF3205` 8, `/api/suggest`, `/api/stats` (51,115 offers, 7 shops). Server memory after start: web 94 MiB, api 52 MiB of 967 MiB.
+- [ ] DNS live, nginx switched to the domain (catch-all 444), TLS, CDN
 
 ## 3. Verification Gate (Verifier Agent)
 
