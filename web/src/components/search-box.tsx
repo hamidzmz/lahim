@@ -100,7 +100,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
         شمارهٔ قطعه یا نام آن
       </label>
       <div
-        className={`flex items-stretch overflow-hidden rounded-[var(--radius-control)] bg-white ring-1 ring-line-strong focus-within:ring-2 focus-within:ring-link ${big ? "h-14" : "h-11"}`}
+        className={`flex items-stretch overflow-hidden rounded-xl bg-white ring-1 ring-line-strong transition-shadow focus-within:ring-2 focus-within:ring-brand focus-within:shadow-[0_0_0_4px_rgb(29_78_216/0.12)] ${big ? "h-14" : "h-11"}`}
       >
         <Search className={`ms-3 shrink-0 self-center text-ink-3 ${big ? "size-5" : "size-[18px]"}`} aria-hidden />
         <input
@@ -133,7 +133,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
         )}
         <button
           type="submit"
-          className="flex items-center gap-1.5 bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 active:bg-black"
+          className="m-1 flex items-center gap-1.5 rounded-[9px] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
         >
           <span className={big ? "" : "sr-only sm:not-sr-only"}>جست‌وجو</span>
           {!big && <Search className="size-[18px] sm:hidden" aria-hidden />}
@@ -144,7 +144,7 @@ export function SearchBox({ query = "", size = "md" }: { query?: string; size?: 
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-[70vh] overflow-auto rounded-[var(--radius-label)] border border-line bg-label py-1.5 text-ink shadow-[0_12px_32px_-12px_rgb(17_24_39/0.35)]"
+          className="absolute inset-x-0 top-full z-40 mt-1.5 max-h-[70vh] overflow-auto rounded-[var(--radius-label)] border border-line bg-label py-1.5 text-ink shadow-[0_16px_40px_-16px_rgb(27_41_59/0.35)]"
         >
           {items.map((item, i) => (
             <li

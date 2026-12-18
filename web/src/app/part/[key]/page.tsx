@@ -73,12 +73,10 @@ export default async function PartPage({ params, searchParams }: { params: Param
   return (
     <>
       <SiteHeader query={part.family || title} />
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-6 pt-3">
-        {back && (
-          <div className="mb-1">
-            <BackLink href={back}>بازگشت به نتایج جست‌وجو</BackLink>
-          </div>
-        )}
+      <main id="main" className="mx-auto max-w-[1360px] px-4 pb-6 pt-3 sm:px-5 sm:pt-4">
+        <div className="mb-1">
+          <BackLink href={back ?? "/search"}>بازگشت به نتایج جست‌وجو</BackLink>
+        </div>
         <nav aria-label="مسیر" className="flex flex-wrap items-center gap-1 text-sm text-ink-3">
           <Link href="/" className="hover:text-ink">لحیم</Link>
           <ChevronLeft className="size-3.5" aria-hidden />
@@ -90,7 +88,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
         </nav>
 
         {/* The label: photo, identity, facts | price decision */}
-        <section className="mt-3 grid gap-6 rounded-[var(--radius-label)] border border-line bg-label p-4 sm:p-6 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,24rem)]">
+        <section className="mt-3 grid gap-6 rounded-2xl border border-line bg-label p-4 sm:p-6 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,24rem)]">
           {/* Phones: photo + name, then the price decision, then the facts (display:contents reorders the
               identity column's children into the grid). Wide screens: three columns. */}
           <div className="order-1 flex justify-center lg:order-none lg:block">
@@ -102,7 +100,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
               <PartName name={part.name} form={part.form} size="lg" />
             </h1>
             <div className="order-3 lg:order-none">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-4 text-sm sm:grid-cols-3 lg:mt-4">
+            <dl className="grid grid-cols-2 gap-2.5 pt-1 text-sm sm:grid-cols-3 lg:mt-4">
               <Fact label="دسته" value={part.category_name || FORM_NAMES[part.form]} />
               {part.form === "chip" && <Fact label="پکیج" value={packageName(part.package)} ltr={!!part.package} />}
               {part.form === "chip" && part.family && <Fact label="خانوادهٔ قطعه" value={part.family} ltr />}
@@ -121,7 +119,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
                   href={datasheet}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong px-3 text-sm font-semibold text-ink-2 hover:border-ink hover:text-ink"
+                  className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-brand hover:text-brand"
                 >
                   <FileText className="size-4" aria-hidden />
                   دیتاشیت
@@ -131,7 +129,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
                 <Link
                   key={v.part_key}
                   href={partHref(v.part_key)}
-                  className="flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong px-3 text-sm text-ink-2 hover:border-ink hover:text-ink"
+                  className="flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm text-ink-2 hover:border-brand hover:text-brand"
                 >
                   {v.package ? <>پکیج <b className="ltr">{v.package}</b></> : <b>پکیج نامشخص</b>}
                   <span className="text-xs text-ink-3">{toFaDigits(v.shops)} فروشگاه</span>
@@ -164,7 +162,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
                 href={best.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 active:bg-black"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark"
               >
                 خرید {authBand(best.authenticity) === "orig" ? "ارزان‌ترین اصل" : "ارزان‌ترین"} از {SHOP_NAMES[best.shop] ?? best.shop}
                 <ExternalLink className="size-4" aria-hidden />

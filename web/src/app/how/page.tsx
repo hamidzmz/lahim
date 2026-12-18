@@ -37,7 +37,7 @@ export default async function HowPage() {
             {RULES.map((r) => (
               <li key={r.same.join()} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <PartNumber size="sm">{r.same[0]}</PartNumber>
-                <span className={`rounded-[4px] px-2 text-xs font-bold leading-6 ${r.verdict === "same" ? "border border-ink text-ink" : "bg-ink text-white"}`}>
+                <span className={`rounded-[4px] px-2 text-xs font-bold leading-6 ${r.verdict === "same" ? "border border-brand text-ink" : "bg-brand text-white"}`}>
                   {r.verdict === "same" ? "یک قطعه" : "دو قطعه"}
                 </span>
                 <PartNumber size="sm">{r.same[1]}</PartNumber>

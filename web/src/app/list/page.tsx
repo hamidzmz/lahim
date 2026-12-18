@@ -12,7 +12,7 @@ export default async function ListPage({ searchParams }: { searchParams: Search 
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-6 pt-6">
+      <main id="main" className="mx-auto max-w-[1360px] px-4 pb-6 pt-6 sm:px-5">
         <h1 className="text-2xl font-black text-ink">ارزان‌ترین سفارش کامل برای لیست قطعات</h1>
         <p className="mt-1 max-w-[72ch] text-sm leading-7 text-ink-2">
           برای هر ردیف همهٔ فروشگاه‌ها را می‌سنجیم و ترکیبی را انتخاب می‌کنیم که جمع قیمت و هزینهٔ ارسال کمترین شود؛ گاهی

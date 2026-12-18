@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDownWideNarrow, ExternalLink, FileText, TriangleAlert } from "lucide-react";
 
+import { AppSelect } from "@/components/app-select";
 import type { Offer } from "@/lib/api";
 import { formatAgo, formatToman, toFaDigits } from "@/lib/format";
 import { AUTH_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES, authBand, type AuthBand } from "@/lib/labels";
@@ -52,19 +53,21 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
         <h2 id="offers-h" className="text-xl font-extrabold text-ink">
           پیشنهاد فروشگاه‌ها
         </h2>
-        <label className="flex items-center gap-2 text-sm text-ink-2">
+        <div className="flex items-center gap-2 text-sm text-ink-2">
           <ArrowDownWideNarrow className="size-4" aria-hidden />
           مرتب‌سازی
-          <select
+          <AppSelect
+            label="مرتب‌سازی پیشنهادها"
             value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
-            className="min-h-10 rounded-[var(--radius-control)] border border-line-strong bg-label px-2 font-semibold text-ink"
-          >
-            <option value="price">ارزان‌ترین هر عدد</option>
-            <option value="stock">بیشترین موجودی</option>
-            <option value="shop">نام فروشگاه</option>
-          </select>
-        </label>
+            onValueChange={(v) => setSort(v as Sort)}
+            options={[
+              { value: "price", label: "ارزان‌ترین هر عدد" },
+              { value: "stock", label: "بیشترین موجودی" },
+              { value: "shop", label: "نام فروشگاه" },
+            ]}
+            className="w-48"
+          />
+        </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="اصالت">
@@ -76,7 +79,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150 ${
-                filter === f ? "border-ink bg-ink text-white" : "border-line-strong bg-label text-ink-2 hover:border-ink"
+                filter === f ? "border-brand bg-brand text-white" : "border-line-strong bg-label text-ink-2 hover:border-brand"
               }`}
             >
               {f === "all" ? "همه" : f === "orig" ? "اصل" : f === "copy" ? "کپی" : "نامشخص"}{" "}
@@ -161,7 +164,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
             <span className="num text-base font-extrabold text-ink">
               {formatToman(o.unit_price_toman)}
             </span>
-            {best && <span className="rounded-[4px] bg-ink px-1.5 text-xs font-bold leading-5 text-white">ارزان‌ترین</span>}
+            {best && <span className="rounded-[4px] bg-brand px-1.5 text-xs font-bold leading-5 text-white">ارزان‌ترین</span>}
             {breaks.length > 0 && (
               <span className="text-xs text-ink-3">
                 از {toFaDigits(breaks[0].min_qty)} عدد: <span className="num">{formatToman(breaks[0].unit_price_toman)}</span>
@@ -194,7 +197,7 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
           href={o.url}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="ms-auto inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-ink px-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-ink hover:text-white sm:ms-0"
+          className="ms-auto inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
         >
           خرید در {shop}
           <ExternalLink className="size-3.5" aria-hidden />

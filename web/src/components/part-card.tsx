@@ -13,7 +13,7 @@ export function PartCard({ part }: { part: PartSummary }) {
   return (
     <Link
       href={partHref(part.part_key)}
-      className="group flex h-full flex-col gap-2 rounded-[var(--radius-label)] border border-line bg-label p-3 transition-[border-color,box-shadow,transform] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label"
+      className="group flex h-full flex-col gap-2 rounded-[var(--radius-label)] border border-line bg-label p-3 transition-[border-color,box-shadow,transform] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label"
     >
       <div className="flex justify-center">
         <PartImage src={part.image_url} fallback={part.package} size="md" />
@@ -29,7 +29,7 @@ export function PartCard({ part }: { part: PartSummary }) {
         <span className="text-xs text-ink-3">{toFaDigits(part.in_stock_shops)} فروشگاه</span>
         {price != null ? (
           <span className="text-end text-xs text-ink-3">
-            {part.from_original != null ? "اصل از" : "از"}{" "}
+            {part.from_original != null ? "اصل از" : "نامشخص از"}{" "}
             <span className="num text-sm font-extrabold text-ink">{formatToman(price)}</span>
           </span>
         ) : (

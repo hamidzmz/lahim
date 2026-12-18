@@ -76,7 +76,7 @@ export function BomTool() {
                 key={ex.label}
                 type="button"
                 onClick={() => setText(ex.text)}
-                className="min-h-9 rounded-full border border-line-strong px-3 text-xs font-semibold text-ink-2 hover:border-ink hover:text-ink"
+                className="min-h-9 rounded-full border border-line-strong px-3 text-xs font-semibold text-ink-2 hover:border-brand hover:text-ink"
               >
                 نمونه: {ex.label}
               </button>
@@ -91,7 +91,7 @@ export function BomTool() {
               <label
                 key={p.value}
                 className={`flex min-h-12 cursor-pointer flex-col items-center justify-center border-s border-line-strong px-1 text-center first:border-s-0 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
-                  policy === p.value ? "bg-ink text-white" : "bg-label text-ink-2 hover:bg-ground"
+                  policy === p.value ? "bg-brand text-white" : "bg-label text-ink-2 hover:bg-ground"
                 }`}
               >
                 <input
@@ -112,7 +112,7 @@ export function BomTool() {
         <button
           type="submit"
           disabled={!text.trim() || state === "busy"}
-          className="min-h-12 rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 disabled:cursor-not-allowed disabled:bg-line-strong"
+          className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-line-strong"
         >
           {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
         </button>
@@ -292,7 +292,7 @@ function LineRow({ line, choice }: { line: BomLine; choice: BomChoice }) {
           target="_blank"
           rel="noopener noreferrer nofollow"
           aria-label={`باز کردن ${title} در فروشگاه`}
-          className="flex size-10 items-center justify-center rounded-[var(--radius-control)] border border-line-strong text-ink-2 hover:border-ink hover:text-ink"
+          className="flex size-10 items-center justify-center rounded-[var(--radius-control)] border border-line-strong text-ink-2 hover:border-brand hover:text-ink"
         >
           <ExternalLink className="size-4" aria-hidden />
         </a>

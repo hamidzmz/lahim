@@ -42,18 +42,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   return (
     <>
       <SiteHeader query={state.q} />
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-10 pt-3 sm:pt-5">
-        <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <main id="main" className="mx-auto max-w-[1360px] px-4 pb-10 pt-3 sm:px-5 sm:pt-6">
+        <div className="grid gap-5 lg:grid-cols-[16rem_minmax(0,1fr)]">
           <aside className="hidden lg:block" aria-label="پالایش نتایج">
             <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pe-1">
-              <FacetPanel state={state} result={result} />
+              <div className="rounded-[var(--radius-label)] border border-line bg-label p-4"><FacetPanel state={state} result={result} hideStatus /></div>
             </div>
           </aside>
 
           <div className="min-w-0">
-            <div className="flex items-center justify-between gap-x-3">
+            <div className="flex items-end justify-between gap-x-3">
               <div className="flex min-w-0 flex-1 items-baseline gap-2 sm:block">
-                <h1 className="min-w-0 truncate text-base font-extrabold text-ink sm:text-xl" dir="auto">
+                <h1 className="min-w-0 truncate text-base font-black text-ink sm:text-2xl" dir="auto">
                   {/* Phones: the query alone ("«lm2596»") so it is never cut; wider screens: "نتایج «…»". */}
                   {state.q ? (
                     <>
@@ -63,8 +63,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     title
                   )}
                 </h1>
-                <p className="shrink-0 text-xs text-ink-3 sm:text-sm">
-                  {result.total ? `${toFaDigits(result.total)} قطعه` : "قطعه‌ای پیدا نشد"}
+                <p className="shrink-0 text-xs text-ink-3 sm:mt-0.5 sm:text-sm">
+                  {result.total ? `${toFaDigits(result.total)} قطعه از ${toFaDigits(Object.keys(result.facets.shop ?? {}).length || 7)} فروشگاه` : "قطعه‌ای پیدا نشد"}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -75,6 +75,29 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
               </div>
             </div>
 
+            <div className="mt-4 hidden flex-wrap items-center gap-3 rounded-[var(--radius-label)] border border-line bg-label p-2.5 sm:flex">
+              <div className="flex gap-0.5 rounded-[10px] bg-[#e9eef3] p-1" role="group" aria-label="وضعیت قطعه">
+                {[
+                  { label: "همه", on: !state.in_stock && !state.original_only, patch: { in_stock: "", original_only: "" } },
+                  { label: "فقط موجود", on: !!state.in_stock && !state.original_only, patch: { in_stock: "1", original_only: "" } },
+                  { label: "فقط اصل", on: !!state.original_only, patch: { in_stock: state.in_stock ? "1" : "", original_only: "1" } },
+                ].map((o) => (
+                  <Link
+                    key={o.label}
+                    href={searchHref(state, { ...o.patch, page: "" })}
+                    scroll={false}
+                    aria-pressed={o.on}
+                    className={`flex min-h-9 items-center rounded-lg px-3.5 text-sm font-semibold transition-colors duration-150 ${
+                      o.on ? "bg-white text-brand shadow-[0_1px_3px_rgb(38_54_68/0.1)]" : "text-ink-3 hover:text-ink"
+                    }`}
+                  >
+                    {o.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="ms-auto hidden text-xs text-ink-3 md:block">قیمت هر عدد، به تومان، اصل و کپی جدا</p>
+            </div>
+
             {chips.length > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {chips.map((c) => (
@@ -82,7 +105,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     key={c.key}
                     href={searchHref(state, { [c.key]: "" })}
                     scroll={false}
-                    className="flex min-h-9 items-center gap-1.5 rounded-full bg-ink ps-3 pe-2 text-sm font-semibold text-white hover:bg-shell-2"
+                    className="flex min-h-9 items-center gap-1.5 rounded-full border border-brand-line bg-brand-soft ps-3 pe-2 text-sm font-semibold text-brand hover:bg-brand-line"
                     aria-label={`حذف فیلتر ${c.label}`}
                   >
                     <span className={c.ltr ? "ltr" : ""}>{c.label}</span>
@@ -136,7 +159,7 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
   return (
     <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label="صفحه‌ها">
       {page > 1 && (
-        <Link href={link(page - 1)} className="flex size-10 items-center justify-center rounded-md border border-line-strong bg-label hover:border-ink" aria-label="صفحهٔ قبل">
+        <Link href={link(page - 1)} className="flex size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ قبل">
           <ChevronRight className="size-4" aria-hidden />
         </Link>
       )}
@@ -146,8 +169,8 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
           <Link
             href={link(n)}
             aria-current={n === page ? "page" : undefined}
-            className={`num flex size-10 items-center justify-center rounded-md border text-sm font-bold ${
-              n === page ? "border-ink bg-ink text-white" : "border-line-strong bg-label text-ink-2 hover:border-ink"
+            className={`num flex size-10 items-center justify-center rounded-lg border text-sm font-bold ${
+              n === page ? "border-brand bg-brand text-white" : "border-line bg-label text-ink-2 hover:border-brand"
             }`}
           >
             {toFaDigits(n)}
@@ -155,7 +178,7 @@ function Pagination({ state, page, total }: { state: SearchState; page: number; 
         </span>
       ))}
       {page < pages && (
-        <Link href={link(page + 1)} className="flex size-10 items-center justify-center rounded-md border border-line-strong bg-label hover:border-ink" aria-label="صفحهٔ بعد">
+        <Link href={link(page + 1)} className="flex size-10 items-center justify-center rounded-lg border border-line-strong bg-label hover:border-brand" aria-label="صفحهٔ بعد">
           <ChevronLeft className="size-4" aria-hidden />
         </Link>
       )}

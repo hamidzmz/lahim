@@ -23,7 +23,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
     <li>
       <Link
         href={href}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-line-strong hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,22rem)_auto] sm:gap-x-4 sm:p-3"
       >
         <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
@@ -31,22 +31,26 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
           <div className="flex min-w-0 flex-nowrap items-center gap-x-2 gap-y-1 sm:flex-wrap">
             <PartName name={hit.name} form={hit.form} oneLine />
             {hit.form === "chip" && hit.package && (
-              <span className="ltr shrink-0 rounded-[4px] border border-line-strong px-1.5 text-xs font-bold leading-6 text-ink-2">
+              <span className="ltr shrink-0 rounded-md border border-line bg-ground px-1.5 text-xs font-bold leading-6 text-ink-2">
                 {hit.package}
               </span>
             )}
           </div>
           {/* Captioned field strip, like the fields on a reel label. */}
-          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 sm:mt-2 sm:divide-x sm:divide-x-reverse sm:divide-line">
+          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 sm:mt-2 ">
             <div className="flex items-baseline gap-1 sm:ps-0">
               <dt className="sr-only">موجودی</dt>
-              <dd className={`text-sm ${hit.in_stock_shops ? "text-ink-2" : "text-ink-3"}`}>
+              <dd>
                 {hit.in_stock_shops ? (
-                  <>
-                    موجود در <b className="num font-bold text-ink">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
-                  </>
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-2 text-xs font-semibold leading-6 text-brand-dark">
+                    <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+                    موجود در <b className="num font-extrabold">{toFaDigits(hit.in_stock_shops)}</b> فروشگاه
+                  </span>
                 ) : (
-                  "ناموجود"
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-unk-tint px-2 text-xs font-semibold leading-6 text-ink-3">
+                    <span className="size-1.5 rounded-full bg-line-strong" aria-hidden />
+                    ناموجود
+                  </span>
                 )}
               </dd>
             </div>

@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mt-2 text-ink-2">
           ممکن است این قطعه دیگر در هیچ فروشگاهی نباشد یا نشانی اشتباه باشد. شمارهٔ قطعه را دوباره جست‌وجو کنید.
         </p>
-        <Link href="/" className="mt-6 inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white">
+        <Link href="/" className="mt-6 inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white">
           رفتن به جست‌وجو
         </Link>
       </main>

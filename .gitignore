@@ -9,3 +9,5 @@ graft/
 graphify-out/
 .env
 data/imgcache/
+artifacts/
+.playwright-mcp/

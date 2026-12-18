@@ -20,7 +20,7 @@ export default async function ShopsPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-6 pt-6">
+      <main id="main" className="mx-auto max-w-[1360px] px-4 pb-6 pt-6 sm:px-5">
         <h1 className="text-2xl font-black text-ink">فروشگاه‌هایی که لحیم می‌خواند</h1>
         <p className="mt-1 max-w-[70ch] text-sm leading-7 text-ink-2">
           پیشنهادها مستقیم از صفحهٔ محصول هر فروشگاه خوانده می‌شوند؛ خرید همیشه در خود فروشگاه انجام می‌شود.
@@ -77,7 +77,7 @@ export default async function ShopsPage() {
                   <td className="px-3 py-3">
                     <div className="num font-bold text-ink">{formatNumber(s.offers)}</div>
                     <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-ground">
-                      <div className="h-full rounded-full bg-ink" style={{ width: `${(s.offers / max) * 100}%` }} />
+                      <div className="h-full rounded-full bg-brand" style={{ width: `${(s.offers / max) * 100}%` }} />
                     </div>
                   </td>
                   <td className="num px-3 py-3 text-ink-2">{formatNumber(s.in_stock)}</td>

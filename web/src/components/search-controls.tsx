@@ -4,25 +4,29 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDownWideNarrow, SlidersHorizontal, X } from "lucide-react";
 
+import { AppSelect } from "@/components/app-select";
 import { toFaDigits } from "@/lib/format";
 import { searchHref, type SearchState } from "@/lib/search-url";
 
 export function SortSelect({ state }: { state: SearchState }) {
   const router = useRouter();
+  const options = [
+    ...(state.q ? [{ value: "relevance", label: "مرتبط‌ترین" }] : []),
+    { value: "shops", label: "بیشترین فروشگاه" },
+    { value: "price", label: "ارزان‌ترین" },
+  ];
   return (
-    <label className="flex items-center gap-2 text-sm text-ink-2">
+    <div className="flex items-center gap-2 text-sm text-ink-2">
       <ArrowDownWideNarrow className="hidden size-4 sm:block" aria-hidden />
       <span className="sr-only sm:not-sr-only">مرتب‌سازی</span>
-      <select
+      <AppSelect
+        label="مرتب‌سازی"
         value={state.sort ?? (state.q ? "relevance" : "shops")}
-        onChange={(e) => router.push(searchHref(state, { sort: e.target.value }), { scroll: false })}
-        className="min-h-10 max-w-[7.25rem] rounded-[var(--radius-control)] border border-line-strong bg-label px-1.5 text-sm font-semibold text-ink sm:max-w-none sm:px-2"
-      >
-        {state.q && <option value="relevance">مرتبط‌ترین</option>}
-        <option value="shops">بیشترین فروشگاه</option>
-        <option value="price">ارزان‌ترین</option>
-      </select>
-    </label>
+        onValueChange={(v) => router.push(searchHref(state, { sort: v }), { scroll: false })}
+        options={options}
+        className="w-[8.5rem] sm:w-44"
+      />
+    </div>
   );
 }
 
@@ -51,7 +55,7 @@ export function FilterSheet({ active, children }: { active: number; children: Re
         <SlidersHorizontal className="size-4" aria-hidden />
         <span className="sr-only sm:not-sr-only">فیلترها</span>
         {active > 0 && (
-          <span className="num rounded-full bg-ink px-1.5 text-xs leading-5 text-white">{toFaDigits(active)}</span>
+          <span className="num rounded-full bg-brand px-1.5 text-xs leading-5 text-white">{toFaDigits(active)}</span>
         )}
       </button>
       {open && (

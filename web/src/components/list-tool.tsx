@@ -91,7 +91,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                       <label
                         key={p.value}
                         className={`flex min-h-11 cursor-pointer items-center justify-center border-s border-line-strong px-1 text-center text-sm font-bold first:border-s-0 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-link ${
-                          policy === p.value ? "bg-ink text-white" : "bg-label text-ink-2 hover:bg-ground"
+                          policy === p.value ? "bg-brand text-white" : "bg-label text-ink-2 hover:bg-ground"
                         }`}
                       >
                         <input type="radio" name="list-policy" value={p.value} checked={policy === p.value} onChange={() => setPolicy(p.value)} className="sr-only" />
@@ -104,7 +104,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                   type="button"
                   onClick={build}
                   disabled={state === "busy"}
-                  className="min-h-12 rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white transition-colors duration-150 hover:bg-shell-2 disabled:bg-line-strong"
+                  className="min-h-12 rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white transition-colors duration-150 hover:bg-brand-dark disabled:bg-line-strong"
                 >
                   {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
                 </button>
@@ -127,7 +127,7 @@ export function ListTool({ initialMode = "list" }: { initialMode?: Mode }) {
                   <button
                     type="button"
                     onClick={() => downloadCsv(plan)}
-                    className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-ink hover:text-ink"
+                    className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-line-strong bg-label px-3 text-sm font-semibold text-ink-2 hover:border-brand hover:text-ink"
                   >
                     <Download className="size-4" aria-hidden />
                     خروجی CSV سفارش
@@ -156,7 +156,7 @@ function Tab({ on, onClick, children }: { on: boolean; onClick: () => void; chil
       aria-selected={on}
       onClick={onClick}
       className={`-mb-px flex min-h-11 items-center gap-1.5 border-b-2 px-4 text-sm font-bold ${
-        on ? "border-ink text-ink" : "border-transparent text-ink-3 hover:text-ink"
+        on ? "border-brand text-ink" : "border-transparent text-ink-3 hover:text-ink"
       }`}
     >
       {children}

@@ -7,7 +7,7 @@ import { FORM_NAMES, SHOP_NAMES } from "@/lib/labels";
 import { searchHref, type SearchState } from "@/lib/search-url";
 
 /** Facet groups with counts. Each count already reflects every other active filter. */
-export function FacetPanel({ state, result }: { state: SearchState; result: SearchResult }) {
+export function FacetPanel({ state, result, hideStatus = false }: { state: SearchState; result: SearchResult; hideStatus?: boolean }) {
   const f = result.facets;
   const cats = Object.entries(f.category ?? {}).filter(([c]) => c !== "other");
   const forms = Object.entries(f.form ?? {}).filter(([k]) => k !== "unknown");
@@ -15,15 +15,15 @@ export function FacetPanel({ state, result }: { state: SearchState; result: Sear
   const shops = Object.entries(f.shop ?? {});
 
   return (
-    <div className="flex flex-col gap-6">
-      <Group title="وضعیت">
+    <div className="flex flex-col divide-y divide-line [&>section]:py-4 [&>section:first-child]:pt-0">
+      {!hideStatus && <Group title="وضعیت">
         <Option on={!!state.in_stock} href={searchHref(state, { in_stock: state.in_stock ? "" : "1" })}>
           فقط موجود
         </Option>
         <Option on={!!state.original_only} href={searchHref(state, { original_only: state.original_only ? "" : "1" })}>
           فقط قطعهٔ اصل
         </Option>
-      </Group>
+      </Group>}
       {cats.length > 1 || state.category ? (
         <Group title="دسته">
           {cats.slice(0, 12).map(([slug, n]) => (
@@ -72,7 +72,7 @@ export function FacetPanel({ state, result }: { state: SearchState; result: Sear
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-1.5 text-xs font-bold text-ink-3">{title}</h2>
+      <h2 className="mb-1 px-1 text-sm font-extrabold text-ink">{title}</h2>
       <ul className="flex flex-col">{children}</ul>
     </section>
   );
@@ -98,17 +98,17 @@ function Option({
         scroll={false}
         aria-pressed={on}
         className={`flex min-h-10 items-center gap-2.5 rounded-md px-2 text-sm transition-colors duration-150 ${
-          on ? "bg-ink font-bold text-white" : "text-ink-2 hover:bg-ground hover:text-ink"
+          on ? "bg-brand-soft font-bold text-brand" : "text-ink-2 hover:bg-ground hover:text-ink"
         }`}
       >
         <span
-          className={`flex size-4 shrink-0 items-center justify-center rounded-[3px] border ${on ? "border-white bg-white" : "border-line-strong bg-label"}`}
+          className={`flex size-4 shrink-0 items-center justify-center rounded-[3px] border ${on ? "border-brand bg-brand" : "border-line-strong bg-label"}`}
           aria-hidden
         >
-          {on && <Check className="size-3 text-ink" strokeWidth={3} />}
+          {on && <Check className="size-3 text-white" strokeWidth={3} />}
         </span>
         <span className={`min-w-0 flex-1 truncate ${ltr ? "ltr text-start" : ""}`}>{children}</span>
-        {count != null && <span className={`num text-xs ${on ? "text-shell-muted" : "text-ink-3"}`}>{toFaDigits(count)}</span>}
+        {count != null && <span className={`num text-xs ${on ? "text-brand" : "text-ink-3"}`}>{toFaDigits(count)}</span>}
       </Link>
     </li>
   );

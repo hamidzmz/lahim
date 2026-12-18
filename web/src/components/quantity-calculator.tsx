@@ -58,7 +58,7 @@ export function QuantityCalculator({
                 onClick={() => set(p)}
                 aria-pressed={qty === p}
                 className={`num h-10 min-w-10 rounded-[var(--radius-control)] border px-2 text-sm font-bold ${
-                  qty === p ? "border-ink bg-ink text-white" : "border-line-strong text-ink-2 hover:border-ink"
+                  qty === p ? "border-brand bg-brand text-white" : "border-line-strong text-ink-2 hover:border-brand"
                 }`}
               >
                 {toFaDigits(p)}
@@ -76,7 +76,7 @@ export function QuantityCalculator({
             const band = authBand(q.offer.authenticity);
             return (
               <li key={`${q.offer.url}-${q.offer.seller}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-                <span className={`num flex size-6 items-center justify-center rounded-full text-xs font-bold ${i === 0 ? "bg-ink text-white" : "bg-ground text-ink-2"}`}>
+                <span className={`num flex size-6 items-center justify-center rounded-full text-xs font-bold ${i === 0 ? "bg-brand text-white" : "bg-ground text-ink-2"}`}>
                   {toFaDigits(i + 1)}
                 </span>
                 <span className="min-w-0 flex-1">

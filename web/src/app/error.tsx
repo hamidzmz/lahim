@@ -6,9 +6,9 @@ import Link from "next/link";
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
   return (
     <>
-      <header className="bg-shell text-shell-ink">
-        <div className="mx-auto flex max-w-7xl items-center px-4 py-3">
-          <Link href="/" className="text-xl font-black">
+      <header className="border-b border-line bg-label">
+        <div className="mx-auto flex max-w-[1360px] items-center px-5 py-3">
+          <Link href="/" className="text-xl font-black text-ink">
             لحیم
           </Link>
         </div>
@@ -19,7 +19,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         <button
           type="button"
           onClick={reset}
-          className="mt-6 inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-ink px-4 font-bold text-white"
+          className="mt-6 inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-brand px-4 font-bold text-white"
         >
           تلاش دوباره
         </button>
