@@ -97,8 +97,8 @@ resolution runs inside the sample only). Re-run the audit and the snapshot score
 
 The owner left the choice to best practice. Decision: for the Uno, Nano and Mega 2560, a USB-to-serial chip
 named in the title is part of the board's identity. `Arduino Uno (CH340)`, `Arduino Nano (CH340)`,
-`Arduino Nano (FT232)` and `Arduino Mega 2560 (CH340)` are their own parts; a title that names no bridge, or
-names the ATmega16U2 of the reference design, stays in `Arduino Uno` / `Arduino Nano` / `Arduino Mega 2560`.
+`Arduino Nano (FT232)` and `Arduino Mega 2560 (CH340)` are their own parts, and so is any other named bridge
+(CP2102, CH9102); a title that names no bridge, or names the ATmega16U2 of the reference design, stays in `Arduino Uno` / `Arduino Nano` / `Arduino Mega 2560`.
 
 Evidence:
 - Design. Arduino's own Uno Rev3 (SKU A000066) uses an ATmega16U2 as its USB-to-serial converter

@@ -415,3 +415,12 @@ def test_genuine_board_at_a_clone_price_can_still_be_flagged_too_low():
              (4, 16_000_000, 1, "unknown"), (5, 17_000_000, 1, "genuine"), (6, 1_000_000, 1, "genuine")]
     flags = dict((rowid, flag) for flag, rowid in outlier_flags(items))
     assert flags.get(6) == "too_low"
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد نانو V3 با تراشه CH340G", "board:Arduino Nano (CH340)"),
+    ("برد یونو R3 DIP", "board:Arduino Uno"),
+    ("LilyPad Arduino 328 Main Board", "board:Arduino LilyPad"),
+])
+def test_persian_model_names_with_a_version_hint_still_name_the_arduino_board(title, expected):
+    assert key(title) == expected

@@ -265,7 +265,7 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"pro\s*micro|پرو ?میکرو", re.I), "Arduino Pro Micro"),
     (re.compile(r"leonardo|لئوناردو", re.I), "Arduino Leonardo"),
     (re.compile(r"\bdue\b", re.I), "Arduino Due"),
-    (re.compile(r"(?:arduino|آردوینو)\s*lilypad|lilypad\s*(?:328|usb|main)", re.I), "Arduino LilyPad"),
+    (re.compile(r"(?:arduino|آردوینو)\s*lilypad|lilypad\s*(?:arduino|328|usb|main)", re.I), "Arduino LilyPad"),
     (re.compile(r"digispark|دیجی ?اسپارک|attiny85.{0,25}usb", re.I), "Digispark ATtiny85"),
     (re.compile(r"esp32[- ]?cam", re.I), "ESP32-CAM"),
     (re.compile(r"esp32[- ]?s3", re.I), "ESP32-S3 dev board"),
@@ -298,7 +298,7 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
 _ARDUINO_CLASSICS = {"Arduino Uno", "Arduino Nano", "Arduino Mega 2560"}
 _ARDUINO_WORD = re.compile(
     r"arduino|ardino|ardiuno|آردوینو|آردینو|اردینو|آردیونو|اردوینو"
-    r"|(?:nano|uno|mega)[\s-]*(?:ch340|ft232|16u2|v3\.0|r3)|mega\s*2560|مگا\s*2560", re.I)
+    r"|(?:nano|uno|mega|نانو|یونو|اونو)[\s-]*(?:ch340|ft232|16u2|(?:v3|r3)(?:\.0)?(?![.\d]))|mega\s*2560|مگا\s*2560", re.I)
 
 
 def board_identity(title: str) -> tuple[str, dict, float, str]:
