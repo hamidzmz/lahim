@@ -3,7 +3,7 @@
 - **Date**: 2026-12-18
 - **Author**: Claude (agent), for the Product Owner
 - **Branch**: `feat/price-spread-chart` (to be created from `feat/parspardaz-ui-redesign` once that is merged or approved)
-- **Status**: Draft (for owner validation; nothing is implemented)
+- **Status**: Design validated by the owner on 2026-12-18 (recommended options); not implemented
 - **Authorized-By**: pending
 - **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a researched plan and spec first, to validate before implementation.
 

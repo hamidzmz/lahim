@@ -3,7 +3,7 @@
 - **Document ID**: SPEC-20261218-EXCEL-BOM-IMPORT
 - **Date**: 2026-12-18
 - **Author**: Claude (agent), for the Product Owner
-- **Status**: Draft (for owner validation; nothing is implemented)
+- **Status**: Design validated by the owner on 2026-12-18 (recommended options); not implemented
 - **Target Branch**: `feat/excel-bom-import`
 - **Intent Reference**: `docs/intent/2026-12-18-excel-bom-import.md`
 
@@ -313,3 +313,20 @@ All stages are deterministic functions (no model calls, no network). Package: `p
 8. **Q8**: Remember column mappings in the browser (phase 2) acceptable?
 9. **Q9**: Migrate only the BOM endpoints to error `code`s now, and the rest later (proposed), or all endpoints in this change?
 10. **Q10**: Do you have real BOM spreadsheets from your workshop or suppliers (anonymized) to add to the corpus? Real files are the best test of "every kind of Excel".
+
+## 14. Owner Decisions (2026-12-18)
+
+The owner answered "Take recommended" to the question listing these choices. The recommended option was applied to each open question:
+
+1. **Q1**: raise the line cap to 300 only if the measured optimizer time for 300 lines is at most 2 s; otherwise keep 100 and report the measurement.
+2. **Q2**: version 1 supports `.xlsx`, `.xlsm` and CSV/TSV/TXT; `.xls` and `.ods` come in phase 2 (as the phases in section 11 state).
+3. **Q3**: do-not-populate rows are excluded by default, listed in the review, and switchable.
+4. **Q4**: server-side parsing.
+5. **Q5**: the "تعداد بُرد" multiplier is included (phase 2, as in section 11).
+6. **Q6**: confirmed: price, link and total columns in the file are always ignored.
+7. **Q7**: 5 MB and 5,000 scanned rows accepted.
+8. **Q8**: remembering column mappings in the browser is accepted (phase 2).
+9. **Q9**: only the BOM endpoints migrate to error `code`s in this change; the other endpoints follow in a separate change.
+10. **Q10**: no answer was given about real BOM files. Phase 1 proceeds with a generated corpus; the owner can add anonymized real files at any time.
+
+Status after these decisions: the design is validated; **implementation has not started and waits for the owner's explicit go-ahead.**

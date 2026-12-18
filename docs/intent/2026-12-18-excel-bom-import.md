@@ -3,7 +3,7 @@
 - **Date**: 2026-12-18
 - **Author**: Claude (agent), for the Product Owner
 - **Branch**: `feat/excel-bom-import`
-- **Status**: Draft (for owner validation; nothing is implemented)
+- **Status**: Design validated by the owner on 2026-12-18 (recommended options); not implemented
 - **Authorized-By**: pending
 - **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a plan and spec first, to validate before implementation.
 

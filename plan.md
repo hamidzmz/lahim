@@ -9,7 +9,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `feat/excel-bom-import` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md`
 - **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`
-- **Status**: DRAFT, awaiting the owner's validation of the spec (open questions Q1 to Q10 in the spec, section 13)
+- **Status**: DESIGN VALIDATED on 2026-12-18 (owner chose the recommended option for Q1 to Q10; recorded in the spec, section 14). Implementation waits for the owner's explicit go-ahead.
 - **Authorized-By**: pending
 - **Authorization-Date**: pending
 - **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a plan and spec first, to validate before implementation.
@@ -24,7 +24,7 @@ Reuses the optimizer, the plan view, `parse_bom` rules, `clean_text`, `AppSelect
 
 ## 3. Implementation Steps
 
-- [ ] Owner validates the spec and answers Q1 to Q10.
+- [x] Owner validated the spec and chose the recommended option for Q1 to Q10 (2026-12-18).
 - [ ] Phase 0 prototype: library choice on real files, sample formats, timings, dependency versions and advisories.
 - [ ] Phase 1: shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
 - [ ] Phase 2: `.xls`, `.ods`, boards multiplier, saved mappings, combine sheets.
@@ -46,7 +46,7 @@ pending
 - **Branch**: `feat/price-spread-chart` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-price-spread-chart.md`
 - **Spec Reference**: `docs/specs/2026-12-18-price-spread-chart-spec.md`
-- **Status**: DRAFT, awaiting the owner's validation of the spec (open questions Q1 to Q5 in the spec, section 9)
+- **Status**: DESIGN VALIDATED on 2026-12-18 (owner chose the recommended option for Q1 to Q5; recorded in the spec, section 10). Implementation waits for the owner's explicit go-ahead.
 - **Authorized-By**: pending
 - **Authorization-Date**: pending
 - **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a researched plan and spec first, to validate before implementation.
@@ -61,7 +61,7 @@ Reuses the part endpoint and `Offer` type, the offers table, the authenticity to
 
 ## 3. Implementation Steps
 
-- [ ] Owner validates the spec and answers Q1 to Q5.
+- [x] Owner validated the spec and chose the recommended option for Q1 to Q5 (2026-12-18).
 - [ ] Prototype: Recharts scatter with the shadcn wrapper; confirm keyboard behavior and measure the bundle against the budget (fall back to option B if it fails).
 - [ ] `layoutSpread` pure function and tests (per-lane median and range, flagged excluded, dodge, 1-2-5 ticks, log or linear rule).
 - [ ] Chart component, tooltip, legend, summary lines, caption with crawl date, empty and small states.

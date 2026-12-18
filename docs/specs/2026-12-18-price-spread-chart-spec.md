@@ -3,7 +3,7 @@
 - **Document ID**: SPEC-20261218-PRICE-SPREAD-CHART
 - **Date**: 2026-12-18
 - **Author**: Claude (agent), for the Product Owner
-- **Status**: Draft (for owner validation; nothing is implemented)
+- **Status**: Design validated by the owner on 2026-12-18 (recommended options); not implemented
 - **Target Branch**: `feat/price-spread-chart`
 - **Intent Reference**: `docs/intent/2026-12-18-price-spread-chart.md`
 
@@ -158,3 +158,15 @@ Research was done on 2026-12-18 with web searches, the dataviz skill's reference
 3. **Q3**: Should the flagged lane be shown by default, or behind a "نمایش قیمت‌های مشکوک" toggle?
 4. **Q4**: Keep "in stock only" (as today), or add a toggle to show out-of-stock offers dimmed?
 5. **Q5**: Is a +15 kB initial and 120 kB lazy bundle budget acceptable?
+
+## 10. Owner Decisions (2026-12-18)
+
+The owner answered "Take recommended" to the question listing these choices. The recommended option was applied to each open question:
+
+1. **Q1**: option A, the shadcn chart on Recharts. Option B (hand-built SVG) stays the fallback only if the bundle budget fails in the prototype.
+2. **Q2**: yes, add `vitest` as a dev dependency for pure functions (including the untested `format.ts`).
+3. **Q3**: the flagged lane is shown by default (suspicious prices stay visible and honest).
+4. **Q4**: in-stock offers only, as today; no out-of-stock toggle in this change.
+5. **Q5**: the budget is accepted (+15 kB initial, at most 120 kB gzipped lazy chunk).
+
+Status after these decisions: the design is validated; **implementation has not started and waits for the owner's explicit go-ahead.**
