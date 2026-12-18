@@ -32,15 +32,23 @@ export const POLICIES: { value: BomPlan["policy"]; label: string; hint: string }
   { value: "original", label: "فقط اصل", hint: "فقط پیشنهادهای اصل" },
 ];
 
+const MAX_LINES = 100;
+const MAX_CHARS = 20000;
+
 export function BomTool() {
   const [text, setText] = useState("");
   const [policy, setPolicy] = useState<BomPlan["policy"]>("any");
   const [plan, setPlan] = useState<BomPlan | null>(null);
-  const [state, setState] = useState<"idle" | "busy" | "error">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "error" | "toolong">("idle");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!text.trim()) return;
+    // Mirror the API caps (100 lines, 20,000 characters) so the person learns the real reason before any request.
+    if (text.length > MAX_CHARS || text.split("\n").filter((l) => l.trim()).length > MAX_LINES) {
+      setState("toolong");
+      return;
+    }
     setState("busy");
     try {
       setPlan(await optimizeBom(toAsciiDigits(text), policy));
@@ -124,6 +132,12 @@ export function BomTool() {
         >
           {state === "busy" ? "در حال مقایسهٔ فروشگاه‌ها…" : "ساختن ارزان‌ترین سفارش"}
         </button>
+        {state === "toolong" && (
+          <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
+            لیست بیش از حد بلند است. حداکثر {toFaDigits(MAX_LINES)} ردیف و {toFaDigits(MAX_CHARS)} نویسه پذیرفته می‌شود؛ لیست را کوتاه‌تر کنید یا
+            در چند بخش بفرستید.
+          </p>
+        )}
         {state === "error" && (
           <p role="alert" className="rounded-[var(--radius-control)] bg-flag-tint p-3 text-sm text-flag">
             ساختن سفارش انجام نشد. اتصال را بررسی کنید و دوباره امتحان کنید.

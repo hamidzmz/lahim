@@ -246,6 +246,10 @@ async function main() {
   };
 
   try {
+    // Warm the server and the API: the first render of each page on a freshly started server is slow, and the
+    // audit is about the app, not about start-up.
+    const warmPaths = [...ROUTES.map((r) => r.path), "/search?q=resistor", "/search?q=resistor&page=2", "/search?q=LM2596&original_only=1", "/search?q=LM2596&in_stock=1", "/search?q=LM2596&sort=price", "/search?q=LM2596&sort=shops", "/search?q=NE555", "/part/chip%3ALM2596S-ADJ%3ASMD"];
+    for (const p of warmPaths) await fetch(BASE + p).then((r) => r.text()).catch(() => {});
     const version = await getJson(`http://127.0.0.1:${PORT}/json/version`);
     const browser = new Cdp(version.webSocketDebuggerUrl);
     await browser.ready();
@@ -273,7 +277,7 @@ async function main() {
       await settle();
       await c.ev(PAGE_LIB);
     };
-    const waitFor = async (expr, ms = 4000) => {
+    const waitFor = async (expr, ms = 7000) => {
       const t = Date.now();
       while (Date.now() - t < ms) {
         try {
@@ -549,7 +553,7 @@ async function main() {
     // Flagged prices are never the cheapest.
     await go("/part/chip%3ALM2596S-ADJ%3ASMD");
     const flagged = await c.ev(`(()=>{const rows=[...document.querySelectorAll('table tbody tr')];const bad=rows.filter(r=>r.textContent.includes('مشکوک')&&r.textContent.includes('ارزان‌ترین'));return {flaggedRows:rows.filter(r=>r.textContent.includes('مشکوک')).length,flaggedCheapest:bad.length}})()`);
-    check("Flagged prices are never labelled cheapest", flagged.flaggedCheapest === 0, flagged);
+    check("Flagged prices are never labelled cheapest (page has flagged rows)", flagged.flaggedRows > 0 && flagged.flaggedCheapest === 0, flagged);
 
     // ---- My list & pasted BOM ----------------------------------------------------------------------
     await go("/list");
@@ -591,7 +595,7 @@ async function main() {
     await c.ev(`(()=>{const t=document.getElementById('bom-text');const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;set.call(t,Array.from({length:101},(_,i)=>'NE555').join('\\n'));t.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     await click(`document.getElementById('bom-text').closest('form').querySelector('button[type=submit]')`);
     const err = await waitFor(`document.getElementById('bom-text').closest('form').querySelector('[role=alert]')?.textContent.trim()`, 8000);
-    check("Over-limit BOM shows a Persian inline error (role=alert)", !!err && !/[A-Za-z]{4,}/.test(err), err);
+    check("Over-limit BOM names the real cause (the 100-row cap) in Persian, not a connection error", !!err && !/[A-Za-z]{4,}/.test(err) && /۱۰۰/.test(err) && !/اتصال/.test(err), err);
 
     // 404 and error states.
     await go("/nothing-here");
