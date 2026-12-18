@@ -32,7 +32,7 @@ For any task, reason strictly in this order:
 - The UI maps each `code` to a Persian message in a single catalog. The UI never prints an English API message, a status text, a stack trace or a raw exception in fa-IR.
 - The frontend may mirror validation for convenience, but the backend result is authoritative.
 - Details and examples: `.claude/rules/persian-user-errors.md`.
-- **Known gap**: today the API raises `HTTPException` with English `detail` strings ("no BOM lines found", "at most 100 BOM lines", "part not found", "image unavailable") and no `code`; `web/src/lib/api.ts` throws `ApiError(status)` and maps by status only. New or changed endpoints must return a `code`; migrating the existing ones is an open EXTEND.
+- **Known gap**: today the API raises `HTTPException` with English `detail` strings ("no BOM lines found", "at most 300 BOM lines", "part not found", "image unavailable") and no `code`; `web/src/lib/api.ts` throws `ApiError(status)` and maps by status only. New or changed endpoints must return a `code`; migrating the existing ones is an open EXTEND.
 
 ### L2 — Evidence integrity and honest data
 - Every price shown comes from the crawl snapshot. Show the crawl date and mark stale data.
@@ -69,7 +69,7 @@ For any task, reason strictly in this order:
 
 ### L7 — Background and offline processing
 - Crawls, matching builds, index builds and evaluations are offline jobs. A request never starts one and never waits for one.
-- Every API request is bounded in time and size. `POST /api/bom` has input caps (20,000 characters, 100 lines).
+- Every API request is bounded in time and size. `POST /api/bom` has input caps (20,000 characters, 300 lines).
 - Details: `.claude/rules/background-processing-law.md`.
 
 ### L8 — Query discipline

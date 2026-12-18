@@ -38,7 +38,7 @@ def test_import_returns_a_preview_that_matches_the_labels() -> None:
         assert got["header_row"] == want["header_row"]
         assert {ln["source_row"] for ln in got["lines"]} == {ln["source_row"] for ln in want["lines"]}
         assert got["file"]["kind"] == "xlsx"
-        assert got["limits"]["max_lines"] == 100 and got["limits"]["max_import_lines"] == 300
+        assert got["limits"]["max_lines"] == 300 and got["limits"]["max_import_lines"] == 300
         assert got["sheets"][0]["chosen"]
 
 
@@ -138,8 +138,8 @@ def test_bom_error_codes() -> None:
     assert bom().status_code == 422 and bom().json()["code"] == "invalid_request"
     assert bom(text="a", lines=[{"qty": 1, "query": "NE555"}]).json()["code"] == "invalid_request"
     assert bom(text="x" * 20_001).json()["code"] == "bom_text_too_long"
-    assert bom(text="\n".join(f"NE555 {i}" for i in range(101))).json()["code"] == "bom_too_many_lines"
-    too_many = bom(lines=[{"qty": 1, "query": f"NE555 {i}"} for i in range(101)])
+    assert bom(text="\n".join(f"NE555 {i}" for i in range(301))).json()["code"] == "bom_too_many_lines"
+    too_many = bom(lines=[{"qty": 1, "query": f"NE555 {i}"} for i in range(301)])
     assert too_many.status_code == 422 and too_many.json()["code"] == "bom_too_many_lines"
     assert bom(lines=[{"qty": 0, "query": "NE555"}]).json()["code"] == "invalid_request"
     assert bom(lines=[{"qty": 1, "query": ""}]).json()["code"] == "invalid_request"
@@ -159,19 +159,33 @@ def test_import_then_optimize_round_trip() -> None:
 
 
 def test_slot_is_held_until_a_timed_out_parse_really_ends(monkeypatch: pytest.MonkeyPatch) -> None:
-    import asyncio
+    import threading
+
+    running, peak, calls = 0, 0, 0
+    guard = threading.Lock()
+
+    def slow(*a, **k):
+        nonlocal running, peak, calls
+        with guard:
+            running += 1
+            calls += 1
+            peak = max(peak, running)
+        time.sleep(0.5)
+        with guard:
+            running -= 1
+        return {"file": {"kind": "csv"}, "lines": []}
 
     monkeypatch.setattr(api, "IMPORT_DEADLINE", 0.05)
-    monkeypatch.setattr(api, "IMPORT_SLOTS", asyncio.Semaphore(1))
-    monkeypatch.setattr(api, "import_bom", lambda *a, **k: time.sleep(0.5))
-    started = time.perf_counter()
-    assert upload("F-01").status_code == 504
-    # the second request cannot take the slot while the first parse still runs: it times out waiting
-    assert upload("F-01").json()["code"] == "import_timeout"
-    assert time.perf_counter() - started < 0.4
-    time.sleep(0.6)  # first parse ends and frees the slot
-    monkeypatch.setattr(api, "import_bom", lambda *a, **k: {"file": {"kind": "csv"}, "lines": []})
-    assert upload("F-01").status_code == 200
+    monkeypatch.setattr(api, "IMPORT_SLOTS", threading.Semaphore(1))
+    monkeypatch.setattr(api, "import_bom", slow)
+    assert upload("F-01").status_code == 504  # deadline passes while the parse thread still runs
+    assert upload("F-01").json()["code"] == "import_timeout"  # the slot is still held, so this one never starts a parse
+    for _ in range(100):  # let the first parse finish (about 0.5 s), polling instead of a fixed sleep
+        with guard:
+            if running == 0:
+                break
+        time.sleep(0.05)
+    assert calls == 1 and peak == 1, f"second parse started while the first was still running (calls={calls}, peak={peak})"
 
 
 def test_ascending_quantities_under_a_clear_header_stay_quantities() -> None:

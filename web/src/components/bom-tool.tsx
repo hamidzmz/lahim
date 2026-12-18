@@ -33,7 +33,7 @@ export const POLICIES: { value: BomPlan["policy"]; label: string; hint: string }
   { value: "original", label: "فقط اصل", hint: "فقط پیشنهادهای اصل" },
 ];
 
-const MAX_LINES = 100;
+const MAX_LINES = 300;
 const MAX_CHARS = 20000;
 
 export function BomTool() {
@@ -46,7 +46,7 @@ export function BomTool() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!text.trim()) return;
-    // Mirror the API caps (100 lines, 20,000 characters) so the person learns the real reason before any request.
+    // Mirror the API caps (300 lines, 20,000 characters) so the person learns the real reason before any request.
     if (text.length > MAX_CHARS || text.split("\n").filter((l) => l.trim()).length > MAX_LINES) {
       setState("toolong");
       return;

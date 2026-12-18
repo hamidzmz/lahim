@@ -22,7 +22,7 @@ The English `message` or `detail` an API may also return is for logs and pytest.
 Every error response from the API has this shape:
 
 ```json
-{ "code": "bom_too_many_lines", "field": "text", "message": "at most 100 BOM lines" }
+{ "code": "bom_too_many_lines", "field": "text", "message": "at most 300 BOM lines" }
 ```
 
 - `code`: lowercase snake_case, stable, never reworded once shipped. It names the problem, not the HTTP status.
@@ -34,7 +34,7 @@ Proposed code catalog for the errors the API raises today (none of these codes i
 | Situation | Status | `code` |
 |---|---|---|
 | BOM text contains no parseable lines | 400 | `bom_empty` |
-| BOM has more than 100 lines | 400 | `bom_too_many_lines` |
+| BOM has more than 300 lines | 400 | `bom_too_many_lines` |
 | Unknown part key | 404 | `part_not_found` |
 | Image host not allowlisted | 400 | `image_host_not_allowed` |
 | Image not an image, SVG, or over 3 MB | 415 | `image_unsupported` |

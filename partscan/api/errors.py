@@ -1,6 +1,6 @@
 """One error shape for the API: a stable, language-neutral `code` (the web app maps it to Persian).
 
-    {"code": "bom_too_many_lines", "field": "text", "message": "at most 100 BOM lines", "detail": "at most 100 BOM lines"}
+    {"code": "bom_too_many_lines", "field": "text", "message": "at most 300 BOM lines", "detail": "at most 300 BOM lines"}
 
 `message` is English for logs and developers; the interface never renders it. `detail` repeats `message` so older
 clients that read FastAPI's default key keep working. Law L1 (docs/specs, .claude/rules/persian-user-errors.md).

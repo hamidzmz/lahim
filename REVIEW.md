@@ -51,7 +51,7 @@ This checklist is authoritative for human reviewers and AI verification agents r
   - Only offline jobs write `data/parts.db`; the API opens it `mode=ro`; compose keeps the `:ro` mount; no request path writes.
 - [ ] **L7 (Offline and bounded work)**
   - Crawl, matching and index builds stay offline; no new outbound call on a request path except the allowlisted image fetch.
-  - BOM input caps intact (20,000 characters, 100 lines); no progress bar for a synchronous call.
+  - BOM input caps intact (20,000 characters, 300 lines); no progress bar for a synchronous call.
 - [ ] **L8 (Query discipline)**
   - Indexed lookups; bounded `LIMIT`s; no per-row queries on a request path; new queries come with a timing or plan note.
 - [ ] **L9 (Security and input safety)**

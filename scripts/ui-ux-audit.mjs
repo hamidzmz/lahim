@@ -600,10 +600,10 @@ async function main() {
     const bomPlan = await waitFor(`document.querySelector('section[aria-label="جمع سفارش"]')?.textContent.trim()`, 10000);
     check("Pasted BOM builds a plan", !!bomPlan, bomPlan);
     // Over the 100-line cap: a Persian error, never English or a raw code.
-    await c.ev(`(()=>{const t=document.getElementById('bom-text');const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;set.call(t,Array.from({length:101},(_,i)=>'NE555').join('\\n'));t.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    await c.ev(`(()=>{const t=document.getElementById('bom-text');const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;set.call(t,Array.from({length:301},(_,i)=>'NE555').join('\\n'));t.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     await click(`document.getElementById('bom-text').closest('form').querySelector('button[type=submit]')`);
     const err = await waitFor(`document.getElementById('bom-text').closest('form').querySelector('[role=alert]')?.textContent.trim()`, 8000);
-    check("Over-limit BOM names the real cause (the 100-row cap) in Persian, not a connection error", !!err && !/[A-Za-z]{4,}/.test(err) && /۱۰۰/.test(err) && !/اتصال/.test(err), err);
+    check("Over-limit BOM names the real cause (the 300-row cap) in Persian, not a connection error", !!err && !/[A-Za-z]{4,}/.test(err) && /۳۰۰/.test(err) && !/اتصال/.test(err), err);
 
     // 404 and error states.
     await go("/nothing-here");
@@ -698,11 +698,17 @@ async function main() {
         const t = await alertText();
         check(`Upload: ${id} is refused in Persian` + tag, t.includes(word) && !/import_|[A-Za-z]{5,}/.test(t), t);
       }
-      // a list longer than one order
-      const long = path.join(os.tmpdir(), "lahim-audit-long.csv");
-      fs.writeFileSync(long, "qty,part\r\n" + Array.from({ length: 120 }, (_, i) => `1,PART${1000 + i}X`).join("\r\n") + "\r\n");
-      await uploadFile(long);
-      check("Upload: a list over 100 lines blocks the build and says how many to remove" + tag, (await buildDisabled()) === true && /۲۰ ردیف را حذف کنید/.test(await c.ev(`document.querySelector('[role=alert]')?.textContent||''`)));
+      // a long list is one order; a list beyond the cap is refused in Persian
+      const csvOf = (n) => "qty,part\r\n" + Array.from({ length: n }, (_, i) => `1,PART${1000 + i}X`).join("\r\n") + "\r\n";
+      const big = path.join(os.tmpdir(), "lahim-audit-250.csv");
+      fs.writeFileSync(big, csvOf(250));
+      await uploadFile(big);
+      check("Upload: a 250-line list is read in full and can be built" + tag, (await lineCount()) === 250 && (await buildDisabled()) === false);
+      const huge = path.join(os.tmpdir(), "lahim-audit-320.csv");
+      fs.writeFileSync(huge, csvOf(320));
+      await uploadFile(huge);
+      const hugeText = await alertText();
+      check("Upload: a list over 300 lines is refused in Persian with the real limit" + tag, /۳۰۰/.test(hugeText) && !/import_|[A-Za-z]{5,}/.test(hugeText), hugeText);
       // no part column: the columns stay so the person can choose one
       const odd = path.join(os.tmpdir(), "lahim-audit-odd.csv");
       fs.writeFileSync(odd, "alpha,beta,gamma\r\nfoo,bar,baz\r\n");

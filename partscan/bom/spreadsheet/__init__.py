@@ -18,7 +18,7 @@ from ..quantity import looks_like_quantity
 __all__ = ["ImportProblem", "MAX_FILE", "ORDER_LINES", "import_bom"]
 
 MAX_LINES = 300  # lines a preview may hold
-ORDER_LINES = 100  # lines one order may hold (the optimizer needs seconds per 100 lines: docs/reports/2026-12-18-excel-import-phase0.md)
+ORDER_LINES = 300  # lines one order may hold (optimizer: about 0.5 s per 100 lines after the name index, docs/reports/2026-12-18-bom-optimizer-speed.md)
 
 
 def _score(rows: list[list[Any]]) -> float:

@@ -16,7 +16,9 @@ import asyncio
 import json
 import logging
 import os
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from typing import Literal
@@ -165,7 +167,8 @@ def bom(req: BomRequest) -> dict:
     return optimizer.optimize(lines, req.policy, req.part_keys)
 
 
-IMPORT_SLOTS = asyncio.Semaphore(3)
+IMPORT_SLOTS = threading.Semaphore(3)  # parses running at once; released when the parse thread really ends
+IMPORT_POOL = ThreadPoolExecutor(max_workers=3, thread_name_prefix="bom-import")
 IMPORT_DEADLINE = 5.0  # seconds
 
 
@@ -194,18 +197,22 @@ async def bom_import(
                 cols = {int(k): str(v) for k, v in raw.items()}
             except (ValueError, AttributeError):
                 raise ApiProblem(422, "invalid_request", field="mapping", message="mapping must be a JSON object of column index to role") from None
-        try:
-            await asyncio.wait_for(IMPORT_SLOTS.acquire(), IMPORT_DEADLINE)
-        except asyncio.TimeoutError:
-            raise ApiProblem(504, "import_timeout", field="file", message="too many imports at once") from None
+        slots = IMPORT_SLOTS
+        give_up = time.monotonic() + IMPORT_DEADLINE
+        while not slots.acquire(blocking=False):
+            if time.monotonic() >= give_up:
+                raise ApiProblem(504, "import_timeout", field="file", message="too many imports at once")
+            await asyncio.sleep(0.02)
         # A thread cannot be cancelled: the slot is freed when the parse really ends, not when the deadline passes.
-        work = asyncio.ensure_future(
-            run_in_threadpool(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
-                              include_hidden=include_hidden, include_dnp=include_dnp)
-        )
-        work.add_done_callback(lambda f: (IMPORT_SLOTS.release(), f.cancelled() or f.exception()))
         try:
-            preview = await asyncio.wait_for(asyncio.shield(work), IMPORT_DEADLINE)
+            running = IMPORT_POOL.submit(import_bom, data, sheet=sheet, header_row=header_row, mapping=cols, boards=boards,
+                                         include_hidden=include_hidden, include_dnp=include_dnp)
+        except BaseException:
+            slots.release()
+            raise
+        running.add_done_callback(lambda f: (slots.release(), f.cancelled() or f.exception()))
+        try:
+            preview = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(running)), IMPORT_DEADLINE)
         except asyncio.TimeoutError:
             raise ApiProblem(504, "import_timeout", field="file", message="the file took too long to read") from None
         kind, lines = preview["file"]["kind"], len(preview["lines"])

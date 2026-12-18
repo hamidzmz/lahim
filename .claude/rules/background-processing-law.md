@@ -38,7 +38,7 @@ Every request on the API must finish quickly with a bounded amount of work and o
 | `GET /api/search` | `q` at most 200 characters, `limit` 1–100, `offset` 0–5000, engine `LIMIT`s on every inner query |
 | `GET /api/suggest` | `q` at most 100 characters |
 | `GET /api/popular` | `limit` 1–48 |
-| `POST /api/bom` | `text` 1–20,000 characters, at most 100 parsed lines, `policy` restricted to `any`, `no_copy`, `original` |
+| `POST /api/bom` | `text` 1–20,000 characters, at most 300 parsed lines (about 1.5 s measured; `docs/reports/2026-12-18-bom-optimizer-speed.md`), `policy` restricted to `any`, `no_copy`, `original` |
 | `GET /api/img` | allowlisted host only, 3 MB body cap, 15 second timeout, disk cache |
 
 A change that loosens a bound, adds an endpoint, or adds a query on a request path must:

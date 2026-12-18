@@ -95,7 +95,7 @@ class BomOptimizer:
         best: list[dict] = []
         queries = [line.query] + ([f"{line.query} {line.note}"] if line.note else [])
         for query in queries:
-            hits = self.engine.search(query, limit=5)["results"]
+            hits = self.engine.resolve(query, limit=5)
             hits = [h for h in hits if h["in_stock_offers"]] or hits
             if hits and (not best or hits[0]["score"] > best[0]["score"]):
                 best = hits
@@ -111,15 +111,15 @@ class BomOptimizer:
         resolved, options = [], []
         for i, line in enumerate(lines):
             if i in part_keys:
-                part = self.engine.part(part_keys[i])
+                part = self.engine.part(part_keys[i], extras=False)
                 res = {"part": part, "alternatives": []}
             else:
                 res = self.resolve(line)
-                part = self.engine.part(res["part"]["part_key"]) if res["part"] else None
+                part = self.engine.part(res["part"]["part_key"], extras=False) if res["part"] else None
             costs = []
             offers = list((part or {}).get("offers", []))
             for key in self._compatible_passives(part):
-                offers += self.engine.part(key)["offers"]
+                offers += self.engine.part(key, extras=False)["offers"]
             for offer in offers:
                 if offer["authenticity"] not in allowed:
                     continue
@@ -183,17 +183,16 @@ class BomOptimizer:
             return []
         kind, value, rest = tokens[0], tokens[1], set(tokens[2:])
         out = []
-        for row in self.engine.conn.execute(
-            "SELECT part_key FROM part_stats WHERE part_key LIKE ? AND part_key <> ? AND in_stock_offers > 0",
-            (f"passive:{kind} {value}%", part["part_key"]),
-        ):
-            other = row["part_key"].split(":", 1)[1].split()
+        for other_key, *_, in_stock in self.engine.names.passives_starting(f"passive:{kind} {value}"):
+            if other_key == part["part_key"] or in_stock <= 0:
+                continue
+            other = other_key.split(":", 1)[1].split()
             if len(other) < 2 or other[1] != value:
                 continue
             extra = set(other[2:])
             # every attribute the other group states must also be stated (identically) on this line's part
             if extra <= rest or (not extra - rest - {"tht"} and not rest - extra - {"tht"}):
-                out.append(row["part_key"])
+                out.append(other_key)
         return out
 
     @staticmethod

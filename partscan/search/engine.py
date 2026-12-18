@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import threading
+from bisect import bisect_right
 from dataclasses import dataclass, field
 
 from partscan.matching.canon import _CHIP_RULES, _PKG_TOKEN, _clean_mpn, chip_identity, passive_identity
@@ -106,10 +108,71 @@ def _fts_query(query: str) -> str:
     return " ".join('"' + w.replace('"', "") + '"*' for w in words[:8])
 
 
+class _NameIndex:
+    """The part-number text of every part, held in memory for substring and prefix lookups.
+
+    `alnum LIKE '%X%'` scans the whole table (about 9 ms). The snapshot is read-only for the life of the
+    process, so the same answer is found in well under a millisecond with str.find over one joined string.
+    Results come back in table order and are capped like the SQL they replace.
+    """
+
+    def __init__(self, rows: list[tuple[str, str, str, str, int]]):
+        self.rows = rows  # (part_key, alnum, package, form, in_stock_offers) in table order
+        self.starts: list[int] = []
+        pieces: list[str] = []
+        pos = 0
+        for _, alnum, *_ in rows:
+            self.starts.append(pos)
+            pieces.append(alnum)
+            pos += len(alnum) + 1
+        self.blob = "\n".join(pieces)
+        self.models = [r for r in rows if r[3] in ("board", "module")]
+        self.passives = sorted((r for r in rows if r[0].startswith("passive:")), key=lambda r: r[0])
+        self.passive_keys = [r[0] for r in self.passives]
+
+    def containing(self, text: str, limit: int) -> list[tuple[str, str, str, str, int]]:
+        out, pos = [], 0
+        while len(out) < limit:
+            hit = self.blob.find(text, pos)
+            if hit < 0:
+                break
+            i = bisect_right(self.starts, hit) - 1
+            out.append(self.rows[i])
+            pos = self.starts[i + 1] if i + 1 < len(self.starts) else len(self.blob) + 1
+        return out
+
+    def with_words(self, words: list[str], limit: int) -> list[str]:
+        return [r[0] for r in self.models if all(w in r[1] for w in words)][:limit]
+
+    def passives_starting(self, prefix: str) -> list[tuple[str, str, str, str, int]]:
+        from bisect import bisect_left
+
+        lo = bisect_left(self.passive_keys, prefix)
+        out = []
+        for r in self.passives[lo:]:
+            if not r[0].startswith(prefix):
+                break
+            out.append(r)
+        return out
+
+
 class SearchEngine:
     def __init__(self, db: str = "data/parts.db"):
         self.conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
+        self._names: _NameIndex | None = None
+        self._names_lock = threading.Lock()
+
+    @property
+    def names(self) -> _NameIndex:
+        if self._names is None:
+            with self._names_lock:
+                if self._names is None:
+                    rows = self.conn.execute(
+                        "SELECT part_key, COALESCE(alnum, ''), COALESCE(package, ''), COALESCE(form, ''), COALESCE(in_stock_offers, 0) "
+                        "FROM part_stats ORDER BY rowid").fetchall()
+                    self._names = _NameIndex([tuple(r) for r in rows])
+        return self._names
 
     # -- search -----------------------------------------------------------------------------
     def search(self, query: str, filters: Filters | None = None, limit: int = 30, offset: int = 0,
@@ -118,6 +181,27 @@ class SearchEngine:
         query = _expand(query.strip())
         if not query:
             return self.browse(filters, limit, offset, sort)
+        hits = self._hits(query)
+        if hits is None:
+            return {"query": query, "total": 0, "offset": offset, "results": [], "facets": {},
+                    "category_names": CATEGORY_NAMES}
+        return self._finish(query, hits, filters, limit, offset, sort)
+
+    def resolve(self, query: str, limit: int = 5) -> list[dict]:
+        """The first `limit` results of search(query) with no filters, without facets, variants or paging.
+
+        Same scores, same order, same fields as search()["results"][:limit] (a test holds them equal); the BOM
+        optimizer needs only these, and skipping the page extras is most of the saving.
+        """
+        query = _expand(query.strip())
+        if not query:
+            return []
+        hits = self._hits(query) or []
+        hits.sort(key=lambda h: (-h.score, -(h.part["in_stock_shops"] or 0), -(h.part["offers"] or 0)))
+        return [{**h.part, "score": round(h.score, 1), "matched_by": h.matched_by, "variants": []} for h in hits[:limit]]
+
+    def _hits(self, query: str) -> list[Hit] | None:
+        """Scored parts for an expanded query; None when nothing matched at all."""
         scores: dict[str, tuple[float, str]] = {}
 
         def add(key: str, score: float, how: str) -> None:
@@ -127,22 +211,20 @@ class SearchEngine:
         for fam, pkg in _part_number_keys(query):
             if len(fam) < 3:
                 continue
-            for row in self.conn.execute(
-                "SELECT part_key, alnum, package, form FROM part_stats WHERE alnum LIKE ? LIMIT 400", (f"%{fam}%",)
-            ):
-                if row["alnum"] != fam and not re.search(r"[A-Z]", fam):
+            for part_key, alnum, package, form, _ in self.names.containing(fam, 400):
+                if alnum != fam and not re.search(r"[A-Z]", fam):
                     continue  # bare numbers ("830" in "breadboard 830") only match exactly, never inside IRF830
-                if row["alnum"] == fam:
+                if alnum == fam:
                     base = 100
-                elif row["form"] == "board" and row["alnum"].startswith(fam):
+                elif form == "board" and alnum.startswith(fam):
                     base = 95  # "esp32" -> "ESP32 dev board 30-pin": the board is what most people mean
-                elif row["alnum"].startswith(fam):
-                    base = 80 - min(10, len(row["alnum"]) - len(fam))
+                elif alnum.startswith(fam):
+                    base = 80 - min(10, len(alnum) - len(fam))
                 else:
                     base = 60
-                if pkg and row["package"] == pkg:
+                if pkg and package == pkg:
                     base += 5
-                add(row["part_key"], base, "part number")
+                add(part_key, base, "part number")
 
         words = _model_words(query)
         channels = re.search(r"(\d+)\s*(?:channel|ch\b|کانال)", query, re.I)
@@ -150,17 +232,13 @@ class SearchEngine:
             words = [w for w in words if w != "CHANNEL"] + [f"{channels.group(1)}CHANNEL"]
         if words:
             # Boards/modules by model name: every model word must appear ("arduino uno" -> ARDUINOUNO...).
-            cond = " AND ".join("alnum LIKE ?" for _ in words)
-            for row in self.conn.execute(
-                f"SELECT part_key FROM part_stats WHERE form IN ('board', 'module') AND {cond} LIMIT 200",
-                [f"%{w}%" for w in words],
-            ):
-                add(row["part_key"], 75, "model")
+            for part_key in self.names.with_words(words, 200):
+                add(part_key, 75, "model")
 
         passive = _passive_key(query)
         if passive:
-            for row in self.conn.execute("SELECT part_key FROM part_stats WHERE part_key LIKE ?", (passive + "%",)):
-                add(row["part_key"], 95 if row["part_key"] == passive else 85, "value")
+            for row in self.names.passives_starting(passive):
+                add(row[0], 95 if row[0] == passive else 85, "value")
 
         fts = _fts_query(query)
         if fts:
@@ -174,8 +252,7 @@ class SearchEngine:
                 add(row["part_key"], 50 - rank * 0.2, "text")
 
         if not scores:
-            return {"query": query, "total": 0, "offset": offset, "results": [], "facets": {},
-                    "category_names": CATEGORY_NAMES}
+            return None
 
         # When the query clearly names a part (a part-number/value/model match), loose text matches that are
         # not even recognized components ("fan 5V 5*5" for "ne555") only add noise.
@@ -194,7 +271,7 @@ class SearchEngine:
             if part["form"] in ("unknown", "accessory"):
                 score *= 0.5  # unrecognized listings and accessories rank below real parts
             hits.append(Hit(part, score, how))
-        return self._finish(query, hits, filters, limit, offset, sort)
+        return hits
 
     def browse(self, filters: Filters, limit: int = 30, offset: int = 0, sort: str = "shops") -> dict:
         """No query: a category (or everything) listed by how many shops have it in stock."""
@@ -356,7 +433,8 @@ class SearchEngine:
         return {**dict(row), "parts": parts, "parts_in_3plus_shops": multi}
 
     # -- part page --------------------------------------------------------------------------
-    def part(self, key: str) -> dict | None:
+    def part(self, key: str, extras: bool = True) -> dict | None:
+        """One part with its offers. `extras=False` skips the page-only variants and related parts."""
         stats = self._stats([key])
         if not stats:
             return None
@@ -371,6 +449,8 @@ class SearchEngine:
             row["price_breaks"] = json.loads(row["price_breaks"] or "[]")
             row["attrs"] = json.loads(row["attrs"] or "{}")
             offers.append(row)
+        if not extras:
+            return {**stats[0], "offers": offers}
         return {**stats[0], "variants": self._variants(stats[0]), "related": self.related(stats[0]),
                 "category_name": CATEGORY_NAMES.get(stats[0]["category"], ""), "offers": offers}
 
