@@ -246,10 +246,10 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\buno\b[^+]{0,12}\+(?!\s*(?:cable|کابل|usb|یو ?اس ?بی))", re.I), ""),
     (re.compile(r"\buno\b|یونو", re.I), "Arduino Uno"),
     (re.compile(r"(?:\bnano\b|نانو).{0,20}every", re.I), "Arduino Nano Every"),
-    (re.compile(r"(?:\bnano\b|نانو).{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
     # The Nano RP2040 Connect has another MCU (RP2040 + u-blox WiFi) and runs other sketches than the Nano.
     (re.compile(r"(?:\bnano\b|نانو).{0,20}rp\s*-?2040|rp\s*-?2040.{0,20}(?:\bnano\b|نانو)", re.I),
      "Arduino Nano RP2040 Connect"),
+    (re.compile(r"(?:\bnano\b|نانو).{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
     # Other makers' "nano" boards (RF-Nano, Bluno Nano) are their own products.
     (re.compile(r"rf-?\s*nano|bluno", re.I), ""),
     (re.compile(r"\bnano\b|(?:^|\s)نانو(?!\s*فاراد)(?:\s|$)", re.I), "Arduino Nano"),

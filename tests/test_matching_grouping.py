@@ -399,6 +399,7 @@ def test_wemos_and_nodemcu_variants_found_on_the_real_snapshot(title, expected):
 @pytest.mark.parametrize("title", [
     "Arduino Nano RP2040 Connect",
     "برد آردوینو نانو Arduino Nano RP2040 Connect با وای فای و بلوتوث",
+    "Arduino Nano RP2040 Connect 133MHz",  # "33" inside 133MHz must not read as a Nano 33
 ])
 def test_nano_rp2040_connect_is_not_the_plain_nano(title):
     # Another MCU (RP2040 + u-blox WiFi) and other sketches: a part of its own, not "Arduino Nano".
