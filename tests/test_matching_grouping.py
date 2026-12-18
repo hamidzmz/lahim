@@ -201,3 +201,34 @@ def test_labelled_sample_not_worse_than_before_the_rule_change():
     assert result["heldout"]["bcubed_precision"] >= 0.984
     assert result["heldout"]["bcubed_recall"] >= 0.976
     assert result["heldout"]["wrong_merges"] <= 2
+
+
+# --- Regressions found by the independent verifier (run 1) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("خازن الکترولیت 100 میکرو فاراد 50VDC", "passive:capacitor electrolytic 100µf 50v"),
+    ("خازن 100uF 16Vdc", "passive:capacitor 100µf 16v"),
+    ("خازن 100nF 400VAC X2", "passive:capacitor 100nf 400v"),
+])
+def test_capacitor_rating_written_as_vdc_or_vac_is_kept(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("برد آردوینو پرو مینی 16 مگاهرتز Pro Mini 5V", "board:Arduino Pro Mini 5V"),
+    ("برد توسعه NodeMCU حافظه 4 مگابایت وای فای ESP8266", "board:NodeMCU ESP8266"),
+    ("برد آردوینو مگا 2560 وای فای", "board:Arduino Mega 2560 + WiFi (ESP8266)"),
+    ("برد آردوینو Pro Mini ورودی 15V", "board:Arduino Pro Mini"),
+])
+def test_persian_mega_and_voltage_words_are_not_misread(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو", "chip:ATMEGA328P:DIP"),
+    ("آی سی MAX232 برد", "chip:MAX232:"),
+    ("آی سی CH340G مناسب برد آردوینو نانو", "chip:CH340G:"),
+    ("کریستال 16MHz مناسب برد آردوینو", "passive:crystal 16mhz"),
+    ("ماژول کیت شارژر TP4056", "module:TP4056 CHARGER"),
+])
+def test_part_named_with_the_board_it_fits_stays_that_part(title, expected):
+    assert key(title) == expected
