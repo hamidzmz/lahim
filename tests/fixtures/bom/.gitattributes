@@ -1,0 +1,2 @@
+# Fixture bytes are test data: never let git convert line endings.
+* -text
