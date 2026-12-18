@@ -35,7 +35,9 @@ Run 1, commit `fdb5ebf`, verifier agent: **FAIL**.
 - Fixes in `297871e`: VDC/VAC accepted; `_MEGA_FA` guard; a title opening with a chip or passive word is never a board; a title opening with "ماژول" is never a kit; left boundary on the Pro Mini voltage. 12 regression tests. After the fixes: `665 passed, 12 skipped, 1 error`; evaluation unchanged from run 1 (dev 15 wrong, 0.940 / 0.926).
 Run 2, commit `cf471f3`, verifier agent: **FAIL (narrow)**. `665 passed, 12 skipped, 1 error` (INFRA, as above); evaluation identical to run 1; F1 to F5 confirmed fixed; 0 eval keys moved between runs 1 and 2. Findings: V2-1 PRODUCT_FAILURE, a title that opens with a chip word but names a dev board outright ("میکروکنترلر ESP32 برد توسعه 30 پین") became a chip; V2-2 low, a VAC rating shared a key with the same V rating; V2-3 low and pre-existing, Persian "پرو" not read in Mega Pro titles.
 - Fixes: the chip-lead guard yields to `_STRONG_BOARD` wording unless the title says the part fits a board (`مناسب`, `برای`, `for`); `VAC` kept in capacitor keys; "مگا پرو" / "مگاپرو" read as Mega Pro Mini. 6 regression tests. `671 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
-- Run 3: pending.
+Run 3, commit `0737907`, verifier agent: **FAIL**. `671 passed, 12 skipped, 1 error` (INFRA); evaluation identical; 0 keys moved across the 1,951 eval titles and 1,424 Torob baseline titles; V2 fixes confirmed. Findings: F1 the strong-board override pulled chip and passive titles that name a board in Latin script or with جهت / مخصوص / قابل استفاده into board groups ("آی سی CH340G Arduino Nano", "مقاومت 220 اهم Arduino Uno"); F2 passives naming "برد توسعه" became title-keyed boards.
+- Fixes: passive-lead titles are never boards; the override for chip-lead titles fires only when the title gives no part number of its own beyond a board family (ESP32, ESP8266, RP2040, STM32); fit words widened (جهت, مخصوص, ویژه, استفاده, بوت لودر, bootloader). 14 regression tests. `685 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
+- Run 4: pending.
 
 ## 4. Review and Merge Readiness
 

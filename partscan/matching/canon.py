@@ -44,7 +44,9 @@ _STRONG_BOARD = re.compile(
     r"|(?:30|38)\s*(?:pin|پایه|پین)",
     re.I,
 )
-_FITS = re.compile(r"مناسب|برای|سازگار|\bfor\b|\bcompatible\b", re.I)
+_FITS = re.compile(r"مناسب|برای|سازگار|جهت|مخصوص|ویژه|استفاده|بوت ?لودر|\bfor\b|\bcompatible\b|bootloader", re.I)
+# Tokens that name a board family rather than a part to buy on its own.
+_BOARD_FAMILY_TOKEN = re.compile(r"^(ESP32|ESP8266|ESP32-?S[23]|ESP32-?C[36]|RP2040|STM32)$")
 _DISPLAY_LEAD = re.compile(r"^\s*(?:ماژول\s*)?(?:نمایشگر|صفحه ?نمایش|ال ?سی ?دی|lcd|tft|oled|display)", re.I)
 # Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
 _ACCESSORY_WEAK = re.compile(r"کابل|cable|سوکت|socket|آداپتور|adapter", re.I)
@@ -68,7 +70,7 @@ _PASSIVE = re.compile(
 )
 
 
-def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
+def detect_form(title: str, category: str, package: str, mpn: str = "") -> tuple[str, str]:
     text = clean_text(title)
     cat = clean_text(category)
     if _ACCESSORY.search(text):
@@ -78,10 +80,12 @@ def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
     if _DISPLAY_LEAD.match(text) and (package == "BOARD" or _BOARD.search(text)):
         return "accessory", "title sells a display made for a board"
     # A title that opens with a chip or passive word sells that part, even when it names the board it fits
-    # ("آی سی CH340G مناسب برد آردوینو نانو", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو"), unless it
-    # names a development board outright and not as what the part fits ("میکروکنترلر ESP32 برد توسعه 30 پین").
-    part_lead = bool(_CHIP_WORDS.match(text) or _PASSIVE.match(text))
-    if part_lead and _STRONG_BOARD.search(text) and not _FITS.search(text):
+    # ("آی سی CH340G Arduino Nano", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو"). The one exception: a
+    # chip-word title that names a development board outright and gives no part number of its own, only a
+    # board family ("میکروکنترلر ESP32 برد توسعه 30 پین", "میکروکنترلر آردوینو اونو Arduino UNO R3").
+    part_lead = bool(_PASSIVE.match(text) or _CHIP_WORDS.match(text))
+    if (_CHIP_WORDS.match(text) and _STRONG_BOARD.search(text) and not _FITS.search(text)
+            and (not mpn or _BOARD_FAMILY_TOKEN.match(_clean_mpn(mpn)))):
         part_lead = False
     if (package == "BOARD" or _BOARD.search(text)) and not part_lead:
         return "board", "title names a dev board"
@@ -444,7 +448,7 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
 def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
     mpn = _pick_mpn(title, mpn)
     title_pkg = package or detect_package(title, mpn)
-    form, form_reason = detect_form(title, category, title_pkg)
+    form, form_reason = detect_form(title, category, title_pkg, mpn)
 
     if form == "board":
         model, attrs, conf, reason = board_identity(title)

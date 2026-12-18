@@ -248,3 +248,33 @@ def test_dev_board_named_outright_after_a_chip_word_is_a_board(title, expected):
 
 def test_ac_rated_capacitor_is_not_the_dc_rated_one():
     assert key("خازن 100nF 400VAC X2") != key("خازن 100nF 400V")
+
+
+# --- Regressions found by the independent verifier (run 3) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر ATMEGA328P-PU با بوت لودر Arduino UNO", "chip:ATMEGA328P:DIP"),
+    ("میکروکنترلر ATMEGA328P-PU جهت Arduino Uno", "chip:ATMEGA328P:DIP"),
+    ("میکروکنترلر ATMEGA328P-PU قابل استفاده در Arduino Uno", "chip:ATMEGA328P:DIP"),
+    ("آی سی CH340G Arduino Nano", "chip:CH340G:"),
+    ("آی سی CH340C مبدل USB به سریال (Arduino Nano)", "chip:CH340C:"),
+    ("آی سی CP2102 Arduino Pro Mini", "chip:CP2102:"),
+    ("میکروکنترلر ESP32-WROOM-32D مخصوص برد توسعه 38 پین", "chip:ESP32-WROOM-32D:"),
+    ("آی سی CH340G جهت برد توسعه", "chip:CH340G:"),
+])
+def test_chip_title_naming_a_board_stays_a_chip(title, expected):
+    assert key(title) == expected
+
+
+@pytest.mark.parametrize("title", [
+    "رگولاتور AMS1117 3.3V مخصوص برد توسعه ESP32",
+    "میکروکنترلر ATMEGA16U2-MU مخصوص برد توسعه آردوینو",
+])
+def test_chip_for_a_dev_board_is_not_a_board(title):
+    assert identify(title, "", "", "").form == "chip"
+
+
+@pytest.mark.parametrize("title", [
+    "مقاومت 220 اهم Arduino Uno", "کریستال 16MHz برد توسعه", "خازن 100nF dev board", "خازن 22pF جهت برد توسعه",
+])
+def test_passive_title_naming_a_board_stays_a_passive(title):
+    assert identify(title, "", "", "").form == "passive"
