@@ -397,6 +397,25 @@ def test_wemos_and_nodemcu_variants_found_on_the_real_snapshot(title, expected):
 
 
 @pytest.mark.parametrize("title", [
+    "Arduino Nano RP2040 Connect",
+    "برد آردوینو نانو Arduino Nano RP2040 Connect با وای فای و بلوتوث",
+])
+def test_nano_rp2040_connect_is_not_the_plain_nano(title):
+    # Another MCU (RP2040 + u-blox WiFi) and other sketches: a part of its own, not "Arduino Nano".
+    assert key(title) == "board:Arduino Nano RP2040 Connect"
+
+
+def test_dev_board_with_a_usb_bridge_converter_is_not_a_converter_module():
+    # Real roboeq title: "مبدل CH340" is the board's USB-serial bridge. The title names no Wemos model,
+    # so it keeps its own title key instead of joining the mixed "module:ESP8266 MODULE" group.
+    title = "برد توسعه WEMOS دارای هسته وای فای ESP8266 و مبدل CH340"
+    assert key(title).startswith("board:")
+    assert key(title) != key("برد توسعه WeMos D1 Mini دارای هسته ESP8266 WiFi")
+    # A converter board sold as such is still a module.
+    assert key("برد مبدل CH340").startswith("module:")
+
+
+@pytest.mark.parametrize("title", [
     "برد توسعه Arduino Nano به ترمینال پیچی",
     "ARDUINO UNO R3 BOX",
     "ARDUINO MEGA2560 R3 BOX",

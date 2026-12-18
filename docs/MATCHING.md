@@ -130,6 +130,8 @@ flagged too low (`partscan/search/index.py`).
 | D-Link "Pico USB Adapter", RP2040-Zero and "خازن پیکو" packs in `Raspberry Pi Pico` | Pico models need Raspberry Pi or RP2040/RP2350 in the title; RP2040-Zero is its own model. |
 | "ماژول ... Buzzer ... LilyPad" in `Arduino LilyPad`; ProMega 128 in `Mega 2560 Pro Mini` | LilyPad needs "Arduino LilyPad" or "LilyPad 328/USB/Main"; ProMega 128 (ATmega128) is its own model. |
 | ESP32-S2 boards in the generic ESP32 bucket | Own model `ESP32-S2 dev board`; NodeMCU-32S is read as the 38-pin layout. |
+| "Arduino Nano RP2040 Connect" read as `Arduino Nano` (found by the verifier, not in the snapshot) | Own model `Arduino Nano RP2040 Connect` (RP2040 + WiFi, other sketches). |
+| roboeq "برد توسعه WEMOS ... ESP8266 و مبدل CH340" in the mixed `module:ESP8266 MODULE` group | "و / با / دارای مبدل CH340 (CP210x, FT232, CH9102)" on a dev board is its USB bridge, not a converter board, so the title is no longer read as a module; it names no Wemos model and keeps its own title key. "برد مبدل CH340" is still a converter module. On the snapshot this moves exactly that one offer. |
 
 ### Measured effect on the real snapshot
 
