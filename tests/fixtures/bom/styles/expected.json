@@ -1,0 +1,394 @@
+[
+ {
+  "file": "01_fa_invoice.xlsx",
+  "note": "Persian invoice: merged title, header row 3, Persian-digit quantities, totals row",
+  "expected": [
+   [
+    10,
+    "NE555P"
+   ],
+   [
+    20,
+    "2N2222"
+   ],
+   [
+    100,
+    "10"
+   ],
+   [
+    10,
+    "100uF"
+   ],
+   [
+    50,
+    "1N4007"
+   ],
+   [
+    5,
+    "7805"
+   ]
+  ]
+ },
+ {
+  "file": "02_en_qty_text.xlsx",
+  "note": "English, quantity as text: x5, 5x, 10pcs, 2 ea",
+  "expected": [
+   [
+    1,
+    "ATMEGA328P"
+   ],
+   [
+    5,
+    "LM358"
+   ],
+   [
+    5,
+    "IRF3205"
+   ],
+   [
+    10,
+    "BC547"
+   ],
+   [
+    2,
+    "1N4148"
+   ],
+   [
+    3,
+    "LM2596"
+   ]
+  ]
+ },
+ {
+  "file": "03_altium.xlsx",
+  "note": "Altium-style export",
+  "expected": [
+   [
+    4,
+    "100nF"
+   ],
+   [
+    3,
+    "10k"
+   ],
+   [
+    1,
+    "ATMEGA328P"
+   ],
+   [
+    1,
+    "LM1117"
+   ],
+   [
+    2,
+    "LED"
+   ]
+  ]
+ },
+ {
+  "file": "04_single_column.xlsx",
+  "note": "single column, no header, no quantity",
+  "expected": [
+   [
+    1,
+    "NE555P"
+   ],
+   [
+    1,
+    "7805"
+   ],
+   [
+    1,
+    "IRF540N"
+   ],
+   [
+    1,
+    "BC337"
+   ],
+   [
+    1,
+    "ESP32"
+   ],
+   [
+    1,
+    "ULN2003"
+   ]
+  ]
+ },
+ {
+  "file": "05_header_row7.xlsx",
+  "note": "header on row 7, notes above and below",
+  "expected": [
+   [
+    2,
+    "LM35DZ"
+   ],
+   [
+    1,
+    "PIC16F877A"
+   ],
+   [
+    2,
+    "L293D"
+   ],
+   [
+    4,
+    "1N5819"
+   ]
+  ]
+ },
+ {
+  "file": "06_two_sheets.xlsx",
+  "note": "cover sheet first, BOM on sheet 2",
+  "expected": [
+   [
+    2,
+    "TL072"
+   ],
+   [
+    2,
+    "NE5532"
+   ],
+   [
+    1,
+    "LM317"
+   ],
+   [
+    2,
+    "2N3055"
+   ]
+  ]
+ },
+ {
+  "file": "07_dnp.xlsx",
+  "note": "DNP column: C1 must be excluded by default",
+  "expected": [
+   [
+    1,
+    "10k"
+   ],
+   [
+    1,
+    "4.7k"
+   ],
+   [
+    1,
+    "LM358"
+   ]
+  ]
+ },
+ {
+  "file": "08_values_fa.xlsx",
+  "note": "values and footprints, no MPN, Persian headers",
+  "expected": [
+   [
+    20,
+    "10k"
+   ],
+   [
+    30,
+    "100nF"
+   ],
+   [
+    10,
+    "1uF"
+   ],
+   [
+    4,
+    "22pF"
+   ]
+  ]
+ },
+ {
+  "file": "09_caps_floats.xlsx",
+  "note": "caps headers, float quantities",
+  "expected": [
+   [
+    1,
+    "STM32F103C8"
+   ],
+   [
+    2,
+    "AMS1117"
+   ],
+   [
+    4,
+    "SS14"
+   ],
+   [
+    1,
+    "HC-SR04"
+   ]
+  ]
+ },
+ {
+  "file": "10_cp1256.csv",
+  "note": "Windows-1256 CSV, semicolons",
+  "expected": [
+   [
+    10,
+    "NE555P"
+   ],
+   [
+    4,
+    "LM358"
+   ],
+   [
+    50,
+    "1k"
+   ],
+   [
+    20,
+    "BC547"
+   ]
+  ]
+ },
+ {
+  "file": "11_utf8_bom.csv",
+  "note": "UTF-8 BOM CSV with quoted commas",
+  "expected": [
+   [
+    5,
+    "IRF3205"
+   ],
+   [
+    2,
+    "LM2596"
+   ]
+  ]
+ },
+ {
+  "file": "12_tsv.txt",
+  "note": "tab-separated text",
+  "expected": [
+   [
+    10,
+    "NE555P"
+   ],
+   [
+    5,
+    "7805"
+   ],
+   [
+    2,
+    "IRF3205"
+   ]
+  ]
+ },
+ {
+  "file": "13_gaps.xlsx",
+  "note": "blank columns, blank row in the middle",
+  "expected": [
+   [
+    3,
+    "ATTINY85"
+   ],
+   [
+    2,
+    "LM393"
+   ],
+   [
+    1,
+    "CD4017"
+   ]
+  ]
+ },
+ {
+  "file": "14_remarks.xlsx",
+  "note": "remarks inside the part cell",
+  "expected": [
+   [
+    2,
+    "NE555"
+   ],
+   [
+    3,
+    "LM358"
+   ],
+   [
+    4,
+    "IRF3205"
+   ],
+   [
+    2,
+    "7805"
+   ]
+  ]
+ },
+ {
+  "file": "15_wide.xlsx",
+  "note": "40 columns, data far right",
+  "expected": [
+   [
+    2,
+    "ESP32"
+   ],
+   [
+    1,
+    "MCP2515"
+   ],
+   [
+    3,
+    "74HC595"
+   ]
+  ]
+ },
+ {
+  "file": "16_grouped.xlsx",
+  "note": "merged group column",
+  "expected": [
+   [
+    1,
+    "LM2596"
+   ],
+   [
+    2,
+    "1N5822"
+   ],
+   [
+    1,
+    "47uH"
+   ],
+   [
+    2,
+    "74HC595"
+   ],
+   [
+    1,
+    "CD4017"
+   ]
+  ]
+ },
+ {
+  "file": "17_hidden.xlsx",
+  "note": "hidden row 3 (LM7812) must be skipped",
+  "expected": [
+   [
+    1,
+    "7805"
+   ],
+   [
+    1,
+    "7905"
+   ]
+  ]
+ },
+ {
+  "file": "18_digits.xlsx",
+  "note": "Persian thousands separator, Arabic-Indic digits",
+  "expected": [
+   [
+    1000,
+    "L293D"
+   ],
+   [
+    50,
+    "100nF"
+   ],
+   [
+    3000,
+    "LM358"
+   ]
+  ]
+ }
+]

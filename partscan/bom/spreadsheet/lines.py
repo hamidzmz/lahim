@@ -93,6 +93,9 @@ def extract(sheet: Sheet, rows: list[list[Any]], header_row: int | None, columns
         i = col.get(role)
         return row[i] if i is not None and i < len(row) else None
 
+    # "Section2" is a group label when other rows have several cells; only a sheet that is one column throughout reads
+    # its lone cells as parts.
+    single_column = all(sum(1 for c in r if cell_text(c) != "") <= 1 for r in rows[start:])
     kinds: list[tuple[str, int]] = []  # (kind, index into rows)
     for idx in range(start, len(rows)):
         row, number = rows[idx], idx + 1
@@ -108,7 +111,11 @@ def extract(sheet: Sheet, rows: list[list[Any]], header_row: int | None, columns
         if len(nonempty) <= 3 and any(t.strip().lower() in _TOTAL or re.sub(r"\s+", " ", t.strip().lower()) in _TOTAL for t in textual):
             kinds.append(("subtotal", idx))
             continue
-        if len(nonempty) == 1 and textual:
+        # A lone cell is a group label ("Power"), unless it sits in the part-number column and is itself a part number
+        # ("NE555P"): a sheet that is only a column of part numbers has one cell per row.
+        lone_part = (single_column and len(nonempty) == 1 and col.get("mpn") is not None and cell_text(cell(row, "mpn")) != ""
+                     and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9\-./+()]{2,39}", texts[0]) is not None and _is_part_like(texts[0]))
+        if len(nonempty) == 1 and textual and not lone_part:
             kinds.append(("single", idx))
             continue
         has_id = any(cell_text(cell(row, r)) != "" for r in ("mpn", "value", "description")) or isinstance(cell(row, "mpn"), (int, float, datetime.date))

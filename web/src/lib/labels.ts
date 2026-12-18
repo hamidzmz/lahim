@@ -200,6 +200,7 @@ export const IMPORT_WARNING_LABELS: Record<string, string> = {
   hidden_sheets: "شیت‌های مخفی خوانده نشدند.",
   sheets_truncated: "فقط ۲۰ شیت اول نمایش داده شد.",
   hidden_rows_skipped: "ردیف‌های مخفی خوانده نشدند.",
+  hidden_rows_unchecked: "در فایل xls و ods ردیف‌های مخفی تشخیص داده نمی‌شوند. اگر ردیفی را مخفی کرده‌اید، فایل را به xlsx ذخیره کنید.",
   dnp_skipped: "ردیف‌های «نصب نشود» خوانده نشدند.",
   formula_not_calculated: "بعضی فرمول‌های فایل محاسبه نشده بودند. فایل را در اکسل باز کنید و دوباره ذخیره کنید.",
   no_identifying_column: "ستونی برای شمارهٔ قطعه پیدا نشد. نقش ستون‌ها را خودتان انتخاب کنید.",
