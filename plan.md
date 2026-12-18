@@ -24,7 +24,7 @@ Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.p
 - [x] Mega 2560 variants and Persian board names; unrecognized boards never take a chip key; kits and board displays are accessories.
 - [x] TO-3 package and K suffix; TO-252 own key; capacitor dielectric, kV and SMD size; EMI filters out; spec tokens never part numbers.
 - [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
-- [x] `tests/test_matching_grouping.py` (111 tests); evaluation before and after recorded in `docs/MATCHING.md`.
+- [x] `tests/test_matching_grouping.py` (105 tests); evaluation before and after recorded in `docs/MATCHING.md`.
 - [ ] Rebuild the snapshot (`partscan.matching.build`, `partscan.search.index`) on the owner's machine to a temp path, re-run `scripts/audit_grouping.py`, record before and after counts per kind. Not possible in the cloud session: `data/parts.db` and the crawl output are not in the repository.
 
 ## 3. Verification Gate (Verifier Agent)
