@@ -9,7 +9,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `fix/esp32-1n4007-grouping` (from `feat/excel-bom-import` at `6b4d4e9`)
 - **Intent Record**: `docs/intent/2026-12-18-showcase-grouping.md`
 - **Spec Reference**: `docs/MATCHING.md`, section "Showcase grouping: ESP32 and axial diodes (2026-12-18)"
-- **Status**: IN_PROGRESS (code and tests done; verifier pending)
+- **Status**: VERIFIED (verifier run 13 PASS); not merged
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-18
 - **Authorization Evidence**: chat of 2026-12-18: "Yes, fix grouping"
@@ -23,12 +23,15 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Inspect the `ESP32` and `1N4007` groups on the owner's snapshot.
 - [x] Rules and fixture tests (`tests/test_matching_grouping.py`, 206 tests in the file).
 - [x] Rebuild to a scratch copy, evaluate, run `scripts/audit_grouping.py`; numbers in `docs/MATCHING.md`.
-- [ ] Independent verifier run; record the verdict here.
+- [x] Independent verifier run; verdict below.
 - [ ] Owner decision: rebuild and commit a new `data/parts.db` (Git LFS) once the code is merged.
 
 ## 3. Verification Gate (Verifier Agent)
 
-Pending.
+Run 12, commit `d2ecdeb`, verifier agent: **FAIL**. `206 passed` in the matching file, full suite `848 passed`; evaluation as expected. Findings (PRODUCT_FAILURE): F1 `1N4148W` / `1N5819W` (surface-mount, W suffix) filed as through-hole (4 real offers); F2 SOT-23, SMT, 0603/0805/1206, LL-34 not read as SMD; F3 a helper board for an ESP32 module fell into `module:ESP32-WROOM-32 MODULE`. Low: negated display, `M7`/`SMA` look-alikes, LOLIN D32 Pro and PICO V3 joining neighbouring models.
+
+Run 13, commit `03d5c69`, verifier agent: **PASS**. `python -X utf8 -m pytest tests/test_matching_grouping.py -q` gave `217 passed`; the full suite with a rebuilt snapshot copy as `data/parts.db` gave `859 passed, 1 warning` (the repository's `data/parts.db` is a Git LFS pointer and was restored; `git status` clean). Key-movement audit over all 51,115 offers, parent `6b4d4e9` vs HEAD: 338 offers moved in 121 groups, all ESP32 boards or `1N` diodes, 0 wrong moves; the F1 offers are back in their old keys and no helper board sits in a module group. Evaluation: dev 7 wrong, 0.972 / 0.959; heldout 1 wrong, 0.992 / 0.989; Torob titles 10 wrong, 0.971 / 0.920; `data/eval` diff empty. Audit: copy dearer 5, pack sizes 225, outlier 1, mixed package 4. Failure taxonomy: none. Residual low items: a piece count such as "1206 تایی" reads as the 1206 size, and `Minimelf` (one word) is not matched by `MELF`; no real offer is affected.
+
 
 ---
 

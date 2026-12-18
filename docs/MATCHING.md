@@ -146,7 +146,7 @@ Found by searching `ESP32` and `1N4007` on the owner's snapshot after the groupi
 
 Verifier run 12 findings, fixed: a `W`, `WS` or `HW` suffix (1N4148W, 1N5819WS) is the surface-mount part and is not treated as axial; SOT-23, SMT, 0603, 0805, 1206 and LL-34 count as surface-mount markers, and so does any package the shop's own field names from the SMD family; a helper board for an ESP32 module is kept apart as a board instead of falling into the module groups.
 
-Known gaps from the same run, not fixed (no real offer is affected): a negated display ("بدون نمایشگر") still reads as a board with display; the token `M7` or `SMA` in an unrelated title would mark a `1N` diode as SMD; LOLIN D32 Pro joins `Wemos Lolin32`; ESP32 PICO V3 and PICO KIT join `ESP32-PICO-D4 SiP`; a title with the word `esp` and a side-product word is kept apart even when it is an ESP8266 board.
+Known gaps from the same run, not fixed (no real offer is affected): a negated display ("بدون نمایشگر") still reads as a board with display; the token `M7` or `SMA` in an unrelated title would mark a `1N` diode as SMD; LOLIN D32 Pro joins `Wemos Lolin32`; ESP32 PICO V3 and PICO KIT join `ESP32-PICO-D4 SiP`; a piece count such as "1206 تایی" is read as the 1206 size and `Minimelf` (one word) is not matched by `MELF`; a title with the word `esp` and a side-product word is kept apart even when it is an ESP8266 board.
 
 Not changed, left as a known gap: plain ESP32 dev boards whose title gives no pin count (DevKit V1, WROOM-32 boards) stay in `ESP32 dev board (pin count unknown)`; the same unresolved-package pattern exists for other families (MOC3021, TLP521, 2N2222, 74HC573).
 
