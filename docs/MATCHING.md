@@ -130,6 +130,34 @@ flagged too low (`partscan/search/index.py`).
 | D-Link "Pico USB Adapter", RP2040-Zero and "خازن پیکو" packs in `Raspberry Pi Pico` | Pico models need Raspberry Pi or RP2040/RP2350 in the title; RP2040-Zero is its own model. |
 | "ماژول ... Buzzer ... LilyPad" in `Arduino LilyPad`; ProMega 128 in `Mega 2560 Pro Mini` | LilyPad needs "Arduino LilyPad" or "LilyPad 328/USB/Main"; ProMega 128 (ATmega128) is its own model. |
 | ESP32-S2 boards in the generic ESP32 bucket | Own model `ESP32-S2 dev board`; NodeMCU-32S is read as the 38-pin layout. |
+
+### Showcase grouping: ESP32 and axial diodes (2026-12-18)
+
+Found by searching `ESP32` and `1N4007` on the owner's snapshot after the grouping fix. Pinned in `tests/test_matching_grouping.py`.
+
+| Defect seen in `data/parts.db` | Rule |
+|---|---|
+| ESP32-C6, H2, C5 and C2 (ESP8684) boards in the generic ESP32 bucket | Different silicon is a different board: each has its own model (`ESP32-C6 dev board`, ...), as S3, C3 and S2 already had. |
+| Relay and robot control boards, MKS CNC and printer controllers, helper and carrier boards, cases, IR remotes built around an ESP32 | Kept apart by title (`برد کنترل`, `برد کمکی`, `کریر`, `قاب`, `ریموت`, `MKS`). The bare word `کنترلر` is not used: it is inside `میکروکنترلر`. |
+| TTGO, LILYGO, T-Energy and M5Stack boards | Kept apart by title (many unrelated products under one brand); `T7 Mini32` is its own model. LOLIN-D32 joins `Wemos Lolin32`. |
+| ESP32 boards with an OLED, LCD or TFT | `ESP32 dev board with display`, as `NodeMCU ESP8266 with OLED`. |
+| ESP32-PICO-D4 (a system-in-package chip) in the dev-board bucket | `ESP32-PICO-D4 SiP`. |
+| `1N4007` as `chip:1N4007:` (no package), `:DIP` (a shop's word for DO-41) and `:SMD` with M7 or SMA in the title only | Axial `1N` diodes are `THT` unless the title says SMD, SMA, SMB, DO-214, SOD-xx, M7 or MELF; then `SMD`. Applies to every `1N` diode (1N5819, 1N4148 ...). |
+
+Not changed, left as a known gap: plain ESP32 dev boards whose title gives no pin count (DevKit V1, WROOM-32 boards) stay in `ESP32 dev board (pin count unknown)`; the same unresolved-package pattern exists for other families (MOC3021, TLP521, 2N2222, 74HC573).
+
+Measured on the owner's snapshot, rebuilt twice to scratch copies (before = `6b4d4e9`, after = this branch), `data/parts.db` untouched:
+
+| | Before | After |
+|---|---|---|
+| `ESP32` search: largest group | 52 offers ("pin count unknown") | 13 offers, plain dev boards only |
+| `1N4007` groups | 4 (27 / 17 / 8 / 1 offers) | 2: `THT` 33 offers, `SMD` 19 offers |
+| `1N5819` groups | no package 17, SMD 2, DIP 1, ... | `THT` 17, `SMD` 3, ... |
+| Our sample, dev (314 labelled): wrong merges | 12 | 7 |
+| Our sample, dev: precision / recall | 0.953 / 0.936 | 0.972 / 0.959 |
+| Our sample, heldout (125 labelled) | 1 wrong; 0.992 / 0.976 | 1 wrong; 0.992 / 0.989 |
+| Our matcher on Torob titles (668 labelled) | 10 wrong; 0.971 / 0.920 | unchanged |
+| Audit kinds 1 to 5 | 0 / 4 / 0 / 1 / 5 groups (kinds 1, 2, 3, 4, 5) | unchanged |
 | "Arduino Nano RP2040 Connect" read as `Arduino Nano` (found by the verifier, not in the snapshot) | Own model `Arduino Nano RP2040 Connect` (RP2040 + WiFi, other sketches). |
 | roboeq "برد توسعه WEMOS ... ESP8266 و مبدل CH340" in the mixed `module:ESP8266 MODULE` group | "و / با / دارای مبدل CH340 (CP210x, FT232, CH9102)" on a dev board is its USB bridge, not a converter board, so the title is no longer read as a module; it names no Wemos model and keeps its own title key. "برد مبدل CH340" is still a converter module. On the snapshot this moves exactly that one offer. |
 

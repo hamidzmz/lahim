@@ -4,6 +4,34 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Showcase grouping: ESP32 and 1N4007 searches — Implementation Plan
+
+- **Branch**: `fix/esp32-1n4007-grouping` (from `feat/excel-bom-import` at `6b4d4e9`)
+- **Intent Record**: `docs/intent/2026-12-18-showcase-grouping.md`
+- **Spec Reference**: `docs/MATCHING.md`, section "Showcase grouping: ESP32 and axial diodes (2026-12-18)"
+- **Status**: IN_PROGRESS (code and tests done; verifier pending)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "Yes, fix grouping"
+
+## 1. Scope
+
+`partscan/matching/canon.py` only (ESP32 board models, axial diode package) plus tests and docs. No UI, price, authenticity, schema or API change; no shop contact; gold labels untouched.
+
+## 2. Steps
+
+- [x] Inspect the `ESP32` and `1N4007` groups on the owner's snapshot.
+- [x] Rules and fixture tests (`tests/test_matching_grouping.py`, 206 tests in the file).
+- [x] Rebuild to a scratch copy, evaluate, run `scripts/audit_grouping.py`; numbers in `docs/MATCHING.md`.
+- [ ] Independent verifier run; record the verdict here.
+- [ ] Owner decision: rebuild and commit a new `data/parts.db` (Git LFS) once the code is merged.
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending.
+
+---
+
 # Grouping fix (Mega 2560 and the audit's defect kinds) — Implementation Plan
 
 - **Branch**: `claude/grouping-fix-oh2nk6` (from `feat/excel-bom-import` at `4488830`, which holds the audit)
