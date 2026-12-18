@@ -1,0 +1,13 @@
+Reference,Qty,Value,Footprint,Datasheet,Description
+"U1, U2",2,MCP2551,Package_DIP:DIP-8,~,CAN transceiver
+"R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11",11,2.2k,Resistor_SMD:R_0805,~,Resistor
+"U3, U4, U5, U6",4,IRF3205,Package_DIP:TO-220,~,N-channel MOSFET
+"C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11",11,10nF,Capacitor_SMD:C_0603,~,Capacitor
+"R12, R13, R14, R15, R16, R17, R18",7,470,Resistor_SMD:R_0402,~,Resistor
+"R19, R20",2,1k,Resistor_SMD:R_0603,~,Resistor
+"C12, C13, C14, C15, C16, C17, C18, C19, C20",9,10nF,Capacitor_SMD:C_0402,~,Capacitor
+"C21, C22, C23",3,22pF,Capacitor_SMD:C_0805,~,Capacitor
+D1,1,1N4007,Package_DIP:DO-41,~,Rectifier diode
+"U7, U8",2,LM2596S-ADJ,Package_DIP:TO-263-5,~,Buck regulator
+U9,1,ESP32-WROOM-32,Package_DIP:SMD,~,WiFi and Bluetooth module
+"U10, U11, U12, U13",4,AMS1117-3.3,Package_DIP:SOT-223,~,3.3V regulator

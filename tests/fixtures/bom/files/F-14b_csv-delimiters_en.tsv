@@ -1,0 +1,11 @@
+No	Manufacturer Part Number	Package	Mfr	Comment	Desc	Pcs
+1		0402		1M	Resistor 1M 0402	8
+2	LM7805	TO-220	ST		5V linear regulator	1
+3	AMS1117-3.3	SOT-223	AMS		3.3V regulator	4
+4		0603		100pF	Capacitor 100pF 0603	5
+5		1206		2.2k	Resistor 2.2k 1206	10
+6		1206		47k	Resistor 47k 1206	9
+7	LM358	DIP-8	Texas Instruments		Dual op-amp	3
+8	ULN2003A	DIP-16	Texas Instruments		Darlington driver array	2
+9		0603		100	Resistor 100 0603	4
+10	BMP280	Module	Bosch		Pressure sensor	2

@@ -1,0 +1,11 @@
+No;Manufacturer;Details;Package;Value;Pcs;Model
+1;;Resistor 10k 0603;0603;10k;4;
+2;Bosch;Pressure sensor;Module;;4;BMP280
+3;;Resistor 470 0402;0402;470;11;
+4;;Capacitor 100uF 0805;0805;100uF;3;
+5;Texas Instruments;Buck regulator;TO-263-5;;2;LM2596S-ADJ
+6;;Capacitor 10uF 0402;0402;10uF;6;
+7;AMS;3.3V regulator;SOT-223;;3;AMS1117-3.3
+8;Aosong;Humidity sensor;Module;;4;DHT22
+9;Microchip;8-bit microcontroller;DIP-28;;4;ATMEGA328P-PU
+10;ST;Dual motor driver;Module;;2;L298N

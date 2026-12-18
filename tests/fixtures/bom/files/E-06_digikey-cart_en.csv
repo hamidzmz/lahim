@@ -1,0 +1,11 @@
+Index,Quantity,Part Number,Manufacturer Part Number,Description,Customer Reference,Available,Unit Price,Extended Price
+1,4,DHT22-ND,DHT22,Humidity sensor,,,2.81,3.17
+2,1,BC547-ND,BC547,NPN transistor,,,0.99,10.97
+3,2,ULN2003A-ND,ULN2003A,Darlington driver array,,,3.09,7.61
+4,2,ATMEGA328P-PU-ND,ATMEGA328P-PU,8-bit microcontroller,,,5.71,5.79
+5,4,ESP32-WROOM-32-ND,ESP32-WROOM-32,WiFi and Bluetooth module,,,8.4,6.07
+6,4,1N4007-ND,1N4007,Rectifier diode,,,2.68,4.61
+7,1,L298N-ND,L298N,Dual motor driver,,,3.93,1.3
+8,2,AMS1117-3.3-ND,AMS1117-3.3,3.3V regulator,,,2.66,7.46
+9,2,STM32F103C8T6-ND,STM32F103C8T6,ARM microcontroller,,,2.79,10.13
+10,4,NE555P-ND,NE555P,Timer IC,,,2.66,1.3

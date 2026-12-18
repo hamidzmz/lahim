@@ -1,0 +1,13 @@
+Item,Qty,Reference(s),Value,LibPart,Footprint,Datasheet
+1,2,"U1, U2",NE555P,Device:NE555P,DIP-8,
+2,3,"U3, U4, U5",IRF3205,Device:IRF3205,TO-220,
+3,6,"R1, R2, R3, R4, R5, R6",470,Device:resistor,0402,
+4,3,"U6, U7, U8",LM2596S-ADJ,Device:LM2596S-ADJ,TO-263-5,
+5,3,"U9, U10, U11",ULN2003A,Device:ULN2003A,DIP-16,
+6,5,"C1, C2, C3, C4, C5",100pF,Device:capacitor,1206,
+7,2,"R7, R8",1k,Device:resistor,0805,
+8,2,"U12, U13",LM7805,Device:LM7805,TO-220,
+9,4,"Q1, Q2, Q3, Q4",BC547,Device:BC547,TO-92,
+10,3,"R9, R10, R11",1k,Device:resistor,1206,
+11,3,"C6, C7, C8",22pF,Device:capacitor,1206,
+12,2,"M1, M2",L298N,Device:L298N,Module,

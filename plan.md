@@ -25,6 +25,7 @@ Reuses the optimizer, the plan view, `parse_bom` rules, `clean_text`, `AppSelect
 ## 3. Implementation Steps
 
 - [x] Owner validated the spec and chose the recommended option for Q1 to Q10 (2026-12-18).
+- [x] Fixture corpus generator and corpus (done 2026-12-18 on the owner's request): `tests/bomgen`, `tests/fixtures/bom` (205 files, 207 manifest entries, English and Persian), `tests/test_bom_fixtures.py` (329 checks; full suite 384 passed). Dev dependencies added for it: `openpyxl`, `python-calamine`, `xlwt`, `odfpy`, `msoffcrypto-tool`. No importer code yet.
 - [ ] Phase 0 prototype: library choice on real files, sample formats, timings, dependency versions and advisories.
 - [ ] Phase 1: shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
 - [ ] Phase 2: `.xls`, `.ods`, boards multiplier, saved mappings, combine sheets.

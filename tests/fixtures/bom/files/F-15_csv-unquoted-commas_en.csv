@@ -1,0 +1,9 @@
+qty,part,description
+1,LM2596S-ADJ,Buck regulator, 5 V, 1 A
+2,ESP32-WROOM-32,WiFi and Bluetooth module, 5 V, 1 A
+3,STM32F103C8T6,ARM microcontroller, 5 V, 1 A
+2,LM7805,5V linear regulator, 5 V, 1 A
+4,NE555P,Timer IC, 5 V, 1 A
+2,BMP280,Pressure sensor, 5 V, 1 A
+2,ULN2003A,Darlington driver array, 5 V, 1 A
+3,1N4007,Rectifier diode, 5 V, 1 A

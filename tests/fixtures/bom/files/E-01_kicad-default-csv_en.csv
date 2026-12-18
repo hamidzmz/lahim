@@ -1,0 +1,13 @@
+Reference,Qty,Value,Footprint,Datasheet,Description
+"C1, C2",2,100pF,Capacitor_SMD:C_0805,~,Capacitor
+"R1, R2, R3, R4",4,1k,Resistor_SMD:R_0402,~,Resistor
+C3,1,10nF,Capacitor_SMD:C_0805,~,Capacitor
+"C4, C5, C6, C7, C8, C9, C10, C11",8,470uF,Capacitor_SMD:C_0805,~,Capacitor
+"C12, C13, C14, C15, C16, C17, C18, C19, C20",9,22pF,Capacitor_SMD:C_1206,~,Capacitor
+"U1, U2, U3, U4",4,LM2596S-ADJ,Package_DIP:TO-263-5,~,Buck regulator
+"D1, D2, D3",3,1N4007,Package_DIP:DO-41,~,Rectifier diode
+"C21, C22, C23, C24, C25",5,100pF,Capacitor_SMD:C_1206,~,Capacitor
+U5,1,STM32F103C8T6,Package_DIP:LQFP-48,~,ARM microcontroller
+"M1, M2, M3, M4",4,L298N,Package_DIP:Module,~,Dual motor driver
+"C26, C27, C28, C29, C30, C31, C32, C33, C34",9,100uF,Capacitor_SMD:C_1206,~,Capacitor
+"R5, R6, R7, R8, R9, R10, R11",7,470,Resistor_SMD:R_0805,~,Resistor

@@ -1,0 +1,9 @@
+No.,Qty,Model,Mfr,Comment,Desc,Case
+1,4,ULN2003A,Texas Instruments,,Darlington driver array,DIP-16
+2,1,LM7805,ST,,5V linear regulator,TO-220
+3,9,,,10nF,Capacitor 10nF 1206,1206
+4,1,LM2596S-ADJ,Texas Instruments,,Buck regulator,TO-263-5
+5,4,MCP2551,Microchip,,CAN transceiver,DIP-8
+6,4,ATMEGA328P-PU,Microchip,,8-bit microcontroller,DIP-28
+7,5,,,220,Resistor 220 1206,1206
+8,4,ESP32-WROOM-32,Espressif,,WiFi and Bluetooth module,SMD

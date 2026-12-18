@@ -1,0 +1,13 @@
+Item,Qty,Reference(s),Value,LibPart,Footprint,Datasheet
+1,6,"C1, C2, C3, C4, C5, C6",100uF,Device:capacitor,0603,
+2,12,"R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12",220,Device:resistor,1206,
+3,1,M1,L298N,Device:L298N,Module,
+4,7,"C7, C8, C9, C10, C11, C12, C13",100pF,Device:capacitor,0603,
+5,1,D1,1N4007,Device:1N4007,DO-41,
+6,12,"C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25",100uF,Device:capacitor,0402,
+7,2,"U1, U2",IRF3205,Device:IRF3205,TO-220,
+8,4,"M2, M3, M4, M5",BMP280,Device:BMP280,Module,
+9,1,U3,ATMEGA328P-PU,Device:ATMEGA328P-PU,DIP-28,
+10,3,"R13, R14, R15",470,Device:resistor,0603,
+11,6,"R16, R17, R18, R19, R20, R21",220,Device:resistor,0603,
+12,4,"R22, R23, R24, R25",100,Device:resistor,0402,

@@ -1,0 +1,11 @@
+#,Part Number,Details,Pcs,Footprint,Value,Mfr
+1,ULN2003A,Darlington driver array,1,DIP-16,,Texas Instruments
+2,BC547,NPN transistor,3,TO-92,,ON Semiconductor
+3,,Capacitor 100uF 0402,4,0402,100uF,
+4,,Resistor 100k 0603,10,0603,100k,
+5,LM358,Dual op-amp,1,DIP-8,,Texas Instruments
+6,1N4007,Rectifier diode,4,DO-41,,Diodes Inc
+7,BMP280,Pressure sensor,2,Module,,Bosch
+8,,Capacitor 10uF 0805,9,0805,10uF,
+9,ATMEGA328P-PU,8-bit microcontroller,1,DIP-28,,Microchip
+10,MCP2551,CAN transceiver,4,DIP-8,,Microchip

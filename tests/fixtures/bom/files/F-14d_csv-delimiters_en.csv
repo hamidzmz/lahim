@@ -1,0 +1,13 @@
+No.,Details,Pcs,Model
+1,"ARM microcontroller
+second line of the note",2,STM32F103C8T6
+2,"NPN transistor
+second line of the note",2,BC547
+3,"Dual op-amp
+second line of the note",3,LM358
+4,"N-channel MOSFET
+second line of the note",3,IRF3205
+5,"8-bit microcontroller
+second line of the note",1,ATMEGA328P-PU
+6,"Darlington driver array
+second line of the note",3,ULN2003A

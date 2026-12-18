@@ -1,0 +1,11 @@
+Line|Quantity|Part Number|Manufacturer|Value|Case|Desc
+1|7|||10nF|0805|Capacitor 10nF 0805
+2|1|IRF3205|Infineon||TO-220|N-channel MOSFET
+3|1|||100pF|0402|Capacitor 100pF 0402
+4|10|||100|0402|Resistor 100 0402
+5|3|BC547|ON Semiconductor||TO-92|NPN transistor
+6|4|ATMEGA328P-PU|Microchip||DIP-28|8-bit microcontroller
+7|3|LM2596S-ADJ|Texas Instruments||TO-263-5|Buck regulator
+8|2|||100k|0603|Resistor 100k 0603
+9|1|STM32F103C8T6|ST||LQFP-48|ARM microcontroller
+10|4|ULN2003A|Texas Instruments||DIP-16|Darlington driver array

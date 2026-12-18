@@ -1,0 +1,11 @@
+﻿No.,Footprint,Manufacturer,Value,P/N,Count,Details
+1,DIP-8,Texas Instruments,,LM358,1,Dual op-amp
+2,Module,Aosong,,DHT22,1,Humidity sensor
+3,TO-220,ST,,LM7805,4,5V linear regulator
+4,Module,Bosch,,BMP280,2,Pressure sensor
+5,0805,,1M,,5,Resistor 1M 0805
+6,LQFP-48,ST,,STM32F103C8T6,1,ARM microcontroller
+7,DIP-8,Microchip,,MCP2551,3,CAN transceiver
+8,DIP-8,Texas Instruments,,NE555P,3,Timer IC
+9,DO-41,Diodes Inc,,1N4007,1,Rectifier diode
+10,0402,,10uF,,9,Capacitor 10uF 0402

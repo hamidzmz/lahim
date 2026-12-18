@@ -1,0 +1,11 @@
+Item,Manufacturer Part Number,Manufacturer,Comment,Desc,Count,Footprint
+1,DHT22,Aosong,,Humidity sensor,1,Module
+2,,,47k,Resistor 47k 0402,8,0402
+3,LM7805,ST,,5V linear regulator,2,TO-220
+4,,,22pF,Capacitor 22pF 0603,7,0603
+5,BC547,ON Semiconductor,,NPN transistor,3,TO-92
+6,,,1uF,Capacitor 1uF 0805,6,0805
+7,,,470uF,Capacitor 470uF 0603,4,0603
+8,ESP32-WROOM-32,Espressif,,WiFi and Bluetooth module,1,SMD
+9,,,10k,Resistor 10k 0805,5,0805
+10,ULN2003A,Texas Instruments,,Darlington driver array,3,DIP-16
