@@ -59,5 +59,5 @@ node scripts/ui-ux-audit.mjs          # exit code 1 when any check fails; report
 
 - **Phase 1** runs 10 routes at phone (390x844), tablet (768x1024) and desktop (1440x900): horizontal overflow, 44px tap targets (24px on desktop), accessible names, field labels, heading order and one `<h1>`, landmarks, duplicate ids, `lang=fa dir=rtl`, fonts (only Yekan Bakh), text contrast (4.5:1, 3:1 for large text), Latin digits in prose, console errors and failed requests.
 - **Phase 2** exercises each control with real mouse and keyboard events: skip link, focus rings, search suggestions (combobox, arrow keys, Enter, Escape), categories menu, example chips, category tiles, sort dropdowns, segmented filter, facets, filter chips, filter sheet, pagination, row to part to BackLink, gallery, add to list, quantity calculator, offers filters and sort, my list, CSV export escaping, pasted BOM (empty, example, over the cap), 404, reduced motion, and the four-rows-per-phone contract.
-- Warnings are not failures: Latin digits inside shop-supplied titles (owner decision pending) and dead shop images (a 502 from `/api/img`).
+- Warnings are not failures: Latin digits inside shop-supplied titles (kept Latin by owner decision, 2026-12-18) and dead shop images (a 502 from `/api/img`).
 - A new page, component or control must be added to this script in the same change.
