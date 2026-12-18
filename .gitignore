@@ -3,6 +3,7 @@ __pycache__/
 .scrapy/
 .pytest_cache/
 data/*.db
+data/*.db-*
 data/jobs/
 *.log
 graft/
