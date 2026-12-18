@@ -12,7 +12,7 @@ export function SortSelect({ state }: { state: SearchState }) {
   const router = useRouter();
   const options = [
     ...(state.q ? [{ value: "relevance", label: "مرتبط‌ترین" }] : []),
-    { value: "shops", label: "بیشترین فروشنده" },
+    { value: "shops", label: "بیشترین فروشگاه" },
     { value: "price", label: "ارزان‌ترین" },
   ];
   return (

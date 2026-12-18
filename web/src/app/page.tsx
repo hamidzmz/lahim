@@ -64,12 +64,12 @@ export default async function Home() {
         <section className="grid grid-cols-1 gap-6 overflow-hidden rounded-2xl border border-line bg-label p-5 sm:p-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 [&>*]:min-w-0">
           <div className="flex flex-col justify-center">
             <h1 className="text-[clamp(1.75rem,4.2vw,2.75rem)] font-black leading-[1.45] tracking-tight text-ink">
-              قیمت قطعات الکترونیکی در همهٔ فروشگاه‌ها،
+              قیمت قطعات الکترونیکی در فروشگاه‌های ایران،
               <br className="hidden sm:block" /> اصل و کپی جدا از هم
             </h1>
             <p className="mt-3 max-w-[56ch] text-base leading-8 text-ink-2">
-              شمارهٔ قطعه را همان‌طور که روی برد نوشته شده جست‌وجو کنید. قیمت همهٔ فروشگاه‌ها برای همان قطعه و همان پکیج
-              کنار هم می‌آید و قیمت‌های غیرواقعی در مقایسه حساب نمی‌شوند.
+              شمارهٔ قطعه را همان‌طور که روی برد نوشته شده جست‌وجو کنید. قیمت فروشگاه‌ها برای همان قطعه و همان پکیج
+              کنار هم می‌آید و قیمت‌های مشکوک در مقایسه حساب نمی‌شوند.
             </p>
             <div className="mt-6 max-w-2xl">
               <SearchBox size="lg" />

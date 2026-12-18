@@ -46,8 +46,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
     <section aria-labelledby="offers-h" className="mt-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="offers-h" className="text-xl font-extrabold text-ink">
-                      قیمت در فروشگاه‌ها
-
+          قیمت در فروشگاه‌ها
         </h2>
         <div className="flex items-center gap-2 text-sm text-ink-2">
           <ArrowDownWideNarrow className="size-4" aria-hidden />
@@ -93,7 +92,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
 
       {rows.length === 0 ? (
         <p className="mt-4 rounded-[var(--radius-label)] bg-label p-4 text-ink-2 ring-1 ring-line">
-          با این فیلتر کالای موجودی پیدا نشد.
+          با این فیلتر قیمتی پیدا نشد.
         </p>
       ) : (
         <div className="mt-3 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
