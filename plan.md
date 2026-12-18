@@ -26,7 +26,7 @@ Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.p
 - [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
 - [x] `tests/test_matching_grouping.py` (105 tests); evaluation before and after recorded in `docs/MATCHING.md`.
 - [x] Rebuild the snapshot to temporary copies (before: code at `4488830`; after: this branch) from the owner's `data/parts.db` (Git LFS, commit `0bc38e5`), re-run `scripts/audit_grouping.py` (now takes `--db` and `--out`), evaluate with `--db`; numbers in `docs/MATCHING.md`. The repository's `data/parts.db` is unchanged.
-- [x] CH340 question (owner delegated it): the USB bridge named in the title splits Uno, Nano and Mega 2560; evidence and relabelled gold rows in `docs/MATCHING.md`.
+- [x] CH340 question: owner decided 2026-12-18 ("Keep one group"). The USB bridge stays an attribute (`attrs["usb_chip"]`); the bridge split in `board_identity` and the 24 relabelled gold rows in `data/eval` were reverted. Recorded in `docs/MATCHING.md`.
 - [x] Real-snapshot defects fixed: non-Arduino "nano" boards, Uno Q and bundles, adapters and cases, ESP32 boards in NodeMCU / Wemos groups, Wemos D1 R2 / Mini Pro, NodeMCU with OLED, Pico look-alikes, LilyPad modules, ProMega 128; genuine boards no longer flagged too high.
 
 ## 3. Verification Gate (Verifier Agent)
@@ -53,7 +53,7 @@ Run 8, commit `9d9896e`, verifier agent: **FAIL (narrow)**. `706 passed, 12 skip
 
 ## 4. Review and Merge Readiness
 
-Owner instruction 2026-12-18: merge into `feat/excel-bom-import` (the repository has no `main`; that branch is the default and the one the owner's PC pulls). Open question for the owner: whether CH340 clones and original R3 boards stay one group. Known low item: "قابلمه" is read as TO-3 for any part, so a thermal switch gets a TO-3 label (its group is unchanged).
+Owner instruction 2026-12-18: merge into `feat/excel-bom-import` (the repository has no `main`; that branch is the default and the one the owner's PC pulls). The CH340 question is closed: the owner chose one group (2026-12-18); the first version's bridge split was reverted. Known low item: "قابلمه" is read as TO-3 for any part, so a thermal switch gets a TO-3 label (its group is unchanged).
 
 ---
 

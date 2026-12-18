@@ -327,9 +327,6 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
                 return "", attrs, 0.3, f"{model} named without Arduino"
             if model.startswith("Raspberry Pi Pico") and not re.search(r"raspberry|رزبری|rp20[45]0", text, re.I):
                 return "", attrs, 0.3, "Pico named without Raspberry Pi"
-            if model in _ARDUINO_CLASSICS and attrs.get("usb_chip") not in (None, "16U2"):
-                # The USB bridge is part of the board's design (driver, price); see docs/MATCHING.md.
-                model = f"{model} ({attrs['usb_chip']})"
             if model == "ESP32 dev board":
                 if not pins:  # 30- vs 38-pin boards are not interchangeable; unknown pin count is unresolved
                     return f"{model} (pin count unknown)", attrs, 0.45, "ESP32 board without a pin count"
