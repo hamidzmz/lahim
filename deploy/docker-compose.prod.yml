@@ -1,0 +1,54 @@
+# Production stack for the single 1 GB / 1 vCPU server. Lives in /opt/lahim next to .env.
+# Images are built on the workstation and loaded with `docker load` (see deploy/deploy.sh), so the
+# server never builds anything and never pulls from Docker Hub. Both services listen on 127.0.0.1
+# only: the host nginx (deploy/nginx/lahim.conf.template) is the single public entry point.
+name: lahim
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+services:
+  api:
+    image: lahim-api:${LAHIM_TAG:?set LAHIM_TAG in .env}
+    restart: unless-stopped
+    # One worker: the machine has one vCPU and 1 GB of RAM. BOM imports run in their own child processes.
+    command: ["uvicorn", "partscan.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment:
+      PARTSCAN_DB: /data/parts.db
+      PARTSCAN_CORS: ${PARTSCAN_CORS:-http://localhost:3000}
+      TZ: UTC
+    volumes:
+      # Directory mount (not a single file) so a new snapshot swapped in by deploy.sh is seen after a restart.
+      - ./data:/data:ro
+      - img_cache:/cache/img
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 480m
+    logging: *logging
+    networks: [lahim]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  web:
+    image: lahim-web:${LAHIM_TAG}
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+      TZ: Asia/Tehran
+    ports:
+      - "127.0.0.1:3000:3000"
+    mem_limit: 256m
+    logging: *logging
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [lahim]
+
+networks:
+  lahim: {}
+
+volumes:
+  img_cache: {}

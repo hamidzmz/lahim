@@ -4,6 +4,33 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
+
+- **Branch**: `claude/deploy-nginx-docker-74b5c4` (from `feat/excel-bom-import` at `5d38f95`)
+- **Intent Record**: `docs/intent/2026-12-19-production-deploy.md`
+- **Status**: IN_PROGRESS
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "let's deploy the project on this server using ngnix and docker and docker compose", then "run everything I authorize that enter the server and setup the project please"
+
+## 1. Scope
+
+`deploy/` (production compose file, nginx template, server bootstrap, deploy script, README); the API image drops `apt-get` and `curl` (Python health probe in the Dockerfile and both compose files); `.dockerignore` extended. No application code change. CDN, TLS and the final domain name are a later step.
+
+## 2. Steps
+
+- [x] Production compose, nginx template, `server-setup.sh`, `deploy.sh`
+- [x] Both images build locally (`lahim-web` 278 MB, `lahim-api` 254 MB); the API container started against the real snapshot answered `/api/health` and `/api/search?q=ESP32` (127 results) and reported healthy
+- [x] Server bootstrapped (Docker 26.1.5, Compose 2.26.1, nginx 1.26.3, 2 GB swap, ufw 22/80/443)
+- [ ] Commit, then run `deploy/deploy.sh` from the committed tree
+- [ ] Smoke test through nginx, then DNS, TLS and CDN
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending. Not yet run; no verdict recorded.
+
+---
+
 # Snapshot release 2 (ESP32, 1N4007, BOM upload merged) — Implementation Plan
 
 - **Branch**: `chore/data-snapshot-showcase` (from `feat/excel-bom-import` at `9c56825`)
