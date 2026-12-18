@@ -4,6 +4,82 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Excel and CSV BOM import — Implementation Plan
+
+- **Branch**: `feat/excel-bom-import` (not yet created)
+- **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md`
+- **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`
+- **Status**: DRAFT, awaiting the owner's validation of the spec (open questions Q1 to Q10 in the spec, section 13)
+- **Authorized-By**: pending
+- **Authorization-Date**: pending
+- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a plan and spec first, to validate before implementation.
+
+## 1. Business Intent and Scope
+
+Let a workshop upload a parts-list spreadsheet (`.xlsx`, `.xlsm`, `.xls`, `.ods`, `.csv`, `.tsv`, `.txt`) and get the cheapest complete order, with automatic sheet, header and column detection, a review step, and a "no silent wrong line" guarantee measured on a fixture corpus. Not in scope: OCR, prices from the file, saving BOMs, writing Excel, any shop contact.
+
+## 2. Reuse and Boundaries
+
+Reuses the optimizer, the plan view, `parse_bom` rules, `clean_text`, `AppSelect`, `FieldLabel`, `LatinText`. Extends: `POST /api/bom/import`, structured `lines` on `POST /api/bom`, the shared API error helper with `code`, `partscan/bom/spreadsheet/`, the upload UI, the fixture corpus. New dependencies (versions checked at implementation): `openpyxl`, `python-calamine`, `defusedxml`, `python-multipart`. Laws touched: L1, L2, L4, L6, L7, L8, L9, L10, L12, S3, S5.
+
+## 3. Implementation Steps
+
+- [ ] Owner validates the spec and answers Q1 to Q10.
+- [ ] Phase 0 prototype: library choice on real files, sample formats, timings, dependency versions and advisories.
+- [ ] Phase 1: shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
+- [ ] Phase 2: `.xls`, `.ods`, boards multiplier, saved mappings, combine sheets.
+- [ ] Extend `scripts/ui-ux-audit.mjs` with the upload journeys.
+- [ ] Independent verifier run on the final commit; `REVIEW.md` entry; merge only on the owner's instruction.
+
+## 4. Verification Gate (Verifier Agent)
+
+pending (nothing implemented)
+
+## 5. Review and Merge Readiness
+
+pending
+
+---
+
+# Price spread chart (پراکندگی قیمت هر عدد) redesign — Implementation Plan
+
+- **Branch**: `feat/price-spread-chart` (not yet created)
+- **Intent Record**: `docs/intent/2026-12-18-price-spread-chart.md`
+- **Spec Reference**: `docs/specs/2026-12-18-price-spread-chart-spec.md`
+- **Status**: DRAFT, awaiting the owner's validation of the spec (open questions Q1 to Q5 in the spec, section 9)
+- **Authorized-By**: pending
+- **Authorization-Date**: pending
+- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a researched plan and spec first, to validate before implementation.
+
+## 1. Business Intent and Scope
+
+Replace the hand-drawn strip with a per-class lane dot plot (shadcn chart on Recharts): every in-stock offer visible, original, copy and unknown never blended, flagged offers outside the trusted range, cheapest trusted offer labeled per lane, tooltips and keyboard access, a link from each dot to its offers-table row. Not in scope: price over time, forecasts, API or data changes.
+
+## 2. Reuse and Boundaries
+
+Reuses the part endpoint and `Offer` type, the offers table, the authenticity tokens, `format.ts`. Extends: `components/ui/chart.tsx` (shadcn, with `web/components.json`), `lib/spread-layout.ts` (pure functions), `formatTickToman`, row anchors and highlight in the offers table. New dependency: `recharts` (version checked at implementation); `vitest` (dev) pending the owner's decision. Laws touched: L2, L4, L9, L10, L12, S5.
+
+## 3. Implementation Steps
+
+- [ ] Owner validates the spec and answers Q1 to Q5.
+- [ ] Prototype: Recharts scatter with the shadcn wrapper; confirm keyboard behavior and measure the bundle against the budget (fall back to option B if it fails).
+- [ ] `layoutSpread` pure function and tests (per-lane median and range, flagged excluded, dodge, 1-2-5 ticks, log or linear rule).
+- [ ] Chart component, tooltip, legend, summary lines, caption with crawl date, empty and small states.
+- [ ] Offers-table linking (anchors, highlight, filter sync).
+- [ ] Palette validation with the dataviz script; record the result.
+- [ ] Extend `scripts/ui-ux-audit.mjs` with the chart checks.
+- [ ] Independent verifier run; `REVIEW.md` entry; merge only on the owner's instruction.
+
+## 4. Verification Gate (Verifier Agent)
+
+pending (nothing implemented)
+
+## 5. Review and Merge Readiness
+
+pending
+
+---
+
 # ParsPardaz-family UI redesign and AI-SDLC adoption — Implementation Plan
 
 - **Branch**: `feat/parspardaz-ui-redesign`
@@ -67,7 +143,7 @@ Changes made after the PASS, not independently verified:
 - `scripts/ui-ux-audit.mjs`: the over-cap and flagged-price checks now require the specific message and a page that has flagged rows (F3); waits raised from 4 s to 7 s and a warm-up pass added (F1). After these edits the script passed three consecutive runs against a freshly restarted server: `Checks: 99 Passed: 92 Warnings: 7 Failed: 0`.
 - This plan entry (F4).
 
-These need a verifier run before merge.
+These were verified by a fourth independent run on `cb97bad`: verdict **PASS**. Evidence: `.venv/Scripts/python -m pytest -q` exit 0, `55 passed`; `npm run lint`, `npx tsc --noEmit`, `npm run build` exit 0; `node scripts/ui-ux-audit.mjs` twice, exit 0, `Checks: 98 Passed: 92 Warnings: 6 Failed: 0` and `Checks: 99 Passed: 92 Warnings: 7 Failed: 0`; the BOM cap behaviour measured at 390x844 and 1440x900 (101 non-empty lines and 20,007 characters: 0 requests and a Persian `role=alert` naming ۱۰۰ ردیف and ۲۰۰۰۰ نویسه; exactly 100 lines and exactly 20,000 characters: 1 request each; blank lines interleaved: allowed; Persian digits: allowed; alert clears after a fix); the API still rejects 101 lines (400) and 20,001 characters (422); `/search?q=LM2596` shows four fully visible rows (row 4 bottom 809 of 844) with no target under 44px and no overflow. Open low finding F1: the client counts every non-empty line while the API skips `#` comment lines and a CSV header, so a list of 100 rows plus a comment or header is blocked in the browser although the API accepts it; it is to be fixed by sharing the line rules with the server in the Excel import change (`docs/specs/2026-12-18-excel-bom-import-spec.md`, pipeline stage 7). Known audit false-green risks recorded by the verifier: the over-cap check does not assert the 20,000-character path or the zero-request outcome, the warm-up swallows errors, and the Latin-digit and dead-image checks are warnings only.
 
 ## 5. Review and Merge Readiness
 
