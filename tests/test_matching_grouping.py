@@ -207,7 +207,7 @@ def test_labelled_sample_not_worse_than_before_the_rule_change():
 @pytest.mark.parametrize("title, expected", [
     ("خازن الکترولیت 100 میکرو فاراد 50VDC", "passive:capacitor electrolytic 100µf 50v"),
     ("خازن 100uF 16Vdc", "passive:capacitor 100µf 16v"),
-    ("خازن 100nF 400VAC X2", "passive:capacitor 100nf 400v"),
+    ("خازن 100nF 400VAC X2", "passive:capacitor 100nf 400vac"),
 ])
 def test_capacitor_rating_written_as_vdc_or_vac_is_kept(title, expected):
     assert key(title) == expected
@@ -232,3 +232,19 @@ def test_persian_mega_and_voltage_words_are_not_misread(title, expected):
 ])
 def test_part_named_with_the_board_it_fits_stays_that_part(title, expected):
     assert key(title) == expected
+
+
+# --- Regressions found by the independent verifier (run 2) ---------------------------------------
+@pytest.mark.parametrize("title, expected", [
+    ("میکروکنترلر ESP32 برد توسعه 30 پین", "board:ESP32 dev board 30-pin"),
+    ("میکروکنترلر آردوینو اونو Arduino UNO R3", "board:Arduino Uno"),
+    ("میکروکنترلر ATMEGA328P-PU مناسب Arduino Uno", "chip:ATMEGA328P:DIP"),
+    ("برد آردوینو مگا پرو مینی", "board:Arduino Mega 2560 Pro Mini"),
+    ("آردوینو مگاپرو", "board:Arduino Mega 2560 Pro Mini"),
+])
+def test_dev_board_named_outright_after_a_chip_word_is_a_board(title, expected):
+    assert key(title) == expected
+
+
+def test_ac_rated_capacitor_is_not_the_dc_rated_one():
+    assert key("خازن 100nF 400VAC X2") != key("خازن 100nF 400V")

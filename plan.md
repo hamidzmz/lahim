@@ -33,7 +33,9 @@ Run 1, commit `fdb5ebf`, verifier agent: **FAIL**.
 - Passed: `.venv/bin/python -m pytest -q --continue-on-collection-errors` `653 passed, 12 skipped, 1 error` (parent `4488830`: `592 passed, 12 skipped, 1 error`; the error is `tests/test_bom_import_api.py` without `data/parts.db`, INFRA_FAILURE on both). Evaluation: no metric worse (dev wrong merges 17 to 15). 61 of 1,951 eval titles changed key: about 52 better, 7 neutral, 1 slightly worse (a thermal switch labelled TO-3 by "قابلمه"). Levels 2 to 5 not applicable (no `web/` change).
 - Findings (PRODUCT_FAILURE, adversarial titles): F1 capacitor ratings written `50VDC` / `400VAC` dropped; F2 Persian "مگا" inside مگاهرتز / مگابایت read as Mega; F3 chip titles that name a board ("آی سی CH340G مناسب برد آردوینو نانو") left their chip group; F4 "ماژول کیت شارژر" became a kit; F5 "15V" read as Pro Mini 5V. S5 gap: no separate spec or `REVIEW.md` entry (`docs/MATCHING.md` section serves as the spec).
 - Fixes in `297871e`: VDC/VAC accepted; `_MEGA_FA` guard; a title opening with a chip or passive word is never a board; a title opening with "ماژول" is never a kit; left boundary on the Pro Mini voltage. 12 regression tests. After the fixes: `665 passed, 12 skipped, 1 error`; evaluation unchanged from run 1 (dev 15 wrong, 0.940 / 0.926).
-- Run 2: pending.
+Run 2, commit `cf471f3`, verifier agent: **FAIL (narrow)**. `665 passed, 12 skipped, 1 error` (INFRA, as above); evaluation identical to run 1; F1 to F5 confirmed fixed; 0 eval keys moved between runs 1 and 2. Findings: V2-1 PRODUCT_FAILURE, a title that opens with a chip word but names a dev board outright ("میکروکنترلر ESP32 برد توسعه 30 پین") became a chip; V2-2 low, a VAC rating shared a key with the same V rating; V2-3 low and pre-existing, Persian "پرو" not read in Mega Pro titles.
+- Fixes: the chip-lead guard yields to `_STRONG_BOARD` wording unless the title says the part fits a board (`مناسب`, `برای`, `for`); `VAC` kept in capacitor keys; "مگا پرو" / "مگاپرو" read as Mega Pro Mini. 6 regression tests. `671 passed, 12 skipped, 1 error`; evaluation unchanged; 0 eval keys moved.
+- Run 3: pending.
 
 ## 4. Review and Merge Readiness
 

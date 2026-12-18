@@ -39,6 +39,12 @@ _ACCESSORY = re.compile(
 _KIT = re.compile(r"کیت(?!\s*توسعه)")
 # A title that starts with a display ("نمایشگر LCD رنگی 3.2 اینچ آردوینو Mega") sells the display made for a
 # board, not the board.
+_STRONG_BOARD = re.compile(
+    r"برد توسعه|dev ?kit|dev ?board|development board|arduino\s*(?:uno|nano|mega|pro|leonardo|due)"
+    r"|(?:30|38)\s*(?:pin|پایه|پین)",
+    re.I,
+)
+_FITS = re.compile(r"مناسب|برای|سازگار|\bfor\b|\bcompatible\b", re.I)
 _DISPLAY_LEAD = re.compile(r"^\s*(?:ماژول\s*)?(?:نمایشگر|صفحه ?نمایش|ال ?سی ?دی|lcd|tft|oled|display)", re.I)
 # Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
 _ACCESSORY_WEAK = re.compile(r"کابل|cable|سوکت|socket|آداپتور|adapter", re.I)
@@ -72,8 +78,12 @@ def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
     if _DISPLAY_LEAD.match(text) and (package == "BOARD" or _BOARD.search(text)):
         return "accessory", "title sells a display made for a board"
     # A title that opens with a chip or passive word sells that part, even when it names the board it fits
-    # ("آی سی CH340G مناسب برد آردوینو نانو", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو").
-    if (package == "BOARD" or _BOARD.search(text)) and not (_CHIP_WORDS.match(text) or _PASSIVE.match(text)):
+    # ("آی سی CH340G مناسب برد آردوینو نانو", "میکروکنترلر ATMEGA328P-PU با بوت لودر آردوینو"), unless it
+    # names a development board outright and not as what the part fits ("میکروکنترلر ESP32 برد توسعه 30 پین").
+    part_lead = bool(_CHIP_WORDS.match(text) or _PASSIVE.match(text))
+    if part_lead and _STRONG_BOARD.search(text) and not _FITS.search(text):
+        part_lead = False
+    if (package == "BOARD" or _BOARD.search(text)) and not part_lead:
         return "board", "title names a dev board"
     if package == "MODULE" or (_MODULE.search(text) and not _CHIP_WORDS.match(text)):
         return "module", "title names a module"
@@ -215,7 +225,7 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"(?<!at)(?:mega|"+_MEGA_FA+r").{0,40}(?:wi-?fi|esp8266|وای ?فای)|(?:wi-?fi|esp8266).{0,40}(?<!at)mega"
                 r"|atmega2560\s*\+\s*esp8266", re.I),
      "Arduino Mega 2560 + WiFi (ESP8266)"),
-    (re.compile(r"(?<!at)(?:mega|"+_MEGA_FA+r").{0,20}\bpro\b|\bpro\s*(?:mini\s*)?mega", re.I), "Arduino Mega 2560 Pro Mini"),
+    (re.compile(r"(?<!at)(?:mega|"+_MEGA_FA+r").{0,20}(?:\bpro\b|پرو)|\bpro\s*(?:mini\s*)?mega|مگا ?پرو", re.I), "Arduino Mega 2560 Pro Mini"),
     (re.compile(r"mega\s*2560|\bmega\b|مگا\s*2560|آردوینو\s*مگا", re.I), "Arduino Mega 2560"),
     (re.compile(r"lgt8f328p", re.I), "LGT8F328P Pro Mini EVB"),
     # Pro Mini 3.3 V (8 MHz) and 5 V (16 MHz) are different boards; the voltage is added in board_identity.
@@ -345,8 +355,10 @@ def passive_identity(title: str, package: str) -> tuple[str, float, str]:
         m = re.search(r"(\d+(?:\.\d+)?)\s*(uf|nf|pf|میکرو|نانو|پیکو)", low)
         # Kilovolt ratings first ("1KV", "2 کیلو ولت"): a 1 kV disc is not the 50 V part of the same value.
         kilo = re.search(r"(\d+(?:\.\d+)?)\s*(?:kv|کیلو ?ولت)", low)
-        volt = None if kilo else re.search(r"(\d+(?:\.\d+)?)\s*(?:v(?:dc|ac)?|ولت)(?![a-z])", low)
-        rating = f"{kilo.group(1)}kV" if kilo else (volt.group(1) + "V" if volt else "")
+        volt = None if kilo else re.search(r"(\d+(?:\.\d+)?)\s*(v(?:dc|ac)?|ولت)(?![a-z])", low)
+        # An AC rating (X2 safety and film caps) is not the DC rating with the same number.
+        rating = f"{kilo.group(1)}kV" if kilo else (
+            volt.group(1) + ("VAC" if volt.group(2) == "vac" else "V") if volt else "")
         kind = next((name for pattern, name in _CAP_KINDS if pattern.search(low)), "")
         # A stated SMD size or the word SMD is part of the identity; a missing one is not guessed.
         size = re.search(r"\b(0201|0402|0603|0805|1206|1210|1812)\b", low)
