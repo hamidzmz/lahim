@@ -1,0 +1,115 @@
+python 3.12.14, openpyxl 3.1.5, python-calamine ?
+
+=== A. What each reader exposes (hidden rows, merged cells, sheet visibility)
+- merged cells, xlsx
+    openpyxl ['A1:G1']
+    calamine [((0, 0), (0, 6))]
+- hidden rows, xlsx (expected 4)
+    openpyxl 4 found
+    calamine has row-visibility API: False
+- hidden rows, xls (expected 3)
+    xlrd 3 found
+    calamine: no API
+- merged cells, xls
+    xlrd [(0, 1, 0, 7)]
+    calamine [((0, 0), (0, 6))]
+- hidden rows, ods (expected 3)
+    content.xml has 3 collapsed rows
+    calamine: no API
+- sheet visibility, xlsx
+    openpyxl [('BOM', 'visible'), ('BOM old', 'hidden'), ('Calc', 'veryHidden')]
+    calamine [('BOM', 'SheetVisibleEnum.Visible'), ('BOM old', 'SheetVisibleEnum.Hidden'), ('Calc', 'SheetVisibleEnum.VeryHidden')]
+
+=== B. How values come back (numbers, dates, errors, formulas)
+- float quantity 2.0: openpyxl formulas-mode 4 (n); data_only 4 (n); calamine 4.0 (float)
+- date / numeric part cells: openpyxl formulas-mode datetime.datetime(2026, 3, 4, 0, 0) (d); data_only datetime.datetime(2026, 3, 4, 0, 0) (d); calamine datetime.date(2026, 3, 4) (date)
+- #N/A cells: openpyxl formulas-mode '#N/A' (e); data_only '#N/A' (e); calamine '' (str)
+- formula, no cached value: openpyxl formulas-mode '=2*1' (f); data_only None (n); calamine '' (str)
+- formula, cached value: openpyxl formulas-mode 1 (n); data_only 1 (n); calamine 1.0 (float)
+- ints: openpyxl ['1k', None, '2.2k'] calamine ['1k', '', '2.2k']
+
+=== E. Whole corpus: do both readers open every readable file, and do they agree?
+- F-02 xlsx bytes named .csv: openpyxl by path refused (InvalidFileException: decides by the file extension); calamine by path opened; both open from bytes: True
+- calamine opened 154 files, failed 0; xlsx where openpyxl and calamine text differ: 12
+    ('P-05_damaged-part-cells_en.xlsx', 'BOM', "2 text cells differ, e.g. [(1, 1, '2026-03-04'), (1, 1, '2026-03-04 00:00:00')]")
+    ('P-05_damaged-part-cells_fa.xlsx', 'فهرست قطعات', "2 text cells differ, e.g. [(1, 1, '2026-03-04'), (1, 1, '2026-03-04 00:00:00')]")
+    ('Q-05_bad-qty_en.xlsx', 'BOM', "2 text cells differ, e.g. [(4, 2, '-3'), (4, 2, '-3.0')]")
+    ('Q-05_bad-qty_fa.xlsx', 'فهرست قطعات', "2 text cells differ, e.g. [(4, 2, '-3'), (4, 2, '-3.0')]")
+    ('Q-09_formula-qty_en.xlsx', 'BOM', "2 text cells differ, e.g. [(3, 2, '=2*1'), (6, 2, '=1*1')]")
+    ('Q-09_formula-qty_fa.xlsx', 'فهرست قطعات', "2 text cells differ, e.g. [(3, 2, '=2*1'), (6, 2, '=4*1')]")
+    ('Q-09b_formula-qty_en.xlsx', 'BOM', "2 text cells differ, e.g. [(3, 2, '=1*1'), (6, 2, '=4*1')]")
+    ('Q-09b_formula-qty_fa.xlsx', 'فهرست قطعات', "2 text cells differ, e.g. [(3, 2, '=2*1'), (6, 2, '=3*1')]")
+
+=== C. Speed and memory (child process per run; the cap is 5,000 rows x 60 columns, 5 MB)
+- 5000 rows x 10 cols, file 208 KB
+    openpyxl-normal    {"rows": 5001, "seconds": 0.878, "rss_delta_mb": 21.5}
+    openpyxl-readonly  {"rows": 5001, "seconds": 0.971, "rss_delta_mb": 1.2}
+    calamine           {"rows": 5001, "seconds": 0.071, "rss_delta_mb": 1.7}
+- 5000 rows x 60 cols, file 1008 KB
+    openpyxl-normal    {"rows": 5001, "seconds": 6.544, "rss_delta_mb": 123.4}
+    openpyxl-readonly  {"rows": 5001, "seconds": 7.018, "rss_delta_mb": 0.9}
+    calamine           {"rows": 5001, "seconds": 0.372, "rss_delta_mb": 1.8}
+
+=== D. Hostile and broken files: what each reader does (exception type, time, memory)
+- F-05 truncated xlsx (3281 bytes)
+    openpyxl  {"result": "zipfile.BadZipFile: File is not a zip file", "seconds": 0.001, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.ZipError: invalid Zip archive: Could not find EOCD", "seconds": 0.0, "rss_delta_mb": 0.2}
+- F-05b garbage in a ZIP header (904 bytes)
+    openpyxl  {"result": "zipfile.BadZipFile: File is not a zip file", "seconds": 0.001, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.ZipError: invalid Zip archive: Could not find EOCD", "seconds": 0.001, "rss_delta_mb": 0.2}
+- F-06 encrypted (10752 bytes)
+    openpyxl  {"result": "zipfile.BadZipFile: File is not a zip file", "seconds": 0.001, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.PasswordError: Workbook is password protected", "seconds": 0.001, "rss_delta_mb": 0.2}
+- F-07 zip bomb (60 MB inside) (66589 bytes)
+    openpyxl  {"result": "read ok, sheets ['BOM'], rows 7", "seconds": 0.371, "rss_delta_mb": 0.6}
+    calamine  {"result": "read ok, sheets ['BOM'], rows 7", "seconds": 0.061, "rss_delta_mb": 1.0}
+- F-08 external entity (5366 bytes)
+    openpyxl  {"result": "builtins.ValueError: Unable to read workbook: could not read worksheets from M:\\Torob-AI Product Engineer\\tests", "seconds": 0.007, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.XmlError: at 0..0: unrecognized entity `&xxe;`", "seconds": 0.001, "rss_delta_mb": 0.6}
+- F-08b nested entities (5394 bytes)
+    openpyxl  {"result": "builtins.ValueError: Unable to read workbook: could not read worksheets from M:\\Torob-AI Product Engineer\\tests", "seconds": 0.007, "rss_delta_mb": 1.1}
+    calamine  {"result": "python_calamine.XmlError: at 0..0: unrecognized entity `&a5;`", "seconds": 0.001, "rss_delta_mb": 0.0}
+- F-09 xlsm macro (5681 bytes)
+    openpyxl  {"result": "read ok, sheets ['BOM'], rows 11", "seconds": 0.009, "rss_delta_mb": 0.5}
+    calamine  {"result": "read ok, sheets ['BOM'], rows 11", "seconds": 0.001, "rss_delta_mb": 0.0}
+- F-10 external link (6296 bytes)
+    openpyxl  {"result": "read ok, sheets ['BOM'], rows 11", "seconds": 0.009, "rss_delta_mb": 0.0}
+    calamine  {"result": "read ok, sheets ['BOM'], rows 11", "seconds": 0.001, "rss_delta_mb": 0.6}
+- F-11 PDF named xlsx (252 bytes)
+    openpyxl  {"result": "zipfile.BadZipFile: File is not a zip file", "seconds": 0.001, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.ZipError: invalid Zip archive: Could not find EOCD", "seconds": 0.001, "rss_delta_mb": 0.1}
+- F-03 empty file (0 bytes)
+    openpyxl  {"result": "zipfile.BadZipFile: File is not a zip file", "seconds": 0.001, "rss_delta_mb": 0.0}
+    calamine  {"result": "python_calamine.ZipError: invalid Zip archive: Could not find EOCD", "seconds": 0.0, "rss_delta_mb": 0.1}
+- openpyxl XML backend here: LXML=True, DEFUSEDXML=True
+
+=== F. Prototype scanner (defusedxml) for what calamine cannot see, checked against the corpus labels
+- PASS R-05 en hidden rows (found 4, expected 4)
+- PASS R-06 en hidden rows (found 4, expected 4)
+- PASS R-13 en error cells (['C5', 'C9'])
+- PASS Q-09 en formulas without / with cached value (2 uncached, 2 cached)
+- PASS F-09 en macro part 
+- PASS F-10 en external link 
+- PASS H-02 en merged range 
+- PASS S-03 en sheet states ['visible', 'hidden', 'veryHidden']
+- PASS F-07 en rejected as import_unsafe (got import_unsafe: 62933641 bytes uncompressed)
+- PASS F-08 en rejected as import_unsafe (got import_unsafe: DOCTYPE in xl/worksheets/sheet1.xml)
+- PASS F-08b en rejected as import_unsafe (got import_unsafe: DOCTYPE in xl/worksheets/sheet1.xml)
+- PASS F-05 en rejected as import_corrupt (got import_corrupt: File is not a zip file)
+- PASS F-05b en rejected as import_corrupt (got import_corrupt: File is not a zip file)
+- PASS R-05 fa hidden rows (found 1, expected 1)
+- PASS R-06 fa hidden rows (found 3, expected 3)
+- PASS R-13 fa error cells (['F5', 'F9'])
+- PASS Q-09 fa formulas without / with cached value (2 uncached, 2 cached)
+- PASS F-09 fa macro part 
+- PASS F-10 fa external link 
+- PASS H-02 fa merged range 
+- PASS S-03 fa sheet states ['visible', 'hidden', 'veryHidden']
+- PASS F-07 fa rejected as import_unsafe (got import_unsafe: 62934326 bytes uncompressed)
+- PASS F-08 fa rejected as import_unsafe (got import_unsafe: DOCTYPE in xl/worksheets/sheet1.xml)
+- PASS F-08b fa rejected as import_unsafe (got import_unsafe: DOCTYPE in xl/worksheets/sheet1.xml)
+- PASS F-05 fa rejected as import_corrupt (got import_corrupt: File is not a zip file)
+- PASS F-05b fa rejected as import_corrupt (got import_corrupt: File is not a zip file)
+- PASS scanner reads every readable xlsx/xlsm in the corpus (140/140)
+- scanner on 5000 x 60: 2.398 s, rss +0.0 MB, sheets 1
+- scanner checks: 27/27 pass

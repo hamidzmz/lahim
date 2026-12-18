@@ -286,7 +286,7 @@ All stages are deterministic functions (no model calls, no network). Package: `p
 
 ## 11. Phases and Prototype Tasks
 
-- **Phase 0 (prototype, one day)**: confirm the library choice on real files: merged-cell and hidden-row support in `python-calamine` versus `openpyxl`, `.xls` and `.ods` behavior, memory in read-only mode, timing; author the Digi-Key, Mouser and Altium sample formats from public descriptions; pick the final versions after checking advisories.
+- **Phase 0 (prototype, one day)**, done 2026-12-18; results and recommendations in `docs/reports/2026-12-18-excel-import-phase0.md`, awaiting the owner's approval (section 15): confirm the library choice on real files: merged-cell and hidden-row support in `python-calamine` versus `openpyxl`, `.xls` and `.ods` behavior, memory in read-only mode, timing; author the Digi-Key, Mouser and Altium sample formats from public descriptions; pick the final versions after checking advisories.
 - **Phase 1**: shared error helper and BOM `code`s; the `spreadsheet` package for `.xlsx` and CSV; the import endpoint; the upload UI with steps 1 to 3; corpus and tests.
 - **Phase 2**: `.xls` and `.ods`; boards multiplier; saved mapping per header signature in the browser; "combine all sheets".
 - **Phase 3 (candidates)**: German and Chinese header aliases, an Excel export of the plan, a per-line "choose another match" panel using the existing alternatives.
@@ -331,3 +331,15 @@ The owner answered "Take recommended" to the question listing these choices. The
 10. **Q10**: no answer was given about real BOM files. Phase 1 proceeds with a generated corpus; the owner can add anonymized real files at any time.
 
 Status after these decisions: the design is validated; **implementation has not started and waits for the owner's explicit go-ahead.**
+
+---
+
+## 15. Phase 0 Results (2026-12-18), proposed amendments
+
+Measured on the corpus; full report `docs/reports/2026-12-18-excel-import-phase0.md`. If the owner approves, these replace the matching statements above:
+
+- **Reader (sections 3 and 4, dependencies)**: `python-calamine` is the one reader for xlsx, xlsm, xls and ods. `openpyxl` is dropped from the product plan and stays a test dependency. Reason: at 5,000 rows x 60 columns openpyxl needs 6.5 s and 123 MB, calamine 0.38 s and 1.6 MB; calamine also exposes merged ranges, sheet visibility and password detection.
+- **Facts calamine cannot give** (hidden rows and columns, error cells, formula state, macro and external-link parts) come from a small `defusedxml` scanner for `.xlsx` (prototype: 27 of 27 checks, 140 of 140 corpus files, 2.4 s worst case before optimization). Formats `.xls` and `.ods` get a preview note that these facts are not detectable (`.ods` hidden rows are added in phase 2 by scanning `content.xml`).
+- **Order of work per upload**: size, magic bytes, ZIP entry count, uncompressed size and ratio, DOCTYPE/ENTITY scan, then the reader; library exceptions map to the codes of section 6.1 (`ZipError` to `import_corrupt`, `PasswordError` to `import_encrypted`, `XmlError` to `import_unsafe`). The extension is never trusted.
+- **Dependencies for Phase 1**: `python-calamine`, `defusedxml` (declared explicitly: the API image does not install Scrapy, which pulls it in today), `python-multipart` (latest release, at or above the fixed one; own 5 MB streaming limit). Versions and advisories are rechecked on the day.
+- **Open evidence gaps**: the Docker wheel build, Digi-Key and Mouser header layouts (need a real export), real Excel and LibreOffice files.
