@@ -208,4 +208,5 @@ These were verified by a fourth independent run on `cb97bad`: verdict **PASS**. 
 - **Evaluated By**: pending
 - **Review Date**: pending
 - **Checklist**: `REVIEW.md`
-- **Open items for the owner**: Latin digits inside shop-supplied titles (decision pending); the L1, L2, L9 and L11 known gaps listed in `.claude/rules/core-invariants.md`; the audit's known blind spots (error boundary, contrast over images, focus rings beyond the first ten tab stops).
+- **Owner decision (2026-12-18)**: Latin digits inside shop-supplied titles stay as the shop wrote them ("Keep Latin digits"); the audit still lists them as a warning, which is expected.
+- **Open items for the owner**: the L1, L2, L9 and L11 known gaps listed in `.claude/rules/core-invariants.md`; the audit's known blind spots (error boundary, contrast over images, focus rings beyond the first ten tab stops).

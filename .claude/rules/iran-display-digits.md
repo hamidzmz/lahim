@@ -28,9 +28,10 @@ Every visible number, price and date in the Lahim UI goes through `web/src/lib/f
 2. **Totals** use `formatTomanShort` only where compact is wanted and the exact figure is available elsewhere on the page.
 3. **Dates**: show the Jalali date from `formatDate` for the crawl snapshot, and `formatAgo` for freshness. Storage and API values are ISO UTC; conversion happens only in presentation.
 4. **Latin part numbers stay Latin** (`IRF3205`, `LM2596`, `ESP32-WROOM-32`). Do not convert digits inside a part number, package name (`TO-220`, `SOP-8`) or model string. Render them in an isolated left-to-right element (`web/src/components/part-number.tsx` is the component for part numbers; use `dir="ltr"` with `unicode-bidi: isolate` for other Latin tokens).
-5. **Form inputs**: the input value may contain Persian digits; run it through `toAsciiDigits` before parsing or putting it in a URL. Never show raw ASCII digits for a quantity or price the user typed; show it back through the formatters.
-6. **Tabular alignment**: wrap columns of figures in the shared `.num` utility (tabular, lining numerals) from `globals.css`.
-7. **No inline digit strings in JSX**: do not hand-write `۱۲۰۰۰` or `12,000` in markup for data. Literal numbers in copy (for example "۴ ردیف") are fine if they are static prose.
+5. **Shop-supplied titles keep their own digits.** Text copied from a shop, such as an offer title, is shown as the shop wrote it, Latin digits included (owner decision, 2026-12-18). Figures Lahim produces itself (prices, counts, dates) still go through `format.ts`.
+6. **Form inputs**: the input value may contain Persian digits; run it through `toAsciiDigits` before parsing or putting it in a URL. Never show raw ASCII digits for a quantity or price the user typed; show it back through the formatters.
+7. **Tabular alignment**: wrap columns of figures in the shared `.num` utility (tabular, lining numerals) from `globals.css`.
+8. **No inline digit strings in JSX**: do not hand-write `۱۲۰۰۰` or `12,000` in markup for data. Literal numbers in copy (for example "۴ ردیف") are fine if they are static prose.
 
 ```tsx
 // BAD — Latin digits, unit repeated, local formatting
