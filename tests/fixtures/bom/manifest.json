@@ -18,7 +18,7 @@
    "title": "R1, R2 | R1 R2 | R1;R2 | one per line",
    "note": "",
    "seed": "20261218:D-01:en",
-   "size": 5549,
+   "size": 5550,
    "params": {},
    "expect": {
     "error": null,
@@ -175,7 +175,7 @@
    "title": "R1, R2 | R1 R2 | R1;R2 | one per line",
    "note": "",
    "seed": "20261218:D-01:fa",
-   "size": 5695,
+   "size": 5696,
    "params": {},
    "expect": {
     "error": null,
@@ -332,7 +332,7 @@
    "title": "R1-R4 and C10~C12 ranges",
    "note": "",
    "seed": "20261218:D-02:en",
-   "size": 5340,
+   "size": 5341,
    "params": {},
    "expect": {
     "error": null,
@@ -465,7 +465,7 @@
    "title": "R1-R4 and C10~C12 ranges",
    "note": "",
    "seed": "20261218:D-02:fa",
-   "size": 5480,
+   "size": 5481,
    "params": {},
    "expect": {
     "error": null,
@@ -598,7 +598,7 @@
    "title": "One cell mixing R, C and U designators",
    "note": "",
    "seed": "20261218:D-03:en",
-   "size": 5343,
+   "size": 5350,
    "params": {},
    "expect": {
     "error": null,
@@ -709,7 +709,7 @@
    "title": "One cell mixing R, C and U designators",
    "note": "",
    "seed": "20261218:D-03:fa",
-   "size": 5463,
+   "size": 5466,
    "params": {},
    "expect": {
     "error": null,
@@ -820,7 +820,7 @@
    "title": "More than 200 designators in one cell",
    "note": "",
    "seed": "20261218:D-04:en",
-   "size": 5694,
+   "size": 5702,
    "params": {},
    "expect": {
     "error": null,
@@ -905,7 +905,7 @@
    "title": "More than 200 designators in one cell",
    "note": "",
    "seed": "20261218:D-04:fa",
-   "size": 5766,
+   "size": 5768,
    "params": {},
    "expect": {
     "error": null,
@@ -1162,7 +1162,7 @@
    "title": "KiCad default CSV: Reference, Qty, Value, Footprint, Datasheet, Description",
    "note": "",
    "seed": "20261218:E-01:fa",
-   "size": 866,
+   "size": 959,
    "params": {},
    "expect": {
     "error": null,
@@ -1545,7 +1545,7 @@
      {
       "source_row": 4,
       "qty": 6,
-      "query": "مقاومت 470 0402",
+      "query": "470 0402 resistor",
       "flags": [],
       "excluded": false,
       "evidence": [
@@ -1579,7 +1579,7 @@
      {
       "source_row": 7,
       "qty": 5,
-      "query": "خازن 100pF 1206",
+      "query": "100pF 1206 capacitor",
       "flags": [],
       "excluded": false,
       "evidence": [
@@ -1591,7 +1591,7 @@
      {
       "source_row": 8,
       "qty": 2,
-      "query": "مقاومت 1k 0805",
+      "query": "1k 0805 resistor",
       "flags": [],
       "excluded": false,
       "evidence": [
@@ -1625,7 +1625,7 @@
      {
       "source_row": 11,
       "qty": 3,
-      "query": "مقاومت 1k 1206",
+      "query": "1k 1206 resistor",
       "flags": [],
       "excluded": false,
       "evidence": [
@@ -1637,7 +1637,7 @@
      {
       "source_row": 12,
       "qty": 3,
-      "query": "خازن 22pF 1206",
+      "query": "22pF 1206 capacitor",
       "flags": [],
       "excluded": false,
       "evidence": [
@@ -1674,7 +1674,7 @@
    "title": "Altium-style workbook with title rows",
    "note": "",
    "seed": "20261218:E-03:en",
-   "size": 5827,
+   "size": 5828,
    "params": {},
    "expect": {
     "error": null,
@@ -1845,7 +1845,7 @@
    "title": "Altium-style workbook with title rows",
    "note": "",
    "seed": "20261218:E-03:fa",
-   "size": 6004,
+   "size": 6005,
    "params": {},
    "expect": {
     "error": null,
@@ -2020,7 +2020,7 @@
    "title": "JLCPCB/EasyEDA: Comment, Designator, Footprint, JLCPCB Part #",
    "note": "",
    "seed": "20261218:E-04:en",
-   "size": 5504,
+   "size": 5505,
    "params": {},
    "expect": {
     "error": null,
@@ -2218,7 +2218,7 @@
    "title": "JLCPCB/EasyEDA: Comment, Designator, Footprint, JLCPCB Part #",
    "note": "",
    "seed": "20261218:E-04:fa",
-   "size": 5547,
+   "size": 5548,
    "params": {},
    "expect": {
     "error": null,
@@ -2234,7 +2234,7 @@
      {
       "source_row": 2,
       "qty": 10,
-      "query": "مقاومت 10k 0603",
+      "query": "10k 0603 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2261,7 +2261,7 @@
      {
       "source_row": 4,
       "qty": 4,
-      "query": "مقاومت 10k 0402",
+      "query": "10k 0402 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2288,7 +2288,7 @@
      {
       "source_row": 6,
       "qty": 5,
-      "query": "مقاومت 2.2k 0805",
+      "query": "2.2k 0805 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2341,7 +2341,7 @@
      {
       "source_row": 10,
       "qty": 11,
-      "query": "مقاومت 47k 0603",
+      "query": "47k 0603 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2355,7 +2355,7 @@
      {
       "source_row": 11,
       "qty": 6,
-      "query": "مقاومت 10k 1206",
+      "query": "10k 1206 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2369,7 +2369,7 @@
      {
       "source_row": 12,
       "qty": 6,
-      "query": "مقاومت 47k 0402",
+      "query": "47k 0402 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2623,7 +2623,7 @@
      {
       "source_row": 2,
       "qty": 9,
-      "query": "مقاومت 1M 0402",
+      "query": "1M 0402 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2650,7 +2650,7 @@
      {
       "source_row": 4,
       "qty": 2,
-      "query": "مقاومت 2.2k 1206",
+      "query": "2.2k 1206 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2664,7 +2664,7 @@
      {
       "source_row": 5,
       "qty": 8,
-      "query": "مقاومت 4.7k 0603",
+      "query": "4.7k 0603 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2691,7 +2691,7 @@
      {
       "source_row": 7,
       "qty": 9,
-      "query": "خازن 100pF 0805",
+      "query": "100pF 0805 capacitor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2705,7 +2705,7 @@
      {
       "source_row": 8,
       "qty": 3,
-      "query": "مقاومت 47k 0603",
+      "query": "47k 0603 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2719,7 +2719,7 @@
      {
       "source_row": 9,
       "qty": 4,
-      "query": "خازن 470uF 0402",
+      "query": "470uF 0402 capacitor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2759,7 +2759,7 @@
      {
       "source_row": 12,
       "qty": 1,
-      "query": "مقاومت 100 1206",
+      "query": "100 1206 resistor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2773,7 +2773,7 @@
      {
       "source_row": 13,
       "qty": 6,
-      "query": "خازن 100nF 0805",
+      "query": "100nF 0805 capacitor",
       "flags": [
        "qty_from_designators"
       ],
@@ -2820,6 +2820,7 @@
       "qty": 11,
       "query": "470 1206 resistor",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2834,6 +2835,7 @@
       "qty": 3,
       "query": "1k 0805 resistor",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2848,6 +2850,7 @@
       "qty": 2,
       "query": "1N4007",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2860,7 +2863,9 @@
       "source_row": 18,
       "qty": 1,
       "query": "MCP2551",
-      "flags": [],
+      "flags": [
+       "qty_from_designators"
+      ],
       "excluded": false,
       "evidence": [
        "MCP2551"
@@ -2872,6 +2877,7 @@
       "qty": 2,
       "query": "100uF 1206 capacitor",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2885,7 +2891,9 @@
       "source_row": 21,
       "qty": 1,
       "query": "LM7805",
-      "flags": [],
+      "flags": [
+       "qty_from_designators"
+      ],
       "excluded": false,
       "evidence": [
        "LM7805"
@@ -2896,7 +2904,9 @@
       "source_row": 22,
       "qty": 1,
       "query": "L298N",
-      "flags": [],
+      "flags": [
+       "qty_from_designators"
+      ],
       "excluded": false,
       "evidence": [
        "L298N"
@@ -2908,6 +2918,7 @@
       "qty": 4,
       "query": "ULN2003A",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2952,6 +2963,7 @@
       "qty": 5,
       "query": "خازن 100nF 0402",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2966,6 +2978,7 @@
       "qty": 2,
       "query": "خازن 100nF 1206",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2980,6 +2993,7 @@
       "qty": 8,
       "query": "خازن 22pF 1206",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -2994,6 +3008,7 @@
       "qty": 3,
       "query": "STM32F103C8T6",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -3007,6 +3022,7 @@
       "qty": 2,
       "query": "MCP2551",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -3020,6 +3036,7 @@
       "qty": 3,
       "query": "BMP280",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -3033,6 +3050,7 @@
       "qty": 3,
       "query": "AMS1117-3.3",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -3046,6 +3064,7 @@
       "qty": 3,
       "query": "ESP32-WROOM-32",
       "flags": [
+       "qty_from_designators",
        "merged_rows"
       ],
       "excluded": false,
@@ -3355,7 +3374,7 @@
    "title": "Distributor cart export (Mouser style headers, approximate)",
    "note": "header layout written from memory of the public format; verify against a real export before relying on it",
    "seed": "20261218:E-07:en",
-   "size": 5623,
+   "size": 5624,
    "params": {},
    "expect": {
     "error": null,
@@ -3502,7 +3521,7 @@
    "title": "Distributor cart export (Mouser style headers, approximate)",
    "note": "header layout written from memory of the public format; verify against a real export before relying on it",
    "seed": "20261218:E-07:fa",
-   "size": 5766,
+   "size": 5767,
    "params": {},
    "expect": {
     "error": null,
@@ -3649,7 +3668,7 @@
    "title": "Valid xlsx, one sheet, header in row 1",
    "note": "",
    "seed": "20261218:F-01:en",
-   "size": 5652,
+   "size": 5653,
    "params": {},
    "expect": {
     "error": null,
@@ -3849,7 +3868,7 @@
    "title": "Valid xlsx, one sheet, header in row 1",
    "note": "",
    "seed": "20261218:F-01:fa",
-   "size": 5969,
+   "size": 5970,
    "params": {},
    "expect": {
     "error": null,
@@ -4651,7 +4670,7 @@
    "title": "Content type differs from the file extension",
    "note": "xlsx bytes with a .csv name: the format is decided from the bytes",
    "seed": "20261218:F-02:en",
-   "size": 5404,
+   "size": 5405,
    "params": {},
    "expect": {
     "error": null,
@@ -4780,7 +4799,7 @@
    "title": "Content type differs from the file extension",
    "note": "xlsx bytes with a .csv name: the format is decided from the bytes",
    "seed": "20261218:F-02:fa",
-   "size": 5557,
+   "size": 5558,
    "params": {},
    "expect": {
     "error": null,
@@ -5248,7 +5267,7 @@
    "title": "Truncated or corrupt archive",
    "note": "an xlsx cut at 60% of its length",
    "seed": "20261218:F-05:en",
-   "size": 3281,
+   "size": 3282,
    "params": {},
    "expect": {
     "error": "import_corrupt",
@@ -5440,7 +5459,7 @@
    "title": "Small file that expands to a huge size",
    "note": "about 60 MB of comment inside sheet1.xml, compressed to a few dozen KB",
    "seed": "20261218:F-07:en",
-   "size": 66589,
+   "size": 66590,
    "params": {},
    "expect": {
     "error": [
@@ -5480,7 +5499,7 @@
    "title": "Small file that expands to a huge size",
    "note": "about 60 MB of comment inside sheet1.xml, compressed to a few dozen KB",
    "seed": "20261218:F-07:fa",
-   "size": 66636,
+   "size": 66637,
    "params": {},
    "expect": {
     "error": [
@@ -5520,7 +5539,7 @@
    "title": "XML with an external entity, and with nested entities",
    "note": "sheet1.xml declares an external entity (a path that does not exist) and uses it",
    "seed": "20261218:F-08:en",
-   "size": 5366,
+   "size": 5367,
    "params": {},
    "expect": {
     "error": "import_unsafe",
@@ -5557,7 +5576,7 @@
    "title": "XML with an external entity, and with nested entities",
    "note": "sheet1.xml declares an external entity (a path that does not exist) and uses it",
    "seed": "20261218:F-08:fa",
-   "size": 5516,
+   "size": 5517,
    "params": {},
    "expect": {
     "error": "import_unsafe",
@@ -5594,7 +5613,7 @@
    "title": "Nested entity expansion (b)",
    "note": "five levels of nested entities (about 100,000 copies of one word if expanded)",
    "seed": "20261218:F-08b:en",
-   "size": 5394,
+   "size": 5395,
    "params": {},
    "expect": {
     "error": "import_unsafe",
@@ -5631,7 +5650,7 @@
    "title": "Nested entity expansion (b)",
    "note": "five levels of nested entities (about 100,000 copies of one word if expanded)",
    "seed": "20261218:F-08b:fa",
-   "size": 5502,
+   "size": 5503,
    "params": {},
    "expect": {
     "error": "import_unsafe",
@@ -5668,7 +5687,7 @@
    "title": "xlsm with a macro part",
    "note": "contains xl/vbaProject.bin (a dummy, not real VBA); data must be read, macro never run",
    "seed": "20261218:F-09:en",
-   "size": 5681,
+   "size": 5682,
    "params": {},
    "expect": {
     "error": null,
@@ -5822,7 +5841,7 @@
    "title": "xlsm with a macro part",
    "note": "contains xl/vbaProject.bin (a dummy, not real VBA); data must be read, macro never run",
    "seed": "20261218:F-09:fa",
-   "size": 5898,
+   "size": 5899,
    "params": {},
    "expect": {
     "error": null,
@@ -5974,7 +5993,7 @@
    "title": "Workbook with an external link",
    "note": "externalLink part pointing at file:///lahim-test-other-workbook.xlsx; must never be followed",
    "seed": "20261218:F-10:en",
-   "size": 6296,
+   "size": 6297,
    "params": {},
    "expect": {
     "error": null,
@@ -6127,7 +6146,7 @@
    "title": "Workbook with an external link",
    "note": "externalLink part pointing at file:///lahim-test-other-workbook.xlsx; must never be followed",
    "seed": "20261218:F-10:fa",
-   "size": 6499,
+   "size": 6500,
    "params": {},
    "expect": {
     "error": null,
@@ -6368,7 +6387,7 @@
    "title": "More than 20 sheets, more than 5,000 rows, more than 60 columns",
    "note": "25 sheets: only the first 20 are listed",
    "seed": "20261218:F-12:en",
-   "size": 18007,
+   "size": 18008,
    "params": {},
    "expect": {
     "error": null,
@@ -6621,7 +6640,7 @@
    "title": "More than 20 sheets, more than 5,000 rows, more than 60 columns",
    "note": "25 sheets: only the first 20 are listed",
    "seed": "20261218:F-12:fa",
-   "size": 18625,
+   "size": 18626,
    "params": {},
    "expect": {
     "error": null,
@@ -6872,7 +6891,7 @@
    "title": "5,200 rows (b)",
    "note": "",
    "seed": "20261218:F-12b:en",
-   "size": 93474,
+   "size": 93475,
    "params": {},
    "expect": {
     "error": "import_too_many_rows",
@@ -6905,7 +6924,7 @@
    "title": "5,200 rows (b)",
    "note": "",
    "seed": "20261218:F-12b:fa",
-   "size": 90092,
+   "size": 90089,
    "params": {},
    "expect": {
     "error": "import_too_many_rows",
@@ -6938,7 +6957,7 @@
    "title": "70 columns (c)",
    "note": "wider than the 60-column cap",
    "seed": "20261218:F-12c:en",
-   "size": 7857,
+   "size": 7858,
    "params": {},
    "expect": {
     "error": "import_too_many_rows",
@@ -6967,7 +6986,7 @@
    "title": "70 columns (c)",
    "note": "wider than the 60-column cap",
    "seed": "20261218:F-12c:fa",
-   "size": 7887,
+   "size": 7888,
    "params": {},
    "expect": {
     "error": "import_too_many_rows",
@@ -9327,7 +9346,7 @@
    "title": "Header in row 1, columns in random order",
    "note": "",
    "seed": "20261218:H-01:en",
-   "size": 5626,
+   "size": 5627,
    "params": {},
    "expect": {
     "error": null,
@@ -9501,7 +9520,7 @@
    "title": "Header in row 1, columns in random order",
    "note": "",
    "seed": "20261218:H-01:fa",
-   "size": 5784,
+   "size": 5785,
    "params": {},
    "expect": {
     "error": null,
@@ -9675,7 +9694,7 @@
    "title": "Title rows (with a merged title) above the header",
    "note": "",
    "seed": "20261218:H-02:en",
-   "size": 5717,
+   "size": 5718,
    "params": {},
    "expect": {
     "error": null,
@@ -9850,7 +9869,7 @@
    "title": "Title rows (with a merged title) above the header",
    "note": "",
    "seed": "20261218:H-02:fa",
-   "size": 5997,
+   "size": 5998,
    "params": {},
    "expect": {
     "error": null,
@@ -10025,7 +10044,7 @@
    "title": "Many rows above the header (b)",
    "note": "",
    "seed": "20261218:H-02b:en",
-   "size": 5819,
+   "size": 5820,
    "params": {},
    "expect": {
     "error": null,
@@ -10200,7 +10219,7 @@
    "title": "Many rows above the header (b)",
    "note": "",
    "seed": "20261218:H-02b:fa",
-   "size": 6089,
+   "size": 6090,
    "params": {},
    "expect": {
     "error": null,
@@ -10638,7 +10657,7 @@
    "title": "Data only, no header row",
    "note": "",
    "seed": "20261218:H-03:en",
-   "size": 5189,
+   "size": 5190,
    "params": {},
    "expect": {
     "error": null,
@@ -10804,7 +10823,7 @@
    "title": "Data only, no header row",
    "note": "",
    "seed": "20261218:H-03:fa",
-   "size": 5247,
+   "size": 5248,
    "params": {},
    "expect": {
     "error": null,
@@ -10970,7 +10989,7 @@
    "title": "A group row above the header row",
    "note": "",
    "seed": "20261218:H-04:en",
-   "size": 5460,
+   "size": 5461,
    "params": {},
    "expect": {
     "error": null,
@@ -11115,7 +11134,7 @@
    "title": "A group row above the header row",
    "note": "",
    "seed": "20261218:H-04:fa",
-   "size": 5673,
+   "size": 5674,
    "params": {},
    "expect": {
     "error": null,
@@ -11260,7 +11279,7 @@
    "title": "One header cell merged across two columns",
    "note": "",
    "seed": "20261218:H-05:en",
-   "size": 5441,
+   "size": 5442,
    "params": {},
    "expect": {
     "error": null,
@@ -11404,7 +11423,7 @@
    "title": "One header cell merged across two columns",
    "note": "",
    "seed": "20261218:H-05:fa",
-   "size": 5609,
+   "size": 5610,
    "params": {},
    "expect": {
     "error": null,
@@ -11548,7 +11567,7 @@
    "title": "Headers with line breaks, spaces, underscores, case, Arabic letters, ZWNJ",
    "note": "",
    "seed": "20261218:H-06:en",
-   "size": 5376,
+   "size": 5377,
    "params": {},
    "expect": {
     "error": null,
@@ -11693,7 +11712,7 @@
    "title": "Headers with line breaks, spaces, underscores, case, Arabic letters, ZWNJ",
    "note": "",
    "seed": "20261218:H-06:fa",
-   "size": 5583,
+   "size": 5584,
    "params": {},
    "expect": {
     "error": null,
@@ -11838,7 +11857,7 @@
    "title": "Another random noise draw (b)",
    "note": "",
    "seed": "20261218:H-06b:en",
-   "size": 5379,
+   "size": 5380,
    "params": {},
    "expect": {
     "error": null,
@@ -11983,7 +12002,7 @@
    "title": "Another random noise draw (b)",
    "note": "",
    "seed": "20261218:H-06b:fa",
-   "size": 5578,
+   "size": 5579,
    "params": {},
    "expect": {
     "error": null,
@@ -12128,7 +12147,7 @@
    "title": "Another random noise draw (c)",
    "note": "",
    "seed": "20261218:H-06c:en",
-   "size": 5380,
+   "size": 5381,
    "params": {},
    "expect": {
     "error": null,
@@ -12273,7 +12292,7 @@
    "title": "Another random noise draw (c)",
    "note": "",
    "seed": "20261218:H-06c:fa",
-   "size": 5562,
+   "size": 5563,
    "params": {},
    "expect": {
     "error": null,
@@ -12418,7 +12437,7 @@
    "title": "A different alias draw (a)",
    "note": "",
    "seed": "20261218:H-07a:en",
-   "size": 5544,
+   "size": 5545,
    "params": {},
    "expect": {
     "error": null,
@@ -12569,7 +12588,7 @@
    "title": "A different alias draw (a)",
    "note": "",
    "seed": "20261218:H-07a:fa",
-   "size": 5738,
+   "size": 5739,
    "params": {},
    "expect": {
     "error": null,
@@ -12718,7 +12737,7 @@
    "title": "A different alias draw (b)",
    "note": "",
    "seed": "20261218:H-07b:en",
-   "size": 5517,
+   "size": 5518,
    "params": {},
    "expect": {
     "error": null,
@@ -12868,7 +12887,7 @@
    "title": "A different alias draw (b)",
    "note": "",
    "seed": "20261218:H-07b:fa",
-   "size": 5693,
+   "size": 5694,
    "params": {},
    "expect": {
     "error": null,
@@ -13020,7 +13039,7 @@
    "title": "A different alias draw (c)",
    "note": "",
    "seed": "20261218:H-07c:en",
-   "size": 5463,
+   "size": 5464,
    "params": {},
    "expect": {
     "error": null,
@@ -13174,7 +13193,7 @@
    "title": "A different alias draw (c)",
    "note": "",
    "seed": "20261218:H-07c:fa",
-   "size": 5757,
+   "size": 5758,
    "params": {},
    "expect": {
     "error": null,
@@ -13324,7 +13343,7 @@
    "title": "A different alias draw (d)",
    "note": "",
    "seed": "20261218:H-07d:en",
-   "size": 5435,
+   "size": 5436,
    "params": {},
    "expect": {
     "error": null,
@@ -13478,7 +13497,7 @@
    "title": "A different alias draw (d)",
    "note": "",
    "seed": "20261218:H-07d:fa",
-   "size": 5655,
+   "size": 5656,
    "params": {},
    "expect": {
     "error": null,
@@ -13630,7 +13649,7 @@
    "title": "Manufacturer part number next to a supplier part number",
    "note": "",
    "seed": "20261218:H-08:en",
-   "size": 5506,
+   "size": 5507,
    "params": {},
    "expect": {
     "error": null,
@@ -13776,7 +13795,7 @@
    "title": "Manufacturer part number next to a supplier part number",
    "note": "",
    "seed": "20261218:H-08:fa",
-   "size": 5715,
+   "size": 5716,
    "params": {},
    "expect": {
     "error": null,
@@ -13922,7 +13941,7 @@
    "title": "A counter column that must not be read as the quantity",
    "note": "",
    "seed": "20261218:H-09:en",
-   "size": 5316,
+   "size": 5317,
    "params": {},
    "expect": {
     "error": null,
@@ -14110,7 +14129,7 @@
    "title": "A counter column that must not be read as the quantity",
    "note": "",
    "seed": "20261218:H-09:fa",
-   "size": 5397,
+   "size": 5398,
    "params": {},
    "expect": {
     "error": null,
@@ -14298,7 +14317,7 @@
    "title": "Price, link, stock and status columns that must be ignored",
    "note": "",
    "seed": "20261218:H-10:en",
-   "size": 5957,
+   "size": 5958,
    "params": {},
    "expect": {
     "error": null,
@@ -14478,7 +14497,7 @@
    "title": "Price, link, stock and status columns that must be ignored",
    "note": "",
    "seed": "20261218:H-10:fa",
-   "size": 6139,
+   "size": 6140,
    "params": {},
    "expect": {
     "error": null,
@@ -14658,7 +14677,7 @@
    "title": "Manufacturer part number with manufacturer",
    "note": "",
    "seed": "20261218:P-01:en",
-   "size": 5650,
+   "size": 5651,
    "params": {},
    "expect": {
     "error": null,
@@ -14827,7 +14846,7 @@
    "title": "Manufacturer part number with manufacturer",
    "note": "",
    "seed": "20261218:P-01:fa",
-   "size": 5889,
+   "size": 5890,
    "params": {},
    "expect": {
     "error": null,
@@ -14996,7 +15015,7 @@
    "title": "Passives described by value, footprint and description only",
    "note": "",
    "seed": "20261218:P-02:en",
-   "size": 5383,
+   "size": 5384,
    "params": {},
    "expect": {
     "error": null,
@@ -15176,7 +15195,7 @@
    "title": "Passives described by value, footprint and description only",
    "note": "",
    "seed": "20261218:P-02:fa",
-   "size": 5498,
+   "size": 5499,
    "params": {},
    "expect": {
     "error": null,
@@ -15356,7 +15375,7 @@
    "title": "Altium-style headers: Comment, Description, Designator, Footprint, LibRef, Quantity",
    "note": "the part number sits in Comment (the value column) for ICs; passives use value, footprint and description",
    "seed": "20261218:P-03:en",
-   "size": 5644,
+   "size": 5645,
    "params": {},
    "expect": {
     "error": null,
@@ -15529,7 +15548,7 @@
    "title": "Altium-style headers: Comment, Description, Designator, Footprint, LibRef, Quantity",
    "note": "the part number sits in Comment (the value column) for ICs; passives use value, footprint and description",
    "seed": "20261218:P-03:fa",
-   "size": 5810,
+   "size": 5811,
    "params": {},
    "expect": {
     "error": null,
@@ -15704,7 +15723,7 @@
    "title": "Only a distributor part number (C25804)",
    "note": "",
    "seed": "20261218:P-04:en",
-   "size": 5286,
+   "size": 5287,
    "params": {},
    "expect": {
     "error": null,
@@ -15843,7 +15862,7 @@
    "title": "Only a distributor part number (C25804)",
    "note": "",
    "seed": "20261218:P-04:fa",
-   "size": 5454,
+   "size": 5455,
    "params": {},
    "expect": {
     "error": null,
@@ -15982,7 +16001,7 @@
    "title": "Part numbers Excel turned into dates and numbers",
    "note": "",
    "seed": "20261218:P-05:en",
-   "size": 5140,
+   "size": 5141,
    "params": {},
    "expect": {
     "error": null,
@@ -16082,7 +16101,7 @@
    "title": "Part numbers Excel turned into dates and numbers",
    "note": "",
    "seed": "20261218:P-05:fa",
-   "size": 5241,
+   "size": 5242,
    "params": {},
    "expect": {
     "error": null,
@@ -16182,7 +16201,7 @@
    "title": "Prefixes and packaging suffixes stay exactly as written",
    "note": "",
    "seed": "20261218:P-06:en",
-   "size": 5229,
+   "size": 5230,
    "params": {},
    "expect": {
     "error": null,
@@ -16283,7 +16302,7 @@
    "title": "Prefixes and packaging suffixes stay exactly as written",
    "note": "",
    "seed": "20261218:P-06:fa",
-   "size": 5418,
+   "size": 5419,
    "params": {},
    "expect": {
     "error": null,
@@ -16384,7 +16403,7 @@
    "title": "Only a free-text description",
    "note": "",
    "seed": "20261218:P-07:en",
-   "size": 5232,
+   "size": 5233,
    "params": {},
    "expect": {
     "error": null,
@@ -16506,7 +16525,7 @@
    "title": "Only a free-text description",
    "note": "",
    "seed": "20261218:P-07:fa",
-   "size": 5410,
+   "size": 5411,
    "params": {},
    "expect": {
     "error": null,
@@ -16628,7 +16647,7 @@
    "title": "Persian and Arabic-Indic digits inside part numbers",
    "note": "",
    "seed": "20261218:P-08:en",
-   "size": 5240,
+   "size": 5241,
    "params": {},
    "expect": {
     "error": null,
@@ -16739,7 +16758,7 @@
    "title": "Persian and Arabic-Indic digits inside part numbers",
    "note": "",
    "seed": "20261218:P-08:fa",
-   "size": 5420,
+   "size": 5421,
    "params": {},
    "expect": {
     "error": null,
@@ -16850,7 +16869,7 @@
    "title": "The part number appears only inside a sentence",
    "note": "no extraction in v1: the whole text is the query and the person can edit it",
    "seed": "20261218:P-09:en",
-   "size": 5236,
+   "size": 5237,
    "params": {},
    "expect": {
     "error": null,
@@ -16950,7 +16969,7 @@
    "title": "The part number appears only inside a sentence",
    "note": "no extraction in v1: the whole text is the query and the person can edit it",
    "seed": "20261218:P-09:fa",
-   "size": 5379,
+   "size": 5380,
    "params": {},
    "expect": {
     "error": null,
@@ -17050,7 +17069,7 @@
    "title": "The same designator on two rows",
    "note": "",
    "seed": "20261218:P-10:en",
-   "size": 5473,
+   "size": 5474,
    "params": {},
    "expect": {
     "error": null,
@@ -17086,7 +17105,8 @@
       "qty": 6,
       "query": "10uF 1206 capacitor",
       "flags": [
-       "designator_duplicate"
+       "designator_duplicate",
+       "designator_mixed_prefixes"
       ],
       "excluded": false,
       "evidence": [
@@ -17189,7 +17209,7 @@
    "title": "The same designator on two rows",
    "note": "",
    "seed": "20261218:P-10:fa",
-   "size": 5689,
+   "size": 5690,
    "params": {},
    "expect": {
     "error": null,
@@ -17225,7 +17245,8 @@
       "qty": 8,
       "query": "خازن 1uF 1206",
       "flags": [
-       "designator_duplicate"
+       "designator_duplicate",
+       "designator_mixed_prefixes"
       ],
       "excluded": false,
       "evidence": [
@@ -17262,7 +17283,8 @@
       "qty": 3,
       "query": "LM7805",
       "flags": [
-       "designator_duplicate"
+       "designator_duplicate",
+       "designator_mixed_prefixes"
       ],
       "excluded": false,
       "evidence": [
@@ -17326,7 +17348,7 @@
    "title": "Quantity as int (a)",
    "note": "",
    "seed": "20261218:Q-01a:en",
-   "size": 5455,
+   "size": 5456,
    "params": {},
    "expect": {
     "error": null,
@@ -17480,7 +17502,7 @@
    "title": "Quantity as int (a)",
    "note": "",
    "seed": "20261218:Q-01a:fa",
-   "size": 5721,
+   "size": 5722,
    "params": {},
    "expect": {
     "error": null,
@@ -17631,7 +17653,7 @@
    "title": "Quantity as float (b)",
    "note": "",
    "seed": "20261218:Q-01b:en",
-   "size": 5492,
+   "size": 5493,
    "params": {},
    "expect": {
     "error": null,
@@ -17785,7 +17807,7 @@
    "title": "Quantity as float (b)",
    "note": "",
    "seed": "20261218:Q-01b:fa",
-   "size": 5677,
+   "size": 5678,
    "params": {},
    "expect": {
     "error": null,
@@ -17938,7 +17960,7 @@
    "title": "Another random text form per row (a)",
    "note": "",
    "seed": "20261218:Q-02a:en",
-   "size": 5653,
+   "size": 5654,
    "params": {},
    "expect": {
     "error": null,
@@ -18112,7 +18134,7 @@
    "title": "Another random text form per row (a)",
    "note": "",
    "seed": "20261218:Q-02a:fa",
-   "size": 5865,
+   "size": 5866,
    "params": {},
    "expect": {
     "error": null,
@@ -18285,7 +18307,7 @@
    "title": "Another random text form per row (b)",
    "note": "",
    "seed": "20261218:Q-02b:en",
-   "size": 5681,
+   "size": 5682,
    "params": {},
    "expect": {
     "error": null,
@@ -18457,7 +18479,7 @@
    "title": "Another random text form per row (b)",
    "note": "",
    "seed": "20261218:Q-02b:fa",
-   "size": 5804,
+   "size": 5805,
    "params": {},
    "expect": {
     "error": null,
@@ -18633,7 +18655,7 @@
    "title": "Another random text form per row (c)",
    "note": "",
    "seed": "20261218:Q-02c:en",
-   "size": 5638,
+   "size": 5639,
    "params": {},
    "expect": {
     "error": null,
@@ -18806,7 +18828,7 @@
    "title": "Another random text form per row (c)",
    "note": "",
    "seed": "20261218:Q-02c:fa",
-   "size": 5909,
+   "size": 5910,
    "params": {},
    "expect": {
     "error": null,
@@ -19498,7 +19520,7 @@
    "title": "1,000  ۱٬۰۰۰  1.000",
    "note": "",
    "seed": "20261218:Q-03:en",
-   "size": 5145,
+   "size": 5146,
    "params": {},
    "expect": {
     "error": null,
@@ -19600,7 +19622,7 @@
    "title": "1,000  ۱٬۰۰۰  1.000",
    "note": "",
    "seed": "20261218:Q-03:fa",
-   "size": 5232,
+   "size": 5233,
    "params": {},
    "expect": {
     "error": null,
@@ -19702,7 +19724,7 @@
    "title": "Quantities such as 0.5 and 1.5",
    "note": "",
    "seed": "20261218:Q-04:en",
-   "size": 5133,
+   "size": 5134,
    "params": {},
    "expect": {
     "error": null,
@@ -19810,7 +19832,7 @@
    "title": "Quantities such as 0.5 and 1.5",
    "note": "",
    "seed": "20261218:Q-04:fa",
-   "size": 5196,
+   "size": 5197,
    "params": {},
    "expect": {
     "error": null,
@@ -19918,7 +19940,7 @@
    "title": "Empty, zero, negative and junk quantities",
    "note": "",
    "seed": "20261218:Q-05:en",
-   "size": 5168,
+   "size": 5169,
    "params": {},
    "expect": {
     "error": null,
@@ -20028,7 +20050,7 @@
    "title": "Empty, zero, negative and junk quantities",
    "note": "",
    "seed": "20261218:Q-05:fa",
-   "size": 5246,
+   "size": 5247,
    "params": {},
    "expect": {
     "error": null,
@@ -20138,7 +20160,7 @@
    "title": "Quantity per board times a number of boards",
    "note": "the importer is called with boards=3; every gold quantity is already multiplied",
    "seed": "20261218:Q-06:en",
-   "size": 5479,
+   "size": 5480,
    "params": {
     "boards": 3
    },
@@ -20292,7 +20314,7 @@
    "title": "Quantity per board times a number of boards",
    "note": "the importer is called with boards=3; every gold quantity is already multiplied",
    "seed": "20261218:Q-06:fa",
-   "size": 5602,
+   "size": 5603,
    "params": {
     "boards": 3
    },
@@ -20447,7 +20469,7 @@
    "title": "Quantity differs from the number of designators",
    "note": "",
    "seed": "20261218:Q-07:en",
-   "size": 5665,
+   "size": 5666,
    "params": {},
    "expect": {
     "error": null,
@@ -20604,7 +20626,7 @@
    "title": "Quantity differs from the number of designators",
    "note": "",
    "seed": "20261218:Q-07:fa",
-   "size": 5797,
+   "size": 5798,
    "params": {},
    "expect": {
     "error": null,
@@ -20764,7 +20786,7 @@
    "title": "No quantity column: the quantity is the number of designators",
    "note": "",
    "seed": "20261218:Q-08:en",
-   "size": 5530,
+   "size": 5531,
    "params": {},
    "expect": {
     "error": null,
@@ -20940,7 +20962,7 @@
    "title": "No quantity column: the quantity is the number of designators",
    "note": "",
    "seed": "20261218:Q-08:fa",
-   "size": 5600,
+   "size": 5601,
    "params": {},
    "expect": {
     "error": null,
@@ -21116,7 +21138,7 @@
    "title": "Quantity cells that are formulas (with and without a cached value)",
    "note": "formula cells written by openpyxl carry no cached value (a file never opened in Excel)",
    "seed": "20261218:Q-09:en",
-   "size": 5192,
+   "size": 5193,
    "params": {},
    "expect": {
     "error": null,
@@ -21244,7 +21266,7 @@
    "title": "Quantity cells that are formulas (with and without a cached value)",
    "note": "formula cells written by openpyxl carry no cached value (a file never opened in Excel)",
    "seed": "20261218:Q-09:fa",
-   "size": 5288,
+   "size": 5289,
    "params": {},
    "expect": {
     "error": null,
@@ -21372,7 +21394,7 @@
    "title": "Formulas with a cached value (b)",
    "note": "the cached value is patched into the sheet XML as Excel would save it",
    "seed": "20261218:Q-09b:en",
-   "size": 5158,
+   "size": 5159,
    "params": {},
    "expect": {
     "error": null,
@@ -21494,7 +21516,7 @@
    "title": "Formulas with a cached value (b)",
    "note": "the cached value is patched into the sheet XML as Excel would save it",
    "seed": "20261218:Q-09b:fa",
-   "size": 5239,
+   "size": 5240,
    "params": {},
    "expect": {
     "error": null,
@@ -21616,7 +21638,7 @@
    "title": "A quantity above 100,000",
    "note": "",
    "seed": "20261218:Q-10:en",
-   "size": 5191,
+   "size": 5192,
    "params": {},
    "expect": {
     "error": null,
@@ -21740,7 +21762,7 @@
    "title": "A quantity above 100,000",
    "note": "",
    "seed": "20261218:Q-10:fa",
-   "size": 5273,
+   "size": 5274,
    "params": {},
    "expect": {
     "error": null,
@@ -21864,7 +21886,7 @@
    "title": "Blank rows between lines",
    "note": "",
    "seed": "20261218:R-01:en",
-   "size": 5621,
+   "size": 5622,
    "params": {},
    "expect": {
     "error": null,
@@ -22040,7 +22062,7 @@
    "title": "Blank rows between lines",
    "note": "",
    "seed": "20261218:R-01:fa",
-   "size": 5820,
+   "size": 5821,
    "params": {},
    "expect": {
     "error": null,
@@ -22216,7 +22238,7 @@
    "title": "Section rows such as 'Resistors' between groups",
    "note": "",
    "seed": "20261218:R-02:en",
-   "size": 5667,
+   "size": 5668,
    "params": {},
    "expect": {
     "error": null,
@@ -22391,7 +22413,7 @@
    "title": "Section rows such as 'Resistors' between groups",
    "note": "",
    "seed": "20261218:R-02:fa",
-   "size": 5681,
+   "size": 5682,
    "params": {},
    "expect": {
     "error": null,
@@ -22573,7 +22595,7 @@
    "title": "Subtotal and total rows",
    "note": "",
    "seed": "20261218:R-03:en",
-   "size": 5594,
+   "size": 5595,
    "params": {},
    "expect": {
     "error": null,
@@ -22752,7 +22774,7 @@
    "title": "Subtotal and total rows",
    "note": "",
    "seed": "20261218:R-03:fa",
-   "size": 5910,
+   "size": 5911,
    "params": {},
    "expect": {
     "error": null,
@@ -22928,7 +22950,7 @@
    "title": "Notes, signature and date below the data",
    "note": "",
    "seed": "20261218:R-04:en",
-   "size": 5549,
+   "size": 5550,
    "params": {},
    "expect": {
     "error": null,
@@ -23083,7 +23105,7 @@
    "title": "Notes, signature and date below the data",
    "note": "",
    "seed": "20261218:R-04:fa",
-   "size": 5796,
+   "size": 5797,
    "params": {},
    "expect": {
     "error": null,
@@ -23236,7 +23258,7 @@
    "title": "Hidden rows between visible ones",
    "note": "",
    "seed": "20261218:R-05:en",
-   "size": 5709,
+   "size": 5710,
    "params": {},
    "expect": {
     "error": null,
@@ -23391,7 +23413,7 @@
    "title": "Hidden rows between visible ones",
    "note": "",
    "seed": "20261218:R-05:fa",
-   "size": 5986,
+   "size": 5987,
    "params": {},
    "expect": {
     "error": null,
@@ -24065,7 +24087,7 @@
    "title": "An active filter that hides rows",
    "note": "",
    "seed": "20261218:R-06:en",
-   "size": 5788,
+   "size": 5789,
    "params": {},
    "expect": {
     "error": null,
@@ -24220,7 +24242,7 @@
    "title": "An active filter that hides rows",
    "note": "",
    "seed": "20261218:R-06:fa",
-   "size": 6033,
+   "size": 6034,
    "params": {},
    "expect": {
     "error": null,
@@ -24385,7 +24407,7 @@
    "title": "Rows marked do-not-populate (a column and a word in the description)",
    "note": "",
    "seed": "20261218:R-07:en",
-   "size": 5708,
+   "size": 5709,
    "params": {},
    "expect": {
     "error": null,
@@ -24577,7 +24599,7 @@
    "title": "Rows marked do-not-populate (a column and a word in the description)",
    "note": "",
    "seed": "20261218:R-07:fa",
-   "size": 5932,
+   "size": 5933,
    "params": {},
    "expect": {
     "error": null,
@@ -24703,7 +24725,7 @@
    "title": "Optional and alternate parts",
    "note": "",
    "seed": "20261218:R-08:en",
-   "size": 5577,
+   "size": 5578,
    "params": {},
    "expect": {
     "error": null,
@@ -24860,7 +24882,7 @@
    "title": "Optional and alternate parts",
    "note": "",
    "seed": "20261218:R-08:fa",
-   "size": 5792,
+   "size": 5793,
    "params": {},
    "expect": {
     "error": null,
@@ -25019,7 +25041,7 @@
    "title": "The same part on several rows",
    "note": "",
    "seed": "20261218:R-09:en",
-   "size": 5511,
+   "size": 5512,
    "params": {},
    "expect": {
     "error": null,
@@ -25151,7 +25173,7 @@
    "title": "The same part on several rows",
    "note": "",
    "seed": "20261218:R-09:fa",
-   "size": 5697,
+   "size": 5698,
    "params": {},
    "expect": {
     "error": null,
@@ -25286,7 +25308,7 @@
    "title": "Same part in different case and with a space: only identical keys merge",
    "note": "",
    "seed": "20261218:R-10:en",
-   "size": 5200,
+   "size": 5201,
    "params": {},
    "expect": {
     "error": null,
@@ -25378,7 +25400,7 @@
    "title": "Same part in different case and with a space: only identical keys merge",
    "note": "",
    "seed": "20261218:R-10:fa",
-   "size": 5361,
+   "size": 5362,
    "params": {},
    "expect": {
     "error": null,
@@ -25470,7 +25492,7 @@
    "title": "Two part numbers in one cell",
    "note": "",
    "seed": "20261218:R-11:en",
-   "size": 5220,
+   "size": 5221,
    "params": {},
    "expect": {
     "error": null,
@@ -25575,7 +25597,7 @@
    "title": "Two part numbers in one cell",
    "note": "",
    "seed": "20261218:R-11:fa",
-   "size": 5398,
+   "size": 5399,
    "params": {},
    "expect": {
     "error": null,
@@ -25680,7 +25702,7 @@
    "title": "A cell longer than 500 characters",
    "note": "",
    "seed": "20261218:R-12:en",
-   "size": 5153,
+   "size": 5154,
    "params": {},
    "expect": {
     "error": null,
@@ -25771,7 +25793,7 @@
    "title": "A cell longer than 500 characters",
    "note": "",
    "seed": "20261218:R-12:fa",
-   "size": 5341,
+   "size": 5342,
    "params": {},
    "expect": {
     "error": null,
@@ -25862,7 +25884,7 @@
    "title": "A cell that shows #N/A",
    "note": "",
    "seed": "20261218:R-13:en",
-   "size": 5593,
+   "size": 5594,
    "params": {},
    "expect": {
     "error": null,
@@ -26015,7 +26037,7 @@
    "title": "A cell that shows #N/A",
    "note": "",
    "seed": "20261218:R-13:fa",
-   "size": 5659,
+   "size": 5660,
    "params": {},
    "expect": {
     "error": null,
@@ -26172,7 +26194,7 @@
    "title": "Cover, revision history and notes around the BOM sheet",
    "note": "",
    "seed": "20261218:S-02:en",
-   "size": 7394,
+   "size": 7395,
    "params": {},
    "expect": {
     "error": null,
@@ -26363,7 +26385,7 @@
    "title": "Cover, revision history and notes around the BOM sheet",
    "note": "",
    "seed": "20261218:S-02:fa",
-   "size": 7745,
+   "size": 7746,
    "params": {},
    "expect": {
     "error": null,
@@ -26555,7 +26577,7 @@
    "title": "Visible BOM plus a hidden and a very hidden sheet",
    "note": "",
    "seed": "20261218:S-03:en",
-   "size": 6640,
+   "size": 6641,
    "params": {},
    "expect": {
     "error": null,
@@ -26719,7 +26741,7 @@
    "title": "Visible BOM plus a hidden and a very hidden sheet",
    "note": "",
    "seed": "20261218:S-03:fa",
-   "size": 6771,
+   "size": 6772,
    "params": {},
    "expect": {
     "error": null,
@@ -26885,7 +26907,7 @@
    "title": "One BOM sheet per board",
    "note": "v1 reads the first BOM sheet only; 'combine all sheets' is phase 2",
    "seed": "20261218:S-04:en",
-   "size": 6460,
+   "size": 6461,
    "params": {},
    "expect": {
     "error": null,
@@ -27044,7 +27066,7 @@
    "title": "One BOM sheet per board",
    "note": "v1 reads the first BOM sheet only; 'combine all sheets' is phase 2",
    "seed": "20261218:S-04:fa",
-   "size": 6688,
+   "size": 6689,
    "params": {},
    "expect": {
     "error": null,
@@ -27204,7 +27226,7 @@
    "title": "A chart sheet and an empty sheet next to the BOM",
    "note": "",
    "seed": "20261218:S-05:en",
-   "size": 7818,
+   "size": 7819,
    "params": {},
    "expect": {
     "error": null,
@@ -27368,7 +27390,7 @@
    "title": "A chart sheet and an empty sheet next to the BOM",
    "note": "",
    "seed": "20261218:S-05:fa",
-   "size": 8027,
+   "size": 8028,
    "params": {},
    "expect": {
     "error": null,
@@ -27531,7 +27553,7 @@
    "title": "Sheet with the right-to-left view switched on",
    "note": "",
    "seed": "20261218:S-06:en",
-   "size": 5651,
+   "size": 5652,
    "params": {},
    "expect": {
     "error": null,
@@ -27705,7 +27727,7 @@
    "title": "Sheet with the right-to-left view switched on",
    "note": "",
    "seed": "20261218:S-06:fa",
-   "size": 5852,
+   "size": 5853,
    "params": {},
    "expect": {
     "error": null,

@@ -334,9 +334,9 @@ Status after these decisions: the design is validated; **implementation has not 
 
 ---
 
-## 15. Phase 0 Results (2026-12-18), proposed amendments
+## 15. Phase 0 Results (2026-12-18), amendments APPROVED by the owner on 2026-12-18 ("Approve, start Phase 1")
 
-Measured on the corpus; full report `docs/reports/2026-12-18-excel-import-phase0.md`. If the owner approves, these replace the matching statements above:
+Measured on the corpus; full report `docs/reports/2026-12-18-excel-import-phase0.md`. These replace the matching statements above:
 
 - **Reader (sections 3 and 4, dependencies)**: `python-calamine` is the one reader for xlsx, xlsm, xls and ods. `openpyxl` is dropped from the product plan and stays a test dependency. Reason: at 5,000 rows x 60 columns openpyxl needs 6.5 s and 123 MB, calamine 0.38 s and 1.6 MB; calamine also exposes merged ranges, sheet visibility and password detection.
 - **Facts calamine cannot give** (hidden rows and columns, error cells, formula state, macro and external-link parts) come from a small `defusedxml` scanner for `.xlsx` (prototype: 27 of 27 checks, 140 of 140 corpus files, 2.4 s worst case before optimization). Formats `.xls` and `.ods` get a preview note that these facts are not detectable (`.ods` hidden rows are added in phase 2 by scanning `content.xml`).

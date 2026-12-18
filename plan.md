@@ -9,10 +9,10 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `feat/excel-bom-import` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-excel-bom-import.md`
 - **Spec Reference**: `docs/specs/2026-12-18-excel-bom-import-spec.md`
-- **Status**: DESIGN VALIDATED on 2026-12-18 (owner chose the recommended option for Q1 to Q10; recorded in the spec, section 14). Implementation waits for the owner's explicit go-ahead.
-- **Authorized-By**: pending
-- **Authorization-Date**: pending
-- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a plan and spec first, to validate before implementation.
+- **Status**: IN_PROGRESS, Phase 1 (design validated; Phase 0 recommendations approved 2026-12-18)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "Take recommended" on the spec's open questions, "Yes, start Phase 0", and "Approve, start Phase 1" after the Phase 0 report (calamine as the single reader, own defusedxml scanner, guard first, openpyxl dropped from the product plan).
 
 ## 1. Business Intent and Scope
 
@@ -27,7 +27,7 @@ Reuses the optimizer, the plan view, `parse_bom` rules, `clean_text`, `AppSelect
 - [x] Owner validated the spec and chose the recommended option for Q1 to Q10 (2026-12-18).
 - [x] Fixture corpus generator and corpus (done 2026-12-18 on the owner's request): `tests/bomgen`, `tests/fixtures/bom` (205 files, 207 manifest entries, English and Persian), `tests/test_bom_fixtures.py` (329 checks; full suite 384 passed). Dev dependencies added for it: `openpyxl`, `python-calamine`, `xlwt`, `odfpy`, `msoffcrypto-tool`. No importer code yet.
 - [x] Phase 0 prototype done 2026-12-18: `docs/reports/2026-12-18-excel-import-phase0.md` (calamine as the one reader, own defusedxml scanner for xlsx extras, guard first; openpyxl dropped from the product plan). Recommendations await the owner's approval (spec section 15).
-- [ ] Phase 1: shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
+- [ ] Phase 1 (in progress, scope per owner decision Q2: xlsx, xlsm and CSV/TSV/TXT; xls and ods answer `import_unsupported_type` until phase 2): shared error helper and BOM `code`s; reader and pipeline for `.xlsx` and CSV; import endpoint; upload UI steps 1 to 3; corpus, property and security tests.
 - [ ] Phase 2: `.xls`, `.ods`, boards multiplier, saved mappings, combine sheets.
 - [ ] Extend `scripts/ui-ux-audit.mjs` with the upload journeys.
 - [ ] Independent verifier run on the final commit; `REVIEW.md` entry; merge only on the owner's instruction.

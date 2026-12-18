@@ -772,6 +772,9 @@ def r10(c: Case) -> None:
     items, lay, sh = std(c, 4, CORE, passive_share=0, shuffle=False)
     base = items[0]
     base.mpn, base.qty = "NE555P", 2
+    for n, other in enumerate(items[1:]):
+        if other.mpn.upper().startswith("NE555"):
+            other.mpn = f"XY{100 + n}"  # keep the random draw from colliding with the part this scenario repeats on purpose
     r1 = c.line(sh, lay, base, gold=False)
     same = Item(**{**base.__dict__, "mpn": "ne555p", "qty": 1})
     c.line(sh, lay, same, gold=False)
@@ -1037,7 +1040,8 @@ def p10(c: Case) -> None:
     for i, it in enumerate(items):
         if i in (1, 4) and items[0].desig:
             it.desig = it.desig[:-1] + items[0].desig[:1]
-            c.line(sh, lay, it, flags=["designator_duplicate"])
+            prefixes = {d[0] for d in it.desig}
+            c.line(sh, lay, it, flags=["designator_duplicate"] + (["designator_mixed_prefixes"] if len(prefixes) > 1 else []))
         else:
             c.line(sh, lay, it)
     c.gold[0]["flags"] = ["designator_duplicate"]
@@ -1070,7 +1074,7 @@ def d03(c: Case) -> None:
     items, lay, sh = std(c, 6, ["row", "value", "package", "description", "designators", "qty"], passive_share=1.0)
     for i, it in enumerate(items):
         if i == 2:
-            it.desig = ["R1", "C2", "U3"][: max(2, len(it.desig))] + it.desig[3:]
+            it.desig = ["R901", "C902", "U903"][: max(2, len(it.desig))] + [f"R{904 + n}" for n in range(max(0, len(it.desig) - 3))]
             it.qty = len(it.desig)
             c.line(sh, lay, it, use_mpn=False, flags=["designator_mixed_prefixes"])
         else:
@@ -1083,7 +1087,7 @@ def d04(c: Case) -> None:
     items, lay, sh = std(c, 4, ["row", "value", "package", "description", "designators", "qty"], passive_share=1.0)
     big = items[0]
     big.qty = 210
-    big.desig = [f"R{i}" for i in range(1, 211)]
+    big.desig = [f"R{i}" for i in range(1000, 1210)]
     for it in items:
         c.line(sh, lay, it, use_mpn=False)
     c.xlsx([sh])
@@ -1101,7 +1105,7 @@ def e01(c: Case) -> None:
     sh = c.new_sheet(lay, name="kicad")
     for it in items:
         foot = f"Package_DIP:{it.package}" if it.kind == "ic" else f"Resistor_SMD:R_{it.package}" if it.type_en == "resistor" else f"Capacitor_SMD:C_{it.package}"
-        c.line(sh, lay, it, value_ic=True, overrides={"package": foot, "note": "~", "description": it.type_en.capitalize() if it.kind == "passive" else it.desc_en})
+        c.line(sh, lay, it, value_ic=True, overrides={"package": foot, "note": "~", "description": (it.type_en.capitalize() if c.lang == "en" else it.type_fa) if it.kind == "passive" else it.desc(c.lang)})
     c.gen.fix_footprints(c.gold)
     c.csv(sh)
 
@@ -1112,7 +1116,7 @@ def e02(c: Case) -> None:
     lay = lib.Layout(["row", "qty", "designators", "value", "note", "package", "url"], ["Item", "Qty", "Reference(s)", "Value", "LibPart", "Footprint", "Datasheet"])
     sh = c.new_sheet(lay, name="bom")
     for it in items:
-        c.line(sh, lay, it, value_ic=True, overrides={"note": "Device:" + (it.mpn or it.type_en), "url": ""})
+        c.line(sh, lay, it, value_ic=True, query=lib.query_of(it, "en"), overrides={"note": "Device:" + (it.mpn or it.type_en), "url": ""})
     c.csv(sh)
 
 
@@ -1132,14 +1136,14 @@ def e04(c: Case) -> None:
     lay = lib.Layout(["value", "designators", "package", "supplier"], ["Comment", "Designator", "Footprint", "JLCPCB Part #"])
     sh = c.new_sheet(lay, name="BOM")
     for it in items:
-        c.line(sh, lay, it, value_ic=True, flags=["qty_from_designators"])
+        c.line(sh, lay, it, value_ic=True, flags=["qty_from_designators"], query=lib.query_of(it, "en"))
     c.xlsx([sh])
     k = c.variant_case("c", "Same as CSV")
     i2 = _eda_items(k)
     l2 = lib.Layout(["value", "designators", "package", "supplier"], ["Comment", "Designator", "Footprint", "JLCPCB Part #"])
     s2 = k.new_sheet(l2, name="BOM")
     for it in i2:
-        k.line(s2, l2, it, value_ic=True, flags=["qty_from_designators"])
+        k.line(s2, l2, it, value_ic=True, flags=["qty_from_designators"], query=lib.query_of(it, "en"))
     k.csv(s2)
 
 
@@ -1156,7 +1160,7 @@ def e05(c: Case) -> None:
             one = Item(**{**it.__dict__, "qty": 1, "desig": [d]})
             rows.append(c.line(sh, lay, one, value_ic=True, gold=False, overrides={"note": it.package + "-DEVICE"}))
         groups[key] = rows
-        c.gold.append({"source_row": rows[0], "qty": it.qty, "query": lib.query_of(it, c.lang), "flags": ["merged_rows"] if it.qty > 1 else [],
+        c.gold.append({"source_row": rows[0], "qty": it.qty, "query": lib.query_of(it, c.lang), "flags": ["qty_from_designators"] + (["merged_rows"] if it.qty > 1 else []),
                        "excluded": False, "evidence": lib.evidence_of(it), "note": ""})
     c.csv(sh, delimiter=";")
 
