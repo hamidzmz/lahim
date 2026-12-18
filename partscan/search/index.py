@@ -56,6 +56,25 @@ def alnum(text: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", clean_text(text).upper())
 
 
+def outlier_flags(items: list[tuple[int, int, int]]) -> list[tuple[str, int]]:
+    """(flag, rowid) for the outlier prices among one part's offers, given as (rowid, unit price, in stock)."""
+    # In-stock offers are the basis when there are enough of them; otherwise all priced offers, so a part
+    # with many listings but few in stock still gets its placeholder and per-lot prices flagged.
+    basis = [p for _, p, s in items if s]
+    if len(basis) < MIN_FOR_OUTLIERS:
+        basis = [p for _, p, _ in items]
+    if len(basis) < MIN_FOR_OUTLIERS:
+        return []
+    median = statistics.median(basis)
+    flags = []
+    for rowid, price, _ in items:
+        if price < median / LOW:
+            flags.append(("too_low", rowid))
+        elif price > median * HIGH:
+            flags.append(("too_high", rowid))
+    return flags
+
+
 def build(db: str) -> dict:
     conn = sqlite3.connect(db, timeout=60)
     conn.executescript(SCHEMA)
@@ -66,17 +85,7 @@ def build(db: str) -> dict:
     by_part: dict[str, list[tuple[int, int, int]]] = {}
     for rowid, key, price, stock in rows:
         by_part.setdefault(key, []).append((rowid, price, stock))
-    flags = []
-    for key, items in by_part.items():
-        basis = [p for _, p, s in items if s] or [p for _, p, _ in items]
-        if len(basis) < MIN_FOR_OUTLIERS:
-            continue
-        median = statistics.median(basis)
-        for rowid, price, _ in items:
-            if price < median / LOW:
-                flags.append(("too_low", rowid))
-            elif price > median * HIGH:
-                flags.append(("too_high", rowid))
+    flags = [flag for items in by_part.values() for flag in outlier_flags(items)]
     conn.executemany("UPDATE search_offers SET price_flag = ? WHERE rowid = ?", flags)
 
     # Per-part stats; "from" prices use trusted, in-stock offers only, never mixing authenticity.

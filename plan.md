@@ -4,6 +4,39 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Grouping fix (Mega 2560 and the audit's defect kinds) — Implementation Plan
+
+- **Branch**: `claude/grouping-fix-oh2nk6` (from `feat/excel-bom-import` at `4488830`, which holds the audit)
+- **Intent Record**: `docs/intent/2026-12-18-grouping-fix.md`
+- **Spec Reference**: `docs/MATCHING.md`, section "Grouping rules added 2026-12-18"; evidence in `docs/reports/2026-12-18-grouping-audit.md`
+- **Status**: IMPLEMENTED, awaiting the owner's review; not merged
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-18
+- **Authorization Evidence**: chat of 2026-12-18: "continue from where i hit my usage limit on them in the claude desktop"
+
+## 1. Scope
+
+Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.py`), and a titles-only score in `evaluate.py`. No UI, price or authenticity change; no shop contact.
+
+## 2. Steps
+
+- [x] Locate the board, chip and passive key rules (`canon.py`: `_BOARD_MODELS`, the chip fallback in `identify`, `passive_identity`).
+- [x] Mega 2560 variants and Persian board names; unrecognized boards never take a chip key; kits and board displays are accessories.
+- [x] TO-3 package and K suffix; TO-252 own key; capacitor dielectric, kV and SMD size; EMI filters out; spec tokens never part numbers.
+- [x] Outlier flag basis falls back to all priced offers when fewer than 4 are in stock.
+- [x] `tests/test_matching_grouping.py` (61 tests); evaluation before and after recorded in `docs/MATCHING.md`.
+- [ ] Rebuild the snapshot (`partscan.matching.build`, `partscan.search.index`) on the owner's machine to a temp path, re-run `scripts/audit_grouping.py`, record before and after counts per kind. Not possible in the cloud session: `data/parts.db` and the crawl output are not in the repository.
+
+## 3. Verification Gate (Verifier Agent)
+
+pending
+
+## 4. Review and Merge Readiness
+
+pending (owner review; open question on CH340 clones vs original R3 boards)
+
+---
+
 # Excel and CSV BOM import — Implementation Plan
 
 - **Branch**: `feat/excel-bom-import`

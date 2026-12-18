@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from partscan.normalize import best_mpn, clean_text
+from partscan.normalize import best_mpn, clean_text, is_spec_token
 from partscan.normalize import package as detect_package
 
 
@@ -30,14 +30,21 @@ class Identity:
 # Strong accessory words: the product IS the accessory ("Uno proto shield", "case for Uno").
 _ACCESSORY = re.compile(
     r"شیلد|shield|کیس|\bcase\b|جعبه|تستر|tester|هیت ?سینک|heatsink|heat sink"
-    r"|پروگرامر|programmer|کیت آموزشی|مجموعه آموزشی|starter kit|کتاب|holder|براکت",
+    r"|پروگرامر|programmer|کیت آموزشی|مجموعه آموزشی|starter kit|کتاب|holder|براکت"
+    # A kit ("کیت آمپلی فایر TDA7297") is sold as a bag of parts or a kit board, never as the chip it uses.
+    # "کیت توسعه" is a development board and stays a board; English "kit" is nearly always a dev kit.
+    r"|کیت(?!\s*توسعه)",
     re.I,
 )
+# A title that starts with a display ("نمایشگر LCD رنگی 3.2 اینچ آردوینو Mega") sells the display made for a
+# board, not the board.
+_DISPLAY_LEAD = re.compile(r"^\s*(?:ماژول\s*)?(?:نمایشگر|صفحه ?نمایش|ال ?سی ?دی|lcd|tft|oled|display)", re.I)
 # Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
 _ACCESSORY_WEAK = re.compile(r"کابل|cable|سوکت|socket|آداپتور|adapter", re.I)
 _BOARD = re.compile(
     r"(?:^|\s)برد(?:\s|$)|بردآردوینو|آردوینو|آردیونو|arduino|\buno\b|devkit|dev ?kit|dev board|nodemcu|wemos|"
     r"raspberry|رزبری|\bpico\b|blue ?pill|black ?pill|esp32[- ]?(cam|s3|c3)? ?(dev|board)|برد توسعه"
+    r"|هدر ?برد|header ?board|development board|digispark|lilypad"
     r"|esp32.{0,30}(30|38)\s*(pin|پایه|پین)|(30|38)\s*(pin|پایه|پین).{0,30}esp32",
     re.I,
 )
@@ -59,6 +66,8 @@ def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
     cat = clean_text(category)
     if _ACCESSORY.search(text):
         return "accessory", "title names an accessory (shield/case/tester/programmer/kit)"
+    if _DISPLAY_LEAD.match(text) and (package == "BOARD" or _BOARD.search(text)):
+        return "accessory", "title sells a display made for a board"
     if package == "BOARD" or _BOARD.search(text):
         return "board", "title names a dev board"
     if package == "MODULE" or (_MODULE.search(text) and not _CHIP_WORDS.match(text)):
@@ -128,13 +137,15 @@ _CHIP_RULES: list[tuple[re.Pattern[str], callable]] = [
      lambda m: (m.group(1), {"A": "DIP", "AN": "DIP", "APG": "DIP", "AG": "SOIC", "D": "SOIC", "AFWG": "SOIC"}.get(m.group(2) or ""))),
     (re.compile(r"^(1N\d{3,4}[A-Z]?)(-T|-TP|RLG|G)?$"), lambda m: (m.group(1), None)),
     (re.compile(r"^(2N\d{3,4}A?|BC\d{3}[A-C]?|BD\d{3}|TIP\d{2,3}[A-C]?|MJE\d{3,5}[A-Z]?)$"), lambda m: (m.group(1), None)),
-    (re.compile(r"^(LM317|LM337|LM1117|AMS1117)(T|-3\.3|-5\.0|-ADJ)?$"),
+    # Suffix T = TO-220, K = TO-3 metal can (LM317K, LM338K): a K part never joins the TO-220 or SMD group.
+    (re.compile(r"^(LM317|LM337|LM338|LM350|LM1117|AMS1117)(T|K|-3\.3|-5\.0|-ADJ)?$"),
      lambda m: (m.group(1) + (m.group(2) if m.group(2) and m.group(2).startswith("-") else ""),
-                "TO-220" if m.group(2) == "T" else None)),
+                {"T": "TO-220", "K": "TO-3"}.get(m.group(2) or ""))),
 ]
 
 _PKG_ALIASES = {"PDIP": "DIP", "DIP": "DIP", "SOIC": "SOIC", "SMD": "SMD", "TQFP": "TQFP", "QFN": "QFN",
-                "TO-220": "TO-220", "TO-92": "TO-92", "SOT-23": "SOT-23", "TO-247": "TO-247", "TO-252": "TO-252"}
+                "TO-220": "TO-220", "TO-92": "TO-92", "SOT-23": "SOT-23", "TO-247": "TO-247", "TO-252": "TO-252",
+                "TO-3": "TO-3"}
 # Package groups that are physically compatible for BOM purposes.
 _SMD_FAMILY = {"SOIC", "TQFP", "QFN", "SOT-23", "TO-252", "TSSOP", "SMD"}
 
@@ -184,14 +195,28 @@ def chip_identity(mpn: str, title_package: str) -> tuple[str, str, float, str]:
 _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"uno\s*r4\s*wifi", re.I), "Arduino Uno R4 WiFi"),
     (re.compile(r"uno\s*r4", re.I), "Arduino Uno R4 Minima"),
-    (re.compile(r"uno.{0,15}wi-?fi", re.I), "Arduino Uno WiFi (ESP8266)"),
-    (re.compile(r"\buno\b", re.I), "Arduino Uno"),
-    (re.compile(r"\bnano\b.{0,20}every", re.I), "Arduino Nano Every"),
-    (re.compile(r"\bnano\b.{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
-    (re.compile(r"\bnano\b", re.I), "Arduino Nano"),
-    (re.compile(r"mega\s*2560|\bmega\b", re.I), "Arduino Mega 2560"),
-    (re.compile(r"pro\s*mini", re.I), "Arduino Pro Mini"),
-    (re.compile(r"leonardo", re.I), "Arduino Leonardo"),
+    (re.compile(r"uno.{0,15}wi-?fi|atmega328p?\s*\+\s*esp8266", re.I), "Arduino Uno WiFi (ESP8266)"),
+    (re.compile(r"\buno\b|یونو", re.I), "Arduino Uno"),
+    (re.compile(r"(?:\bnano\b|نانو).{0,20}every", re.I), "Arduino Nano Every"),
+    (re.compile(r"(?:\bnano\b|نانو).{0,20}(esp32|33)", re.I), "Arduino Nano ESP32/33"),
+    (re.compile(r"\bnano\b|(?:^|\s)نانو(?!\s*فاراد)(?:\s|$)", re.I), "Arduino Nano"),
+    # Mega variants with another board, another MCU wiring or another size are different products; checked
+    # before the plain Mega. "ATmega2560" in a description must not read as a Mega variant, hence (?<!at).
+    (re.compile(r"(?<!at)(?:mega|مگا).{0,25}\badk\b|\badk\b.{0,15}mega", re.I), "Arduino Mega ADK"),
+    (re.compile(r"\bmwc\b|multi ?wii", re.I), "MultiWii MWC flight controller"),
+    (re.compile(r"(?<!at)(?:mega|مگا).{0,40}(?:wi-?fi|esp8266|وای ?فای)|(?:wi-?fi|esp8266).{0,40}(?<!at)mega"
+                r"|atmega2560\s*\+\s*esp8266", re.I),
+     "Arduino Mega 2560 + WiFi (ESP8266)"),
+    (re.compile(r"(?<!at)(?:mega|مگا).{0,20}\bpro\b|\bpro\s*(?:mini\s*)?mega", re.I), "Arduino Mega 2560 Pro Mini"),
+    (re.compile(r"mega\s*2560|\bmega\b|مگا\s*2560|آردوینو\s*مگا", re.I), "Arduino Mega 2560"),
+    (re.compile(r"lgt8f328p", re.I), "LGT8F328P Pro Mini EVB"),
+    # Pro Mini 3.3 V (8 MHz) and 5 V (16 MHz) are different boards; the voltage is added in board_identity.
+    (re.compile(r"pro\s*mini|پرو ?مینی", re.I), "Arduino Pro Mini"),
+    (re.compile(r"pro\s*micro|پرو ?میکرو", re.I), "Arduino Pro Micro"),
+    (re.compile(r"leonardo|لئوناردو", re.I), "Arduino Leonardo"),
+    (re.compile(r"\bdue\b", re.I), "Arduino Due"),
+    (re.compile(r"lilypad", re.I), "Arduino LilyPad"),
+    (re.compile(r"digispark|دیجی ?اسپارک|attiny85.{0,25}usb", re.I), "Digispark ATtiny85"),
     (re.compile(r"esp32[- ]?cam", re.I), "ESP32-CAM"),
     (re.compile(r"esp32[- ]?s3", re.I), "ESP32-S3 dev board"),
     (re.compile(r"esp32[- ]?c3", re.I), "ESP32-C3 dev board"),
@@ -225,6 +250,10 @@ def board_identity(title: str) -> tuple[str, dict, float, str]:
                 if not pins:  # 30- vs 38-pin boards are not interchangeable; unknown pin count is unresolved
                     return f"{model} (pin count unknown)", attrs, 0.45, "ESP32 board without a pin count"
                 model = f"ESP32 dev board {pins.group(1)}-pin"
+            if model == "Arduino Pro Mini":
+                volt = re.search(r"(3\.3|5)\s*(?:v\b|ولت)", text, re.I)
+                if volt:
+                    model = f"{model} {volt.group(1)}V"
             return model, attrs, 0.9, f"board model rule: {model}"
     return "", attrs, 0.3, "board model not recognized"
 
@@ -278,6 +307,16 @@ def module_identity(title: str, mpn: str) -> tuple[str, float, str]:
 
 
 # --- passives ---------------------------------------------------------------------------------
+# A line/EMI filter is sold next to capacitors and carries a capacitance, but it is not a capacitor.
+_FILTER = re.compile(r"فیلتر|filter|\bemi\b|نویز ?گیر", re.I)
+_CAP_KINDS = [
+    (re.compile(r"الکترولیت|electrolytic"), "electrolytic"),
+    (re.compile(r"تانتال|tantal"), "tantalum"),
+    (re.compile(r"مایلار|mylar"), "mylar"),
+    (re.compile(r"پلی ?استر|polyester|\bmkt\b"), "polyester"),
+    (re.compile(r"پلی ?پروپیلن|polypropylene|\bmkp\b"), "polypropylene"),
+    (re.compile(r"سرامیک|عدسی|ceramic|mlcc|مولتی"), "ceramic"),
+]
 _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
 
 
@@ -296,14 +335,18 @@ def passive_identity(title: str, package: str) -> tuple[str, float, str]:
                     0.8 if watt or size else 0.65, "resistor value parsed")
     if re.search(r"خازن|capacitor", low):
         m = re.search(r"(\d+(?:\.\d+)?)\s*(uf|nf|pf|میکرو|نانو|پیکو)", low)
-        volt = re.search(r"(\d+(?:\.\d+)?)\s*(?:v|ولت)", low)
-        kind = "electrolytic" if re.search(r"الکترولیت|electrolytic", low) else (
-            "ceramic" if re.search(r"سرامیک|عدسی|ceramic|mlcc|مولتی", low) else (
-                "tantalum" if "تانتال" in low or "tantal" in low else ""))
+        # Kilovolt ratings first ("1KV", "2 کیلو ولت"): a 1 kV disc is not the 50 V part of the same value.
+        kilo = re.search(r"(\d+(?:\.\d+)?)\s*(?:kv|کیلو ?ولت)", low)
+        volt = None if kilo else re.search(r"(\d+(?:\.\d+)?)\s*(?:v|ولت)(?![a-z])", low)
+        rating = f"{kilo.group(1)}kV" if kilo else (volt.group(1) + "V" if volt else "")
+        kind = next((name for pattern, name in _CAP_KINDS if pattern.search(low)), "")
+        # A stated SMD size or the word SMD is part of the identity; a missing one is not guessed.
+        size = re.search(r"\b(0201|0402|0603|0805|1206|1210|1812)\b", low)
+        mount = size.group(1) if size else ("SMD" if re.search(r"\bsmd\b|اس ام دی", low) else "")
         if m:
             unit = {"uf": "µF", "میکرو": "µF", "nf": "nF", "نانو": "nF", "pf": "pF", "پیکو": "pF"}[m.group(2)]
-            return (f"capacitor {kind} {m.group(1)}{unit} {volt.group(1) + 'V' if volt else ''}".replace("  ", " ").strip(),
-                    0.8 if kind and volt else 0.6, "capacitor value parsed")
+            name = re.sub(r"\s+", " ", f"capacitor {kind} {m.group(1)}{unit} {rating} {mount}").strip()
+            return name, 0.8 if kind and rating else 0.6, "capacitor value parsed"
     if re.search(r"کریستال|crystal", low):
         m = re.search(r"(\d+(?:\.\d+)?)\s*(mhz|مگا ?هرتز|khz|کیلو ?هرتز)", low)
         if m:
@@ -326,6 +369,9 @@ def _pick_mpn(title: str, given: str) -> str:
     """Best part-number candidate, preferring one a family rule recognizes."""
     text = _SPLIT_MPN.sub(lambda m: m.group(1) + m.group(2), clean_text(title))
     _, candidates = best_mpn(text)
+    # A shop's own part-number field can hold a value or a size ("220VAC", "20X20MM", "150UH"): not a part.
+    if given and is_spec_token(given):
+        given = ""
     candidates = [c for c in ([given] if given else []) + candidates if c and not _PKG_TOKEN.match(c.upper())]
     for cand in candidates:
         clean = _clean_mpn(cand)
@@ -384,8 +430,15 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         model, attrs, conf, reason = board_identity(title)
         if model:
             return Identity("board", f"board:{model}", model, model, "", conf, f"{form_reason}; {reason}", attrs)
-        if _MODULE.search(clean_text(title)):  # "برد کاهنده ولتاژ LM2596": a converter board is a module
+        if _MODULE.search(clean_text(title)) or re.search(r"شارژ|charger", clean_text(title), re.I):
+            # "برد کاهنده ولتاژ LM2596", "برد ماژول شارژ TP4056": a converter or charger board is a module
             form, form_reason = "module", "converter/charger board without a dev-board model"
+        else:
+            # A board whose model is not known never falls back to its chip's group ("برد توسعه STM32F103C8"
+            # is not the STM32F103C8 chip). It keeps its own title key, like an unnamed module.
+            name = re.sub(r"\s+", " ", clean_text(title))[:60]
+            return Identity("board", f"board:{name.lower()}", name, _clean_mpn(mpn) if mpn else "", "", 0.3,
+                            f"{form_reason}; {reason}; kept apart by title", attrs)
     if form == "accessory":
         name = re.sub(r"\s+", " ", clean_text(title))[:60]
         return Identity("accessory", f"accessory:{name.lower()}", name, "", "", 0.5, form_reason, {})
@@ -397,6 +450,10 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
                 key += ":" + re.sub(r"\s+", " ", clean_text(title)).lower()[:60]
             return Identity("module", key, name, _clean_mpn(mpn) if mpn else "", "", conf,
                             f"{form_reason}; {reason}", {})
+    if form == "passive" and _FILTER.search(clean_text(title)):
+        name = re.sub(r"\s+", " ", clean_text(title))[:60]
+        return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.3,
+                        f"{form_reason}; a line/EMI filter, not a plain capacitor", {})
     if form == "passive":
         name, conf, reason = passive_identity(title, title_pkg)
         if name:
@@ -404,7 +461,8 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
                             f"{form_reason}; {reason}", {})
     if mpn:
         family, pkg, conf, reason = chip_identity(mpn, title_pkg)
-        pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN") else pkg
+        # TO-252 (DPAK) has its own footprint: AMS1117 in TO-252 is not the SOT-223 part.
+        pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN", "TO-252") else pkg
         name = f"{family} · {pkg}" if pkg else family
         return Identity("chip", f"chip:{family}:{pkg_key}", name, family, pkg, conf if pkg else conf - 0.15,
                         f"{form_reason}; {reason}", {})
