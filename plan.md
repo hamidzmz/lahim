@@ -29,11 +29,15 @@ Rules only (`canon.py`, `normalize.py`), the outlier-flag basis (`search/index.p
 
 ## 3. Verification Gate (Verifier Agent)
 
-pending
+Run 1, commit `fdb5ebf`, verifier agent: **FAIL**.
+- Passed: `.venv/bin/python -m pytest -q --continue-on-collection-errors` `653 passed, 12 skipped, 1 error` (parent `4488830`: `592 passed, 12 skipped, 1 error`; the error is `tests/test_bom_import_api.py` without `data/parts.db`, INFRA_FAILURE on both). Evaluation: no metric worse (dev wrong merges 17 to 15). 61 of 1,951 eval titles changed key: about 52 better, 7 neutral, 1 slightly worse (a thermal switch labelled TO-3 by "قابلمه"). Levels 2 to 5 not applicable (no `web/` change).
+- Findings (PRODUCT_FAILURE, adversarial titles): F1 capacitor ratings written `50VDC` / `400VAC` dropped; F2 Persian "مگا" inside مگاهرتز / مگابایت read as Mega; F3 chip titles that name a board ("آی سی CH340G مناسب برد آردوینو نانو") left their chip group; F4 "ماژول کیت شارژر" became a kit; F5 "15V" read as Pro Mini 5V. S5 gap: no separate spec or `REVIEW.md` entry (`docs/MATCHING.md` section serves as the spec).
+- Fixes in `297871e`: VDC/VAC accepted; `_MEGA_FA` guard; a title opening with a chip or passive word is never a board; a title opening with "ماژول" is never a kit; left boundary on the Pro Mini voltage. 12 regression tests. After the fixes: `665 passed, 12 skipped, 1 error`; evaluation unchanged from run 1 (dev 15 wrong, 0.940 / 0.926).
+- Run 2: pending.
 
 ## 4. Review and Merge Readiness
 
-pending (owner review; open question on CH340 clones vs original R3 boards)
+Owner instruction 2026-12-18: merge into `feat/excel-bom-import` (the repository has no `main`; that branch is the default and the one the owner's PC pulls). Open question for the owner: whether CH340 clones and original R3 boards stay one group. Known low item: "قابلمه" is read as TO-3 for any part, so a thermal switch gets a TO-3 label (its group is unchanged).
 
 ---
 
