@@ -41,6 +41,10 @@ Run 16, commit `fedad9a`, verifier agent: **PASS WITH CONDITIONS**. `851 passed`
 
 Fix commit follows: each import runs in a worker process (`worker.py`, 3 workers, `RLIMIT_AS` 1 GiB where available); a dead worker gives `import_too_many_rows` and a fresh pool. Measured on this PC: the E6 ods file killed the worker ("memory allocation of 1484783616 bytes failed"), the API answered 400 `import_too_many_rows` in 1.1 s and the next normal upload returned 200; live uvicorn on :8000 answers `.xlsx` in 0.2 s and `.xls` in 0.02 s. 3 new API tests (`854 passed`).
 
+Run 17, commit `cff8a7d`, verifier agent: **FAIL until F-7 is fixed**. `854 passed`; E1 to E7 and all older bypasses give 400 `import_too_many_rows` in 0.05 to 1.2 s with the API alive and the next upload 200 (job-object 1 GiB limit harness); no zombie growth after 50 uploads; cold pool within the 5 s deadline. Findings: F-7 (medium-high) `submit` on a just-broken pool raised `BrokenProcessPool` and ended as a codeless HTTP 500 (hit 10 of 64 requests in a 3 hostile + 5 normal burst); F-8 (low-medium) neighbours of a dead worker got `import_too_many_rows`; F-9 (medium) a pool that cannot start answered `import_too_many_rows` for every file.
+
+Fix commit follows: `submit` on a broken pool replaces the pool once; a worker death re-runs the file once on a fresh pool (a second death means the file is the cause: `import_too_many_rows`); if then a tiny known-good file cannot be read either, the answer is 503 `import_unavailable` with its Persian message. 4 new API tests (`858 passed`).
+
 
 ---
 

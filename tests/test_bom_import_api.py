@@ -223,22 +223,81 @@ def test_a_refusal_from_the_worker_keeps_its_code_and_status() -> None:
     assert res.status_code == 400 and res.json()["code"] == "import_empty_file"
 
 
-def test_a_worker_that_dies_is_reported_and_replaced(monkeypatch: pytest.MonkeyPatch) -> None:
-    from concurrent.futures import Future
-    from concurrent.futures.process import BrokenProcessPool
+class _Dead:
+    """A pool whose workers have died: submit hands back a future that fails like a broken ProcessPoolExecutor."""
 
-    dropped: list[object] = []
+    def submit(self, *a, **k):
+        from concurrent.futures import Future
+        from concurrent.futures.process import BrokenProcessPool
 
-    class Dead:
-        def submit(self, *a, **k):
-            f: Future = Future()
-            f.set_exception(BrokenProcessPool("a worker ran out of memory"))
-            return f
+        f: Future = Future()
+        f.set_exception(BrokenProcessPool("a worker ran out of memory"))
+        return f
 
-    dead = Dead()
-    monkeypatch.setattr(api, "_procs", lambda: dead)
+
+class _Inline:
+    """A healthy pool that runs the worker function in a thread (the real pool is covered by the other tests)."""
+
+    def __init__(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+
+        self._pool = ThreadPoolExecutor(max_workers=2)
+
+    def submit(self, fn, *a, **k):
+        return self._pool.submit(fn, *a, **k)
+
+
+def _pools(monkeypatch: pytest.MonkeyPatch, *sequence) -> list:
+    """Make api._procs hand out the given pools in order (the last one repeats) and record the dropped ones."""
+    dropped: list = []
+    queue = list(sequence)
+    monkeypatch.setattr(api, "_procs", lambda: queue.pop(0) if len(queue) > 1 else queue[0])
     monkeypatch.setattr(api, "_drop_procs", dropped.append)
+    return dropped
+
+
+def test_a_neighbours_dead_worker_does_not_fail_a_normal_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    dead, good = _Dead(), _Inline()
+    dropped = _pools(monkeypatch, dead, good)
+    res = upload("F-01")
+    assert res.status_code == 200 and res.json()["lines"]  # run again on a fresh pool
+    assert dropped == [dead]
+
+
+def test_submitting_to_a_pool_that_just_broke_is_retried_not_a_500(monkeypatch: pytest.MonkeyPatch) -> None:
+    class BrokenAtSubmit:
+        def submit(self, *a, **k):
+            from concurrent.futures.process import BrokenProcessPool
+
+            raise BrokenProcessPool("broken")
+
+    broken, good = BrokenAtSubmit(), _Inline()
+    dropped = _pools(monkeypatch, broken, good)
+    res = upload("F-01")
+    assert res.status_code == 200 and dropped == [broken]
+
+
+def test_a_file_that_kills_two_workers_is_reported_as_too_big(monkeypatch: pytest.MonkeyPatch) -> None:
+    class KillsFirstTwo(_Inline):
+        def __init__(self) -> None:
+            super().__init__()
+            self.calls = 0
+
+        def submit(self, fn, data, options):
+            self.calls += 1
+            if len(data) > 100 and self.calls <= 2:  # the real file dies; the tiny health-check file does not
+                return _Dead().submit()
+            return super().submit(fn, data, options)
+
+    pool = KillsFirstTwo()
+    _pools(monkeypatch, pool)
     res = upload("F-01")
     assert res.status_code == 400 and res.json()["code"] == "import_too_many_rows"
-    assert dropped == [dead]
+    assert "Traceback" not in res.text
+
+
+def test_workers_that_cannot_start_say_so_instead_of_blaming_the_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    _pools(monkeypatch, _Dead())
+    res = upload("F-01")
+    assert res.status_code == 503 and res.json()["code"] == "import_unavailable"
     assert "Traceback" not in res.text
