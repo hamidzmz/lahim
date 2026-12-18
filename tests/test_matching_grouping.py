@@ -312,7 +312,9 @@ def test_chip_word_titles_read_as_the_part_unless_a_board_is_named_outright(titl
     ("میکروکنترلر NodeMCU ESP8266 CH340", "board:NodeMCU ESP8266"),
     ("میکروکنترلر Wemos D1 Mini ESP8266", "board:Wemos D1 Mini"),
     ("میکروکنترلر Raspberry Pi Pico W", "board:Raspberry Pi Pico W"),
-    ("میکروکنترلر رزبری پای پیکو RP2040", "board:Raspberry Pi Pico"),
+    ("میکروکنترلر Raspberry Pi Pico H", "board:Raspberry Pi Pico H"),
+    ("میکروکنترلر RP2040 برد توسعه", "board:میکروکنترلر rp2040 برد توسعه"),
+    ("میکروکنترلر RP2040 Dev Board", "board:میکروکنترلر rp2040 dev board"),
     ("آی سی RP2040 رزبری پای پیکو", "chip:RP2040:"),
     ("آی سی ESP8266EX مناسب NodeMCU", "chip:ESP8266EX:"),
 ])

@@ -42,7 +42,7 @@ _KIT = re.compile(r"کیت(?!\s*توسعه)")
 _STRONG_BOARD = re.compile(
     r"برد توسعه|dev ?kit|dev ?board|development board|arduino\s*(?:uno|nano|mega|pro|leonardo|due)"
     r"|آردوینو\s*(?:اونو|یونو|نانو|مگا|پرو|لئوناردو)"
-    r"|(?:30|38)\s*(?:pin|پایه|پین)|node ?mcu|نود ?ام ?سی ?یو|wemos|ویموس|raspberry\s*pi\s*pico|رزبری ?پای ?پیکو",
+    r"|(?:30|38)\s*(?:pin|پایه|پین)|node ?mcu|نود ?ام ?سی ?یو|wemos|ویموس|raspberry\s*pi\s*pico",
     re.I,
 )
 # A chip sold with a bootloader is the chip, wherever the word stands in the title.
@@ -50,7 +50,7 @@ _BOOTLOADER = re.compile(r"بوت ?لودر|bootloader", re.I)
 _FITS = re.compile(r"مناسب|برای|سازگار|جهت|مخصوص|ویژه|استفاده|بوت ?لودر|\bfor\b|\bcompatible\b|bootloader", re.I)
 # Tokens that name a board family rather than a part to buy on its own.
 _PART_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-.+#]*[A-Za-z0-9]")
-_BOARD_FAMILY_TOKEN = re.compile(r"^(ESP32|ESP8266|ESP32-?S[23]|ESP32-?C[36]|STM32)$")
+_BOARD_FAMILY_TOKEN = re.compile(r"^(ESP32|ESP8266|ESP32-?S[23]|ESP32-?C[36]|RP2040|STM32)$")
 _DISPLAY_LEAD = re.compile(r"^\s*(?:ماژول\s*)?(?:نمایشگر|صفحه ?نمایش|ال ?سی ?دی|lcd|tft|oled|display)", re.I)
 # Weak accessory words: only an accessory when nothing else is recognized ("Uno R3 + USB cable" is a board).
 _ACCESSORY_WEAK = re.compile(r"کابل|cable|سوکت|socket|آداپتور|adapter", re.I)
@@ -263,6 +263,8 @@ _BOARD_MODELS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"esp32", re.I), "ESP32 dev board"),
     (re.compile(r"nodemcu|نود ?ام ?سی ?یو|esp8266.{0,20}(board|برد)|esp-?12e.{0,10}(board|برد)", re.I), "NodeMCU ESP8266"),
     (re.compile(r"wemos|ویموس|d1\s*mini", re.I), "Wemos D1 Mini"),
+    (re.compile(r"pico\s*wh\b", re.I), "Raspberry Pi Pico WH"),
+    (re.compile(r"pico\s*h\b", re.I), "Raspberry Pi Pico H"),
     (re.compile(r"pico\s*w\b|پیکو(?![\u0600-\u06FF])\s*(?:w\b|دبلیو)", re.I), "Raspberry Pi Pico W"),
     (re.compile(r"\bpico\b|پیکو(?![\u0600-\u06FF])(?!\s*فاراد)", re.I), "Raspberry Pi Pico"),
     (re.compile(r"blue\s*pill|stm32f103c8.{0,20}(board|برد)", re.I), "STM32 Blue Pill"),
