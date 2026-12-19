@@ -102,7 +102,7 @@ traced, **389 are now changed (split or re-keyed) and 265 are untouched** (the f
   0.923). One version of the voltage rule had cost 6 points of recall there and was narrowed.
 - **Independent verification:** the verifier found false splits in two rounds (CH340 read as a channel count; a "1A" inside a
   model code; "6+1PIN"; "دو حالته" read as latching; two-pin resistors) and each was fixed with its own titles as tests.
-- **Still wrong (265 flagged pages, plus about 2,900 pages that no reviewer flagged as wrong but were only read by a model):**
+- **Still wrong (265 flagged pages; the reviewers' verdicts are model readings, not ground truth):**
   bare-model-code chip pages whose variants are named only in words the titles do not repeat consistently (KSD thermoswitch
   trip temperatures, HLS relay contact forms, rocker size and current, selector-switch positions and poles), capacitors whose
   titles state no package or kind, generic-keyed accessories (cables, steel covers, adapters under a chip name), and board
