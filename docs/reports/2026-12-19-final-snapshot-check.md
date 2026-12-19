@@ -10,7 +10,7 @@ Date: 2026-12-19. Branch `fix/grouping-review-defects`. Supersedes the provision
 | | Old snapshot (2026-12-17) | Final candidate |
 |---|---|---|
 | Offers | 51,115 | 103,313 |
-| Parts | 32,032 | 72,442 |
+| Parts | 32,032 | 72,407 |
 | Parts with 3+ offers | 3,669 | 5,738 |
 | ickala / roboeq / eca | 4,983 / 25,744 / 13,622 | 32,597 / 25,735 / 13,622 |
 | skytech / giga / voltatech / electrohertz | 602 / 249 / 5,069 / 846 | 20,025 (partial) / 5,402 / 5,067 / 845 |
@@ -39,7 +39,7 @@ Of the old offers, 50,809 are still present and 306 are not (delisted, re-keyed,
 
 ## Verification
 
-- Full test suite with the candidate placed as `data/parts.db`: 1,148 passed. The repository file was restored afterwards (sha256 `5bef05fb…` unchanged).
+- Full test suite with the candidate placed as `data/parts.db`: 1,176 passed. The repository file was restored afterwards (sha256 `5bef05fb…` unchanged).
 - Independent verifier run 5 (commit `5d0072c`, 1,141 tests green): conditional FAIL. F1 relay voltage only in the model suffix or written `05VDC` split one part into two pages (fixed, test added); F2 the dedupe script treated an original and a copy at the same price as duplicates, 20 real cases (fixed: authenticity is part of the key, test added). No wrong merge came from the new series rules. Hand-sampled wrong-merge rate in groups of 3+ offers: 4 clear of 85 (`chip:SS34` SMA/SMB/SMC, `chip:CRI97` LEDs, `chip:5B18C` panels, `chip:BY299` DO-15/DO-201AD), all identical under the old code, so none is new.
 - Known, not fixed: giga wholesale rows whose pack size is read differently from the variant row, so the dedupe cannot pair them (43 groups, pre-existing `pack_qty` derivation); a bare `LM317` joins `LM317:SOT-223` when the other stated cases are only SOT-223 and "SMD" (accepted trade-off of the SMD rule); resistor shorthand such as `R47K-1/4W` is not read.
 
@@ -64,10 +64,16 @@ characters in the files, so a few "key cut off" remarks on title-keyed pages are
 - **Effect:** of 654 flagged wrong-merge pages that could be traced, 254 are now split and 400 are not. 418 pages are new
   or changed; the two reviewers that read the changed pages again flagged 48 wrong and 39 minor of 441, mostly crystal and
   connector pages that predate the last crystal patch. Labelled evaluation: dev 8 wrong (was 9), held-out 2 (was 3), titles
-  dev 4 and held-out 0; Torob titles 10 wrong, recall 0.923 (unchanged). Parts went from 71,890 to 72,442.
+  dev 4 and held-out 0; Torob titles 10 wrong, recall 0.923 (unchanged). Parts went from 71,890 to 72,407.
 - **Still wrong, not fixed (about 400 pages):** the long tail of chip pages keyed by a bare model code whose variants differ in
   something the title states only in words (male and female connectors, momentary and latching switches, panel sizes,
   touch and non-touch displays, pot values), capacitor pages whose titles state no package or kind (ceramic, film,
   tantalum and SMD of one value share a page; nothing says otherwise, so none is guessed), package suffixes in an IC's
   part number that disagree with the shop's package field (PIC16F-I in DIP with SOIC offers), a few bundles and kits, ESP32 and
   Arduino board families (owner decision 2). These need per-family rules or data the titles do not carry.
+
+- **Verifier run 6** (commit `ed26aab`): conditional FAIL on the generic spec split, four false-split families, all fixed in `6af7f32`
+  with the verifier's own titles as tests: "CH340" read as a channel count (split the Arduino Mega 2560 into three pages),
+  "1A" inside the model code G5NB-1A-E, "6+1PIN" read as 1 pin, and contact ratings, rounded inch sizes and MCU clock
+  speeds treated as specs. Of 40 split pages the verifier sampled, 37 were correct, 2 false, 1 ambiguous (5% false). A narrow
+  re-check of the fixes is recorded in `plan.md`.
