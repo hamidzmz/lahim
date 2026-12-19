@@ -861,3 +861,17 @@ def test_metal_is_a_metal_can_only_for_transistors():
 
 def test_a_capacitor_size_inside_the_makers_code_counts():
     assert key("خازن CC0603KRX7R9BB104 100nF") != key("خازن CC1206KRX7R9BB104 100nF")
+
+
+def test_two_position_is_not_latching_and_both_genders_is_neither():
+    keys = _resolved(["کلید راکر دو حالته 2 پین مدل KCD7-101", "کلید راکر 2 حالته 2 پین مدل KCD7-101", "کلید راکر KCD7-101"])
+    assert len(set(keys)) == 1
+    keys = _resolved(["LEMO FGG-0B-307 Complete Set (نرو ماده)", "LEMO FGG-0B-307 نر", "LEMO FGG-0B-307 مادگی"])
+    assert len(set(keys)) == 3 or keys[1] != keys[2]
+
+
+def test_a_rotation_angle_is_not_a_right_angle_and_a_two_pin_resistor_is_still_a_resistor():
+    keys = _resolved(["سروو MG995 زاویه چرخش 90 درجه", "سروو MG995 زاویه چرخش 180 درجه"])
+    assert not any("RIGHT-ANGLE" in k for k in keys)
+    assert key("مقاومت 100K 2 پین").startswith("passive:resistor")
+    assert not key("مقاومت 100K 9 پین").startswith("passive:resistor")

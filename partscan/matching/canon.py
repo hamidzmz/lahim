@@ -482,7 +482,7 @@ def module_identity(title: str, mpn: str) -> tuple[str, float, str]:
 # A line/EMI filter is sold next to capacitors and carries a capacitance, but it is not a capacitor.
 _FILTER = re.compile(r"فیلتر|filter|\bemi\b|نویز ?گیر|\bnfm\d|\bblm\d|فریت|ferrite|\bbead\b", re.I)
 _CAP_KINDS = [
-    (re.compile(r"feed ?through|فید ?ترو|3-?terminal|سه ?پایه"), "feedthrough"),
+    (re.compile(r"feed ?through|فید ?ترو|3-?terminal"), "feedthrough"),
     (re.compile(r"ترمیمر|trimmer|متغیر|variable|\bpiston\b|پیستونی"), "trimmer"),
     (re.compile(r"\batc ?100|high[- ]?q\b|\brf capacitor|خازن rf"), "rf"),
     (re.compile(r"الکترولیت|electrolytic"), "electrolytic"),
@@ -501,7 +501,7 @@ _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(
 # a title key), resistor arrays and networks, pots, light sensors, varistors and shunts. "اری" is matched as a whole word ("قاری" is not an array).
 _NOT_A_RESISTOR = re.compile(
     r"حرارتی|\bntc\b|\bptc\b|ترمیستور|thermistor|متغیر|پتانسیومتر|ولوم|trim|(?<![\u0600-\u06FF])اری(?![\u0600-\u06FF])|\barray\b|شبکه|\bldr\b|نوری|فتو"
-    r"|varistor|وریستور|ورایستور|شانت|shunt|ferrite|فریت|\bbead\b|\bblm\d|\bsip\b|\b\d+\s*-?\s*(?:pin|پین)\b|network|multi ?turn|preset|\bpot\b", re.I)
+    r"|varistor|وریستور|ورایستور|شانت|shunt|ferrite|فریت|\bbead\b|\bblm\d|\bsip\b|\b(?:[3-9]|\d\d)\s*-?\s*(?:pin|پین)\b|network|multi ?turn|preset|\bpot\b", re.I)
 
 
 _SLASH_DECIMAL = re.compile(r"(?<![\d/.])(\d)/(\d{1,2})\s*([kmr])(?![a-z])", re.I)
@@ -900,14 +900,13 @@ _SPEC_CLASSES = {
 _NUM_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هشت": 8}
 _NUM_WORD_CHANNEL = re.compile(r"(?<![؀-ۿ])(یک|دو|سه|چهار|پنج|شش|هشت)\s*کانال(?:ه)?")
 _LCD_SIZE = re.compile(r"(lcd|tft|oled|ips)\s*[“”\"']?\s*(\d(?:\.\d{1,2})?)(?![\d.]|\s*[x*×])", re.I)
-_RATED_BY_WATTS = re.compile(r"آمپلی ?فایر|amplifier|تقویت ?کننده|\b(?:TPA|TDA|PAM|XH-M)\d+|اسپیکر|speaker", re.I)
 _RATED_BY_PIXELS = re.compile(r"ws28\d\d|ws2811|neopixel|sk6812|رینگ|\bring\b", re.I)
 _SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLASSES.items()}
 # Variant words: each class has two or more spellings that name different parts of one model code.
 _WORD_CLASSES = {
-    "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری"), ("FEMALE", r"female|مادگی|\bماده\b")],
-    "ANGLE": [("RIGHT-ANGLE", r"right[- ]?angle|90 ?درجه|خوابیده|زاویه ?دار|\bra\b"), ("STRAIGHT", r"straight|ایستاده|عمودی")],
-    "SWITCH": [("MOMENTARY", r"momentary|لحظه ?ای|بدون قفل"), ("LATCHING", r"latching|self-?lock|قفل ?شو|قفل دار|دو حالته")],
+    "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری|نرو"), ("FEMALE", r"female|مادگی|\bماده\b")],
+    "ANGLE": [("RIGHT-ANGLE", r"right[- ]?angle|خوابیده|زاویه ?دار|\bra\b"), ("STRAIGHT", r"straight|ایستاده|عمودی")],
+    "SWITCH": [("MOMENTARY", r"momentary|لحظه ?ای|بدون قفل"), ("LATCHING", r"latching|self-?lock|قفل ?شو|قفل دار")],
     "TOUCH": [("TOUCH", r"(?<!non-)(?<!non )\btouch\b|لمسی"), ("NO-TOUCH", r"non-?touch|بدون ?تاچ|بدون لمسی")],
     "PORT": [("DUAL-PORT", r"dual ?port|double ?port|دو ?پورت|2 ?port")],
     "NOIR": [("NOIR", r"\bnoir\b")],
