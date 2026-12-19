@@ -30,6 +30,9 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 ## 3. Verification Gate (Verifier Agent)
 
 Pending. Not yet run; no verdict recorded.
+
+---
+
 # Grouping fixes from the 2026-12-19 review: non-part keys, splits, voltage versions, thermistors, packages, pack price — Implementation Plan
 
 - **Branch**: `fix/grouping-review-defects` (cut from `docs/grouping-fixes-spec`, where the intent, spec and this entry were drafted)
