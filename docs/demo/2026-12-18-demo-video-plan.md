@@ -59,6 +59,7 @@ The numbers in the script match the snapshot **after** these steps. Without them
 - **Show:** the home page, then the category bar.
 - **Say:** "I chose electronic parts for three reasons. First, there is an objective answer to 'is this the same product': the part number and the package. Second, the buyer is concrete: a repair technician who has a part number in hand and needs to know who has it, whether it is original or a copy, and what one piece really costs. Third, they rarely buy one part. They buy a list. So I built Lahim: seven Iranian shops, fifty-one thousand prices, one page per real part."
 - **Honest line:** "Torob covers far more shops. Lahim covers seven. My claim is about how well the data is grouped, not how much of it there is."
+- **Why (section 7, D1 and D9):** an electronic part has an objective identity, the buyer is a specific person, and they buy lists; seven shops because each needs its own parser and tests, so depth comes before breadth.
 
 ### 1:00 to 2:00. Search and a part page (screen: search `IRF3205`, then its page)
 
@@ -74,6 +75,8 @@ The numbers in the script match the snapshot **after** these steps. Without them
 
 Say: "One part, one page. Original, copy and unknown are separate. Every price is per piece and carries the date it was read. A suspicious price is shown but never offered as the cheapest."
 
+**Why each of those (section 7):** one page per part because the part number plus the package is what an engineer would swap on a board (D2); per piece because a pack price is not comparable with a single piece (D4); a flagged price stays visible but is never the cheapest because a wrong cheap price costs the buyer money and trust (D5); original, copy and unknown stay separate because copies are a real market and a blended price misleads (D6); the shop button opens the shop's own page because buying happens there and Lahim has no cart (D8).
+
 ### 2:00 to 2:30. Grouping, live (screen: four quick searches)
 
 Show only the result list each time, 6 to 7 seconds each:
@@ -84,6 +87,8 @@ Show only the result list each time, 6 to 7 seconds each:
 - `1N4007`: "Through-hole and surface-mount: two pages, instead of dozens."
 
 Say: "The rule is simple and written down: manufacturer prefixes and suffixes do not split a part, a different package or different silicon always does. Whether a board uses a CH340 or another USB chip is an attribute, not a different product. I decided that deliberately."
+
+**Why (D2 and D3):** the rule is "would an engineer swap it on the board without re-checking the design". I also reviewed the result by hand: it is far better than Torob on popular parts, but about 10 percent of random groups still had a wrong merge, so I fixed the biggest defect kinds before the new snapshot. Say that if a reviewer asks how good the grouping really is.
 
 ### 2:30 to 3:50. The parts list (screen: **لیست قطعات و ارزان‌ترین خرید**, `/list`) (this is the scene to rehearse most)
 
@@ -97,6 +102,11 @@ Say: "The rule is simple and written down: manufacturer prefixes and suffixes do
 6. **Boards.** Set the board multiplier to 5. "Five boards: quantities multiply, the plan updates."
 7. Click **محاسبه** again; scroll the plan to the end.
 
+**Why this scene exists (section 7, D10 to D13); say this in two sentences:** "A technician rarely buys one part; a workshop buys a list, and the cheapest item at each shop is usually not the cheapest order, because every shop adds shipping. Real parts lists are spreadsheets with title rows, merged cells and Persian digits, so the upload finds the columns by itself, shows what it understood, and lets you correct it, because a wrong silent guess would put a wrong quantity into an order."
+- If asked **why the plan ignores the prices in my file:** all prices come from the crawl, so the numbers are never invented (D12).
+- If asked **why paste and upload give the same answer:** the file is parsed on the server with the same rules as pasted text, so there is one place to test and secure (D12).
+- If asked **why shipping is 110,000 toman:** most shops publish no flat fee, so it is an assumption, shown as its own line, with the free-shipping thresholds that are known (D10).
+
 ### 3:50 to 4:20. Proof (screen: **روش کار** `/how`, then **فروشگاه‌ها** `/shops`)
 
 - On `/how`, point at the comparison block: "I labelled 668 offers inside nine Torob products with these rules, before tuning, and kept a part of my own data out of tuning. Wrong merges: 0.9 percent for Lahim, 3.9 percent for Torob. Strict measure: 1.5 against 4.5. In Torob search results, 257 of 548 cards were the same part with the same pack size listed again."
@@ -104,6 +114,8 @@ Say: "The rule is simple and written down: manufacturer prefixes and suffixes do
 - On `/shops`: "Seven shops, the number of prices each, how many are original or copy, free-shipping thresholds, and when each was last read. Nothing is invented: a missing value stays a dash."
 
 ### 4:20 to 4:50. Decisions and how it was built
+
+Every sentence below has its full reason, the alternative we turned down and the evidence in section 7 (D14 to D20). Pick the four that fit the time; the rest are for questions.
 
 Say, one sentence each:
 
@@ -181,3 +193,106 @@ Do not claim: that Lahim has accounts, a cart, payments, price history, live sto
 - **Why only seven shops?** Depth before breadth: correct grouping needs per-shop parsers and checks. A new shop is a parser plus a fixture test.
 - **What would you do next?** More shops, an LLM pass on uncertain offers, price history, an alert when a part is back in stock.
 - **What does the CH340 decision mean?** A board with a CH340 and one with another USB chip run the same sketch, so they are the same part with a different attribute. I considered splitting them and decided against it.
+- **Why did you build a parts-list tool at all, and why a file upload?** Section 7, decisions D10 to D13.
+- **How do you know a part is original or a copy?** You do not: Lahim reports what the shop says. Section 7, decision D6.
+
+---
+
+## 7. Decision log: what we decided, why, and what we turned down
+
+Each entry says what we do, the reason we wrote down when we decided, the alternative we rejected, and where the evidence is. The reasons are quoted from the project's own records (`PRODUCT.md`, `docs/MATCHING.md`, the intent records in `docs/intent/`, the specs in `docs/specs/`, `AGENTS.md`, `plan.md`). Where I add my own reading of a decision, the entry says so. If a decision has no written reason in those records, it is marked "no written reason" and you should not invent one on camera.
+
+### A. The product
+
+**D1. The market is electronic components, for a repair technician.**
+- *Why:* three reasons, in your script's own words: there is an objective answer to "is this the same product" (part number plus package); the buyer is concrete (a technician with a part number read off a board, often on a phone at the bench); and the same people rarely buy one part, they buy a list. `PRODUCT.md`, "Users" and "Product Purpose".
+- *Not chosen:* a general price engine. General engines treat a transistor like a pair of shoes, which is the gap Lahim exists for.
+- *Say:* "An electronic part has an objective identity, the buyer is specific, and they buy lists."
+
+**D2. A page is one real part: part number plus package, not one listing.**
+- *Why:* a part is "what an engineer would accept as interchangeable on a BOM line without re-checking the design". A different package, different silicon, or a board variant that changes wiring always splits (ATMEGA328P-PU in DIP against -AU in TQFP; 30-pin against 38-pin ESP32). A maker prefix or suffix never splits (`L7805CV` = `LM7805` = `7805`). `docs/MATCHING.md`, "Identity".
+- *Not chosen:* grouping by listing text, which is what the saved Torob pages show: different chips in one product, the same diode on dozens of cards.
+- *Evidence:* `data/eval/report.json` and `docs/reports/2026-12-19-grouping-review.md`. Honest limit: the 1.5 percent wrong-merge figure is for nine popular parts; in random groups of three or more offers the hand review found about 10 percent wrong merges (95 percent range 5.5 to 17.4), which is why the 2026-12-19 grouping fixes were made.
+
+**D3. Things that do not split a part: pack size, USB chip, authenticity.**
+- *Why:* a 10-pack and a single piece are the same part, so prices are compared per piece. A CH340 board and one with another USB chip run the same sketch, so the chip is an attribute for a filter, not a different product.
+- *The CH340 decision (2026-12-18, owner):* a first version split the Uno, Nano and Mega 2560 by USB chip. You reviewed it and chose one group. The arguments for splitting that you weighed and did not adopt: the original Uno Rev3 uses an ATmega16U2, so a CH340 board needs another driver, and Torob lists CH340 boards as separate cards. Revisit only with you, because it changes the rubric. `docs/MATCHING.md`, "Decision: the USB bridge stays an attribute".
+- *Related rule:* labels in `data/eval` are never edited to fit a rule.
+
+**D4. Every price is per piece.**
+- *Why:* a technician needs what one piece really costs. A pack price divided by the parsed pack size is the only fair comparison, and the research the chart spec cites (Baymard) says shoppers need the unit price next to the package price. Pack size is shown when a price was derived from a pack.
+- *Honest limit:* the 2026-12-19 review found roughly 100 to 130 offers where "N تایی" was wrongly read as a pack; the fix is in `docs/specs/2026-12-19-grouping-fixes-spec.md`.
+
+**D5. Suspicious prices are shown, flagged, and never the cheapest.**
+- *Why:* a wrong cheap price costs a buyer money and trust. The saved Torob data has a 498 toman price on a card for a chip that costs about 560 thousand. A flagged price stays visible (struck through, with a Persian reason), never feeds a "from" price, and is never chosen by the BOM optimizer. `PRODUCT.md`, principle 2; `AGENTS.md`, L2.
+- *Not chosen:* hiding them. A hidden price looks like a missing offer; a shown, marked one is honest.
+- *My reading:* on the offer rows the button for a flagged or out-of-stock offer is the neutral «مشاهده», not the blue «خرید», so Lahim never invites a purchase it would not recommend.
+
+**D6. Original, copy and unknown are separate prices, and "original" is the shop's claim.**
+- *Why:* copies are a real market and buyers want to compare them, but a blended "from" price would mislead. So originals, copies and unknown each get their own price, and the BOM tool has an "originals only" switch. `docs/MATCHING.md`, "What does NOT split".
+- *How it is detected:* wording and badges the shop publishes. Skytech has a badge image (ORIGINAL, Notoriginal(copy), Refurbished); roboeq has an authenticity field and words in the title; the other shops use words in the title, SKU or URL (for example «-copy»). A fixed list of Persian and English patterns is applied in order, most specific first. If the shop says nothing, the class is unknown, about 75 percent of offers today. Lahim does not guess from price or brand and does not verify parts. The code is `partscan/normalize.py` (the patterns) and each shop's parser in `partscan/parsers/`. Numbers in the 2026-12-19 snapshot (103,313 offers): unknown about 78,000, original about 22,000 (about 18,700 of them are skytech's badge), copy about 1,800, refurbished about 740.
+- *Known limits to say plainly:* a counterfeit the shop labels "original" shows as original; a genuine part with no wording shows as unknown; roboeq labels CH340 clone boards «اصل» and we keep the shop's word (D3); a word such as «معمولی» (ordinary) or «چینی» (Chinese) in a title reads as copy even when the shop did not mean it.
+- *Not chosen:* inferring authenticity from price. That would be inventing a claim (`AGENTS.md`, L2).
+
+**D7. "Say why": every grouping, flag and BOM choice can explain itself in one sentence.**
+- *Why:* `PRODUCT.md`, principle 3. It is also why the part page shows what the shop wrote and the BOM plan gives a reason per line.
+
+**D8. Buying happens on the shop's own site: no accounts, no cart, no payments.**
+- *Why:* out of scope by design (`AGENTS.md`, section 1), and Lahim is read-only toward the shops. Every offer has a button that opens that offer's page on the shop in a new tab.
+- *Not chosen:* a cart. It would make Lahim act on a shop or on a buyer's behalf, which is a "stop for approval" event in the project rules.
+
+**D9. Seven shops, depth before breadth, and Torob is not a data source.**
+- *Why seven:* correct grouping needs a parser and a fixture test per shop; a new shop is a parser plus a test. Coverage is where Torob is ahead (hundreds of shops against seven), and the video says so.
+- *Why not Torob as data:* it blocks bots and the project rule is no new Torob requests; it is only the "before" in the comparison. `docs/SCRAPING_PLAN.md`, "Not doing". The saved measurements in `data/eval` and `data/torob_baseline` were taken once on 2026-12-17.
+
+### B. The parts list (BOM)
+
+**D10. Why a parts-list tool at all.**
+- *Why:* the product's secondary users are small workshops buying a list in quantity, and technicians rarely buy one part. A list turns into the cheapest complete order across shops. `PRODUCT.md`, "Users" and "Product Purpose".
+- *Why the cheapest per item is not the plan:* every shop adds shipping. In the power-supply example, buying each of nine items at its cheapest shop costs 725,400 toman across three shops; the plan the optimizer picks costs 516,600 from one shop. Shipping is a flat 110,000 toman per shop where the shop publishes no fee (a stated assumption, shown as its own line), with the known free-shipping thresholds for ickala (5,000,000) and ECA (10,000,000). `partscan/bom/optimize.py`; `PRODUCT.md`, "Capabilities and Constraints".
+- *Why three policies (any, no copies, originals only):* authenticity is a visible choice, not a hidden default.
+- *Why one bounded request, not a job:* a plan takes about 1.5 seconds for 300 lines, so there is no progress bar (`.claude/rules/background-processing-law.md`). The cap of 300 lines was raised from 100 only after that timing was measured.
+
+**D11. Why a spreadsheet upload, not only paste.**
+- *Why:* on 2026-12-18 you asked that the BOM tool also accept Excel files "for every kind of excel and scenario as accurate as possible". The reason in the intent record: real BOMs are spreadsheets, with title rows, merged cells, several sheets, designator lists, do-not-populate rows, Persian digits and many header spellings, while paste only took simple CSV. `docs/intent/2026-12-18-excel-bom-import.md`.
+- *What the upload accepts:* `.xlsx`, `.xlsm`, `.xls`, `.ods`, CSV and tab-separated text, from KiCad, Altium, EasyEDA, JLCPCB and supplier carts, and hand-made Persian or English sheets.
+
+**D12. How the upload is designed, and what we turned down.**
+- *Server-side parsing (chosen)* over parsing in the browser: the same rules for paste and upload, hardening and limits in one place, testable with fixtures, no large library in the browser, and nothing stored. Client-side parsing would duplicate the rules in TypeScript, grow the bundle and enforce security limits only on the client. `docs/specs/2026-12-18-excel-bom-import-spec.md`, section 12.
+- *A review step (chosen)* over silent guessing: the tool shows the detected sheet, header row and columns and lets you correct any of them. A wrong silent mapping would put wrong quantities into an order. The rule is "never silently change a quantity or a part number"; every skipped, merged or inferred row is reported.
+- *Prices, links and totals in the file are always ignored:* all prices come from the crawl (`AGENTS.md`, L2).
+- *Do-not-populate rows* are excluded by default, listed, and switchable. The board multiplier multiplies quantities.
+- *One reader, python-calamine, for `.xlsx`, `.xlsm`, `.xls` and `.ods`*, chosen after a measured comparison in Phase 0 (fast and light enough for the caps, reads all four formats). `.xls` and `.ods` are second-class on purpose: hidden rows in `.xls` cannot be detected, and the preview says so. `docs/reports/2026-12-18-excel-import-phase0.md`.
+- *Limits:* 5 MB and 5,000 scanned rows, accepted by you on 2026-12-18.
+
+**D13. Why the upload is hardened.**
+- *Why:* an uploaded file is untrusted binary input. The extension is never trusted (the bytes are sniffed first), and the order is size, magic bytes, zip entries and uncompressed size, DOCTYPE or ENTITY in any XML part, then the reader. Files are processed in memory and discarded. Each import runs in a worker process with a 1 GiB memory limit; a crafted spreadsheet that killed a worker is now a clean Persian error, not an API crash (`plan.md`, the BOM upload entry). Errors are stable codes shown as Persian messages (`.claude/rules/persian-user-errors.md`).
+
+### C. The platform
+
+**D14. The data is a snapshot built offline; the API only reads it.**
+- *Why:* crawls, matching and index builds are offline jobs; every API request must finish in a few hundred milliseconds with bounded work. The API opens the database read-only, so no request can change data. If something needs more than a few seconds, it becomes an offline job, not a longer request or a fake progress bar. `AGENTS.md`, L6 and L7; `.claude/rules/background-processing-law.md`.
+- *The price:* data is as old as the last crawl. That is why the crawl date is shown on every offer.
+
+**D15. Read-only and polite toward the shops.**
+- *Why:* Lahim is a guest on seven shop sites. It issues GET requests only, obeys robots.txt, keeps delays and AutoThrottle on, never logs in, never touches a cart, and stops a shop that blocks it instead of working around the block. `.claude/rules/data-honesty-and-shop-boundaries.md`.
+- *The sharded crawl of 2026-12-19:* you asked for a finish within about four hours and authorized "any possible method". We raised the ceiling to 8 requests in flight per shop (23 shards in total). The project rule was amended in writing; the delays, robots.txt, AutoThrottle and the stop-on-block rule were not relaxed. `docs/intent/2026-12-19-sharded-crawl.md`.
+- *What the measurements said:* the first sharded run was slow because the project drive was saturated by small writes, not because of the shops. Shard databases and resume state moved to the fast local disk, the page cache was turned off, and speeds rose two to six times. Skytech's own server limits it (about 9 pages a minute per shard), so it ended about 60 percent done.
+
+**D16. The look and the stack follow your other platforms.**
+- *Why:* Next.js and React with a FastAPI service over SQLite, the same family as your ParsPardaz CRM, so its right-to-left, font and formatting rules carry over (`PRODUCT.md`, "Stack"). On 2026-12-18 you said the interface was too simple and should follow your monitoring and CRM platforms with Yekan Bakh (`docs/intent/2026-12-18-parspardaz-ui-redesign.md`).
+- *Fixed choices:* Persian and right-to-left first; one typeface; Persian digits and toman through one helper; teal-green means "original" and nothing else, orange is "copy", grey is "unknown", red is "flagged", and every class also has an icon so colour is never the only cue (`.claude/rules/design-system.md`). Four full result rows on a 390 by 844 phone, 44-pixel touch targets: you accepted four rows on 2026-12-17 because product photos are shown on every row.
+
+**D17. The price chart: one row per class, built by hand.**
+- *Why:* the old strip blended original, copy and unknown into one median and one "N times dearer" sentence, which broke the honesty rule; its dots overlapped and could not be reached by keyboard or touch. Research in `docs/specs/2026-12-18-price-spread-chart-spec.md` (strip plots show every value and stay honest for small samples; a logarithmic axis when prices span 5x or more) led to a lane per class plus a lane for flagged prices.
+- *Hand-built, not Recharts (my recommendation, approved with "Build it" on 2026-12-19):* no new runtime library for a page that must stay light on a 1 GB server and on phones. The spec's chosen option was Recharts, with a hand-built version as the fallback.
+
+**D18. Deployment: one small Debian server, nginx on the host, images built on the workstation.**
+- *Why:* the server has 1 GB of RAM and 1 vCPU and sits in an Iranian data centre where Docker Hub and Debian mirrors can be slow or unreachable, so the server never builds: images are built on your PC and shipped over ssh. Docker and nginx come from Debian's own packages. The database is shipped in rollback-journal mode because SQLite cannot open a WAL database from a read-only mount (the first deploy failed on exactly that). HTTPS is a Let's Encrypt certificate; nginx answers only the Lahim name and drops other names that point at the same server. `docs/intent/2026-12-19-production-deploy.md`.
+- *Not chosen yet:* the Parspack CDN.
+
+**D19. Nothing is "passed" by prose.**
+- *Why:* the project is built with AI agents, and the author does not grade its own work. An independent read-only verifier agent runs pytest, lint, the type check, the production build and browser checks, and failures are classified. A scripted audit of the live pages (151 checks across phone, tablet and desktop) is repeatable evidence. Tests are never deleted or loosened to make a run pass, and the evaluation labels are never edited to fit a rule. `.claude/rules/agent-independent-verification.md`; `AGENTS.md`, L12 and S3.
+
+**D20. Say the limits out loud.**
+- *Why:* `PRODUCT.md`, principle 5, and no invented numbers, users or testimonials. The limits as of 2026-12-19: seven shops against Torob's hundreds; prices are as old as the crawl; about 75 percent of offers have no authenticity wording; skytech is about 60 percent crawled; shipping is assumed; the grouping is much better on popular parts than across the whole catalog (D2); and real BOM files from users have not been tested because none were provided (the BOM spec lists this as an open question that stayed unanswered).
