@@ -1,4 +1,4 @@
-﻿# Plan Log
+# Plan Log
 
 One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lifecycle and `REVIEW.md` for the review checklist.
 
