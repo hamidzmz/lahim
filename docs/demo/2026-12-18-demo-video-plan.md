@@ -10,13 +10,14 @@ Narration is in English with the Persian words you point at on screen. If you wa
 
 The numbers in the script match the snapshot **after** these steps. Without them some scenes show different results.
 
-1. Merge and rebuild. Two branches are not merged yet: `fix/esp32-1n4007-grouping` (ESP32 and 1N4007 grouping) and `feat/bom-xls-ods` (xls and ods upload). Merge both into `feat/excel-bom-import`, rebuild the snapshot to a temp path, check it, then replace `data/parts.db` and rebuild the web image. Until then the ESP32 search still shows a 52-offer "pin count unknown" group and `.xls` upload is refused.
-2. Start the servers (see the memory note or `docs/`): API on port 8000, web on port 3001. Open `http://127.0.0.1:3001`.
+1. **Data state.** Everything below was checked on 2026-12-19 against the live site and the snapshot of 2026-12-17 (51,115 offers). The branches are merged and the site is live at `https://lahim.hirasatech.ir`; record from that address. A fresh full crawl is running (see `docs/SCRAPING_PLAN.md`, "Full run"). When its snapshot goes live, prices, counts and some group names on screen change: re-run `python -X utf8 scripts/demo_evidence.py` and `node scripts/demo-screenshots.mjs`, read every row marked CHANGED in `docs/demo/evidence/claims.md`, and update the numbers in the "Say" lines. Record either entirely before or entirely after the switch, never across it.
+2. Evidence folder: `docs/demo/evidence/claims.md` (every number, its source, and OK / CHANGED) and `artifacts/demo-evidence/<date>/INDEX.md` (25 screenshots, one per scene, with the caption for each). The screenshots are not committed; the script retakes them in about two minutes.
 3. Browser: Chrome, 1440x900, zoom 100%, bookmarks bar hidden, one window. Right-to-left is the product, so do not translate the page.
-4. Files to have ready in one folder (all are in the repo):
+4. Files to have ready in one folder (all are in the repo; all five were imported on the live site on 2026-12-19):
    - `tests/fixtures/bom/styles/01_fa_invoice.xlsx` (Persian shop invoice, merged title, Persian digits, totals row)
    - `tests/fixtures/bom/files/F-01x_plain_fa.xls` (old Excel format)
    - `tests/fixtures/bom/files/E-01_kicad-default-csv_en.csv` (KiCad export)
+   - `tests/fixtures/bom/files/F-11_not-a-spreadsheet_en.xlsx` (refused with a Persian message, for the "clear message" line)
 5. Torob screenshots. You cannot ask Torob again (it blocks bots, and the project rule is no new Torob requests). Use only what you saved in `data/torob_baseline/` and the screenshots from your own research. Open the saved page for each claim you show and read the number off it before you record. Do not quote a Torob number you did not see on a saved page.
 6. Do a dry run once with a timer. The BOM scenes are where people run over.
 
@@ -44,8 +45,14 @@ The numbers in the script match the snapshot **after** these steps. Without them
 ### 0:00 to 0:30. The problem (screen: saved Torob pages)
 
 - **Show:** the saved Torob search for a component, one result card that merges two different parts, the same part split over many cards, and the placeholder price.
-- **Say:** "Torob lists hundreds of electronics shops, but it groups components like consumer products. Different chips end up in one product, for example a 555 timer next to an unrelated chip. The same diode, 1N4007, is spread over dozens of products. Per-piece and per-pack prices are mixed, and a 498 toman placeholder shows up as the cheapest price for a part that costs about a million. For a technician at the bench that is useless."
-- **Check before you say it:** each example above is from your research notes. Confirm each on a saved page, and drop any you cannot see.
+- **Say:** "Torob lists hundreds of electronics shops, but it groups components like consumer products. One Torob product for an ESP32 board mixes 30-pin boards, 38-pin boards and bare modules. A Torob product for the ATMEGA328P-AU also holds the ATMEGA328A and the ATMEGA328PB, which are different chips. The same diode, 1N4007, fills 49 of the 74 result cards I saved, one card per seller. And a placeholder of 498 toman is the price on a card for a chip that costs about 560 thousand. For a technician at the bench that is useless."
+- **Evidence (all from the saved Torob data; Torob is not requested again):**
+  - ESP32 product (`data/torob_baseline/d_2.json`): of 59 offers the hand labels give 31 board with unknown pin count, 14 38-pin, 10 30-pin, 4 bare WROOM-32D/E/U modules.
+  - ATMEGA328P-AU product (`d_0.json`): 29 ATMEGA328P, plus ATMEGA328A, ATMEGA328PB and ATMEGA328 offers; one offer is priced 498 toman against a median of about 559,000 in the same product.
+  - NE555P product (`d_3.json`): one BTS555 offer, a different part, sits among 92 offers.
+  - 1N4007 search: 49 of the 74 saved cards are the same DO-41 diode.
+  - Full numbers and sources: `docs/demo/evidence/claims.md`.
+- **Check before you say it:** open each saved file or page and read the number off it before you record. The label "wrong merge" is a hand label of mine; say "I labelled", not "Torob admits".
 
 ### 0:30 to 1:00. Why this market (screen: Lahim home page, the line "۵۱٬۱۱۵ قیمت از ۷ فروشگاه")
 
@@ -60,8 +67,9 @@ The numbers in the script match the snapshot **after** these steps. Without them
    - the **three separate price lines**: original, copy, unknown. "These are never blended into one 'from' price. A copy at 54 thousand next to an original at 103 thousand is two different decisions."
    - **price per piece**, and a pack offer whose price was divided by its pack size.
    - the **offers table**: shop, seller, stock, minimum order, price tiers, the crawl date on each row.
-   - a **flagged price** (for example a placeholder or a per-pack mistake): "marked, never chosen as the cheapest."
-   - the **quantity calculator**, the **price spread chart**, the datasheet link, and the button that names the shop: "buying happens on the shop's own site; Lahim never touches the cart."
+   - a **flagged price**: the IRF3205 page has none, so open `NE555` / `555 · DIP` (7 flagged offers, for example giga at 8,030 toman while the median trusted price in stock is 46,590): the price is struck through, marked "قیمت مشکوک", it is never the cheapest, and its button is the neutral «مشاهده» instead of the blue «خرید». "Marked, never chosen as the cheapest."
+   - the **quantity calculator**, the datasheet link, and the buy button on every offer row (the same short button in the calculator rows): "buying happens on the shop's own site; Lahim never touches the cart."
+   - the **price spread chart**, best shown on `Arduino Uno` (28 offers): one row per class (original 14, copy 1, unknown 12) and a flagged row; click a dot to see the shop, price and its buy button. Say: "every offer is a dot, classes are never mixed, the suspicious price sits in its own row." (About 15 seconds.)
 3. Add the part to **لیست من** (my list). "A list I can turn into an order later."
 
 Say: "One part, one page. Original, copy and unknown are separate. Every price is per piece and carries the date it was read. A suspicious price is shown but never offered as the cheapest."
@@ -70,7 +78,7 @@ Say: "One part, one page. Original, copy and unknown are separate. Every price i
 
 Show only the result list each time, 6 to 7 seconds each:
 
-- `ESP32`: "30-pin and 38-pin boards are different parts, so they are different pages; the ESP32-C6 and the ESP32-S3 are different silicon." (After the merge the largest group is the plain boards only.)
+- `ESP32` (127 results): "30-pin and 38-pin boards are different parts, so they are different pages; the ESP32-S3 and the ESP32-C3 are different silicon." The first result is the board with an unlisted pin count (13 offers), then the 38-pin board (11), the S3 (18) and the C3 (11); scroll once to show the 30-pin page, which exists.
 - `ATMEGA328P`: "The DIP and the TQFP are different packages. They do not fit the same socket, so they are two pages."
 - `LM2596`: "The module, the chip, and the high-voltage LM2596HV are three different things."
 - `1N4007`: "Through-hole and surface-mount: two pages, instead of dozens."
@@ -112,6 +120,8 @@ Say: "Lahim is a working answer to one question: what is the right product page 
 ---
 
 ## 3. Where Lahim is better than Torob for this market, and the evidence
+
+Every row below is backed by a line in `docs/demo/evidence/claims.md` (re-run `scripts/demo_evidence.py` to refresh it).
 
 Use this as the answer sheet. Only claim what the third column proves.
 
