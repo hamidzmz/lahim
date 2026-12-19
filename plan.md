@@ -52,7 +52,9 @@ Run 4, commit `7ccc13d`, verifier agent: **FAIL (narrow, latent only)**. Reprodu
 
 Fixes after run 4 (spec section 10): MSOP, VSSOP and QSOP join the SSOP guard; the pitch needs a left boundary; the test count corrected. The rebuild on the snapshot is identical before and after these three fixes (the cases are latent). **No fifth independent run was done**; the fixes are pinned by tests (`382 passed` in the three matching files) and the full suite passed again. Status therefore stays `IN_PROGRESS`, not `VERIFIED`: the last independent verdict on record is FAIL (narrow, latent, judged non-blocking), and the owner decides whether to accept it, to ask for a run 5, or to take the open latent items (spec section 10) into a follow-up.
 
-Owner waivers wanted: spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
+Owner decision (chat of 2026-12-19, answering "Accept the last verifier verdict and take the open items later?"): **"Accept"**. Recorded as: the run 4 verdict (FAIL, latent items only, judged non-blocking) is accepted, and the open latent items go to a follow-up intent. No fifth run. The status stays `IN_PROGRESS`, not `VERIFIED`, because no independent run passed; nothing is merged, pushed or rebuilt. The owner's answer did not separately name the spec section 6 thresholds or the saved-link churn below, so they are listed as open for the owner.
+
+Owner waivers wanted (not separately answered): spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
 
