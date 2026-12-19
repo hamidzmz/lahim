@@ -1,4 +1,4 @@
-# Plan Log
+﻿# Plan Log
 
 One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lifecycle and `REVIEW.md` for the review checklist.
 
@@ -10,7 +10,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
 - **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
 - **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
-- **Status**: IN_PROGRESS (verifier runs 1 and 2 FAIL, fixes applied, run 3 pending)
+- **Status**: IN_PROGRESS (verifier runs 1 to 3 FAIL, fixes applied, run 4 pending)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-19
 - **Authorization Evidence**: chat of 2026-12-19: "Yes, fix them", answering "Do you want me to list them for you?" after the draft chain was reported with six open decisions. Relayed to this session by the session that talks to the owner; I checked the wording in that session's transcript. Defaults for the six decisions are the spec's recommended options (spec section 9); decisions 1 and 2 (LM2596 and ESP32 variants) stay as today. No rebuild or commit of `data/parts.db`, no push, no merge until the owner says so (a full crawl is still running).
@@ -29,7 +29,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
 - [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
 - [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
-- [ ] Independent verifier run on the fix commit (runs 1 and 2 FAIL recorded below; run 3 pending).
+- [ ] Independent verifier run on the fix commit (runs 1 to 3 FAIL recorded below; run 4 pending).
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 
 ## 3. Verification Gate (Verifier Agent)
@@ -44,7 +44,11 @@ Run 2, commit `0da0335`, verifier agent: **FAIL (narrow)**. Rebuild and numbers 
 
 Fixes after run 2 (spec section 10): family token stripped before the series spec; per-family voltage versions; package counts taken before the generic `SMD` move; V2-3 and V2-5 recorded as known gaps. New tests fail on `0da0335` and pass after (5 failed, 144 passed on the old code).
 
-Run 3: pending (to be recorded here after the verifier runs on the fix commit).
+Run 3, commit `1b4aad0`, verifier agent: **FAIL (narrow)**. Numbers reproduce (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923, audit copy dearer 6 / mixed package 4 / outlier 1 / pack sizes mixed 258, Torob cards 45 wrong merges of 513 with precision 0.889 and recall 0.929, 3,691 offers moved in 1,321 old keys); targeted pytest `369 passed`; full suite with the rebuilt copy `1059 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `git diff 5d38f95..HEAD -- data/eval` and `-- tests/test_matching_grouping.py` empty; two new test files only, 0 lines deleted; about 150 offers read plus all 277 D1B, 201 D3 and 142 D2b offers, 0 wrong except V3-2. Findings: V3-1 (medium, latent) relay contact rating read as coil voltage; V3-2 (low, 1 offer) PIC16F1829 `SS` merged into SOIC; V3-3 display font and terminal height read as the spec (latent); V3-4 `6-12V` picked as part number (latent); V3-5 stale doc sentences; V3-6 tooling (my invocation). Pre-existing siblings not in the series table (`25GA-370`, `KSD-9700`, `HLS6-4100H`) noted as non-blocking.
+
+Fixes after run 3 (spec section 10): coil-voltage set, SSOP/`SS` guard on the SMD move, font and pitch guards, `6-12V` token, stale text corrected. The new tests fail on `1b4aad0` (7 failed, 149 passed on the old code) and pass after.
+
+Run 4: pending (to be recorded here after the verifier runs on the fix commit).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
 

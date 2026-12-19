@@ -1,11 +1,11 @@
 ﻿== snapshot size
-offers 51115 parts 32290 | groups of 1: 25464 2: 3149 >=3: 3677
+offers 51115 parts 32294 | groups of 1: 25472 2: 3145 >=3: 3677
 offers in one-shop groups 35307 | offers in groups spanning >=2 shops 15808
-by form (groups, offers): {'accessory': (1852, 2214), 'board': (954, 1399), 'chip': (12257, 20126), 'module': (2189, 4431), 'passive': (4095, 9516), 'unknown': (10943, 13429)}
+by form (groups, offers): {'accessory': (1852, 2214), 'board': (954, 1399), 'chip': (12252, 20117), 'module': (2188, 4429), 'passive': (4095, 9516), 'unknown': (10953, 13440)}
 crawl dates: ('2026-12-17T08:54:38+00:00', '2026-12-17T12:05:34+00:00')
 
 == K1/K2: chip-keyed groups whose offers sit in non-semiconductor shop categories
-chip-keyed offers 20126 | groups>=3: 1454
+chip-keyed offers 20117 | groups>=3: 1454
 candidate groups (>=3 offers, >=80% in those categories): 212 offers 963
 
 == K4: resistor keys holding thermistors, arrays, pots, LDR, varistors
@@ -22,8 +22,8 @@ resistor-keyed offers 4520 | with such a word: 14 in 14 groups; groups >=50% suc
   total 191
 
 == S: wrong splits
-S2 chip families with both a no-package key and a packaged key: 113 offers in the no-package keys 306 | no-package chip offers overall: 10069
-S3 families split across SMD/SOIC/SOP/... labels: 8 offers on the smaller sides 22
+S2 chip families with both a no-package key and a packaged key: 113 offers in the no-package keys 306 | no-package chip offers overall: 10060
+S3 families split across SMD/SOIC/SOP/... labels: 9 offers on the smaller sides 23
 S1 voltage-suffix spelled variants (-5V/-5.0/-5): 2 families; offers 5
 S5 unknown-form keys differing only in word order/punctuation: 263 groups, offers 464
 S6 resistor value+power keyed both 'tht' and 'axial': 0 pairs; offers 0 | offers on the smaller side 0

@@ -388,3 +388,40 @@ def test_a_package_less_title_is_not_guessed_from_a_count_the_smd_rule_inflated(
     resolve_packages(idents)
     assert idents[5].key == idents[1].key  # a generic SMD title still joins the specific package
     assert not idents[8].key.endswith(":SOIC")  # the bare title is not forced into SOIC
+
+
+# --- verifier run 3 -----------------------------------------------------------------------------------
+@pytest.mark.parametrize("title, other", [
+    ("رله HLS6-23F 10A 250VAC 12VDC", "رله HLS6-23F 10A 250VAC 24VDC"),
+    ("رله G5V-1 1A 30VDC کویل 5VDC", "رله G5V-1 1A 30VDC کویل 12VDC"),
+])
+def test_a_contact_rating_is_not_the_coil_voltage(title, other):
+    assert key(title) != key(other)
+    assert key(title) == key(title.replace("250VAC", "125VAC").replace("30VDC", "28VDC"))
+
+
+def test_the_relay_coil_voltage_is_found_in_either_word_order():
+    assert key("رله HLS6-23F 10A 250VAC 12VDC") == key("رله 12 ولت HLS6-23F 10A")
+
+
+def test_a_display_font_is_not_the_display_size():
+    assert key("HD44780 فونت 5x8 16x2") == key("نمایشگر 16*2 HD44780")
+    assert key("HD44780 فونت 5x8 16x2") != key("HD44780 فونت 5x8 20x4")
+
+
+def test_a_terminal_height_is_not_its_pitch():
+    assert key("KF301 ارتفاع 10mm 2 پین 5.08mm") == key("ترمینال پیچی 2 پین KF301 5.08mm")
+
+
+def test_a_voltage_range_is_not_a_part_number():
+    assert is_spec_token("6-12V")
+
+
+def test_a_title_that_says_ss_is_not_moved_into_soic():
+    titles = ["میکروکنترلر PIC16F1829-I/SO", "میکروکنترلر PIC16F1829-I/SO", "میکروکنترلر SMD PIC16F1829 SS",
+              "میکروکنترلر SMD PIC16F1829"]
+    idents = [identify(t, "PIC16F1829-I/SO" if "I/SO" in t else "", "SMD" if "SMD" in t else "", "") for t in titles]
+    resolve_packages(idents)
+    assert idents[0].key.endswith(":SOIC")  # the shop's part-number field carries the /SO suffix
+    assert idents[3].key.endswith(":SOIC")
+    assert not idents[2].key.endswith(":SOIC")

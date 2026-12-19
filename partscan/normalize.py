@@ -161,6 +161,7 @@ _NOT_MPN = re.compile(
     r"|HTTPS?|WWW|HTML|PHP|ASPX|PNG|JPG|PDF|IR|COM"
     r"|P?DIP-?\d+|SOIC-?\d+|SOP-?\d+|SO-?\d+|T?QFP-?\d+|LQFP-?\d+|QFN-?\d+|TO-?\d+\w?|SOT-?\d+\w*|DPAK"
     r"|D2PAK|IPAK|TO-?3PE"
+    r"|\d+(\.\d+)?-\d+(\.\d+)?V"
     r"|\d+(\.\d+)?KG\.?CM|\d+P\d+C"
     r"|\d+(\.\d+)?(G|GR|KG|CC|ML|LM|PPM)|DB(9|15|25|37)|RJ(11|12|45)|AWG-?\d+[A-Z]?|OD\d+MM|NEMA(8|11|14|17|23|34)"
     r"|USB\d(\.\d)?|\d+-(SEGMENT|PIN|LIGHT)"

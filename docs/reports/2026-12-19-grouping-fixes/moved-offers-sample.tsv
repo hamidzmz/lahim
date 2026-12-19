@@ -1,151 +1,151 @@
 shop	old_key	new_key	cause	title
-electrohertz	chip:ULN2803:SMD	chip:ULN2803:SOIC	D2b generic SMD or LQFP joins the specific package	آیسی ULN2803/SMD
-electrohertz	chip:ULN2003ADR:SMD	chip:ULN2003ADR:SOIC	D2b generic SMD or LQFP joins the specific package	آیسی ULN2003ADR/SMD
-roboeq	passive:resistor 39kω 1w axial	passive:resistor 39kω 1w tht	D2a resistor axial and tht joined	مقاومت 39 کیلو اهم 1 وات
-roboeq	passive:resistor 100ω 1/4w axial	passive:resistor 100ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 1/4 وات 1 درصد
-roboeq	chip:AMS1117:SMD	chip:AMS1117-1.8:SMD	D3 voltage version	رگولاتور 1.8 ولت SMD AMS1117
-roboeq	chip:FMH28N50E:	chip:FMH28N50E:TO-3P	D5 package word now known	ماسفت قدرت FMH28N50E N-Channel کپی
-roboeq	chip:LM2596S-ADJ:SMD	chip:LM2596S-ADJ:TO-263	D5 package word now known	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ
-roboeq	chip:LM2576HVS:SMD	chip:LM2576HVS-ADJ:TO-263	D3 voltage version	رگولاتور سوئیچینگ قابل تنظیم SMD LM2576HVS ADJ
-roboeq	passive:resistor 47kω sip	unknown:مقاومت اری 8 پین 47 کیلو اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 8 پین 47 کیلو اهم
-roboeq	chip:BD681:	chip:BD681:TO-126	D5 package word now known	ترانزیستور BD681 کپی
-roboeq	passive:resistor 5ω dip	unknown:مقاومت حرارتی 5 اهم ntc با قطر 20 میلی متر	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 5 اهم NTC با قطر 20 میلی متر
-roboeq	chip:ZGA25RP:	chip:ZGA25RP 12V 8.5RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 8.5 دور ZGA25RP
-eca	passive:resistor 330ω tht	unknown:مقاومت اری 220/330 اهم 8 پایه مارک yageo	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 220/330 اهم 8 پایه مارک YAGEO
-roboeq	chip:250G:	unknown:سیم لحیم 0.8 میلی متر 250 گرم zhong shi	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 250 گرم ZHONG SHI
-roboeq	chip:25GA:	chip:25GA 12V 330RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 330 دور 25GA انکودر دار
-roboeq	passive:resistor 2.4kω 1/4w axial	passive:resistor 2.4kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 2.4 کیلو اهم 1/4 وات 1 درصد
-electrohertz	chip:BD140:TO-220	chip:BD140:	package changed (other)	ترانزیستور BD140
-roboeq	passive:resistor 1.5ω 10w axial	passive:resistor 1.5ω 10w tht	D2a resistor axial and tht joined	مقاومت 1.5 اهم 10 وات آجری
-eca	chip:ST7920:	chip:ST7920 64X128:	D1B series keyed with its spec	نمایشگر GLCD 64x128 گرافیکی بک لایت سبز فریم کوچک با درایور ST7920
-eca	chip:BC869:	chip:BC869:SOT-89	D5 package word now known	ترانزیستور BC869 نوع PNP پکیج SOT-89
-roboeq	passive:resistor 10ω 2w axial	passive:resistor 10ω 2w tht	D2a resistor axial and tht joined	مقاومت 10 اهم 2 وات 5 درصد
-roboeq	passive:resistor 100ω 1/8w axial	passive:resistor 100ω 1/8w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 1/8 وات 5 درصد
-roboeq	passive:resistor 150ω 1/4w axial	passive:resistor 150ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 150 اهم 1/4 وات 5 درصد
-ickala	chip:MOC3063:SMD	chip:MOC3063:SOIC	D2b generic SMD or LQFP joins the specific package	MOC3063-smd
-roboeq	chip:140LM:SMD	unknown:ال ای دی آفتابی 2835 smd با شار نوری 140lm با پایه مساوی	D1A non-part token no longer a chip family	ال ای دی آفتابی 2835 smd با شار نوری 140LM با پایه مساوی
-roboeq	passive:resistor 33ω 5w axial	passive:resistor 33ω 5w tht	D2a resistor axial and tht joined	مقاومت 33 اهم 5 وات آجری
-roboeq	chip:KF950:	chip:KF950 3PIN:	D1B series keyed with its spec	ترمینال پیچی 3 پین KF950 برند KEFA
-roboeq	chip:365G:	unknown:شمش قلع 99.5 درصد 365 گرم	D1A non-part token no longer a chip family	شمش قلع 99.5 درصد 365 گرم
-roboeq	chip:KF129:	chip:KF129 3PIN:	D1B series keyed with its spec	پاور ترمینال 3 پین KF129
-roboeq	passive:resistor 2.2kω 2w axial	passive:resistor 2.2kω 2w tht	D2a resistor axial and tht joined	مقاومت 2.2 کیلو اهم 2 وات
-roboeq	passive:resistor 150kω 1/4w axial	passive:resistor 150kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 150 کیلو اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 220kω 1/8w axial	passive:resistor 220kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 220 کیلو اهم 1/8 وات 5 درصد
-eca	passive:resistor 5kω tht	unknown:ntc مقاومت حرارتی شیشه ای 5k 1%	D4 thermistor, array, pot or shunt leaves the resistor key	NTC مقاومت حرارتی شیشه ای 5K 1%
-eca	passive:resistor 10kω tht	unknown:ntc مقاومت حرارتی 10k	D4 thermistor, array, pot or shunt leaves the resistor key	NTC مقاومت حرارتی 10K
-roboeq	chip:LM2576S:SMD	chip:LM2576S-5.0:TO-263	D3 voltage version	رگولاتور 5 ولت LM2576S SMD
-roboeq	passive:resistor 39ω 1/2w axial	passive:resistor 39ω 1/2w tht	D2a resistor axial and tht joined	مقاومت 39 اهم 1/2 وات 5 درصد
-roboeq	passive:resistor 1.5ω 1/4w axial	passive:resistor 1.5ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 1.5 اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 6.8kω 1/4w axial	passive:resistor 6.8kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 6.8 کیلو اهم 1/4 وات 1 درصد
-roboeq	passive:resistor 0.33ω 5w axial	passive:resistor 0.33ω 5w tht	D2a resistor axial and tht joined	مقاومت 0.33 اهم 5 وات آجری
-roboeq	chip:ZGA60FM:	chip:ZGA60FM 12V 10RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 10 دور ZGA60FM
-roboeq	chip:TDA2822M:SMD	chip:TDA2822M:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی آمپلی فایر SMD TDA2822M کپی
-roboeq	chip:LM2596S-ADJ:SMD	chip:LM2596S-ADJ:TO-263	D5 package word now known	رگولاتور سوئیچینگ قابل تنظیم SMD LM2596S-ADJ کپی
-roboeq	passive:resistor 120ω 1/8w axial	passive:resistor 120ω 1/8w tht	D2a resistor axial and tht joined	مقاومت 120 اهم 1/8 وات 5 درصد
-roboeq	passive:resistor 4.7ω 10w axial	passive:resistor 4.7ω 10w tht	D2a resistor axial and tht joined	مقاومت 4.7 اهم 10 وات آجری
-roboeq	passive:resistor 100ω sip	unknown:مقاومت اری 9 پین 100 اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 9 پین 100 اهم
-roboeq	passive:resistor 255ω 1/4w axial	passive:resistor 255ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 255 اهم 1/4 وات 1 درصد
-roboeq	chip:AMS1117:SMD	chip:AMS1117-5.0:SOT-223	D3 voltage version	رگولاتور 5 ولت AMS1117 SMD پکیج SOT-223
-roboeq	chip:2SD1047:	chip:2SD1047:TO-3P	D5 package word now known	ترانزیستور قدرت 2SD1047 NPN
-eca	chip:2.4G:	unknown:کیپد عددی وایرلس wireless 2.4g numeric keyboard مکانیکی ضد آ	D1A non-part token no longer a chip family	کیپد عددی وایرلس Wireless 2.4G Numeric Keyboard مکانیکی ضد آب
-roboeq	passive:resistor 6.8mω 1/4w axial	passive:resistor 6.8mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 6.8 مگا اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 324kω 1/4w axial	passive:resistor 324kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 324 کیلو اهم 1/4 وات 1 درصد
-electrohertz	chip:RC4558DR:SMD	chip:RC4558DR:SOIC	D2b generic SMD or LQFP joins the specific package	آیسی آپ امپ RC4558DR/SMD
-roboeq	chip:KF128:	chip:KF128 3PIN:	D1B series keyed with its spec	ترمینال پیچی 3 پین KF128
-roboeq	chip:ZGA25:	chip:ZGA25 12V 35RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 35 دور ZGA25
-electrohertz	chip:2SC5198:	chip:2SC5198:TO-3P	D5 package word now known	ترانزیستور 2SC5198
+roboeq	chip:DB25:	accessory:سوکت کامپیوتری 25 پین مادگی فلت خور db25	other	سوکت کامپیوتری 25 پین مادگی فلت خور DB25
+roboeq	chip:6500LM:	unknown:پروژکتور ال ای دی 60 وات 6500lm	D1A non-part token no longer a chip family	پروژکتور ال ای دی 60 وات 6500LM
+roboeq	passive:resistor 560ω 1/4w axial	passive:resistor 560ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 560 اهم 1/4 وات 5 درصد
+roboeq	chip:100G:SMD	unknown:سیم لحیم 0.4 میلی متر 100 گرمی	D1A non-part token no longer a chip family	سیم لحیم 0.4 میلی متر 100 گرمی
+roboeq	passive:resistor 6.8mω 1/2w axial	passive:resistor 6.8mω 1/2w tht	D2a resistor axial and tht joined	مقاومت 6.8 مگا اهم 1/2 وات 5 درصد
+roboeq	chip:LM2576:SMD	chip:LM2576-ADJ:SMD	D3 voltage version	رگولاتور LM2576 ADJ SMD
+ickala	chip:BD237:	chip:BD237:TO-126	D5 package word now known	BD237
+roboeq	chip:2SK3878:	chip:2SK3878:TO-3P	D5 package word now known	ماسفت 2SK3878 N-Channel
 eca	passive:resistor 5kω tht	unknown:ntc مقاومت حرارتی 5k 1%	D4 thermistor, array, pot or shunt leaves the resistor key	NTC مقاومت حرارتی 5K 1%
-roboeq	passive:resistor 0.68ω 3w axial	passive:resistor 0.68ω 3w tht	D2a resistor axial and tht joined	مقاومت 0.68 اهم 3 وات 5 درصد
-roboeq	passive:resistor 2.7ω 1/4w axial	passive:resistor 2.7ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 2.7 اهم 1/4 وات 2 درصد
-roboeq	chip:100G:SMD	unknown:سیم لحیم 0.4 میلی متر 100 گرم طرح smd asahi	D1A non-part token no longer a chip family	سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
-roboeq	passive:resistor 6.8kω 1/4w axial	passive:resistor 6.8kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 6.8 کیلو اهم 1/4 وات 5 درصد
-roboeq	chip:4-LIGHT:	unknown:لوستر 4 شعله مسی	D1A non-part token no longer a chip family	لوستر 4 شعله مسی
-roboeq	passive:resistor 100ω 1w axial	passive:resistor 100ω 1w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 1 وات
-roboeq	chip:ZGA42FH:	chip:ZGA42FH 12V 330RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 330 دور ZGA42FH
-ickala	chip:LM2576HVT-ADJ:	chip:LM2576HVT-ADJ:TO-220	package changed (other)	LM2576HVT-ADJ
-roboeq	passive:resistor 12ω 10w axial	passive:resistor 12ω 10w tht	D2a resistor axial and tht joined	مقاومت 12 اهم 10 وات آجری
-eca	passive:resistor 10kω tht	unknown:مقاومت اری 10k اهم 7 پایه	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 10K اهم 7 پایه
-roboeq	passive:resistor 33kω 1/4w axial	passive:resistor 33kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 33 کیلو اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 0.5ω 2w axial	passive:resistor 0.5ω 2w tht	D2a resistor axial and tht joined	مقاومت 0.5 اهم 2 وات
-eca	chip:0.3KG.CM:	chip:35BY48B1:	other	استپ موتور گرد دو فاز 15 درجه 4 سیمه 0.3Kg.cm مدل 35BY48B1 مارک FYM
-roboeq	chip:ZGA42FH:	chip:ZGA42FH 12V 30RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 30 دور ZGA42FH
-roboeq	chip:110LM:	unknown:مینی دات 12 ولت کریستالی مهتابی 110lm	D1A non-part token no longer a chip family	مینی دات 12 ولت کریستالی مهتابی 110LM
-ickala	chip:LM2576T-ADJ:	chip:LM2576T-ADJ:TO-220	package changed (other)	LM2576T-ADJ NS
-roboeq	chip:BD238:	chip:BD238:TO-126	D5 package word now known	ترانزیستور BD238 کپی
-ickala	chip:7805-D2PAK:	chip:7805-D2PAK:TO-263	D5 package word now known	7805-D2PAK
-roboeq	passive:resistor 360ω 3w axial	passive:resistor 360ω 3w tht	D2a resistor axial and tht joined	مقاومت 360 اهم 3 وات
-roboeq	passive:resistor 150ω 1/2w axial	passive:resistor 150ω 1/2w tht	D2a resistor axial and tht joined	مقاومت 150 اهم 1/2 وات 5 درصد
-skytech	chip:GTZ817SC:SMD	chip:GTZ817SC:SOIC	D2b generic SMD or LQFP joins the specific package	اپتوکوپلر GTZ817SC = EL817C OR PC817C
-roboeq	chip:100G:SMD	unknown:سیم لحیم 0.8 میلی متر 100 گرمی behinex	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 100 گرمی Behinex
-eca	chip:FMH13N60S1:	chip:FMH13N60S1:TO-3P	D5 package word now known	ماسفت قدرت FMH13N60S1 نوع N-Channel ژاپنی مارک FUJI پکیج TO-3P
-roboeq	passive:resistor 56kω 1/8w axial	passive:resistor 56kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 56 کیلو اهم 1/8 وات 5 درصد
-roboeq	passive:resistor 20kω tht	unknown:مقاومت حرارتی 20 کیلو اهم ntc	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 20 کیلو اهم NTC
-roboeq	passive:resistor 330ω 1/8w axial	passive:resistor 330ω 1/8w tht	D2a resistor axial and tht joined	مقاومت 330 اهم 1/8 وات 5 درصد
-roboeq	passive:resistor 470kω 1/8w axial	passive:resistor 470kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 470 کیلو اهم 1/8 وات 5 درصد
-roboeq	passive:resistor 5kω tht	unknown:مقاومت حرارتی 5 کیلو اهم ntc قطر 2 میلیمتر	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 5 کیلو اهم NTC قطر 2 میلیمتر
-roboeq	chip:MJE340:	chip:MJE340:TO-126	D5 package word now known	ترانزیستور MJE340
-roboeq	chip:OD25MM:	unknown:کوپلینگ فلکسی بل قطر 25 شفت 6*6	D1A non-part token no longer a chip family	کوپلینگ فلکسی بل قطر 25 شفت 6*6
-roboeq	chip:7-SEGMENT:	unknown:سون سگمنت چهار تایی کاتد مشترک 3641 قرمز	D1A non-part token no longer a chip family	سون سگمنت چهار تایی کاتد مشترک 3641 قرمز
-roboeq	passive:resistor 100ω 5w axial	passive:resistor 100ω 5w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 5 وات آجری
-roboeq	chip:50KTYZ:	chip:50KTYZ 220V 1RPM:	D1B series keyed with its spec	موتور 220 ولت 1 دور 50KTYZ AC
-voltatech	chip:KF128:	chip:KF128 2PIN:	D1B series keyed with its spec	ترمینال پیچی 2 پین KF128
-roboeq	passive:resistor 120ω 1/4w axial	passive:resistor 120ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 120 اهم 1/4 وات 1 درصد
-roboeq	passive:resistor 1.8mω 1/4w axial	passive:resistor 1.8mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 1.8 مگا اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 18ω 1w axial	passive:resistor 18ω 1w tht	D2a resistor axial and tht joined	مقاومت 18 اهم 1 وات
-roboeq	passive:resistor 150ω 1/4w axial	passive:resistor 150ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 150 اهم 1/4 وات 2 درصد
-ickala	chip:2N5415:	chip:2N5415:TO-39	D5 package word now known	2N5415 TO-39 STM & National
-roboeq	passive:resistor 20ω dip	unknown:مقاومت حرارتی 20 اهم ntc با قطر 20 میلی متر	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 20 اهم NTC با قطر 20 میلی متر
-roboeq	passive:resistor 2.2kω sip	unknown:مقاومت اری 11 پین 2.2 کیلو اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 11 پین 2.2 کیلو اهم
-roboeq	chip:MAX232:SMD	chip:MAX232:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی MAX232 SMD کپی
-roboeq	chip:100G:SMD	unknown:سیم لحیم 0.8 میلی متر 100 گرم طرح asahi	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
-roboeq	passive:resistor 82kω 1/8w axial	passive:resistor 82kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 82 کیلو اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 4.7mω 1/4w axial	passive:resistor 4.7mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 4.7 مگا اهم 1/4 وات 5 درصد
 roboeq	passive:resistor 820ω 1/4w axial	passive:resistor 820ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 820 اهم 1/4 وات 5 درصد
-roboeq	chip:RJ11:	accessory:سوکت تلفن رایت rj11 مادگی 6 پین	other	سوکت تلفن رایت RJ11 مادگی 6 پین
-ickala	chip:STM32L053R8:TQFP	chip:STM32L053R8:LQFP	package changed (other)	stm32L053R8T6
-roboeq	passive:resistor 15ω 1/4w axial	passive:resistor 15ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 15 اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 113kω 1/4w axial	passive:resistor 113kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 113 کیلو اهم 1/4 وات 1 درصد
-roboeq	passive:resistor 1.2ω 3w axial	passive:resistor 1.2ω 3w tht	D2a resistor axial and tht joined	مقاومت 1.2 اهم 3 وات
-roboeq	chip:7-SEGMENT:	unknown:سون سگمنت دو تایی کاتد مشترک 2016 سبز	D1A non-part token no longer a chip family	سون سگمنت دو تایی کاتد مشترک 2016 سبز
-roboeq	chip:250G:	unknown:سیم لحیم 0.8 میلی متر 250 گرمی woller	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 250 گرمی WOLLER
-roboeq	passive:resistor 150kω 1w axial	passive:resistor 150kω 1w tht	D2a resistor axial and tht joined	مقاومت 150 کیلو اهم 1 وات
-roboeq	chip:120ML:	unknown:مایع احیا کننده نوک هویه 120 سی سی f.l.d	D1A non-part token no longer a chip family	مایع احیا کننده نوک هویه 120 سی سی F.L.D
-roboeq	chip:100G:SMD	unknown:سیم لحیم 0.4 میلی متر 100 گرم طرح smd asahi	D1A non-part token no longer a chip family	سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
-ickala	chip:LM2576S-ADJ:	chip:LM2576S-ADJ:TO-263	D5 package word now known	LM2576S-ADJ
-ickala	chip:BD140:TO-220	chip:BD140:	package changed (other)	BD140
-roboeq	chip:RJ45:	accessory:کانکتور شبکه کابل خور rj45	other	کانکتور شبکه کابل خور RJ45
-roboeq	chip:2SD882:	chip:2SD882:TO-126	D5 package word now known	ترانزیستور 2SD882 کپی
-roboeq	passive:resistor 39ω 1w axial	passive:resistor 39ω 1w tht	D2a resistor axial and tht joined	مقاومت 39 اهم 1 وات
-ickala	chip:LM1117-3.3V:	chip:LM1117-3.3:SMD	D3 voltage version	LM1117-3.3V
-eca	chip:KSD-301:TO-3	chip:KSD-301 80C NO:	D3 voltage version	ترموسوئیچ حرارتی قابلمه ای 80 درجه 10 آمپر NO کد KSD-301
-roboeq	passive:resistor 120ω 10w axial	passive:resistor 120ω 10w tht	D2a resistor axial and tht joined	مقاومت 120 اهم 10 وات آجری
-roboeq	passive:resistor 5.6kω 1/4w axial	passive:resistor 5.6kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 5.6 کیلو اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 10kω tht	unknown:مقاومت حرارتی 10 کیلو اهم 20 درصد ntc	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 10 کیلو اهم 20 درصد NTC
-roboeq	chip:LM2596T:TO-220	chip:LM2596T-ADJ:TO-220	D3 voltage version	رگولاتور LM2596T ADJ کپی
-eca	chip:KSD-301:TO-3	chip:KSD-301 270C NC:	D3 voltage version	ترموسوئیچ حرارتی بدنه سرامیکی قابلمه ای 270 درجه 10 آمپر NC کد KSD-301
-roboeq	passive:resistor 20mω 1/4w axial	passive:resistor 20mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 20 مگا اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 71.5kω 1/4w axial	passive:resistor 71.5kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 71.5 کیلو اهم 1/4 وات 1 درصد
-voltatech	chip:ULN2803:SMD	chip:ULN2803:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی درایور ULN2803 پکیج SMD
-roboeq	chip:BC140:DIP	chip:BC140:TO-39	D5 package word now known	ترانزیستور BC140 فلزی
-roboeq	chip:BD136:DIP	chip:BD136:TO-126	D5 package word now known	ترانزیستور BD136
-eca	chip:ZGA25:	chip:ZGA25 12V 10RPM:	D1B series keyed with its spec	موتور گیربکس 12V-10RPM ZGA25
-roboeq	passive:resistor 33kω 5w axial	passive:resistor 33kω 5w tht	D2a resistor axial and tht joined	مقاومت 33 کیلو اهم 5 وات آجری
-voltatech	passive:resistor 2.7kω tht	unknown:مقاومت اری 2.7k اهم 9 پایه	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 2.7K اهم 9 پایه
-eca	chip:AWG-26A:	unknown:سیم افشان سایز awg-26a زرد - 10 متری	D1A non-part token no longer a chip family	سیم افشان سایز AWG-26A زرد - 10 متری
-roboeq	passive:resistor 1kω 5w axial	passive:resistor 1kω 5w tht	D2a resistor axial and tht joined	مقاومت 1 کیلو اهم 5 وات آجری
-roboeq	passive:resistor 68kω 1/4w axial	passive:resistor 68kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 68 کیلو اهم 1/4 وات 5 درصد
-roboeq	passive:resistor 1.5ω 5w axial	passive:resistor 1.5ω 5w tht	D2a resistor axial and tht joined	مقاومت 1.5 اهم 5 وات آجری
-roboeq	chip:BD138:DIP	chip:BD138:TO-126	D5 package word now known	ترانزیستور BD138 کپی
-roboeq	passive:resistor 0.47ω 3w axial	passive:resistor 0.47ω 3w tht	D2a resistor axial and tht joined	مقاومت 0.47 اهم 3 وات
-eca	passive:resistor 10ω tht	unknown:ntc مقاومت حرارتی 10 اهم	D4 thermistor, array, pot or shunt leaves the resistor key	NTC مقاومت حرارتی 10 اهم
-eca	chip:APQ04SN60CB:TO-252	chip:APQ04SN60CB:TO-251	D5 package word now known	ماسفت APQ04SN60CB نوع N-Channel تایوانی (NOP) پکیج TO-251
-roboeq	chip:RJ45:	accessory:سوکت شبکه رایت پلاستیکی rj45	other	سوکت شبکه رایت پلاستیکی RJ45
-roboeq	chip:KF350:	chip:KF350 2PIN:	D1B series keyed with its spec	ترمینال پیچی 2 پین KF350
-roboeq	passive:resistor 1kω 5w axial	passive:resistor 1kω 5w tht	D2a resistor axial and tht joined	مقاومت 1 کیلو اهم 5 وات آجری
-roboeq	passive:resistor 8.2ω 1/4w axial	passive:resistor 8.2ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 8.2 اهم 1/4 وات 5 درصد
-roboeq	chip:250G:	unknown:سیم لحیم 0.8 میلی متر 250 گرم activity solder گرید aa	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AA
-roboeq	passive:resistor 56ω smd	unknown:مقاومت اری 8 پین 56 اهم smd 0603x4	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 8 پین 56 اهم SMD 0603x4
-roboeq	chip:2N2219:	chip:2N2219:TO-39	D5 package word now known	ترانزیستور 2N2219 فلزی بازسازی شده
-roboeq	passive:resistor 330ω 1/4w axial	passive:resistor 330ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 330 اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 47ω 1/4w axial	passive:resistor 47ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 47 اهم 1/4 وات 5 درصد
+ickala	chip:MBR40100PT:	chip:MBR40100PT:TO-3P	D5 package word now known	MBR40100PT
 roboeq	passive:resistor 6.8kω 1/2w axial	passive:resistor 6.8kω 1/2w tht	D2a resistor axial and tht joined	مقاومت 6.8 کیلو اهم 1/2 وات 5 درصد
-roboeq	chip:68KTYZ:	chip:68KTYZ 220V 110RPM:	D1B series keyed with its spec	موتور 220 ولت 110 دور 68KTYZ AC
-roboeq	chip:ZGA37:	chip:ZGA37 24V 400RPM:	D1B series keyed with its spec	موتور گیربکس 24 ولت 400 دور ZGA37
+ickala	chip:LM317S:SMD	chip:LM317S:	package changed (other)	LM317S
+eca	chip:RJ45:	unknown:کانکتور شبکه rj45 فلزی ساده چراغدار	D1A non-part token no longer a chip family	کانکتور شبکه RJ45 فلزی ساده چراغدار
+roboeq	passive:resistor 6.49kω 1/4w axial	passive:resistor 6.49kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 6.49 کیلو اهم 1/4 وات 1 درصد
+roboeq	module:400ML SENSOR	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تک سنسور بخار آب سرد التراسونیک 400ml/h به همراه ال ای	D2e module model hyphen	ماژول تک سنسور بخار آب سرد التراسونیک 400ml/H به همراه ال ای دی
+roboeq	passive:resistor 33ω 1/4w axial	passive:resistor 33ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 33 اهم 1/4 وات 1 درصد
+roboeq	chip:100G:SMD	unknown:سیم لحیم 0.4 میلی متر 100 گرم آسران	D1A non-part token no longer a chip family	سیم لحیم 0.4 میلی متر 100 گرم آسران
+eca	chip:ZGA12:	chip:ZGA12 50RPM:	D1B series keyed with its spec	موتور گیربکس ZGA12 50RPM
+roboeq	chip:LM2596S:SMD	chip:LM2596S-5.0:TO-263	D3 voltage version	رگولاتور 5 ولت LM2596S SMD کپی
+roboeq	passive:resistor 120ω 1w axial	passive:resistor 120ω 1w tht	D2a resistor axial and tht joined	مقاومت 120 اهم 1 وات
+roboeq	passive:resistor 68kω 1/4w axial	passive:resistor 68kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 68 کیلو اهم 1/4 وات 5 درصد
+ickala	chip:LM2576T-5:	chip:LM2576T-5.0:TO-220	D3 voltage version	LM2576T-5
+roboeq	chip:100G:SMD	unknown:سیم لحیم 0.4 میلی متر 100 گرم طرح smd asahi	D1A non-part token no longer a chip family	سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
+skytech	chip:AMS1117CD-3.3V:TO-252	chip:AMS1117CD-3.3:TO-252	D3 voltage version	رگولاتور ولتاژ 3.3 ولت AMS1117CD-3.3V
+roboeq	chip:AMS1117:SMD	chip:AMS1117-2.5:SOT-223	D3 voltage version	رگولاتور 2.5 ولت AMS1117 SMD پکیج SOT-223 کپی
+roboeq	passive:resistor 1.8kω 1/4w axial	passive:resistor 1.8kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 1.8 کیلو اهم 1/4 وات 5 درصد
+roboeq	chip:LM2575T:TO-220	chip:LM2575T-ADJ:TO-220	D3 voltage version	رگولاتور LM2575T ADJ کپی
+ickala	chip:2N697:	chip:2N697:TO-39	D5 package word now known	2N697 TO-39
+roboeq	passive:resistor 8.2kω 1/4w axial	passive:resistor 8.2kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 8.2 کیلو اهم 1/4 وات 5 درصد
+eca	chip:D06N60:TO-220	chip:D06N60:TO-251	D5 package word now known	ماسفت D06N60 نوع N-Channel تایوانی مارک ExcellianceMOS پکیج TO-251-3S
+roboeq	passive:resistor 4.7kω 5w axial	passive:resistor 4.7kω 5w tht	D2a resistor axial and tht joined	مقاومت 4.7 کیلو اهم 5 وات آجری
+roboeq	passive:resistor 56ω 1/4w axial	passive:resistor 56ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 56 اهم 1/4 وات 5 درصد
+roboeq	chip:STM32F105R8:TQFP	chip:STM32F105R8:LQFP	package changed (other)	آی سی میکرو کنترلر stm32f105R8T6
+roboeq	chip:ZGA60FM:	chip:ZGA60FM 12V 10RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 10 دور ZGA60FM
+roboeq	chip:50KTYZ:	chip:50KTYZ 220V 1RPM:	D1B series keyed with its spec	موتور 220 ولت 1 دور 50KTYZ AC
+roboeq	chip:3-24V:	unknown:پیزو بازر 3 تا 24 ولت 30 میلی متر اکتیو با صدای منقطع	D1A non-part token no longer a chip family	پیزو بازر 3 تا 24 ولت 30 میلی متر اکتیو با صدای منقطع
+roboeq	passive:resistor 1.2ω 10w axial	passive:resistor 1.2ω 10w tht	D2a resistor axial and tht joined	مقاومت 1.2 اهم 10 وات آجری
+roboeq	chip:2SB772:	chip:2SB772:TO-126	D5 package word now known	ترانزیستور 2SB772 PNP
+roboeq	chip:7-SEGMENT:	unknown:سون سگمنت سه تایی آند مشترک 3820 قرمز	D1A non-part token no longer a chip family	سون سگمنت سه تایی آند مشترک 3820 قرمز
+roboeq	chip:DB37:	accessory:سوکت کامپیوتری 37 پین رایت مادگی db37	other	سوکت کامپیوتری 37 پین رایت مادگی DB37
+roboeq	chip:7-SEGMENT:	unknown:سون سگمنت چهار تایی آند مشترک 4401 قرمز ساعتی	D1A non-part token no longer a chip family	سون سگمنت چهار تایی آند مشترک 4401 قرمز ساعتی
+roboeq	passive:resistor 2.2kω 5w axial	passive:resistor 2.2kω 5w tht	D2a resistor axial and tht joined	مقاومت 2.2 کیلو اهم 5 وات آجری
+ickala	chip:LM2576T-5:	chip:LM2576T-5.0:TO-220	D3 voltage version	LM2576T-5
+electrohertz	chip:BD140:TO-220	chip:BD140:	package changed (other)	ترانزیستور BD140
+roboeq	chip:IR2113S:SMD	chip:IR2113S:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی گیت درایور ماسفت و IGBT شماره SMD IR2113S
+ickala	chip:BD138:DIP	chip:BD138:TO-126	D5 package word now known	BD138
+roboeq	passive:resistor 10kω 0603	unknown:مقاومت حرارتی 10 کیلو اهم ntc smd 0603	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 10 کیلو اهم NTC SMD 0603
+roboeq	passive:resistor 330ω 1/2w axial	passive:resistor 330ω 1/2w tht	D2a resistor axial and tht joined	مقاومت 330 اهم 1/2 وات 5 درصد
+roboeq	chip:ZGA25:	chip:ZGA25 12V 60RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 60 دور ZGA25
+roboeq	passive:resistor 33kω 1/8w axial	passive:resistor 33kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 33 کیلو اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 100ω 1/4w axial	passive:resistor 100ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 1/4 وات 5 درصد
+voltatech	passive:resistor 470ω 1206	unknown:مقاومت اری 470 اهم smd 1206 مدل (4×603)	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 470 اهم SMD 1206 مدل (4×603)
+roboeq	passive:resistor 1.8kω 1/4w axial	passive:resistor 1.8kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 1.8 کیلو اهم 1/4 وات 5 درصد
+roboeq	chip:ZGB25:	chip:ZGB25 12V 1000RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 1000 دور ZGB25
+roboeq	chip:25GA:	chip:25GA 12V 330RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 330 دور 25GA
+roboeq	passive:resistor 18kω 1w axial	passive:resistor 18kω 1w tht	D2a resistor axial and tht joined	مقاومت 18 کیلو اهم 1 وات
+eca	chip:120CC:	unknown:مایع فلاکس عمومی 120cc تکنوشیمی	D1A non-part token no longer a chip family	مایع فلاکس عمومی 120cc تکنوشیمی
+roboeq	passive:resistor 390ω 1/2w axial	passive:resistor 390ω 1/2w tht	D2a resistor axial and tht joined	مقاومت 390 اهم 1/2 وات 5 درصد
+roboeq	chip:BD437:	chip:BD437:TO-126	D5 package word now known	ترانزیستور BD437
+roboeq	passive:resistor 4.7mω 1/2w axial	passive:resistor 4.7mω 1/2w tht	D2a resistor axial and tht joined	مقاومت 4.7 مگا اهم 1/2 وات 10 درصد
+roboeq	passive:resistor 20mω 1/4w axial	passive:resistor 20mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 20 مگا اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 36.5kω 1/4w axial	passive:resistor 36.5kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 36.5 کیلو اهم 1/4 وات 1 درصد
+roboeq	chip:2N2219:	chip:2N2219:TO-39	D5 package word now known	ترانزیستور 2N2219 فلزی بازسازی شده
+roboeq	chip:RJ45:	accessory:کانکتور شبکه کابل خور rj45	other	کانکتور شبکه کابل خور RJ45
+electrohertz	chip:ULN2003ADR:SMD	chip:ULN2003ADR:SOIC	D2b generic SMD or LQFP joins the specific package	آیسی ULN2003ADR/SMD
+roboeq	passive:resistor 100ω 3w axial	passive:resistor 100ω 3w tht	D2a resistor axial and tht joined	مقاومت 100 اهم 3 وات
+roboeq	passive:resistor 0.1ω 5w axial	passive:resistor 0.1ω 5w tht	D2a resistor axial and tht joined	مقاومت 0.1 اهم 5 وات آجری
+eca	passive:resistor 100kω 0805	unknown:ntc مقاومت حرارتی 100k اهم پکیج smd 0805	D4 thermistor, array, pot or shunt leaves the resistor key	NTC مقاومت حرارتی 100K اهم پکیج SMD 0805
+roboeq	passive:resistor 560kω 1/4w axial	passive:resistor 560kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 560 کیلو اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 1.8mω 1/8w axial	passive:resistor 1.8mω 1/8w tht	D2a resistor axial and tht joined	مقاومت 1.8 مگا اهم 1/8 وات 5 درصد
+ickala	chip:2SB817:	chip:2SB817:TO-3P	D5 package word now known	2SB817
+roboeq	passive:resistor 3.9kω 1/8w axial	passive:resistor 3.9kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 3.9 کیلو اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 220ω 2w axial	passive:resistor 220ω 2w tht	D2a resistor axial and tht joined	مقاومت 220 اهم 2 وات 5 درصد
+ickala	chip:LM393:SMD	chip:LM393:SOIC	D2b generic SMD or LQFP joins the specific package	LM393 SMD
+eca	passive:resistor 2.2ω smd	unknown:مقاومت اری 2.2 اهم smd 0603x4	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 2.2 اهم SMD 0603x4
+roboeq	passive:resistor 510kω 1/4w axial	passive:resistor 510kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 510 کیلو اهم 1/4 وات 1 درصد
+eca	chip:50GR:	unknown:سیم لحیم 0.8mm 50gr مارک nano solder	D1A non-part token no longer a chip family	سیم لحیم 0.8mm 50gr مارک Nano Solder
+voltatech	passive:resistor 1kω tht	unknown:مقاومت اری 1k اهم 9 پایه	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 1K اهم 9 پایه
+roboeq	passive:resistor 680kω 1/4w axial	passive:resistor 680kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 680 کیلو اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 10ω 1/4w axial	passive:resistor 10ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 10 اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 1.2ω 5w axial	passive:resistor 1.2ω 5w tht	D2a resistor axial and tht joined	مقاومت 1.2 اهم 5 وات آجری
+roboeq	chip:KF129:	chip:KF129 3PIN:	D1B series keyed with its spec	پاور ترمینال 3 پین KF129
+roboeq	passive:resistor 1.2mω 1/8w axial	passive:resistor 1.2mω 1/8w tht	D2a resistor axial and tht joined	مقاومت 1.2 مگا اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 820ω 1/4w axial	passive:resistor 820ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 820 اهم 1/4 وات 1 درصد
+roboeq	passive:resistor 0.82ω 5w axial	passive:resistor 0.82ω 5w tht	D2a resistor axial and tht joined	مقاومت 0.82 اهم 5 وات آجری
+roboeq	passive:resistor 5.6mω 1/8w axial	passive:resistor 5.6mω 1/8w tht	D2a resistor axial and tht joined	مقاومت 5.6 مگا اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 150ω 1/2w axial	passive:resistor 150ω 1/2w tht	D2a resistor axial and tht joined	مقاومت 150 اهم 1/2 وات 5 درصد
+roboeq	passive:resistor 4.7mω 1/4w axial	passive:resistor 4.7mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 4.7 مگا اهم 1/4 وات 5 درصد
+roboeq	chip:ZGB25:	chip:ZGB25 12V 340RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 340 دور ZGB25
+roboeq	passive:resistor 56kω 1/8w axial	passive:resistor 56kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 56 کیلو اهم 1/8 وات 5 درصد
+voltatech	chip:TPS54331:SMD	chip:TPS54331:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی TPS54331 پکیج SMD
+roboeq	passive:resistor 10kω smd	unknown:مقاومت اری 8 پین 10 کیلو اهم smd 0603x4	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 8 پین 10 کیلو اهم SMD 0603x4
+roboeq	passive:resistor 100ω sip	unknown:مقاومت اری 9 پین 100 اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 9 پین 100 اهم
+electrohertz	chip:ULN2803:SMD	chip:ULN2803:SOIC	D2b generic SMD or LQFP joins the specific package	آیسی ULN2803/SMD
+roboeq	passive:resistor 10kω tht	unknown:مقاومت حرارتی 10 کیلو اهم ntc اکسیال 5 درصد	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 10 کیلو اهم NTC اکسیال 5 درصد
+eca	chip:209G:	unknown:پتانسیومتر 47k اهم خوابیده صنعتی مدل 209g	D1A non-part token no longer a chip family	پتانسیومتر 47K اهم خوابیده صنعتی مدل 209G
+ickala	chip:LM2576S-5.0:	chip:LM2576S-5.0:TO-263	D5 package word now known	LM2576S-5.0
+eca	chip:2SD882:	chip:2SD882:SOT-89	D5 package word now known	ترانزیستور 2SD882 نوع NPN پکیج SOT-89
+roboeq	passive:resistor 120kω 1/4w axial	passive:resistor 120kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 120 کیلو اهم 1/4 وات 5 درصد
+roboeq	chip:KF300:	chip:KF300 3PIN:	D1B series keyed with its spec	ترمینال پیچی 3 پین KF300
+roboeq	chip:IR2113S:SMD	chip:IR2113S:SOIC	D2b generic SMD or LQFP joins the specific package	آی سی گیت درایور ماسفت و IGBT شماره SMD IR2113S
+roboeq	chip:BD139:DIP	chip:BD139:TO-126	D5 package word now known	ترانزیستور BD139 کپی
+roboeq	passive:resistor 270kω 1/2w axial	passive:resistor 270kω 1/2w tht	D2a resistor axial and tht joined	مقاومت 270 کیلو اهم 1/2 وات 5 درصد
+roboeq	passive:resistor 1.2ω 1/8w axial	passive:resistor 1.2ω 1/8w tht	D2a resistor axial and tht joined	مقاومت 1.2 اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 330kω 1/4w axial	passive:resistor 330kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 330 کیلو اهم 1/4 وات 5 درصد
+roboeq	passive:resistor 12kω 1/8w axial	passive:resistor 12kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 12 کیلو اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 82ω 5w axial	passive:resistor 82ω 5w tht	D2a resistor axial and tht joined	مقاومت 82 اهم 5 وات آجری
+skytech	chip:BD140:TO-220	chip:BD140:TO-126	D5 package word now known	ترانزیستور PNP BD140
+voltatech	chip:RJ45:	accessory:سوکت شبکه مادگی روبردی rj45 مدل 8 پین	other	سوکت شبکه مادگی روبردی RJ45 مدل 8 پین
+roboeq	passive:resistor 5.1kω 1/4w axial	passive:resistor 5.1kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 5.1 کیلو اهم 1/4 وات 1 درصد
+roboeq	chip:AMS1117:SMD	chip:AMS1117-5.0:SOT-89	D3 voltage version	رگولاتور 5 ولت AMS1117 SMD پکیج SOT-89
+roboeq	passive:resistor 270ω 5w axial	passive:resistor 270ω 5w tht	D2a resistor axial and tht joined	مقاومت 270 اهم 5 وات آجری
+roboeq	passive:resistor 6.8kω sip	unknown:مقاومت اری 10 پین 6.8 کیلو اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 10 پین 6.8 کیلو اهم
+roboeq	chip:ZGA42FM:	chip:ZGA42FM 12V 500RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 500 دور ZGA42FM
+roboeq	passive:resistor 180ω 1/4w axial	passive:resistor 180ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 180 اهم 1/4 وات 5 درصد
+roboeq	module:APDS-9960 SENSOR	module:APDS9960 SENSOR	D2e module model hyphen	ماژول سنسور تشخیص حرکت غیر تماسی APDS-9960
+roboeq	chip:LM2576T:TO-220	chip:LM2576T-5.0:TO-220	D3 voltage version	رگولاتور 5 ولت LM2576T
+roboeq	passive:resistor 560ω 5w axial	passive:resistor 560ω 5w tht	D2a resistor axial and tht joined	مقاومت 560 اهم 5 وات آجری
+eca	chip:BC869:	chip:BC869:SOT-89	D5 package word now known	ترانزیستور BC869 نوع PNP پکیج SOT-89
+roboeq	passive:resistor 4.3ω 1/4w axial	passive:resistor 4.3ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 4.3 اهم 1/4 وات 1 درصد
+eca	passive:resistor 47kω tht	unknown:مقاومت اری 47k اهم 9 پایه	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 47K اهم 9 پایه
+roboeq	passive:resistor 118kω 1/4w axial	passive:resistor 118kω 1/4w tht	D2a resistor axial and tht joined	مقاومت 118 کیلو اهم 1/4 وات 1 درصد
+roboeq	passive:resistor 390kω 1/2w axial	passive:resistor 390kω 1/2w tht	D2a resistor axial and tht joined	مقاومت 390 کیلو اهم 1/2 وات 5 درصد
+roboeq	passive:resistor 20ω dip	unknown:مقاومت حرارتی 20 اهم ntc با قطر 20 میلی متر	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت حرارتی 20 اهم NTC با قطر 20 میلی متر
+roboeq	chip:BC141:	chip:BC141:TO-39	D5 package word now known	ترانزیستور BC141 فلزی
+roboeq	passive:resistor 100kω sip	unknown:مقاومت اری 10 پین 100 کیلو اهم	D4 thermistor, array, pot or shunt leaves the resistor key	مقاومت اری 10 پین 100 کیلو اهم
+eca	chip:KSD-301:TO-3	chip:KSD-301 50C NC:	D3 voltage version	ترموسوئیچ حرارتی قابلمه ای 50 درجه 10 آمپر NC کد KSD-301
+roboeq	chip:STM32F103R8:TQFP	chip:STM32F103R8:LQFP	package changed (other)	آی سی میکرو کنترلر SMD STM32F103R8T6
+roboeq	chip:STM32F103C8:TQFP	chip:STM32F103C8:LQFP	package changed (other)	میکروکنترلر STM32F103C8T6 ARM بازسازی شده
+roboeq	chip:100G:SMD	unknown:سیم لحیم 0.8 میلی متر 100 گرم طرح asahi	D1A non-part token no longer a chip family	سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+roboeq	chip:KF301:	chip:KF301 2PIN:	D1B series keyed with its spec	ترمینال پیچی 2 پین KF301
+roboeq	chip:DB15:	accessory:سوکت کامپیوتری 15 پین صاف نری db15	other	سوکت کامپیوتری 15 پین صاف نری DB15
+eca	chip:60LM:SMD	unknown:smd led پکیج 2835 سفید مهتابی 6v 0.5w 60lm	D1A non-part token no longer a chip family	SMD LED پکیج 2835 سفید مهتابی 6V 0.5W 60lm
+roboeq	chip:1000G:	unknown:پودر ظهور لامینت 1000 گرمی	D1A non-part token no longer a chip family	پودر ظهور لامینت 1000 گرمی
+roboeq	passive:resistor 0.22ω 2w axial	passive:resistor 0.22ω 2w tht	D2a resistor axial and tht joined	مقاومت 0.22 اهم 2 وات
+roboeq	passive:resistor 56kω 1/8w axial	passive:resistor 56kω 1/8w tht	D2a resistor axial and tht joined	مقاومت 56 کیلو اهم 1/8 وات 5 درصد
+roboeq	passive:resistor 20kω 1/2w axial	passive:resistor 20kω 1/2w tht	D2a resistor axial and tht joined	مقاومت 20 کیلو اهم 1/2 وات 5 درصد
+roboeq	passive:resistor 33ω 1/4w axial	passive:resistor 33ω 1/4w tht	D2a resistor axial and tht joined	مقاومت 33 اهم 1/4 وات 5 درصد
+roboeq	chip:500G:	unknown:شمش قلع 63 درصد 500 گرم هرتز	D1A non-part token no longer a chip family	شمش قلع 63 درصد 500 گرم هرتز
+roboeq	chip:ZGB37GB:	chip:ZGB37GB 12V 80RPM:	D1B series keyed with its spec	موتور گیربکس 12 ولت 80 دور ZGB37GB
+roboeq	chip:DB15:	accessory:سوکت کامپیوتری 15 پین صاف نری db15	other	سوکت کامپیوتری 15 پین صاف نری DB15
+roboeq	chip:5-PIN:SMD	unknown:ولوم هرزگرد 5 پایه با طول دسته 15 میلی متر	D1A non-part token no longer a chip family	ولوم هرزگرد 5 پایه با طول دسته 15 میلی متر
+roboeq	passive:resistor 3.9ω 1w axial	passive:resistor 3.9ω 1w tht	D2a resistor axial and tht joined	مقاومت 3.9 اهم 1 وات
+roboeq	chip:STM32F030K6:TQFP	chip:STM32F030K6:LQFP	package changed (other)	آی سی میکرو کنترلر STM32F030K6T6 پکیج SMD
+roboeq	chip:AWG22:	unknown:سیم افشان 0.5 قلع اندود قرمز awg22	D1A non-part token no longer a chip family	سیم افشان 0.5 قلع اندود قرمز AWG22
+ickala	chip:STM32F103C8:TQFP	chip:STM32F103C8:LQFP	package changed (other)	STM32F103C8T6
+roboeq	passive:resistor 1.8mω 1/4w axial	passive:resistor 1.8mω 1/4w tht	D2a resistor axial and tht joined	مقاومت 1.8 مگا اهم 1/4 وات 5 درصد

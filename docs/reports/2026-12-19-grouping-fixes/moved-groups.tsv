@@ -1024,6 +1024,7 @@ chip:ULN2003ADR:SMD	2	2	chip:ULN2003ADR:SOIC	2	4	D2b generic SMD or LQFP joins t
 chip:LM2576HVT-5:	2	2	chip:LM2576HVT-5.0:TO-220	2	3	D3 voltage version
 chip:2SA1941:	2	2	chip:2SA1941:TO-3P	2	2	D5 package word now known
 chip:2SK3878:	2	2	chip:2SK3878:TO-3P	2	2	D5 package word now known
+module:8-24V MODULE	2	2	unknown:ماژول کنترل دور موتور pwm dc 8-24v	2	2	other
 chip:MC34063:SMD	2	2	chip:MC34063:SOIC	2	3	D2b generic SMD or LQFP joins the specific package
 chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc مرغوب	1	1	D1A non-part token no longer a chip family
 chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc جنرال	1	1	D1A non-part token no longer a chip family
@@ -1201,11 +1202,17 @@ chip:100ML:	2	2	unknown:جا مایعی فشاری (جا الکلی) مارک we
 passive:resistor 51ω 1/4w axial	2	2	passive:resistor 51ω 1/4w tht	2	2	D2a resistor axial and tht joined
 chip:160LM:SMD	2	2	unknown:ال ای دی آفتابی 2835 smd با شار نوری 160lm	1	1	D1A non-part token no longer a chip family
 chip:160LM:SMD	2	2	unknown:ال ای دی سفید 2835 smd با شار نوری 160lm	1	1	D1A non-part token no longer a chip family
+chip:0-30V:	2	2	unknown:منبع تغذیه متغیر 0 تا 30 ولت 5 آمپر 4 ولوم dena	1	1	D1A non-part token no longer a chip family
+chip:0-30V:	2	2	unknown:منبع تغذیه متغیر 0 تا 30 ولت 5 آمپر dena	1	1	D1A non-part token no longer a chip family
 chip:LM1117-3.3V:	2	2	chip:LM1117-3.3:SMD	2	3	D3 voltage version
 chip:LM2596S-3.3:	2	2	chip:LM2596S-3.3:TO-263	2	2	D5 package word now known
+chip:12-36V:	2	2	unknown:اسپیندل موتور dc 12-36v سایز 987	1	1	D1A non-part token no longer a chip family
+chip:12-36V:	2	2	unknown:اسپیندل موتور dc 12-36v مارک جانسون مدل 775	1	1	D1A non-part token no longer a chip family
 passive:resistor 510ω 1/4w axial	2	2	passive:resistor 510ω 1/4w tht	2	4	D2a resistor axial and tht joined
 chip:75LM:SMD	2	2	unknown:ال ای دی سفید 2835 smd با شار نوری 75lm	1	1	D1A non-part token no longer a chip family
 chip:75LM:SMD	2	2	unknown:ال ای دی آفتابی 2835 smd با شار نوری 75lm	1	1	D1A non-part token no longer a chip family
+chip:3-24V:	2	2	unknown:پیزو بازر 3 تا 24 ولت 30 میلی متر اکتیو با صدای ممتد	1	1	D1A non-part token no longer a chip family
+chip:3-24V:	2	2	unknown:پیزو بازر 3 تا 24 ولت 30 میلی متر اکتیو با صدای منقطع	1	1	D1A non-part token no longer a chip family
 chip:200GR:	2	2	unknown:ترازو دیجیتال 200gr گرمی مدل cs	1	1	D1A non-part token no longer a chip family
 chip:200GR:	2	2	unknown:ترازو دیجیتال 200gr گرمی جیبی طرح mp3	1	1	D1A non-part token no longer a chip family
 passive:resistor 165kω 1/4w axial	2	2	passive:resistor 165kω 1/4w tht	2	2	D2a resistor axial and tht joined
@@ -1631,10 +1638,12 @@ passive:resistor 43kω tht	1	1	unknown:مقاومت اری 43k اهم 6 پایه
 passive:resistor 200kω tht	1	1	unknown:مقاومت اری 200k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 75kω tht	1	1	unknown:مقاومت اری 75k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 8ω tht	1	1	chip:SCK-086:	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:305-5V:	1	1	unknown:305-5v	1	1	D1A non-part token no longer a chip family
 module:MB-102 MODULE	1	1	module:MB102 MODULE	1	6	D2e module model hyphen
 chip:STM32F072C8:TQFP	1	1	chip:STM32F072C8:LQFP	1	2	package changed (other)
 passive:resistor 15ω tht	1	1	unknown:ntc مقاومت حرارتی 15 اهم قطر 7.5mm	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 25ω tht	1	1	unknown:ntc مقاومت حرارتی 25 اهم قطر 7.5mm	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:9-15V:	1	1	unknown:آهن ربای الکتریکی (الکترومگنت) 9-15 ولت تکنو	1	1	D1A non-part token no longer a chip family
 chip:2.4KG.CM:	1	1	chip:17HS1402:	1	1	other
 chip:3.2KG.CM:	1	1	chip:AX05:	1	1	other
 chip:3.5KG.CM:	1	1	chip:17HD8001:	1	2	other
@@ -1672,7 +1681,6 @@ passive:resistor 27ω 3w axial	1	1	passive:resistor 27ω 3w tht	1	2	D2a resistor
 chip:AMS1117-3.3-SOT223:	1	1	chip:AMS1117-3.3-SOT223:SOT-223	1	1	D5 package word now known
 passive:resistor 100kω sip-8	1	1	unknown:مقاومت اری 8 پین 100 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 22ω 3w axial	1	1	passive:resistor 22ω 3w tht	1	2	D2a resistor axial and tht joined
-chip:PIC16F1829:SMD	1	1	chip:PIC16F1829:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:LM2596HVS-ADJ:	1	1	chip:LM2596HVS-ADJ:TO-263	1	2	D5 package word now known
 chip:1.4KG.CM:	1	1	chip:17HS4023:	1	1	other
 chip:5.2KG.CM:	1	1	chip:17HS8401:	1	2	other
@@ -1736,6 +1744,7 @@ chip:AMS1117-5:	1	1	chip:AMS1117-5.0:	1	5	D3 voltage version
 passive:resistor 30ω tht	1	1	unknown:مقاومت حرارتی 30 اهم ntc با قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:500ML:	1	1	unknown:مایع فلاکس 500ml بدون نیاز به شستشو f.l.d	1	1	D1A non-part token no longer a chip family
 chip:400ML:	1	1	unknown:چسب 123 حجم 400ml مارک packlord	1	1	D1A non-part token no longer a chip family
+chip:5-24V:	1	1	unknown:موتور dc 5-24v جانسون کوچک سایز 25x20mm	1	1	D1A non-part token no longer a chip family
 passive:resistor 6.8kω smd	1	1	unknown:مقاومت اری 6.8k اهم 0603x5	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 5.6kω smd	1	1	unknown:مقاومت اری 5.6k اهم 0603x5	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 5.1kω smd	1	1	unknown:مقاومت اری 5.1k اهم 0603x5	1	1	D4 thermistor, array, pot or shunt leaves the resistor key

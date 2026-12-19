@@ -205,7 +205,7 @@ Recorded so the spec matches the code at the implementing commit.
 - **`S` suffix.** `LM2575/76/96` ending in `S` is TO-263 (`T` is TO-220). Without it, after TO-263 became a package the bare `LM2596S-ADJ` titles dropped from 16 offers in one page to 7 package-less ones, because the family no longer had one dominant package.
 - **`LQFP` and `TQFP`.** The title regex reads both words as `TQFP`, the STM32 suffix table returns `LQFP`; when both appear the part-number suffix wins, which keeps the existing test for `chip:STM32F103C8:LQFP` unchanged (no existing test was edited).
 - **`AMS1117CD`.** The voltage rule keeps the `CD` (TO-252) family separate from `AMS1117`, as the old data did.
-- **D1 Option B scope.** The series table covers `ZG[AB]nn`, `25GA`, `nnKTYZ` (RPM), `KSD-301` (temperature, NO/NC), `KFnnn` (pins, pitch), `HLS6-23F` (coil voltage), `HD44780`, `ST7789V`, `ST7920` (size). The gear motors are keyed by RPM only, because voltage is missing from many titles and would split the same motor.
+- **D1 Option B scope.** The series table covers `ZG[AB]nn`, `25GA`, `nnKTYZ` (RPM), `KSD-301` (temperature, NO/NC), `KFnnn` (pins, pitch), `HLS6-23F` (coil voltage), `HD44780`, `ST7789V`, `ST7920` (size). The gear motors are keyed by RPM and, when the title states it, the voltage (a voltage-less title and a voltage-stated one of the same RPM are two keys; this was chosen over merging 12 V and 24 V motors).
 - **Not done (as specified):** word-order normalization of `unknown:` keys; the `ATMEGA328P-U` suffix; Option C; the LM2596 and ESP32 variant questions.
 - **Residual groups** the review called wrong merges that no rule here addresses: `module:WS2812 MODULE`, `module:ST7789V DRIVER`, `chip:P120`, `module:XH-M543 MODULE`, `passive:crystal 25.000mhz`. They are candidates for a follow-up intent.
 
@@ -224,3 +224,11 @@ Recorded so the spec matches the code at the implementing commit.
 - **V2-4** a package-less title was guessed from package counts that the generic-`SMD` rule had just inflated (`74HC574`, `HCPL3120`). Package counts are now taken before any generic `SMD` title moves, and the `SMD` move runs last.
 - **V2-3, known gap, not a waiver of a rule**: `chip:BD140:TO-220` keeps 7 roboeq copy offers because roboeq's own package field says `TO-220`; a shop's stated package field still wins over the part's true case. BD140 sits on four pages (TO-126, TO-220, none, DIP).
 - **V2-5** `scripts/grouping_keymove.py` labels two kinds of move with the wrong cause (KSD-301 as D3, "2.4G" as D2e). The moves are right; the labels are heuristics.
+
+### Changes after verifier run 3 (FAIL on `1b4aad0`, findings V3-1 to V3-6)
+
+- **V3-1** the relay coil voltage is the first voltage that is a coil voltage (3, 5, 6, 9, 12, 18, 24, 48); a contact rating (250VAC, 30VDC) printed first is not read as the coil.
+- **V3-2** a title that says SS, SSOP, MSOP or TSSOP is never moved into SOIC by the generic-`SMD` rule (`attrs["case_word"]`; one live offer, a PIC16F1829 `SS`, was merged into SOIC before).
+- **V3-3** a display font (5x8, 5x10, 5x7) is not the display size, and a terminal's height is not its pitch (pitch must be one of 2.54, 3.5, 3.81, 5, 5.08, 7.5, 7.62, 10.16 mm). **V3-4** a voltage range such as `6-12V` is a spec token.
+- **V3-5** stale statements in `docs/MATCHING.md` and this spec corrected.
+- **Not done, known gaps** (same defect class as F6 and F9, siblings of models the table covers): `25GA-370`, `KSD-9700`, `KSD-01F`, `HLS6-4100H` keep one page per model across speeds, temperatures or coil voltages. They were wrong before this change and the spec's series table lists only the models it names; widening the table is a follow-up.

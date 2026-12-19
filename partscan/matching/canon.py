@@ -601,7 +601,7 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
     # family's specifically packaged surface-mount offers ("NE555 SMD" next to NE555D in SOIC). A family that also
     # sells TO-252, TO-263, SOT-89 or SOT-223 parts counts them too, so "LM317 SMD" is not guessed to be SOIC.
     for ident in idents:
-        if ident.form == "chip" and ident.package == "SMD" and specific.get(ident.family):
+        if ident.form == "chip" and ident.package == "SMD" and specific.get(ident.family) and not ident.attrs.get("case_word"):
             top, count = specific[ident.family].most_common(1)[0]
             if top in ("SOIC", "TQFP", "QFN", "TSSOP") and count / sum(specific[ident.family].values()) >= dominant_share:
                 ident.key, ident.package = f"chip:{ident.family}:{top}", top
@@ -613,8 +613,9 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
 # (family pattern, spec extractor): a "ZGA12" gear motor of 100 RPM is not the 600 RPM one. A title that states
 # no spec keeps the bare series key.
 def _size_spec(text: str) -> str:
-    m = re.search(r"(\d+)\s*[*x×]\s*(\d+)", text, re.I)
-    if m:
+    for m in re.finditer(r"(\d+)\s*[*x×]\s*(\d+)", text, re.I):
+        if (int(m.group(1)), int(m.group(2))) in {(5, 7), (5, 8), (5, 10), (8, 5), (7, 5), (10, 5)}:
+            continue  # the character font, not the display size
         return "X".join(str(n) for n in sorted((int(m.group(1)), int(m.group(2)))))
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?:اینچ|inch|\")", text, re.I)
     return f"{m.group(1)}IN" if m else ""
@@ -622,7 +623,7 @@ def _size_spec(text: str) -> str:
 
 def _pin_spec(text: str) -> str:
     pins = re.search(r"(\d+)\s*(?:پین|pin|پایه)", text, re.I)
-    pitch = re.search(r"(\d+(?:\.\d+)?)\s*mm\b", text, re.I)
+    pitch = re.search(r"(2\.54|3\.5|3\.81|5\.0|5\.08|5|7\.5|7\.62|10\.16)\s*mm\b", text, re.I)
     return (f"{pins.group(1)}PIN" if pins else "") + (f" {pitch.group(1)}MM" if pins and pitch else "")
 
 
@@ -638,6 +639,17 @@ def _motor_spec(text: str) -> str:
     return " ".join(x for x in ((f"{volt.group(1)}V" if volt else ""), (f"{rpm.group(1)}RPM" if rpm else "")) if x)
 
 
+_COIL_VOLTAGES = {"3", "5", "6", "9", "12", "18", "24", "48"}
+
+
+def _coil_spec(text: str) -> str:
+    """The relay coil voltage: the first voltage that is one a coil comes in. A contact rating (250VAC, 30VDC) is not."""
+    for m in re.finditer(r"(\d+)\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I):
+        if m.group(1) in _COIL_VOLTAGES:
+            return f"{m.group(1)}V"
+    return ""
+
+
 def _first(pattern: str, suffix: str):
     return lambda t: (lambda m: f"{m.group(1)}{suffix}" if m else "")(re.search(pattern, t, re.I))
 
@@ -646,7 +658,7 @@ _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?301$"), _temperature_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
-    (re.compile(r"^(?:HLS6-23F|G5V-1)$"), _first(r"(\d+)\s*(?:vdc|vac|v|ولت)", "V")),
+    (re.compile(r"^(?:HLS6-23F|G5V-1)$"), lambda t: _coil_spec(t)),
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
 ]
 
@@ -732,7 +744,8 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         # TO-252 (DPAK) has its own footprint: AMS1117 in TO-252 is not the SOT-223 part.
         pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN", "TO-252") else pkg
         name = f"{family} · {pkg}" if pkg else family
+        attrs = {"case_word": "SS"} if re.search(r"\bM?T?SSOP\b|(?<![A-Za-z0-9])SS(?![A-Za-z0-9])", clean_text(title)) else {}
         return Identity("chip", f"chip:{family}:{pkg_key}", name, family, pkg, conf if pkg else conf - 0.15,
-                        f"{form_reason}; {reason}", {})
+                        f"{form_reason}; {reason}", attrs)
     name = re.sub(r"\s+", " ", clean_text(title))[:60]
     return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.1, "no part number and no rule matched", {})

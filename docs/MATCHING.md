@@ -225,7 +225,7 @@ Measured on a scratch copy of the committed snapshot (51,115 offers, crawl 2026-
 
 | Measure | Before | After |
 |---|---|---|
-| Parts | 32,032 | 32,290 |
+| Parts | 32,032 | 32,294 |
 | Our sample, dev (314 labelled): wrong merges, precision / recall | 7, 0.972 / 0.959 | 4, 0.981 / 0.970 |
 | Our sample, held-out (125): wrong merges, precision / recall | 1, 0.992 / 0.989 | 1, 0.992 / 0.989 |
 | Lahim on Torob titles (668): wrong merges, precision / recall | 10, 0.971 / 0.920 | 10, 0.971 / 0.923 |
@@ -235,11 +235,11 @@ Measured on a scratch copy of the committed snapshot (51,115 offers, crawl 2026-
 | Resistor keys holding a thermistor, array, pot or shunt word: offers | 249 | 14 (all "پایه خم", bent-lead resistors: not defects) |
 | Titles naming TO-126, TO-263, SOT-223, SOT-89, TO-3P, TO-39, TO-251 whose key says another package: | 191 | 2 |
 | Resistor value+power keyed both `tht` and `axial`: pairs / offers on the smaller side | 307 / 463 | 0 / 0 |
-| Chip families split between `SMD` and `SOIC`/`SOP` labels: families / offers | 82 / 144 | 8 / 22 |
+| Chip families split between `SMD` and `SOIC`/`SOP` labels: families / offers | 82 / 144 | 9 / 23 |
 | Voltage-suffix spelled variants: families / offers | 14 / 67 | 2 / 5 |
 | Offers with pack size above 1 and no pack word in the title | 206 | 125 |
 | Offers whose pack size and unit price the offline step corrected | | 85 |
 
-Offers whose part key changed: 3,691, in 1,321 old keys (1,265 old keys no longer exist, 1,523 new keys): D2a resistor `axial` to `tht` 1,693 offers (698 keys, a rename for consistency; 307 pairs merged), D1A non-part tokens 449 (104 keys into 376 title keys), D5 435 (200), D1B 277 (45 into 198), D4 235 (103 into 190 title keys), D3 201 (39 into 74), D2b 142 (64 into 64), D2e 39 (14), other 220. The full list of old keys with their destinations is `docs/reports/2026-12-19-grouping-fixes/moved-groups.tsv`; saved links to those keys stop resolving after the next offline build, as after the 2026-12-18 fixes.
+Offers whose part key changed: 3,701, in 1,327 old keys (1,271 old keys no longer exist, 1,533 new keys): D2a resistor `axial` to `tht` 1,693 offers (698 keys, a rename for consistency; 307 pairs merged), D1A non-part tokens 458 (110 keys into 385 title keys), D5 435 (200), D1B 277 (45 into 198), D4 235 (103 into 190 title keys), D3 201 (39 into 74), D2b 141 (63 into 63), D2e 39 (14), other 222. The full list of old keys with their destinations is `docs/reports/2026-12-19-grouping-fixes/moved-groups.tsv`; saved links to those keys stop resolving after the next offline build, as after the 2026-12-18 fixes.
 
-Of the 20 groups the review marked as wrong merges, 15 are coherent after the rules (the 7-segment, solder, flux, DB15, LM2576T, KSD-301, ZGA12, KF terminals, resistor 10k thermistors and others); 5 are not addressed by any rule here: `module:WS2812 MODULE` (rings, strips and single LEDs together), `module:ST7789V DRIVER` (displays of different size), `chip:P120` (potentiometers of different resistance), `module:XH-M543 MODULE` (two different amplifier chips) and `passive:crystal 25.000mhz` (crystals with oscillators). Known remaining gaps: roboeq's own package field (TO-220 for some BD140 copies) still wins over the part's true case; relays, motors and power supplies still carry the form label `chip`; D1B keys gear motors by RPM only (12 V and 6 V versions of one speed share a page); `ATMEGA328P-U` (2 offers) stays package-less; word-order variants of `unknown:` keys are not merged (257 groups, 454 offers).
+Of the 20 groups the review marked as wrong merges, 15 are coherent after the rules (the 7-segment, solder, flux, DB15, LM2576T, KSD-301, ZGA12, KF terminals, resistor 10k thermistors and others); 5 are not addressed by any rule here: `module:WS2812 MODULE` (rings, strips and single LEDs together), `module:ST7789V DRIVER` (displays of different size), `chip:P120` (potentiometers of different resistance), `module:XH-M543 MODULE` (two different amplifier chips) and `passive:crystal 25.000mhz` (crystals with oscillators). Known remaining gaps: roboeq's own package field (TO-220 for some BD140 copies) still wins over the part's true case; relays, motors and power supplies still carry the form label `chip`; D1B covers only the models listed (`25GA-370`, `KSD-9700`, `HLS6-4100H` and similar siblings are not in the series table); `ATMEGA328P-U` (2 offers) stays package-less; word-order variants of `unknown:` keys are not merged (263 groups, 464 offers).
