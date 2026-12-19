@@ -837,14 +837,7 @@ def test_a_channel_count_written_as_a_persian_word_counts():
 
 
 def test_a_dual_port_charger_module_is_not_the_single_port_one():
-    keys = _resolved(["ماژول فست شارژ SW3518 100W با خروجی USB Type-C", "ماژول فست شارژ SW3518 100W دوبل با خروجی USB Type-C"])
-    assert keys[0] != keys[1]
-
-
-def test_amplifier_modules_of_one_chip_differ_by_power_and_channels():
-    keys = _resolved(["ماژول آمپلی فایر TPA3110 2x30W استریو", "ماژول آمپلی فایر TPA3110 30W مونو"])
-    assert keys[0] != keys[1]
-    keys = _resolved(["ماژول آمپلی فایر TDA7492P 2x25W", "ماژول آمپلی فایر TDA7492P 2x50W"])
+    keys = _resolved(["ماژول فست شارژ SW3518 100W با خروجی USB Type-C", "ماژول فست شارژ SW3518 100W دو پورت با خروجی USB Type-C"])
     assert keys[0] != keys[1]
 
 

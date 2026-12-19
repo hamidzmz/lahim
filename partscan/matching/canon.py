@@ -895,7 +895,6 @@ _SPEC_CLASSES = {
     "PIN": r"(\d+)\s*(?:pins?|پین|پایه)(?![a-z])",
     "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
     "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
-    "W": r"(?<![\w.])((?:\d+\s*[x*×]\s*)?\d+(?:\.\d+)?)\s*(?:w|وات)(?![a-z])",
     "PX": r"(?<![\w.])(\d+)\s*(?:pixels?|پیکسل|led|ال ?ای ?دی)(?![a-z])",
 }
 _NUM_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هشت": 8}
@@ -908,12 +907,9 @@ _SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLA
 _WORD_CLASSES = {
     "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری"), ("FEMALE", r"female|مادگی|\bماده\b")],
     "ANGLE": [("RIGHT-ANGLE", r"right[- ]?angle|90 ?درجه|خوابیده|زاویه ?دار|\bra\b"), ("STRAIGHT", r"straight|ایستاده|عمودی")],
-    "TYPE": [("NPN", r"\bnpn\b"), ("PNP", r"\bpnp\b")],
     "SWITCH": [("MOMENTARY", r"momentary|لحظه ?ای|بدون قفل"), ("LATCHING", r"latching|self-?lock|قفل ?شو|قفل دار|دو حالته")],
     "TOUCH": [("TOUCH", r"(?<!non-)(?<!non )\btouch\b|لمسی"), ("NO-TOUCH", r"non-?touch|بدون ?تاچ|بدون لمسی")],
-    "BODY": [("METAL", r"متال|فلزی|\bmetal\b"), ("PLASTIC", r"پلاستیکی|plastic")],
-    "PORT": [("DUAL-PORT", r"دوبل|dual ?port|double ?port|دو ?پورت|2 ?port")],
-    "STEREO": [("MONO", r"\bmono\b|مونو"), ("STEREO", r"stereo|استریو")],
+    "PORT": [("DUAL-PORT", r"dual ?port|double ?port|دو ?پورت|2 ?port")],
     "NOIR": [("NOIR", r"\bnoir\b")],
     "WIDE": [("WIDE", r"\bwide\b|واید")],
     "IFACE": [("I2C", r"\bi2c\b|\biic\b"), ("SPI", r"\bspi\b")],
@@ -964,8 +960,6 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
     text = _LCD_SIZE.sub(r"\1 \2 inch", text)  # 'LCD 2.4' is a 2.4 inch panel
     text = _NUM_WORD_CHANNEL.sub(lambda m: f"{_NUM_WORDS[m.group(1)]} channel", text)
     for name, pattern in _SPEC_COMPILED.items():
-        if name == "W" and not _RATED_BY_WATTS.search(text):
-            continue
         if name == "PX" and not _RATED_BY_PIXELS.search(text):
             continue
         if name == "V" and not (_RATED_BY_VOLTS.search(text) or (form == "chip" and _RATED_BY_VOLTS_CHIP.search(text))):
