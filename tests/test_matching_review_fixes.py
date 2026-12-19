@@ -358,3 +358,33 @@ def test_generic_smd_is_not_guessed_soic_when_the_family_sells_other_smd_cases()
     idents = [identify(t, "", "", "") for t in titles]
     resolve_packages(idents)
     assert not idents[0].key.endswith(":SOIC")
+
+
+# --- verifier run 2 -------------------------------------------------------------------------------------
+@pytest.mark.parametrize("a, b", [
+    ("رله G5V-1 12VDC", "رله G5V-1 5VDC"),
+    ("رله امرن G5V-1 24 ولت", "رله امرن G5V-1 12 ولت"),
+    ("رله HLS6-23F 12VDC", "رله HLS6-23F 24VDC"),
+    ("HLS6-23F 5VDC", "رله 12 ولت HLS6-23F"),
+])
+def test_a_model_name_is_not_the_coil_voltage_whatever_the_word_order(a, b):
+    assert key(a) != key(b)
+
+
+def test_model_first_and_voltage_first_spellings_of_one_relay_are_one_part():
+    assert key("رله G5V-1 12VDC") == key('Relay 12V/1C 6-pin "G5V-1"')
+
+
+def test_a_voltage_that_is_not_a_version_of_the_family_is_ignored():
+    assert key("رگولاتور AMS1117 12V").split(":")[1] == "AMS1117"
+    assert key("رگولاتور 12 ولت LM2576T").split(":")[1] == "LM2576T-12"
+    assert key("رگولاتور 1.8 ولت LM2576T").split(":")[1] == "LM2576T"  # 1.8 V is a 1117 version, not an LM2576 one
+
+
+def test_a_package_less_title_is_not_guessed_from_a_count_the_smd_rule_inflated():
+    titles = ["آی سی 74HC574N DIP", "74HC574D", "74HC574D", "74HC574D", "74HC574D", "آی سی 74HC574 SMD",
+              "آی سی 74HC574 SMD", "آی سی 74HC574 SMD", "74HC574"]
+    idents = [identify(t, "", "", "") for t in titles]
+    resolve_packages(idents)
+    assert idents[5].key == idents[1].key  # a generic SMD title still joins the specific package
+    assert not idents[8].key.endswith(":SOIC")  # the bare title is not forced into SOIC

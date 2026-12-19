@@ -233,10 +233,11 @@ _GENERIC_PACKAGES = {"SMD", ""}
 _BARE_VOLT_FAMILY = re.compile(r"^(?:LM25(?:75|76|96)(?:HV)?[ST]?|(?:LM|AMS)1117(?:CD)?)$")
 _VOLT_WORD = re.compile(r"(\d+(?:\.\d+)?)\s*(?:ولت|v(?:dc)?)(?![a-z])", re.I)
 _ADJ_WORD = re.compile(r"\badj\b|قابل ?تنظیم|متغیر", re.I)
-_VOLT_VERSIONS = {"1.2", "1.5", "1.8", "2.5", "2.85", "3.3", "5", "5.0", "12", "15"}
+_LM25_VERSIONS = {"3.3", "5.0", "12", "15"}
+_LDO1117_VERSIONS = {"1.2", "1.5", "1.8", "2.5", "2.85", "3.3", "5.0"}
 
 
-def title_voltage(title: str) -> str:
+def title_voltage(title: str, versions: set[str]) -> str:
     """The output-voltage version a regulator title states, or ''. An input rating ("ورودی 12 ولت") is not the version."""
     text = clean_text(title)
     out = re.search(r"خروجی.{0,12}", text)
@@ -246,7 +247,7 @@ def title_voltage(title: str) -> str:
         for m in _VOLT_WORD.finditer(part):
             if m.start() > 0 and re.search(r"ورودی\s*$", part[max(0, m.start() - 12):m.start()]):
                 continue
-            if m.group(1) in _VOLT_VERSIONS:
+            if _volt(m.group(1)) in versions:
                 return _volt(m.group(1))
     return ""
 
@@ -259,7 +260,7 @@ def chip_identity(mpn: str, title_package: str, title: str = "") -> tuple[str, s
         if m:
             family, suffix_pkg = rule(m)
             if title and _BARE_VOLT_FAMILY.match(family):
-                volt = title_voltage(title)
+                volt = title_voltage(title, _LM25_VERSIONS if family.startswith("LM25") else _LDO1117_VERSIONS)
                 if volt:
                     family = f"{family}-{volt}"
             if suffix_pkg in ("LQFP", "TQFP") and title_package in ("LQFP", "TQFP"):
@@ -565,25 +566,16 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
             ident.key = f"module:{m.group(1)}{m.group(2)}"
             ident.reason += "; model spelled with a hyphen elsewhere, joined to the hyphenless spelling"
 
-    # A generic "SMD" title joins the family's specific surface-mount package when that one dominates the
-    # family's specifically packaged surface-mount offers ("NE555 SMD" next to NE555D in SOIC). A family that also
-    # sells TO-252, TO-263, SOT-89 or SOT-223 parts counts them too, so "LM317 SMD" is not guessed to be SOIC.
-    specific: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
-    for ident in idents:
-        if ident.form == "chip" and ident.package in _SPECIFIC_SMD_CASES:
-            specific[ident.family][ident.package] += 1
-    for ident in idents:
-        if ident.form == "chip" and ident.package == "SMD" and specific.get(ident.family):
-            top, count = specific[ident.family].most_common(1)[0]
-            if top in ("SOIC", "TQFP", "QFN", "TSSOP") and count / sum(specific[ident.family].values()) >= dominant_share:
-                ident.key, ident.package = f"chip:{ident.family}:{top}", top
-                ident.name = f"{ident.family} · {top}"
-                ident.reason += f"; generic SMD read as {top} (dominant SMD package of {ident.family})"
-
+    # The packages the offers themselves state, counted before any generic "SMD" title moves: a package-less title is
+    # guessed from these, never from a count that the SMD rule below has just inflated.
     by_family: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    specific: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for ident in idents:
         if ident.form == "chip" and ident.package:
             by_family[ident.family][ident.key] += 1
+            if ident.package in _SPECIFIC_SMD_CASES:
+                specific[ident.family][ident.package] += 1
+
     for ident in idents:
         if ident.form != "chip" or ident.package:
             continue
@@ -604,6 +596,17 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
         else:
             ident.confidence = min(ident.confidence, 0.35)
             ident.reason += f"; ambiguous: {ident.family} exists in {len(groups)} packages"
+
+    # A generic "SMD" title joins the family's specific surface-mount package when that one dominates the
+    # family's specifically packaged surface-mount offers ("NE555 SMD" next to NE555D in SOIC). A family that also
+    # sells TO-252, TO-263, SOT-89 or SOT-223 parts counts them too, so "LM317 SMD" is not guessed to be SOIC.
+    for ident in idents:
+        if ident.form == "chip" and ident.package == "SMD" and specific.get(ident.family):
+            top, count = specific[ident.family].most_common(1)[0]
+            if top in ("SOIC", "TQFP", "QFN", "TSSOP") and count / sum(specific[ident.family].values()) >= dominant_share:
+                ident.key, ident.package = f"chip:{ident.family}:{top}", top
+                ident.name = f"{ident.family} · {top}"
+                ident.reason += f"; generic SMD read as {top} (dominant SMD package of {ident.family})"
 
 
 # --- series whose spec decides the part ------------------------------------------------------------------
@@ -652,7 +655,7 @@ def _series_spec(family: str, text: str) -> str | None:
     """The spec string for a known series ('' when the title states none), or None when the family is not a series."""
     for pattern, spec in _SERIES_SPECS:
         if pattern.match(family):
-            return spec(text)
+            return spec(re.sub(re.escape(family), " ", text, flags=re.I))
     return None
 
 

@@ -1,4 +1,4 @@
-﻿parts total 32277 with >=3 offers 3679
+﻿parts total 32290 with >=3 offers 3677
 copy_dearer_than_original: 6 groups
     board:Arduino Uno                              35 orig 833000 copy 1135462 
     module:HC05 MODULE                             23 orig 500000 copy 600000 

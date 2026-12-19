@@ -1,11 +1,11 @@
 ﻿== snapshot size
-offers 51115 parts 32277 | groups of 1: 25456 2: 3142 >=3: 3679
-offers in one-shop groups 35286 | offers in groups spanning >=2 shops 15829
-by form (groups, offers): {'accessory': (1852, 2214), 'board': (954, 1399), 'chip': (12244, 20126), 'module': (2189, 4431), 'passive': (4095, 9516), 'unknown': (10943, 13429)}
+offers 51115 parts 32290 | groups of 1: 25464 2: 3149 >=3: 3677
+offers in one-shop groups 35307 | offers in groups spanning >=2 shops 15808
+by form (groups, offers): {'accessory': (1852, 2214), 'board': (954, 1399), 'chip': (12257, 20126), 'module': (2189, 4431), 'passive': (4095, 9516), 'unknown': (10943, 13429)}
 crawl dates: ('2026-12-17T08:54:38+00:00', '2026-12-17T12:05:34+00:00')
 
 == K1/K2: chip-keyed groups whose offers sit in non-semiconductor shop categories
-chip-keyed offers 20126 | groups>=3: 1456
+chip-keyed offers 20126 | groups>=3: 1454
 candidate groups (>=3 offers, >=80% in those categories): 212 offers 963
 
 == K4: resistor keys holding thermistors, arrays, pots, LDR, varistors
@@ -22,7 +22,7 @@ resistor-keyed offers 4520 | with such a word: 14 in 14 groups; groups >=50% suc
   total 191
 
 == S: wrong splits
-S2 chip families with both a no-package key and a packaged key: 100 offers in the no-package keys 285 | no-package chip offers overall: 10048
+S2 chip families with both a no-package key and a packaged key: 113 offers in the no-package keys 306 | no-package chip offers overall: 10069
 S3 families split across SMD/SOIC/SOP/... labels: 8 offers on the smaller sides 22
 S1 voltage-suffix spelled variants (-5V/-5.0/-5): 2 families; offers 5
 S5 unknown-form keys differing only in word order/punctuation: 263 groups, offers 464
@@ -64,7 +64,7 @@ unflagged offers >8x or <1/8 of their group's median unit price (groups with >=3
       unknown:دیود زنر 0.5 وات 24 ولت 30500 median 2860 | دیود زنر 0.5 وات 24 ولت
       chip:V4.0: 14800000 median 1220000 | نمایشگر رنگی 3.2 اینچ لمسی مدل MKS TFT 32 V4.0 منا
       chip:MMBT3906:SMD 47100 median 1660 | ترانزیستور MMBT3906 SMD
-price flags: {'none': 50579, 'too_low': 188, 'too_high': 348} | offers with no price: 5510
+price flags: {'none': 50581, 'too_low': 186, 'too_high': 348} | offers with no price: 5510
 
 == authenticity
-groups with >=2 authenticity classes priced: 813 | copy 'from' above original 'from' by >15%: 6 | copy 'from' below original 'from': 72
+groups with >=2 authenticity classes priced: 814 | copy 'from' above original 'from' by >15%: 6 | copy 'from' below original 'from': 74

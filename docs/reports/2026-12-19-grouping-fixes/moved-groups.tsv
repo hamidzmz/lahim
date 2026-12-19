@@ -788,14 +788,13 @@ chip:6P2C:	4	4	accessory:سرسوکت نری تلفن 6p2c	1	1	other
 passive:resistor 82ω 1/4w axial	4	4	passive:resistor 82ω 1/4w tht	4	5	D2a resistor axial and tht joined
 passive:resistor 39ω 1/4w axial	4	4	passive:resistor 39ω 1/4w tht	4	8	D2a resistor axial and tht joined
 passive:resistor 6.8ω 1/4w axial	4	4	passive:resistor 6.8ω 1/4w tht	4	6	D2a resistor axial and tht joined
-chip:MAX232CSE:	4	4	chip:MAX232CSE:SOIC	4	7	D2b generic SMD or LQFP joins the specific package
 passive:resistor 1.8mω 1/4w axial	4	4	passive:resistor 1.8mω 1/4w tht	4	6	D2a resistor axial and tht joined
 passive:resistor 3.9mω 1/4w axial	4	4	passive:resistor 3.9mω 1/4w tht	4	4	D2a resistor axial and tht joined
 passive:resistor 6.8mω 1/4w axial	4	4	passive:resistor 6.8mω 1/4w tht	4	4	D2a resistor axial and tht joined
 chip:74HC08:SMD	4	4	chip:74HC08:SOIC	4	11	D2b generic SMD or LQFP joins the specific package
 chip:LM2576S-5.0:	4	4	chip:LM2576S-5.0:TO-263	4	15	D5 package word now known
 chip:TDA2822M:SMD	4	4	chip:TDA2822M:SOIC	4	5	D2b generic SMD or LQFP joins the specific package
-chip:74HC574:SMD	4	4	chip:74HC574:SOIC	4	8	D2b generic SMD or LQFP joins the specific package
+chip:74HC574:SMD	4	4	chip:74HC574:SOIC	4	5	D2b generic SMD or LQFP joins the specific package
 passive:resistor 10kω sip	4	4	unknown:مقاومت اری 5 پین 10 کیلو اهم	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω sip	4	4	unknown:مقاومت اری 14 پین 10 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω sip	4	4	unknown:مقاومت اری 8 پین 10 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -960,7 +959,6 @@ chip:MAX3232:SMD	3	3	chip:MAX3232:SOIC	3	4	D2b generic SMD or LQFP joins the spe
 chip:MAX232:SMD	3	3	chip:MAX232:SOIC	3	4	D2b generic SMD or LQFP joins the specific package
 chip:MAX485ESA:SMD	3	3	chip:MAX485ESA:SOIC	3	6	D2b generic SMD or LQFP joins the specific package
 chip:74HC74:SMD	3	3	chip:74HC74:SOIC	3	4	D2b generic SMD or LQFP joins the specific package
-chip:74HC574:	3	3	chip:74HC574:SOIC	3	8	D2b generic SMD or LQFP joins the specific package
 passive:resistor 2.2mω 1/8w axial	3	3	passive:resistor 2.2mω 1/8w tht	3	3	D2a resistor axial and tht joined
 passive:resistor 8.2kω 1/2w axial	3	3	passive:resistor 8.2kω 1/2w tht	3	4	D2a resistor axial and tht joined
 passive:resistor 68kω 1/2w axial	3	3	passive:resistor 68kω 1/2w tht	3	6	D2a resistor axial and tht joined
@@ -1022,7 +1020,7 @@ chip:ZGA42FM:	3	3	chip:ZGA42FM 12V 300RPM:	1	1	D1B series keyed with its spec
 chip:ZGA42FM:	3	3	chip:ZGA42FM 12V 500RPM:	1	1	D1B series keyed with its spec
 chip:ZGB42:	2	2	chip:ZGB42 12V 10RPM:	1	1	D1B series keyed with its spec
 chip:ZGB42:	2	2	chip:ZGB42 12V 500RPM:	1	1	D1B series keyed with its spec
-chip:ULN2003ADR:SMD	2	2	chip:ULN2003ADR:SOIC	2	5	D2b generic SMD or LQFP joins the specific package
+chip:ULN2003ADR:SMD	2	2	chip:ULN2003ADR:SOIC	2	4	D2b generic SMD or LQFP joins the specific package
 chip:LM2576HVT-5:	2	2	chip:LM2576HVT-5.0:TO-220	2	3	D3 voltage version
 chip:2SA1941:	2	2	chip:2SA1941:TO-3P	2	2	D5 package word now known
 chip:2SK3878:	2	2	chip:2SK3878:TO-3P	2	2	D5 package word now known
@@ -1030,13 +1028,12 @@ chip:MC34063:SMD	2	2	chip:MC34063:SOIC	2	3	D2b generic SMD or LQFP joins the spe
 chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc مرغوب	1	1	D1A non-part token no longer a chip family
 chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc جنرال	1	1	D1A non-part token no longer a chip family
 chip:LM2596T-3.3:	2	2	chip:LM2596T-3.3:TO-220	2	4	package changed (other)
-chip:HCPL3120:	2	2	chip:HCPL3120:SOIC	2	4	D2b generic SMD or LQFP joins the specific package
 chip:AMS1117CD-3.3V:TO-252	2	2	chip:AMS1117CD-3.3:TO-252	2	4	D3 voltage version
 chip:2SC5198:	2	2	chip:2SC5198:TO-3P	2	2	D5 package word now known
 chip:2SB817:	2	2	chip:2SB817:TO-3P	2	2	D5 package word now known
 chip:ULN2803:SMD	2	2	chip:ULN2803:SOIC	2	16	D2b generic SMD or LQFP joins the specific package
 chip:V5036S:SMD	3	2	chip:V5036S:TO-263	2	2	D5 package word now known
-chip:DS3231SN:SMD	2	2	chip:DS3231SN:SOIC	2	9	D2b generic SMD or LQFP joins the specific package
+chip:DS3231SN:SMD	2	2	chip:DS3231SN:SOIC	2	7	D2b generic SMD or LQFP joins the specific package
 passive:resistor 1kω 1206	9	2	unknown:مقاومت اری 1k اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 1kω 1206	9	2	unknown:ntc مقاومت حرارتی 1k اهم پکیج smd 1206	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 module:HW-685 MODULE	2	2	module:HW685 MODULE	2	3	D2e module model hyphen
@@ -1056,7 +1053,7 @@ chip:MIC29302WU:SMD	5	2	chip:MIC29302WU:TO-263	2	2	D5 package word now known
 chip:MOC3021:SMD	2	2	chip:MOC3021:SOIC	2	4	D2b generic SMD or LQFP joins the specific package
 chip:BD678:	2	2	chip:BD678:TO-126	2	2	D5 package word now known
 chip:XL4015E1:	2	2	chip:XL4015E1:TO-263	2	2	D5 package word now known
-chip:TC4426AEOA:SMD	2	2	chip:TC4426AEOA:SOIC	2	4	D2b generic SMD or LQFP joins the specific package
+chip:TC4426AEOA:SMD	2	2	chip:TC4426AEOA:SOIC	2	3	D2b generic SMD or LQFP joins the specific package
 chip:3-PIN:	2	2	chip:SS05:	1	1	other
 chip:3-PIN:	2	2	unknown:ولوم هرزگرد 3 پایه با طول دسته 20 میلی متر	1	1	D1A non-part token no longer a chip family
 chip:60N60FD1PN:	2	2	chip:60N60FD1PN:TO-3P	2	2	D5 package word now known
@@ -1205,7 +1202,6 @@ passive:resistor 51ω 1/4w axial	2	2	passive:resistor 51ω 1/4w tht	2	2	D2a resi
 chip:160LM:SMD	2	2	unknown:ال ای دی آفتابی 2835 smd با شار نوری 160lm	1	1	D1A non-part token no longer a chip family
 chip:160LM:SMD	2	2	unknown:ال ای دی سفید 2835 smd با شار نوری 160lm	1	1	D1A non-part token no longer a chip family
 chip:LM1117-3.3V:	2	2	chip:LM1117-3.3:SMD	2	3	D3 voltage version
-chip:DS1307Z:	2	2	chip:DS1307Z:SOIC	2	5	D2b generic SMD or LQFP joins the specific package
 chip:LM2596S-3.3:	2	2	chip:LM2596S-3.3:TO-263	2	2	D5 package word now known
 passive:resistor 510ω 1/4w axial	2	2	passive:resistor 510ω 1/4w tht	2	4	D2a resistor axial and tht joined
 chip:75LM:SMD	2	2	unknown:ال ای دی سفید 2835 smd با شار نوری 75lm	1	1	D1A non-part token no longer a chip family
@@ -1213,7 +1209,6 @@ chip:75LM:SMD	2	2	unknown:ال ای دی آفتابی 2835 smd با شار نو�
 chip:200GR:	2	2	unknown:ترازو دیجیتال 200gr گرمی مدل cs	1	1	D1A non-part token no longer a chip family
 chip:200GR:	2	2	unknown:ترازو دیجیتال 200gr گرمی جیبی طرح mp3	1	1	D1A non-part token no longer a chip family
 passive:resistor 165kω 1/4w axial	2	2	passive:resistor 165kω 1/4w tht	2	2	D2a resistor axial and tht joined
-chip:DS3231SN:	2	2	chip:DS3231SN:SOIC	2	9	D2b generic SMD or LQFP joins the specific package
 chip:STM32F051C8:TQFP	2	2	chip:STM32F051C8:LQFP	2	4	package changed (other)
 chip:STM32F103R8:TQFP	2	2	chip:STM32F103R8:LQFP	2	2	package changed (other)
 chip:LM2596T-5.0:	2	2	chip:LM2596T-5.0:TO-220	2	5	package changed (other)
@@ -1363,7 +1358,7 @@ chip:ULN2003:SMD	1	1	chip:ULN2003:SOIC	1	13	D2b generic SMD or LQFP joins the sp
 chip:B196:	1	1	chip:B196:TO-126	1	1	D5 package word now known
 chip:DS1307ZN:SMD	1	1	chip:DS1307ZN:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:IR2103S:SMD	1	1	chip:IR2103S:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
-chip:IR2110S:SMD	1	1	chip:IR2110S:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
+chip:IR2110S:SMD	1	1	chip:IR2110S:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:LM2575T-12:	1	1	chip:LM2575T-12:TO-220	1	5	package changed (other)
 chip:LM2575T-5:	1	1	chip:LM2575T-5.0:TO-220	1	2	D3 voltage version
 chip:LM2575T-ADJ:	1	1	chip:LM2575T-ADJ:TO-220	1	6	package changed (other)
@@ -1374,21 +1369,21 @@ chip:IRF7317:SMD	1	1	chip:IRF7317:SOIC	1	3	D2b generic SMD or LQFP joins the spe
 chip:75CC:	1	1	unknown:بطری جاتینری و جاالکلی 75cc شلنگ دار	1	1	D1A non-part token no longer a chip family
 chip:LM2596T-5:	1	1	chip:LM2596T-5.0:TO-220	1	5	D3 voltage version
 chip:LM386G:SMD	1	1	chip:LM386G:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
-chip:TL431ACD:SMD	1	1	chip:TL431ACD:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
-chip:DS1307Z:SMD	1	1	chip:DS1307Z:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
+chip:TL431ACD:SMD	1	1	chip:TL431ACD:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
+chip:DS1307Z:SMD	1	1	chip:DS1307Z:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:CJ78L05:	1	1	chip:CJ78L05:SOT-89	1	1	D5 package word now known
-chip:HCPL3120:SMD	1	1	chip:HCPL3120:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
+chip:HCPL3120:SMD	1	1	chip:HCPL3120:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:LM337BD2TR4G:	1	1	chip:LM337BD2TR4G:TO-263	1	1	D5 package word now known
 chip:RC4558DR:SMD	1	1	chip:RC4558DR:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:AMS1117-5.0V:	1	1	chip:AMS1117-5.0:SOT-223	1	8	D3 voltage version
 chip:AMS1117-3.3V:	1	1	chip:AMS1117-3.3:SOT-223	1	8	D3 voltage version
-chip:MAX232DR:SMD	1	1	chip:MAX232DR:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
-chip:MAX232CSE:SMD	1	1	chip:MAX232CSE:SOIC	1	7	D2b generic SMD or LQFP joins the specific package
+chip:MAX232DR:SMD	1	1	chip:MAX232DR:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
+chip:MAX232CSE:SMD	1	1	chip:MAX232CSE:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:SN75176BD:SMD	1	1	chip:SN75176BD:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
 chip:LM2576T-3.3V:SMD	1	1	chip:LM2576T-3.3:TO-263	1	1	D3 voltage version
 passive:resistor 470ω 1206	6	1	unknown:مقاومت اری 470 اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 4.7kω 1206	9	1	unknown:مقاومت اری 4.7k اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-chip:MP1584EN:SMD	1	1	chip:MP1584EN:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
+chip:MP1584EN:SMD	1	1	chip:MP1584EN:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
 chip:TO-263-5:	1	1	chip:TO-263-5:TO-263	1	1	D5 package word now known
 chip:LM2576HVS-3.3:	1	1	chip:LM2576HVS-3.3:TO-263	1	1	D5 package word now known
 passive:resistor 1kω 0603	9	1	unknown:مقاومت اری 1k اهم smd 0603	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -1446,11 +1441,9 @@ chip:P403A:	1	1	chip:P403A:TO-39	1	1	D5 package word now known
 chip:TL494:SMD	1	1	chip:TL494:SOIC	1	6	D2b generic SMD or LQFP joins the specific package
 chip:KT608B:	1	1	chip:KT608B:TO-39	1	1	D5 package word now known
 chip:P403:	1	1	chip:P403:TO-39	1	1	D5 package word now known
-chip:IR2110S:	1	1	chip:IR2110S:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
 chip:LM317:TO-3	5	1	chip:LM317:TO-263	1	1	D5 package word now known
 chip:7824:SMD	1	1	chip:7824:TO-263	1	1	D5 package word now known
 chip:LM317D2T:SMD	3	1	chip:LM317D2T:TO-263	1	1	D5 package word now known
-chip:TC4426AEOA:	1	1	chip:TC4426AEOA:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
 chip:6N137S:SMD	1	1	chip:6N137S:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:IRF3710S:	1	1	chip:IRF3710S:TO-263	1	1	D5 package word now known
 chip:C3953:	1	1	chip:C3953:TO-126	1	1	D5 package word now known
@@ -1473,7 +1466,7 @@ chip:BU908F:	1	1	chip:BU908F:TO-3P	1	1	D5 package word now known
 chip:30N03:TO-252	2	1	chip:30N03:TO-263	1	1	D5 package word now known
 chip:CS3N150:	1	1	chip:CS3N150:TO-3P	1	1	D5 package word now known
 chip:2T608B:	1	1	chip:2T608B:TO-39	1	1	D5 package word now known
-chip:TCS3200:SMD	1	1	chip:TCS3200:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
+chip:TCS3200:SMD	1	1	chip:TCS3200:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:MLX90614ESF-DAA:	1	1	chip:MLX90614ESF-DAA:TO-39	1	1	D5 package word now known
 chip:D1858:	1	1	chip:D1858:TO-251	1	1	D5 package word now known
 chip:SG60N12I:	1	1	chip:SG60N12I:TO-251	1	1	D5 package word now known
@@ -1530,7 +1523,6 @@ chip:E13009L:DIP	2	1	chip:E13009L:TO-3P	1	1	D5 package word now known
 chip:LM2575T:SMD	1	1	chip:LM2575T-ADJ:TO-220	1	6	D3 voltage version
 chip:MP21D:	1	1	chip:MP21D:TO-39	1	1	D5 package word now known
 chip:LM2575T-5V:TO-220	1	1	chip:LM2575T-5.0:TO-220	1	2	D3 voltage version
-chip:TCS3200:	1	1	chip:TCS3200:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 module:HW-425 MODULE	1	1	module:HW425 MODULE	1	2	D2e module model hyphen
 chip:MJE13003:	10	1	chip:MJE13003:TO-126	1	1	D5 package word now known
 chip:2N697:	1	1	chip:2N697:TO-39	1	1	D5 package word now known
@@ -1696,7 +1688,6 @@ chip:AT24C02N-10SU:SMD	1	1	chip:AT24C02N-10SU:SOIC	1	2	D2b generic SMD or LQFP j
 passive:resistor 75ω 1/4w axial	1	1	passive:resistor 75ω 1/4w tht	1	3	D2a resistor axial and tht joined
 passive:resistor 9.1kω 1/8w axial	1	1	passive:resistor 9.1kω 1/8w tht	1	1	D2a resistor axial and tht joined
 chip:190LM:SMD	1	1	unknown:ال ای دی سفید 2835 smd با شار نوری 190lm	1	1	D1A non-part token no longer a chip family
-chip:ULN2003ADR:	1	1	chip:ULN2003ADR:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
 chip:LM2576-3.3V:	1	1	chip:LM2576-3.3:	1	1	D3 voltage version
 chip:5.5KG.CM:	1	1	unknown:استپ موتور nema17 دو فاز 1.8 درجه 6 سیمه 5.5kg.cm	1	1	D1A non-part token no longer a chip family
 chip:60LM:SMD	1	1	unknown:smd led پکیج 2835 سفید مهتابی 6v 0.5w 60lm	1	1	D1A non-part token no longer a chip family
@@ -1712,7 +1703,6 @@ passive:resistor 56ω 3w axial	1	1	passive:resistor 56ω 3w tht	1	2	D2a resistor
 chip:700ML:	1	1	unknown:رزین دفن و پوشش قطعات الکترونیکی 1 کیلوگرمی	1	1	D1A non-part token no longer a chip family
 chip:AWG38:	1	1	accessory:کابل 3 سه رشته awg38 بسته 5 متری	1	1	other
 chip:150CC:	1	1	unknown:الکل ایزوپروپیل 99 درصد صنعتی 150cc تکنوشیمی	1	1	D1A non-part token no longer a chip family
-chip:MAX232DR:	1	1	chip:MAX232DR:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 passive:resistor 270ω 3w axial	1	1	passive:resistor 270ω 3w tht	1	2	D2a resistor axial and tht joined
 passive:resistor 36ω 1/4w axial	1	1	passive:resistor 36ω 1/4w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 560kω 1/2w axial	1	1	passive:resistor 560kω 1/2w tht	1	2	D2a resistor axial and tht joined
@@ -1732,13 +1722,10 @@ chip:STM32F334R8:TQFP	1	1	chip:STM32F334R8:LQFP	1	1	package changed (other)
 chip:LM2596HVS-12:	1	1	chip:LM2596HVS-12:TO-263	1	1	D5 package word now known
 chip:STM32L051C8:TQFP	1	1	chip:STM32L051C8:LQFP	1	1	package changed (other)
 chip:STM32F030C6:TQFP	1	1	chip:STM32F030C6:LQFP	1	3	package changed (other)
-chip:NRF24L01:SMD	1	1	chip:NRF24L01:QFN	1	3	package changed (other)
+chip:NRF24L01:SMD	1	1	chip:NRF24L01:QFN	1	2	package changed (other)
 chip:STM32G030C8:TQFP	1	1	chip:STM32G030C8:LQFP	1	2	package changed (other)
 chip:STM32F105R8:TQFP	1	1	chip:STM32F105R8:LQFP	1	2	package changed (other)
 chip:LM2596T-12:	1	1	chip:LM2596T-12:TO-220	1	1	package changed (other)
-chip:TL431ACD:	1	1	chip:TL431ACD:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
-chip:MP1584EN:	1	1	chip:MP1584EN:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
-chip:NRF24L01:	1	1	chip:NRF24L01:QFN	1	3	package changed (other)
 chip:LM2576S-15:	1	1	chip:LM2576S-15:TO-263	1	1	D5 package word now known
 chip:LM2576HVS-12:	1	1	chip:LM2576HVS-12:TO-263	1	1	D5 package word now known
 chip:AD620ARZ:SMD	1	1	chip:AD620ARZ:SOIC	1	3	D2b generic SMD or LQFP joins the specific package

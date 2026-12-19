@@ -10,7 +10,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
 - **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
 - **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
-- **Status**: IN_PROGRESS (verifier run 1 FAIL, fixes applied, run 2 pending)
+- **Status**: IN_PROGRESS (verifier runs 1 and 2 FAIL, fixes applied, run 3 pending)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-19
 - **Authorization Evidence**: chat of 2026-12-19: "Yes, fix them", answering "Do you want me to list them for you?" after the draft chain was reported with six open decisions. Relayed to this session by the session that talks to the owner; I checked the wording in that session's transcript. Defaults for the six decisions are the spec's recommended options (spec section 9); decisions 1 and 2 (LM2596 and ESP32 variants) stay as today. No rebuild or commit of `data/parts.db`, no push, no merge until the owner says so (a full crawl is still running).
@@ -29,7 +29,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
 - [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
 - [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
-- [ ] Independent verifier run on the fix commit (run 1 FAIL recorded below; run 2 pending).
+- [ ] Independent verifier run on the fix commit (runs 1 and 2 FAIL recorded below; run 3 pending).
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 
 ## 3. Verification Gate (Verifier Agent)
@@ -40,7 +40,11 @@ Run 1, commit `f7ee10c`, verifier agent: **FAIL (narrow)**. Rebuild from the com
 
 Fixes after run 1 (see spec section 10): thermistors keep title keys; `_VOLTAGE_RULES` separate from `_CHIP_RULES`; D2b denominator includes all specific SMD cases; motor key carries decimal RPM and stated voltage; `G5V-1` relay series; `4KG.CM`, `6P4C` spec tokens; this plan and the spec committed with the authorization.
 
-Run 2: pending (to be recorded here after the verifier runs on the fix commit).
+Run 2, commit `0da0335`, verifier agent: **FAIL (narrow)**. Rebuild and numbers reproduce the implementer's (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923, audit copy dearer 6 / mixed package 4 / outlier 1, 3,712 offers moved in 1,334 old keys); targeted pytest `362 passed`; full suite with the rebuilt copy `1052 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `git diff 5d38f95..HEAD -- data/eval` and `-- tests/test_matching_grouping.py` empty; 214 moved offers read by hand, 0 wrong; F1 to F6 and F9 confirmed fixed. Findings: V2-1 (medium, latent) the relay spec read `5V` from the model `G5V-1` when the title put the model first; V2-2 (low) shared voltage table (`AMS1117 12V`); V2-3 (low) `chip:BD140:TO-220` kept by roboeq's own package field; V2-4 (low) 5 package-less titles guessed SOIC after the SMD move inflated the count; V2-5 (tooling) two cause labels in `grouping_keymove.py`.
+
+Fixes after run 2 (spec section 10): family token stripped before the series spec; per-family voltage versions; package counts taken before the generic `SMD` move; V2-3 and V2-5 recorded as known gaps. New tests fail on `0da0335` and pass after (5 failed, 144 passed on the old code).
+
+Run 3: pending (to be recorded here after the verifier runs on the fix commit).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
 

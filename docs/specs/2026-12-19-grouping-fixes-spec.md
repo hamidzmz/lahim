@@ -216,3 +216,11 @@ Recorded so the spec matches the code at the implementing commit.
 - **D2b denominator** counts TO-252, TO-263, SOT-89 and SOT-223 as specific SMD cases, so "LM317 SMD" is no longer guessed to be SOIC (F5).
 - **D1B motors**: RPM keeps decimals (7.5 is not 5; F1) and the voltage joins the key when the title states it (F6); `G5V-1` joins the relay series; `4KG.CM` and `6P4C` are spec tokens (F9).
 - **Spec section 6 thresholds not met, for the owner to waive or set again (F7)**: audit "copy dearer than original" is 6 against 5 (the new group is `module:HC05 MODULE`, a 535k original against a 600k copy from the shops' own labels, after `HC-05` and `HC05` merged); the non-part chip candidates fell from 273 to 212 groups, not under 100 (the rest are mostly coherent model-number groups such as servos and switches, which Option C would cut); S5 word-order variants of `unknown:` keys rose from 257 to 263 groups because arrays and thermistors now have title keys; the spec's hand-verdict re-read was done only for the 20 groups that were wrong merges (15 coherent now), not for all 160.
+
+### Changes after verifier run 2 (FAIL on `0da0335`, findings V2-1 to V2-5)
+
+- **V2-1** the series spec regex searched the whole title, so the `5V` inside the relay model `G5V-1` was read as a coil voltage when the title put the model first ("رله G5V-1 12VDC"). The family token is now removed from the title before any spec regex runs. Tests pin both word orders.
+- **V2-2** the voltage version table was shared: "AMS1117 12V" became `AMS1117-12`. Each family now accepts only its own versions (LM2575/76/96: 3.3, 5.0, 12, 15, ADJ; LM1117/AMS1117: 1.2, 1.5, 1.8, 2.5, 2.85, 3.3, 5.0, ADJ).
+- **V2-4** a package-less title was guessed from package counts that the generic-`SMD` rule had just inflated (`74HC574`, `HCPL3120`). Package counts are now taken before any generic `SMD` title moves, and the `SMD` move runs last.
+- **V2-3, known gap, not a waiver of a rule**: `chip:BD140:TO-220` keeps 7 roboeq copy offers because roboeq's own package field says `TO-220`; a shop's stated package field still wins over the part's true case. BD140 sits on four pages (TO-126, TO-220, none, DIP).
+- **V2-5** `scripts/grouping_keymove.py` labels two kinds of move with the wrong cause (KSD-301 as D3, "2.4G" as D2e). The moves are right; the labels are heuristics.
