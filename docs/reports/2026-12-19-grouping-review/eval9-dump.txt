@@ -1,0 +1,339 @@
+### chip:ATMEGA328P:TQFP | form=chip offers=12 shops=6 fromO=506672 fromC=319000 fromU=546000 flagged=0
+giga|None|pk1|orig||میکروکنترلر ATMEGA328P-AU پکیج SMD اورجینال
+giga|319000|pk20|copy||میکروکنترلر ATMEGA328P-AU کپی فروش عمده (بسته 20 عددی)
+giga|319000|pk20|copy||میکروکنترلر ATMEGA328P-AU کپی - بسته 20 عددی
+giga|330000|pk1|copy||میکروکنترلر ATMEGA328P-AU کپی - بسته 1 عددی (تکی)
+robo|381000|pk1|copy||میکروکنترلر ATMEGA328P-AU کپی SMD
+volt|506672|pk1|orig||میکروکنترلر ATMEGA328P-AU پکیج SMD اورجینال
+robo|546000|pk1|unkn||میکروکنترلر SMD ATMEGA328P-AU
+skyt|571131|pk1|orig||میکروکنترلر 8 بیتی سری AVR ATMEGA328P-AU
+elec|575036|pk1|unkn||میکروکنترلر ATMEGA328P-AU
+robo|610000|pk1|unkn||میکروکنترلر SMD ATMEGA328P-AU
+robo|660000|pk1|unkn||میکروکنترلر SMD ATMEGA328P-AU
+icka|957990|pk1|unkn||ATMEGA328P-AU
+### chip:ATMEGA328P:DIP | form=chip offers=8 shops=6 fromO=638770 fromC=487000 fromU=623000 flagged=0
+robo|487000|pk1|copy||میکروکنترلر ATMEGA328P-PU کپی DIP
+eca|623000|pk1|unkn||میکروکنترلر ATMEGA328P-PU پکیج PDIP-28
+volt|638770|pk1|orig||میکروکنترلر ATMEGA328P-PU پکیج DIP اورجینال
+robo|697000|pk1|orig||میکروکنترلر ATMEGA328P-PU DIP
+elec|726118|pk1|unkn||میکروکنترلر ATMEGA328P-PU
+skyt|919368|pk1|orig||میکروکنترلر 8 بیتی سری AVR ATMEGA328P-PU
+robo|924000|pk1|orig||میکروکنترلر ATMEGA328P-PU DIP
+icka|1228370|pk1|unkn||ATMEGA328P-PU
+### chip:ATMEGA328P-U: | form=chip offers=2 shops=1 fromO=None fromC=None fromU=1455300 flagged=0
+icka|1455300|pk1|unkn||ATMEGA328P-U
+icka|1455300|pk1|unkn||ATMEGA328P-U
+### module:LM2596 BUCK CONVERTER | form=module offers=28 shops=7 fromO=159000 fromC=None fromU=199000 flagged=0
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ 1.5 تا 30 ولت LM2596 خازن کوچک
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با کنترل جریان خروجی
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با خروجی 1.23V-30V 3A
+eca|None|pk1|unkn||ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A
+volt|155068|pk1|unkn||ماژول تغذیه کاهنده LM2596 جریان 3A
+robo|159000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|184000|pk1|unkn||ماژول مبدل DC به DC کاهنده 5 ولت 3 آمپر LM2596S
+robo|199000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.23 ولت 3 آمپر LM2596
+robo|200000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|208000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.23 ولت 3 آمپر LM2596
+icka|291390|pk1|unkn||LM2596 DC-DC MODULE
+robo|292000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|301000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.25 ولت 3 آمپر LM2596S با قابلیت تنظیم جریان
+robo|312000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.25 ولت 3 آمپر LM2596S با قابلیت تنظیم جریان
+eca|350000|pk1|unkn||ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی
+elec|359700|pk1|unkn||LM2596 ماژول کاهنده مدل HVS جریان 3A ولتاژ 50V
+skyt|377021|pk1|orig||ماژول مبدل DC-DC LM2596 THREE POTENSIOMETER CONVERTER MODULE
+giga|380000|pk10|unkn||ماژول کاهنده ولتاژ LM2596 با نمایشگر سون سگمنت - بسته 10 عددی
+eca|398000|pk1|unkn||ماژول مبدل DC-DC LM2596 کاهنده خروجی به همراه نمایشگر
+robo|401000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+volt|422638|pk1|unkn||ماژول تغذیه کاهنده LM2596 با نمایشگر و جریان 3A
+giga|425000|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با نمایشگر سون سگمنت - بسته 1 عددی (تکی)
+robo|434000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+robo|528000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+giga|781000|pk10|unkn||ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577 - بسته 10 عددی
+giga|825000|pk1|unkn||ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577 - بسته 1 عددی (ت
+icka|1014640|pk1|unkn||LM2596 MODULE WITH VOLTAGE DISPLAY
+icka|1263240|pk1|unkn||ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی
+### board:ESP32 dev board (pin count unknown) | form=board offers=13 shops=5 fromO=1400000 fromC=None fromU=800000 flagged=0
+giga|None|pk1|unkn||برد ESP32 WROOM-32U با مبدل CP2102 دارای بلوتوث و WIFI
+robo|800000|pk1|unkn||ماژول WEMOS S2 mini دارای هسته وای فای ESP32
+robo|885000|pk1|unkn||ماژول WEMOS S2 mini دارای هسته وای فای ESP32
+volt|1081766|pk1|unkn||برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI مدل TYPE-C
+volt|1169318|pk1|unkn||برد توسعه Wroom ESP32 با مبدل CH340 دارای بلوتوث و WIFI
+eca|1220000|pk1|unkn||برد توسعه ESP32 مدل DEVKIT V1 با Wi-Fi و بلوتوث و درگاه Micro USB
+robo|1290000|pk1|unkn||برد توسعه NodeMCU-32 با ماژول وای فای ESP32-S و مبدل CH340C
+volt|1392194|pk1|unkn||برد ESP-WROOM-32 با مبدل TTL به CH340 USB
+robo|1400000|pk1|orig||برد توسعه ESP32 WROOM-32D دارای وای فای و بلوتوث با مبدل CP2102
+icka|1512500|pk1|unkn||ESP-32 DEVKITV1. Module Micro-USB Port CP2102 NodeMCU Wifi+BT SoC Inside
+volt|1523226|pk1|unkn||برد ESP32-WROVER با مبدل CP2102 و بلوتوث و وای فای
+volt|1590000|pk1|unkn||برد ESP-WROOM-32 با مبدل TTL به CP2102 USB
+robo|1720000|pk1|orig||برد توسعه ESP32 WROOM-32D دارای وای فای و بلوتوث با مبدل CP2102
+### board:ESP32 dev board 38-pin | form=board offers=11 shops=5 fromO=3013020 fromC=None fromU=836000 flagged=0
+giga|None|pk1|unkn||برد توسعه ESP32 WROOM با بلوتوث، WIFI و مبدل CP2102 مدل 38 پین
+eca|None|pk1|unkn||برد توسعه ESP32 دارای Wifi و بلوتوث 38 پایه با ورودی USB Type-C
+eca|None|pk1|unkn||برد توسعه ESP32 دارای Wifi و بلوتوث 38 پایه
+icka|528000|pk1|unkn||ماژول مدل 38 پایه ESP32 Dev Kit V4.1 - ESP32 WROOM 32D
+giga|836000|pk1|unkn||برد ESP32 Devkitc V4 وای فای NodeMCU بدون هسته ESP
+robo|1010000|pk1|unkn||برد توسعه NodeMCU-32S با ماژول وای فای ESP-WROOM-32 و مبدل CP2102
+giga|1120000|pk10|unkn||برد توسعه ESP32 WROOM-32D با بلوتوث و وای فای 38 پایه دارای مبدل CP2102 فروش عمده (بسته 10 عددی
+giga|1120000|pk10|unkn||برد توسعه ESP32 WROOM-32D با بلوتوث و وای فای 38 پایه دارای مبدل CP2102 - بسته 10 عددی
+giga|1220000|pk1|unkn||برد توسعه ESP32 WROOM-32D با بلوتوث و وای فای 38 پایه دارای مبدل CP2102 - بسته 1 عددی (تکی)
+skyt|2132002|pk1|orig||ماژول اینترنت اشیا WIFI و Bluetooth ESP32-DevKitC-32D
+skyt|3013020|pk1|orig||ماژول WIFI NODEMCU-ESP-32S-KIT
+### board:ESP32 dev board 30-pin | form=board offers=6 shops=2 fromO=None fromC=None fromU=1020000 flagged=0
+giga|1020000|pk5|unkn||برد ESP32 مدل 30 پایه Micro-USB با مبدل CP2102 - بسته 5 عددی
+giga|1060000|pk1|unkn||برد ESP32 مدل 30 پایه Micro-USB با مبدل CP2102 - بسته 1 عددی (تکی)
+giga|1250000|pk10|unkn||برد ESP32 مدل 30 پایه Type-C با مبدل CP2102 فروش عمده (بسته 10 عددی)
+giga|1250000|pk10|unkn||برد ESP32 مدل 30 پایه Type-C با مبدل CP2102 - بسته 10 عددی
+robo|1260000|pk1|unkn||برد توسعه ESP32 دارای Wifi و بلوتوث 30 پایه
+giga|1300000|pk1|unkn||برد ESP32 مدل 30 پایه Type-C با مبدل CP2102 - بسته 1 عددی (تکی)
+### chip:555:DIP | form=chip offers=30 shops=7 fromO=10700 fromC=11871 fromU=10100 flagged=7
+icka|605|pk1|unkn|too_low|NE555N
+giga|8030|pk100|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 فروش عمده (بسته 100 عددی)
+giga|8030|pk100|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 - بسته 100 عددی
+volt|8165|pk1|unkn|too_low|آی سی NE555 پکیج DIP
+giga|8800|pk1|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 - بسته 1 عددی (تکی)
+icka|9900|pk1|unkn|too_low|NE555P
+eca|10100|pk1|unkn||تراشه تایمر NE555 پکیج DIP
+robo|10700|pk1|orig||آی سی تایمر NE555
+icka|11550|pk1|unkn||NE555P
+elec|11871|pk1|copy||آیسی تایمر NE555P-copy
+icka|15400|pk1|unkn||NE555-dip
+icka|19360|pk1|unkn||NE555N
+robo|19600|pk1|orig||آی سی تایمر NE555
+icka|22440|pk1|copy||NE555P کپی
+icka|31900|pk1|unkn||NE555P
+icka|39930|pk1|unkn||NE555P
+robo|44000|pk1|orig||آی سی تایمر NE555
+giga|46590|pk1|orig||آی سی NE555 DIP 8PIN ORGINAL
+icka|48400|pk1|unkn||NE555CN DIP-8 ST
+skyt|58392|pk1|orig||تراشه تایمر NE555P
+elec|60536|pk1|unkn||آیسی تایمر NE555P
+robo|61100|pk1|orig||آی سی تایمر NE555
+icka|66550|pk1|unkn||NE555P
+icka|72160|pk1|unkn||NE555N
+robo|73700|pk1|orig||آی سی تایمر NE555
+icka|106480|pk1|orig||NE555P اصلی
+robo|114000|pk1|orig||آی سی تایمر NE555
+robo|116000|pk1|orig||آی سی تایمر NE555
+icka|132770|pk1|unkn||NE555P
+skyt|282690|pk1|orig|too_high|تراشه تایمر NE555N
+### chip:555:SOIC | form=chip offers=18 shops=6 fromO=34902 fromC=None fromU=13400 flagged=2
+giga|None|pk2500|orig||آی سی NE555DR ORIGINAL SMD فروش عمده (بسته 2500 عددی)
+eca|5750|pk1|unkn|too_low|تراشه تایمر NE555 پکیج SO-8
+elec|6665|pk1|copy|too_low|آیسی تایمر NE555D/SMD-copy
+icka|8250|pk1|unkn||NE555D-SMD
+robo|13400|pk1|unkn||آی سی تایمر SMD NE555
+icka|19580|pk1|unkn||NE555DR
+icka|23650|pk1|unkn||NE555 SOIC-8 STM
+robo|24900|pk1|unkn||آی سی تایمر SMD NE555
+robo|25200|pk1|unkn||آی سی تایمر SMD NE555
+robo|26800|pk1|unkn||آی سی تایمر SMD NE555
+icka|27500|pk1|unkn||NE555
+robo|29700|pk1|unkn||آی سی تایمر SMD NE555
+elec|30876|pk1|unkn||آیسی تایمر NE555D/SMD
+robo|33000|pk1|unkn||آی سی تایمر SMD NE555
+skyt|34902|pk1|orig||تراشه تایمر NE555DR
+robo|39700|pk1|unkn||آی سی تایمر SMD NE555
+icka|51260|pk1|unkn||NE555
+robo|58300|pk1|unkn||آی سی تایمر SMD NE555
+### chip:555: | form=chip offers=10 shops=3 fromO=None fromC=9930 fromU=38500 flagged=2
+eca|None|pk1|unkn||کنترلر دور موتور DC مدل LM555 متغیر 30v جریان 5A
+icka|3355|pk1|unkn|too_low|NE555
+robo|9930|pk1|copy||آی سی تایمر NE555 کپی
+robo|13600|pk1|copy||آی سی تایمر NE555 کپی
+robo|13800|pk1|copy||آی سی تایمر NE555 کپی
+robo|15000|pk1|copy||آی سی تایمر NE555 کپی
+robo|15700|pk1|copy||آی سی تایمر NE555 کپی
+robo|18400|pk1|copy||آی سی تایمر NE555 کپی
+icka|38500|pk1|unkn||NE555
+icka|126500|pk1|unkn|too_high|NE555
+### chip:555:SMD | form=chip offers=2 shops=2 fromO=None fromC=11500 fromU=8832 flagged=0
+volt|8832|pk1|unkn||آی سی درایور NE555 پکیج SMD
+robo|11500|pk1|copy||آی سی تایمر SMD NE555 کپی
+### chip:IRF3205:TO-220 | form=chip offers=22 shops=6 fromO=102762 fromC=54200 fromU=52000 flagged=0
+icka|40370|pk1|unkn||IRF3205PBF
+elec|42000|pk1|copy||ماسفت IRF3205PBF-copy
+eca|52000|pk1|unkn||ماسفت IRF3205 نوع N-channel پکیج TO-220
+robo|54200|pk1|copy||ماسفت قدرت IRF3205 N-Channel کپی
+icka|55660|pk1|unkn||IRF3205
+robo|60300|pk1|copy||ماسفت قدرت IRF3205 N-Channel کپی
+icka|87780|pk1|unkn||IRF3205PBF
+icka|100870|pk1|unkn||IRF3205PBF
+skyt|102762|pk1|orig||ماسفت کانال N IRF3205PBF
+volt|108690|pk1|unkn||ترانزیستور ماسفت IRF3205PBF پکیج TO-220
+skyt|109818|pk1|orig||ماسفت کانال N IRF3205PBF
+icka|112970|pk1|unkn||IRF3205
+robo|116000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|124000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|127000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|128000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|141000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+elec|142831|pk1|unkn||ماسفت IRF3205PBF
+icka|158840|pk1|unkn||IRF3205
+robo|159000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+icka|209220|pk1|unkn||IRF3205
+icka|277200|pk1|unkn||IRF3205
+### board:Arduino Uno | form=board offers=35 shops=6 fromO=833000 fromC=1135462 fromU=719000 flagged=1
+eca|None|pk1|unkn||برد آردوینو Arduino UNO R3 CH340 با ورودی Micro USB
+volt|719000|pk1|unkn||برد آردوینو اونو Arduino UNO SMD با درایور CH340G
+giga|731500|pk20|unkn||برد آردوینو Arduino UNO CH340 با پین هدر - بسته 20 عددی
+giga|744700|pk1|unkn||برد آردوینو Arduino UNO CH340 با پین هدر - بسته 1 عددی (تکی)
+robo|833000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|864000|pk1|unkn||برد آردوینو Arduino UNO برند KeeYees
+eca|920000|pk1|unkn||برد آردوینو Arduino UNO R3 CH340 با ورودی USB Type-C
+robo|934000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+icka|935000|pk1|unkn||Arduino UNO R3
+eca|970000|pk1|unkn||برد آردوینو Arduino UNO CH340 مدل UNO R3 مناسب پروژه های آموزشی، رباتیک و IoT
+robo|980000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|999000|pk1|unkn||برد آردوینو SMD Arduino UNO FTDI
+volt|1007841|pk1|unkn||برد آردوینو Uno R3 با پردازنده ATmega328P
+robo|1050000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+skyt|1135462|pk1|copy||برد توسعه ی آردینو Arduino UNO SMD
+robo|1150000|pk1|orig||برد آردوینو UNO مدل Arduino 328 PLUS برند KEYSTUDIO
+robo|1170000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1190000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1200000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|1220000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+eca|1340000|pk1|unkn||برد آردوینو Arduino UNO R3 با میکروکنترلر ATmega328P
+skyt|1411650|pk1|orig||برد توسعه آردوینو UNO ARDUINO UNO R3 (DIP Version Atmega328P)
+icka|1416910|pk1|unkn||ARDUINO UNO SMD
+robo|1500000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1530000|pk1|orig||برد آردوینو Arduino UNO R3
+icka|1885620|pk1|unkn||ARDUINO UNO R3
+icka|1888040|pk1|unkn||ARDUINO UNO-DIP + Cable USB
+robo|1930000|pk1|orig||برد آردوینو Arduino UNO R3
+icka|2013220|pk1|unkn||ARDUINO UNO SMD (ATMEGA328PB)
+icka|2019930|pk1|unkn||آردوینو UNO SMD با مبدل CH340G
+volt|2415815|pk1|unkn||برد آردوینو Arduino UNO R3 + کابل USB با پردازنده ATmega328P
+icka|2540780|pk1|unkn||ARDUINO UNO R3
+giga|9845000|pk1|orig|too_high|برد آردوینو Arduino UNO R3 اورجینال اصلی
+robo|13200000|pk1|genu||برد آردوینو UNO R3 اصل ایتالیا
+robo|17100000|pk1|genu||برد آردوینو SMD Arduino UNO اصل ایتالیا
+### module:TP4056 CHARGER | form=module offers=38 shops=6 fromO=39800 fromC=None fromU=34500 flagged=3
+giga|None|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C مدل LX-LCBST
+giga|None|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل 1 آمپر TP4056 Mini با درگاه Type-C
+eca|34500|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی Micro USB
+giga|39800|pk200|orig||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C سه چیپ اورجینال - بسته 200 عددی
+eca|40600|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی Mini USB
+robo|41300|pk1|unkn||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با mini USB
+volt|41500|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Type-C
+giga|42000|pk200|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Micro USB سه چیپ - بسته 200 عددی
+volt|43571|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Micro USB
+giga|44000|pk1|orig||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C سه چیپ اورجینال - بسته 1 عددی (تکی)
+giga|46000|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Micro USB سه چیپ - بسته 1 عددی (تکی)
+eca|48300|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C
+eca|49200|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی Micro USB
+robo|50100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|50400|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|52000|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C
+skyt|52312|pk1|orig||ماژول شارژر باطری لیتیومی MINI USB TP4056 Module MINI USB Connector
+elec|53338|pk1|unkn||ماژول شارژر باتری TP4056 تک چیپ میکرو USB
+robo|56500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|58500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|59500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+elec|59950|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 سه چیپ با سوکت اندروید
+elec|65337|pk1|unkn||شارژر باتری TP4056 سه چیپ با TYPE-C
+robo|67600|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|68000|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|69600|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+eca|73500|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C محافظ دار
+skyt|82920|pk1|orig||ماژول شارژر باتری TP4056 MODULE MICRO USB CONNECTOR
+skyt|84060|pk1|orig||ماژول شارژر باتری TP4056 MODULE TYPE C CONNECTOR
+robo|92100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|98100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|122000|pk1|unkn||شارژر باتری لیتیومی روپنلی TP4056 با ورودی USB Type-C مادگی
+eca|124000|pk1|unkn||ماژول شارژ و دشارژ 2 آمپر TP4056 به همراه افزاینده با ورودی Micro USB
+eca|180000|pk1|unkn||ماژول شارژ و دشارژ 2 آمپر TP4056 به همراه افزاینده با ورودی USB Type-C
+eca|215000|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C مدل LX-LCBST
+robo|357000|pk1|orig|too_high|ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|396000|pk1|unkn|too_high|ماژول شارژر باتری لیتیومی TP4056 به همراه جاباتری
+eca|698000|pk1|unkn|too_high|ماژول شارژر باتری لیتیومی 6 کاناله 1 آمپر TP4056 با کنترلر های مجزا
+### chip:TP4056:SOIC | form=chip offers=7 shops=4 fromO=22712 fromC=14951 fromU=18500 flagged=0
+eca|None|pk1|unkn||تراشه شارژر باتری لیتیوم TP4056 پکیج SOP-8
+skyt|14951|pk1|copy||آی سی شارژر باتری لیتیومی TP4056
+robo|18500|pk1|unkn||آی سی شارژ باتری لیتیومی TP4056
+skyt|22712|pk1|orig||تراشه شارژ باتری TP4056
+robo|26700|pk1|unkn||آی سی شارژ باتری لیتیومی TP4056
+volt|28956|pk1|unkn||آی سی شارژر باتری لیتیم TP4056
+robo|42500|pk1|unkn||آی سی شارژ باتری لیتیومی TP4056
+### chip:1N4007:THT | form=chip offers=33 shops=6 fromO=2754 fromC=None fromU=1210 flagged=2
+eca|None|pk5000|unkn||دیود 1N4007 بسته 5000 تایی
+icka|627|pk1|unkn|too_low|1N4007
+icka|1210|pk1|unkn||1N4007 Axial
+icka|1320|pk1|unkn||1N4007
+volt|1648|pk1|unkn||دیود 1N4007ضخامت 0.5mm پکیج DIP
+icka|1782|pk1|unkn||1N4007
+giga|1900|pk5000|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm فروش عمده (بسته 5000 عددی)
+giga|1900|pk5000|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm - بسته 5000 عددی
+eca|2040|pk1|unkn||دیود 1N4007
+giga|2640|pk1000|orig||دیود 1N4007 پکیج DIP DO41 اورجینال فروش عمده (بسته 1000 عددی)
+giga|2640|pk1000|orig||دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1000 عددی
+skyt|2754|pk1|orig||یکسوکننده 1N4007
+giga|3000|pk1|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm - بسته 1 عددی (تکی)
+icka|3025|pk1|unkn||1n4007
+robo|3150|pk1|orig||دیود 1N4007
+robo|3190|pk1|orig||دیود 1N4007
+volt|3525|pk1|orig||دیود 1N4007 پکیج DIP اورجینال
+robo|3560|pk1|orig||دیود 1N4007
+giga|3660|pk1|orig||دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1 عددی (تکی)
+robo|3740|pk1|orig||دیود 1N4007
+robo|3950|pk1|orig||دیود 1N4007
+robo|4170|pk1|orig||دیود 1N4007 برند MIC
+robo|4250|pk1|orig||دیود 1N4007 برند MIC
+robo|4320|pk1|orig||دیود 1N4007
+robo|4390|pk1|orig||دیود 1N4007
+robo|4460|pk1|orig||دیود 1N4007
+robo|4620|pk1|orig||دیود 1N4007 برند MIC
+icka|4752|pk1|unkn||1N4007
+robo|5060|pk1|orig||دیود 1N4007
+icka|5060|pk1|unkn||1N4007
+robo|5090|pk1|orig||دیود 1N4007
+robo|8200|pk1|orig||دیود 1N4007 برند MIC
+robo|55900|pk1|orig|too_high|دیود 1N4007
+### chip:1N4007:SMD | form=chip offers=19 shops=5 fromO=6845 fromC=None fromU=785 flagged=1
+eca|785|pk2000|unkn||دیود 1N4007 SMD M7 رول - بسته 2000 تایی
+robo|1050|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+robo|1100|pk1|unkn||دیود 1N4007 SMD پکیج SOD-123
+eca|1100|pk1|unkn||دیود 1N4007 SMD - M7
+volt|1150|pk1|unkn||دیود 1N4007 مدل M7 پکیج SMD
+robo|1200|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+robo|1330|pk1|unkn||دیود 1N4007 SMD پکیج SOD-123
+icka|1342|pk1|unkn||1N4007 SMD
+robo|1590|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+robo|1970|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+icka|1991|pk1|unkn||1N4007 SMD
+robo|2270|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+icka|2431|pk1|unkn||1N4007 SMD
+robo|3190|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+icka|3630|pk1|unkn||1N4007 SMA-Package
+icka|3993|pk1|unkn||1N4007 SMD SMA
+skyt|6845|pk1|orig||یکسوکننده 1N4007 (M7)
+robo|7560|pk1|unkn||دیود 1N4007 SMD پکیج M7 DO-214AC
+robo|13000|pk1|unkn|too_high|دیود 1N4007 SMD پکیج M7 DO-214AC
+### passive:resistor 10kω tht | form=passive offers=21 shops=3 fromO=4850 fromC=None fromU=4570 flagged=5
+eca|None|pk1|unkn||مقاومت اری 10K اهم 7 پایه
+eca|None|pk1|unkn||مقاومت اری 10K اهم 9 پایه
+robo|4570|pk1|unkn||مقاومت حرارتی 10 کیلو اهم 5 درصد NTC
+eca|4840|pk1|unkn||NTC مقاومت حرارتی 10K
+robo|4850|pk1|orig||مقاومت حرارتی 10 کیلو اهم 20 درصد NTC
+eca|5470|pk1|unkn||NTC مقاومت حرارتی 10K 1%
+robo|6440|pk1|unkn||مقاومت حرارتی 10 کیلو اهم NTC اکسیال 5 درصد
+robo|6820|pk1|unkn||مقاومت حرارتی 10 کیلو اهم 5 درصد NTC
+robo|7520|pk1|unkn||مقاومت حرارتی 10 کیلو اهم NTC قطر 3 میلی متر
+robo|7710|pk1|orig||مقاومت حرارتی 10 کیلو اهم 20 درصد NTC
+robo|8180|pk1|orig||مقاومت حرارتی 10 کیلو اهم 20 درصد NTC
+robo|8850|pk1|unkn||مقاومت حرارتی 10 کیلو اهم NTC اکسیال 1 درصد
+robo|9090|pk1|unkn||مقاومت حرارتی 10 کیلو اهم NTC یک درصد
+volt|13177|pk1|unkn||مقاومت اری 10K اهم 5 پایه
+robo|20300|pk1|unkn||مقاومت حرارتی 10 کیلو اهم NTC یک درصد
+volt|24133|pk1|unkn||مقاومت اری 10K اهم 9 پایه
+robo|55100|pk1|unkn|too_high|مقاومت حرارتی 10 کیلو اهم NTC یک درصد 103AT-2
+robo|56900|pk1|unkn|too_high|مقاومت حرارتی 10 کیلو اهم NTC یک درصد 103AT-2
+robo|66100|pk1|unkn|too_high|مقاومت حرارتی 10 کیلو اهم NTC یک درصد 103AT-2
+robo|78200|pk1|unkn|too_high|مقاومت حرارتی ( ترمیستور ) 10 کیلو اهم مناسب برای پرینتر های 3 بعدی
+robo|152000|pk1|unkn|too_high|مقاومت حرارتی 10 کیلو اهم NTC
+### passive:resistor 10kω 1/4w tht | form=passive offers=2 shops=2 fromO=None fromC=None fromU=870 flagged=0
+volt|440|pk1|unkn||مقاومت 10 کیلو اهم 1/4 وات
+eca|870|pk1|unkn||مقاومت 10K اهم 1/4W
+### passive:resistor 10kω 1w tht | form=passive offers=2 shops=1 fromO=None fromC=None fromU=2890 flagged=0
+eca|2890|pk1|unkn||مقاومت 10K اهم 1W
+eca|3200|pk1|unkn||مقاومت متال اکسید 10K اهم 1W

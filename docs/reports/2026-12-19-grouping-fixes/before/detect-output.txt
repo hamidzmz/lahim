@@ -1,0 +1,70 @@
+== snapshot size
+offers 51115 parts 32032 | groups of 1: 25106 2: 3257 >=3: 3669
+offers in one-shop groups 36434 | offers in groups spanning >=2 shops 14681
+by form (groups, offers): {'accessory': (1783, 2103), 'board': (954, 1399), 'chip': (12239, 20679), 'module': (2197, 4436), 'passive': (4482, 9751), 'unknown': (10377, 12747)}
+crawl dates: ('2026-12-17T08:54:38+00:00', '2026-12-17T12:05:34+00:00')
+
+== K1/K2: chip-keyed groups whose offers sit in non-semiconductor shop categories
+chip-keyed offers 20679 | groups>=3: 1507
+candidate groups (>=3 offers, >=80% in those categories): 273 offers 1604
+
+== K4: resistor keys holding thermistors, arrays, pots, LDR, varistors
+resistor-keyed offers 4755 | with such a word: 249 in 117 groups; groups >=50% such: 100
+
+== K5: package words the matcher does not know (title names it, key says another package or none)
+  TO-126: 29 titles; key package: [('', 16), ('DIP', 9), ('TO-220', 4)]
+  TO-3P: 23 titles; key package: [('', 22), ('DIP', 1)]
+  TO-251: 12 titles; key package: [('', 10), ('TO-252', 1), ('TO-220', 1)]
+  TO-263/D2PAK: 44 titles; key package: [('SMD', 25), ('', 17), ('TO-3', 1), ('TO-252', 1)]
+  SOT-223: 37 titles; key package: [('SMD', 21), ('', 15), ('TO-252', 1)]
+  SOT-89: 27 titles; key package: [('SMD', 15), ('', 11), ('TO-252', 1)]
+  TO-39: 19 titles; key package: [('', 19)]
+  total 191
+
+== S: wrong splits
+S2 chip families with both a no-package key and a packaged key: 108 offers in the no-package keys 302 | no-package chip offers overall: 10823
+S3 families split across SMD/SOIC/SOP/... labels: 82 offers on the smaller sides 144
+S1 voltage-suffix spelled variants (-5V/-5.0/-5): 14 families; offers 67
+S5 unknown-form keys differing only in word order/punctuation: 257 groups, offers 454
+S6 resistor value+power keyed both 'tht' and 'axial': 307 pairs; offers 1520 | offers on the smaller side 463
+   example STM32F103C8 [('LQFP', 8), ('TQFP', 11)]
+
+== P: per-piece and price defects
+offers with pack_qty>1: 1465 | without any pack word in the title: 206
+   DIP-switch offers among them (N تایی = N positions, not N pieces): 54
+      robo pk 65 382000 -> 5877 | سیم برد بوردی 65 تایی
+      eca pk 4 93500 -> 23375 | ولوم 4 تایی 10K اهم هولدر دار مدل EC12x4
+      volt pk 6 622564 -> 103761 | فرز فرم 6 عددی کارتی
+      robo pk 100 368000 -> 3680 | ریسه ال ای دی 100 تایی 4 رنگ
+      volt pk 2 1151913 -> 575956 | باتری قلمی شارژی 2 عددی برند 4000mA – CFL
+      robo pk 65 284000 -> 4369 | سیم برد بوردی 65 تایی
+      volt pk 5 231251 -> 46250 | سنباده میله ای 5 عددی در انواع مختلف
+      eca pk 10 14100 -> 1410 | دیپ سوئیچ 10 تایی پیانویی تایوانی آبی (OXO) DPL-10
+      robo pk 12 1260000 -> 105000 | تابلو کلید مینیاتوری جعبه توکار 12 تایی IREAL
+      eca pk 12 47700 -> 3975 | دیپ سوئیچ 12 تایی DIP
+      eca pk 8 14100 -> 1762 | دیپ سوئیچ 8 تایی پیانویی تایوانی آبی (OXO) DSR-08
+      volt pk 4 155204 -> 38801 | باتری نیمه قلمی شیرینگ 4عددی گیگاسل
+      robo pk 4 58000 -> 14500 | ترمینال بلندگو 4 تایی ردیفی صاف بزرگ
+      eca pk 4 45600 -> 11400 | دیپ سوئیچ 4 تایی SMD
+      robo pk 16 210000 -> 13125 | ماژول ال ای دی RGB 5050 مربعی 16 تایی برنامه پذیر WS2812
+      robo pk 65 363000 -> 5585 | سیم برد بوردی 65 تایی
+      robo pk 25 308000 -> 12320 | ماژول ال ای دی RGB 5050 مربعی 25 تایی برنامه پذیر WS2812B
+      eca pk 4 None -> None | ماژول تولید بخار سرد 4 تایی با ورودی USB Type-C به همراه پیزو
+      volt pk 2 674065 -> 337032 | باتری قلمی قابل شارژ کارتی 2 عددی پاناسونیک Panasonic Eneloop Pro
+      volt pk 4 181623 -> 45406 | باتری قلمی شیرینگ 4 عددی برند Panasonic-HYPER اورجینال
+      volt pk 3 27006 -> 9002 | دیپ سوئیچ 3 تایی DS-03
+      eca pk 2 4840 -> 2420 | دیپ سوئیچ 2 تایی مشکی (OXO) DS-02
+      robo pk 2 35700 -> 17850 | ترمینال بلندگو 2 تایی مستطیلی
+      volt pk 1000 990938 -> 991 | مینی پازل 1000 تایی طرح The Girl with a Pearl Earing
+      volt pk 2 66463 -> 33232 | باتری قلمی شیرینگ استند 2 تایی موربیت
+unflagged offers >8x or <1/8 of their group's median unit price (groups with >=3 priced): 52
+      passive:resistor 27ω 0603 2320 median 270 | مقاومت 27 اهم SMD 0603
+      board:Arduino Uno 13200000 median 1190000 | برد آردوینو UNO R3 اصل ایتالیا
+      board:Arduino Uno 17100000 median 1190000 | برد آردوینو SMD Arduino UNO اصل ایتالیا
+      unknown:دیود زنر 0.5 وات 24 ولت 30500 median 2860 | دیود زنر 0.5 وات 24 ولت
+      chip:V4.0: 14800000 median 1220000 | نمایشگر رنگی 3.2 اینچ لمسی مدل MKS TFT 32 V4.0 منا
+      chip:MMBT3906:SMD 47100 median 1660 | ترانزیستور MMBT3906 SMD
+price flags: {'none': 50542, 'too_low': 196, 'too_high': 377} | offers with no price: 5510
+
+== authenticity
+groups with >=2 authenticity classes priced: 814 | copy 'from' above original 'from' by >15%: 5 | copy 'from' below original 'from': 67

@@ -1,0 +1,7 @@
+our_data dev: labelled 314 wrong 4 P 0.981 R 0.97
+titles   dev: labelled 314 wrong 5 P 0.977 R 0.97
+our_data heldout: labelled 125 wrong 1 P 0.992 R 0.989
+titles   heldout: labelled 125 wrong 1 P 0.992 R 0.989
+ours on Torob titles: wrong 10 / 668 lenient 6 P 0.971 R 0.923
+Torob: wrong 30 P 0.928
+splits total {'cards': 548, 'duplicate_cards': 282, 'duplicate_cards_same_pack': 257}

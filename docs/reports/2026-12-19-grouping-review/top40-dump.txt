@@ -1,0 +1,1209 @@
+### chip:7-SEGMENT: | form=chip offers=64 shops=1 fromO=62000 fromC=None fromU=23100 flagged=1
+robo|23100|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 قرمز
+robo|26500|pk1|unkn||سون سگمنت تکی کاتد مشترک 1310 قرمز
+robo|27700|pk1|unkn||سون سگمنت تکی آند مشترک 2013 قرمز
+robo|29200|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 قرمز
+robo|31000|pk1|unkn||سون سگمنت تکی آند مشترک 2013 قرمز
+robo|32000|pk1|unkn||سون سگمنت تکی آند مشترک 2013 قرمز
+robo|33600|pk1|unkn||سون سگمنت تکی آند مشترک 1310 قرمز
+robo|34500|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 قرمز
+robo|34700|pk1|unkn||سون سگمنت تکی آند مشترک 1310 قرمز
+robo|35100|pk1|unkn||سون سگمنت تکی کاتد مشترک 1310 قرمز
+robo|36700|pk1|unkn||سون سگمنت تکی کاتد مشترک 1310 قرمز
+robo|37700|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 سبز
+robo|39900|pk1|unkn||سون سگمنت تکی آند مشترک 2013 سبز
+robo|43400|pk1|unkn||سون سگمنت دو تایی کاتد مشترک 2016 سبز
+robo|46200|pk1|unkn||سون سگمنت چهار تایی آند مشترک 3015 قرمز ساعتی
+robo|47800|pk1|unkn||سون سگمنت دو تایی کاتد مشترک 2520 قرمز
+robo|48100|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 قرمز
+robo|49800|pk1|unkn||سون سگمنت تکی قابدار صنعتی آند مشترک قرمز
+robo|50700|pk1|unkn||سون سگمنت تکی آند مشترک 2013 قرمز
+robo|52700|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 3015 قرمز
+robo|53500|pk1|unkn||سون سگمنت تکی کاتد مشترک 2013 قرمز
+robo|55900|pk1|unkn||سون سگمنت تکی آند مشترک قرمز
+robo|56000|pk1|unkn||سون سگمنت دو تایی کاتد مشترک 2520 قرمز
+robo|57400|pk1|unkn||سون سگمنت دو تایی آند مشترک 2520 قرمز
+robo|58900|pk1|unkn||سون سگمنت دو تایی آند مشترک 2520 قرمز
+robo|59400|pk1|unkn||سون سگمنت تکی آند مشترک 1310 قرمز
+robo|62000|pk1|orig||سون سگمنت سه تایی آند مشترک 3631 قرمز
+robo|62800|pk1|unkn||سون سگمنت سه تایی آند مشترک 3820 قرمز
+robo|63800|pk1|unkn||سون سگمنت سه تایی آند مشترک 3820 قرمز
+robo|66500|pk1|unkn||سون سگمنت سه تایی کاتد مشترک 5361 قرمز
+robo|68000|pk1|orig||سون سگمنت سه تایی آند مشترک 5361 قرمز
+robo|68300|pk1|unkn||سون سگمنت چهار تایی آند مشترک 5020 قرمز ساعتی
+robo|72000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 4401 قرمز ساعتی
+robo|72800|pk1|orig||سون سگمنت سه تایی آند مشترک 5361 قرمز
+robo|78300|pk1|unkn||سون سگمنت سه تایی کاتد مشترک 3820 قرمز
+robo|78600|pk1|unkn||سون سگمنت سه تایی آند مشترک 3820 قرمز
+robo|80000|pk1|unkn||سون سگمنت سه تایی کاتد مشترک 3820 قرمز
+robo|93600|pk1|unkn||سون سگمنت دو تایی کاتد مشترک 2520 قرمز
+robo|93600|pk1|unkn||سون سگمنت دو تایی آند مشترک 2520 قرمز
+robo|94400|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 قرمز
+robo|97100|pk1|orig||سون سگمنت سه تایی آند مشترک 5361 سبز
+robo|97500|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 3641 قرمز
+robo|100000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 قرمز
+robo|109000|pk1|unkn||سون سگمنت آند مشترک 15*10 قرمز
+robo|109000|pk1|unkn||سون سگمنت دو تایی آند مشترک 2520 سبز
+robo|115000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 قرمز
+robo|120000|pk1|unkn||سون سگمنت سه تایی آند مشترک 2314 قرمز
+robo|122000|pk1|unkn||سون سگمنت کاتد مشترک سبز 0.39 اینچ
+robo|122000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 5020 قرمز
+robo|134000|pk1|unkn||سون سگمنت سه تایی آند مشترک 3631 سبز
+robo|148000|pk1|unkn||سون سگمنت سه تایی آند مشترک 2314 سبز
+robo|152000|pk1|unkn||سون سگمنت سه تایی کاتد مشترک 3820 سبز
+robo|154000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 4013 سبز ساعتی
+robo|156000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 قرمز
+robo|160000|pk1|unkn||سون سگمنت سه تایی آند مشترک 3015 قرمز
+robo|160000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 قرمز
+robo|168000|pk1|unkn||سون سگمنت سه تایی آند مشترک سبز 0.36 اینچ 16*27
+robo|173000|pk1|unkn||سون سگمنت آند مشترک 4430 قرمز
+robo|212000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 4016 قرمز ساعتی
+robo|250000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 4013 سبز ساعتی
+robo|256000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 5020 سبز
+robo|269000|pk1|unkn||سون سگمنت چهار تایی کاتد مشترک 5020 سبز
+robo|275000|pk1|unkn||سون سگمنت چهار تایی آند مشترک 5019 قرمز ساعتی
+robo|442000|pk1|unkn|too_high|سون سگمنت آند مشترک 29*41 قرمز
+### chip:7805:TO-220 | form=chip offers=41 shops=7 fromO=42600 fromC=24500 fromU=15840 flagged=2
+icka|9691|pk1|unkn|too_low|L7805CV
+icka|10780|pk1|unkn|too_low|LM7805
+icka|15840|pk1|unkn||L7805CV
+icka|20350|pk1|unkn||L7805CV
+robo|24500|pk1|copy||رگولاتور 5 ولت 7805 کپی
+robo|27200|pk1|copy||رگولاتور 5 ولت 7805 کپی
+volt|27779|pk1|unkn||رگولاتور ولتاژ 7805 پکیج TO-220
+giga|29150|pk50|unkn||آی سی رگولاتور LM7805 پکیج TO-220 فروش عمده (بسته 50 عددی)
+giga|29150|pk50|unkn||آی سی رگولاتور LM7805 پکیج TO-220 - بسته 50 عددی
+eca|31000|pk1|unkn||رگولاتور 5+ ولت L7805CV پکیج TO-220
+giga|33000|pk1|unkn||آی سی رگولاتور LM7805 پکیج TO-220 - بسته 1 عددی (تکی)
+elec|37535|pk1|copy||ولتاژ رگولاتور L7805CV-copy
+robo|37900|pk1|copy||رگولاتور 5 ولت 7805 کپی
+robo|40400|pk1|unkn||رگولاتور 5 ولت L7805CV
+robo|40500|pk1|unkn||رگولاتور 5 ولت L7805CV
+robo|42600|pk1|orig||رگولاتور 5 ولت 7805
+robo|42900|pk1|orig||رگولاتور 5 ولت 7805
+icka|45540|pk1|unkn||L7805CV TO-220 STM
+skyt|46822|pk1|refu||تنظیم کننده مثبت L7805CV
+icka|47190|pk1|unkn||L7805CV
+robo|48500|pk1|orig||رگولاتور 5 ولت 7805
+volt|61526|pk1|orig||رگولاتور ولتاژ 7805 پکیج TO-220 اورجینال
+robo|68000|pk1|unkn||رگولاتور 5 ولت L7805CV
+robo|69100|pk1|orig||رگولاتور 5 ولت 7805
+skyt|71010|pk1|orig||تنظیم کننده خطی L7805CV
+robo|76500|pk1|copy||رگولاتور 5 ولت 7805 کپی
+robo|76600|pk1|orig||رگولاتور 5 ولت 7805
+robo|79700|pk1|unkn||رگولاتور 5 ولت L7805CV
+elec|79906|pk1|unkn||ولتاژ رگولاتور L7805CV
+icka|83160|pk1|unkn||L7805CV
+robo|84600|pk1|orig||رگولاتور 5 ولت 7805
+icka|84700|pk1|orig||L7805CV اصلی
+robo|89100|pk1|orig||رگولاتور 5 ولت 7805
+robo|94300|pk1|unkn||رگولاتور 5 ولت L7805CV
+robo|96400|pk1|orig||رگولاتور 5 ولت 7805
+icka|99000|pk1|unkn||L7805CV ST
+icka|99000|pk1|unkn||L7805CV
+robo|115000|pk1|unkn||رگولاتور 5 ولت L7805CV
+skyt|132012|pk1|orig||تنظیم کننده ولتاژ LM7805
+robo|155000|pk1|orig||رگولاتور 5 ولت 7805
+robo|162000|pk1|unkn||رگولاتور 5 ولت L7805CV
+### chip:100G:SMD | form=chip offers=40 shops=1 fromO=1420000 fromC=None fromU=2390000 flagged=6
+robo|259000|pk1|unkn|too_low|پودر پاک کننده لامینت 100 گرمی
+robo|270000|pk1|unkn|too_low|پودر اسید نیتراتی مدار چاپی 100 گرمی
+robo|353000|pk1|unkn|too_low|پودر ظهور لامینت 100 گرمی
+robo|431000|pk1|unkn|too_low|پودر اسید آمونیومی مدار چاپی 100 گرمی
+robo|555000|pk1|unkn|too_low|پودر اسید فریک کلراید مدار چاپی 100 گرمی
+robo|615000|pk1|unkn|too_low|روغن لحیم 100 گرمی BEST
+robo|1040000|pk1|unkn||سیم لحیم 0.8 میلی متر 100 گرمی فیلیپس
+robo|1200000|pk1|unkn||سیم لحیم 0.8 میلی متر 100 گرم ACTIVITY SOLDER گرید AA
+robo|1420000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|1500000|pk1|unkn||سیم لحیم 0.8 میلی متر 100 گرمی sheng
+robo|1630000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم ACTIVITY SOLDER گرید AAA
+robo|1700000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرمی
+robo|1700000|pk1|unkn||سیم لحیم 0.8 میلی متر 100 گرمی
+robo|1720000|pk1|unkn||سیم لحیم 0.8 میلی متر 100 گرمی ZOXINE
+robo|1780000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی Behinex
+robo|1840000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی Behinex
+robo|2000000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|2110000|pk1|orig||سیم لحیم 0.5 میلی متر 100 گرمی BEHINEX
+robo|2120000|pk1|unkn||خمیر فلاکس 100 گرم AMTECH
+robo|2340000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی Behinex
+robo|2390000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
+robo|2390000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|2420000|pk1|orig||سیم لحیم 0.5 میلی متر 100 گرمی BEHINEX
+robo|2430000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی آسران
+robo|2500000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی Behinex
+robo|2530000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
+robo|2600000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم ASAHI
+robo|2630000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم ASAHI
+robo|2630000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|2660000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم ASAHI
+robo|2680000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرمی Behinex
+robo|2860000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم ASAHI
+robo|2980000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|2980000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرمی Behinex
+robo|3070000|pk1|orig||سیم لحیم 0.4 میلی متر 100 گرم SMD ASAHI ساخت مالزی
+robo|3220000|pk1|orig||سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI
+robo|3570000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرم طرح SMD ASAHI
+robo|3740000|pk1|orig||سیم لحیم 0.4 میلی متر 100 گرم SMD ASAHI ساخت مالزی
+robo|3930000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرم آسران
+robo|4990000|pk1|unkn||سیم لحیم 0.4 میلی متر 100 گرم آسران
+### chip:DS18B20:TO-92 | form=chip offers=39 shops=7 fromO=90100 fromC=73200 fromU=88000 flagged=2
+eca|None|pk1|unkn||سنسور دمای ضد آب با پوشش استیل ضد زنگ - دماسنج DS18b20
+robo|46600|pk1|orig|too_low|کاور استیل مناسب برای سنسور دمای DS18B20 و PT100
+robo|73200|pk1|copy||سنسور دما دیجیتال DS18B20 کپی
+icka|88000|pk1|unkn||DS18B20
+robo|90100|pk1|orig||کاور استیل مناسب برای سنسور دمای DS18B20 و PT100
+robo|90300|pk1|copy||سنسور دما دیجیتال DS18B20 کپی
+giga|104500|pk1|unkn||سنسور دما DS18B20
+robo|106000|pk1|copy||سنسور دما دیجیتال DS18B20 کپی
+volt|123025|pk1|unkn||سنسور دما دیجیتال DS18B20
+icka|125290|pk1|unkn||DS18B20
+skyt|134850|pk1|orig||حسگر دما با سیم DS18B20 WIRE WITH Audio Plug
+robo|161000|pk1|orig||سنسور دما دیجیتال DS18B20
+icka|166430|pk1|copy||DS18B20-COPY
+robo|171000|pk1|orig||سنسور دما دیجیتال DS18B20
+skyt|176850|pk1|orig||حسگر دما DS18B20
+robo|192000|pk1|orig||سنسور دما دیجیتال DS18B20
+icka|198000|pk1|unkn||DS18B20 سنسور دما
+eca|212000|pk1|unkn||سنسور دما دیجیتال DS18B20
+volt|218259|pk1|unkn||سنسور دما دیجیتال DS18B20 ضد آب با کابل 1 متری
+robo|236000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+robo|249000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+elec|266107|pk1|unkn||سنسور دما DS18B20
+robo|268000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+robo|271000|pk1|orig||سنسور دما دیجیتال DS18B20
+robo|272000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+robo|275000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+robo|276000|pk1|orig||سنسور دما دیجیتال DS18B20
+robo|279000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+robo|286000|pk1|orig||سنسور دما دیجیتال DS18B20
+robo|290000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+icka|301070|pk1|orig||DS18B20-ORGINAL
+robo|312000|pk1|orig||سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ
+icka|358820|pk1|unkn||سنسور DS18B20 سیمدار
+robo|360000|pk1|orig||سنسور دما دیجیتال DS18B20
+skyt|392580|pk1|copy||حسگر دما با سیم DS18B20 WITH WIRE
+volt|425849|pk1|unkn||سنسور دما دیجیتال DS18B20 ضد آب با کابل 2 متری
+icka|461010|pk1|orig||DS18B20-ORIGINAL
+icka|554400|pk1|unkn||DS18B20
+robo|1640000|pk1|unkn|too_high|سنسور دما دیجیتال DS18B20 ضد آب با پوشش استیل ضد زنگ و سیم سیلیکونی نسوز
+### module:TP4056 CHARGER | form=module offers=38 shops=6 fromO=39800 fromC=None fromU=34500 flagged=3
+giga|None|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C مدل LX-LCBST
+giga|None|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل 1 آمپر TP4056 Mini با درگاه Type-C
+eca|34500|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی Micro USB
+giga|39800|pk200|orig||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C سه چیپ اورجینال - بسته 200 عددی
+eca|40600|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی Mini USB
+robo|41300|pk1|unkn||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با mini USB
+volt|41500|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Type-C
+giga|42000|pk200|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Micro USB سه چیپ - بسته 200 عددی
+volt|43571|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 همراه با مدار حفاظت Micro USB
+giga|44000|pk1|orig||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Type-C سه چیپ اورجینال - بسته 1 عددی (تکی)
+giga|46000|pk1|unkn||ماژول شارژ باتری لیتیومی تک سل TP4056 محافظ دار Micro USB سه چیپ - بسته 1 عددی (تکی)
+eca|48300|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C
+eca|49200|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی Micro USB
+robo|50100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|50400|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|52000|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 دارای محافظ با ورودی USB TYPE-C
+skyt|52312|pk1|orig||ماژول شارژر باطری لیتیومی MINI USB TP4056 Module MINI USB Connector
+elec|53338|pk1|unkn||ماژول شارژر باتری TP4056 تک چیپ میکرو USB
+robo|56500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|58500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|59500|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+elec|59950|pk1|unkn||ماژول شارژر باتری لیتیومی TP4056 سه چیپ با سوکت اندروید
+elec|65337|pk1|unkn||شارژر باتری TP4056 سه چیپ با TYPE-C
+robo|67600|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+robo|68000|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|69600|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی TC4056/TP4056 با پورت Micro USB
+eca|73500|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C محافظ دار
+skyt|82920|pk1|orig||ماژول شارژر باتری TP4056 MODULE MICRO USB CONNECTOR
+skyt|84060|pk1|orig||ماژول شارژر باتری TP4056 MODULE TYPE C CONNECTOR
+robo|92100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+robo|98100|pk1|orig||ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|122000|pk1|unkn||شارژر باتری لیتیومی روپنلی TP4056 با ورودی USB Type-C مادگی
+eca|124000|pk1|unkn||ماژول شارژ و دشارژ 2 آمپر TP4056 به همراه افزاینده با ورودی Micro USB
+eca|180000|pk1|unkn||ماژول شارژ و دشارژ 2 آمپر TP4056 به همراه افزاینده با ورودی USB Type-C
+eca|215000|pk1|unkn||ماژول شارژر باتری لیتیومی 1 آمپر TP4056 با ورودی USB TYPE-C مدل LX-LCBST
+robo|357000|pk1|orig|too_high|ماژول شارژ و محافظ باتری لیتیومی 1 آمپر TC4056/TP4056 با پورت Type-C
+eca|396000|pk1|unkn|too_high|ماژول شارژر باتری لیتیومی TP4056 به همراه جاباتری
+eca|698000|pk1|unkn|too_high|ماژول شارژر باتری لیتیومی 6 کاناله 1 آمپر TP4056 با کنترلر های مجزا
+### chip:ULN2003:DIP | form=chip offers=36 shops=7 fromO=25400 fromC=23500 fromU=19800 flagged=1
+icka|5775|pk1|unkn|too_low|ULN2003A
+giga|19800|pk50|unkn||آی سی ULN2003 پکیج DIP-16 فروش عمده (بسته 50 عددی)
+giga|19800|pk50|unkn||آی سی ULN2003 پکیج DIP-16 - بسته 50 عددی
+giga|20900|pk1|unkn||آی سی ULN2003 پکیج DIP-16 - بسته 1 عددی (تکی)
+eca|22500|pk1|unkn||تراشه درایور ULN2003AN پکیج DIP
+volt|23170|pk1|unkn||آی سی ULN2003 پکیج DIP
+robo|23500|pk1|copy||درایور ULN2003AN کپی
+robo|25400|pk1|orig||آی سی درایور ULN2003APG
+elec|29060|pk1|copy||آیسی ULN2003AN-copy
+robo|29900|pk1|copy||درایور ULN2003AN کپی
+robo|30900|pk1|copy||آی سی درایور ULN2003APG کپی
+robo|31900|pk1|copy||آی سی درایور ULN2003APG کپی
+robo|34800|pk1|copy||درایور ULN2003AN کپی
+robo|36400|pk1|copy||درایور ULN2003AN کپی
+robo|40500|pk1|unkn||آی سی درایور ULN2003AN
+robo|40600|pk1|copy||درایور ULN2003AN کپی
+robo|40600|pk1|unkn||آی سی درایور ULN2003AN
+icka|48510|pk1|unkn||ULN2003APG
+icka|55000|pk1|unkn||ULN2003AN Ti
+icka|58960|pk1|copy||ULN2003AN-COPY
+icka|72600|pk1|unkn||ULN2003A DIP-16
+robo|75100|pk1|unkn||آی سی درایور ULN2003AN
+elec|78695|pk1|unkn||آیسی ULN2003AN
+skyt|81600|pk1|copy||ترکیب ترانزیستور دارلینگتون ULN2003AN
+icka|94050|pk1|unkn||ULN2003A - SMD
+icka|94930|pk1|unkn||ULN2003A
+skyt|95922|pk1|orig||راه انداز ترانزیستور دارلینگتون ULN2003APG
+robo|107000|pk1|orig||آی سی درایور ULN2003APG
+robo|119000|pk1|unkn||آی سی درایور ULN2003AN
+robo|135000|pk1|unkn||آی سی درایور ULN2003AN
+skyt|142074|pk1|orig||ترانزیستور دارلینگتون NPN ULN2003AN
+robo|156000|pk1|unkn||آی سی درایور ULN2003AN
+icka|163790|pk1|orig||ULN2003AN-ORIGINAL
+robo|165000|pk1|unkn||آی سی درایور ULN2003AN
+icka|220000|pk1|unkn||ULN2003AN
+icka|227260|pk1|orig||ULN2003AN-ORGINAL
+### module:PAM8403 MODULE | form=module offers=36 shops=6 fromO=127740 fromC=None fromU=54200 flagged=1
+giga|None|pk1|unkn||ماژول آمپلی فایر 2x3W استریو PAM8403 خازن بزرگ باکیفیت
+eca|None|pk1|unkn||ماژول آمپلی فایر استریو 4x3W کلاس D با تراشه PAM8403
+volt|44906|pk1|unkn||ماژول آمپلی فایر PAM8403 استریو 2X3W
+eca|54200|pk1|unkn||ماژول آمپلی فایر 2x3W کلاس D با تراشه PAM8403
+giga|55000|pk50|unkn||ماژول آمپلی فایر 2x3W استریو PAM8403 - بسته 50 عددی
+robo|55700|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+robo|60500|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+robo|62400|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+giga|65000|pk1|unkn||ماژول آمپلی فایر 2x3W استریو PAM8403 - بسته 1 عددی (تکی)
+robo|72900|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+robo|73100|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+skyt|90914|pk1|orig||PAM8403 ماژول با خازن کوچک
+robo|92200|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+robo|120000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو PAM8403 قرمز
+skyt|127740|pk1|orig||ماژول تقویت کننده صوتی PAM8403 MODULE
+eca|129000|pk1|unkn||ماژول آمپلی فایر 2x3W کلاس D تراشه PAM8403 با ورودی Micro USB
+robo|138000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال استریو مدل PAM8403
+eca|140000|pk1|unkn||ماژول آمپلی فایر 2x3W سری R با تراشه PAM8403
+giga|149000|pk20|unkn||ماژول آمپلی فایر استریو 2x3w مدل PAM8403 با ولوم فروش عمده (بسته 20 عددی)
+giga|149000|pk20|unkn||ماژول آمپلی فایر استریو 2x3w مدل PAM8403 با ولوم - بسته 20 عددی
+robo|161000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با میکرو USB
+giga|165000|pk1|unkn||ماژول آمپلی فایر استریو 2x3w مدل PAM8403 با ولوم - بسته 1 عددی (تکی)
+robo|173000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+robo|175000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+robo|185000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+volt|185747|pk1|unkn||ماژول آمپلی فایر PAM8403 با ولوم
+eca|194000|pk1|unkn||ماژول آمپلی فایر 2x3W کلاس D با تراشه PAM8403 به همراه ولوم
+robo|216000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+robo|226000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+robo|230000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+robo|237000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال PAM8403 با ولوم
+elec|262664|pk1|unkn||ماژول آمپلی فایر 2x3W کلاس D با تراشه PAM8403 با ولوم
+robo|364000|pk1|unkn||ماژول آمپلی فایر 3 وات دو کانال 24X16 PAM8403
+robo|499000|pk1|unkn||ماژول آمپلی فایر بلوتوث 3W دو کانال استریو PAM8403
+robo|596000|pk1|unkn||ماژول آمپلی فایر بلوتوث 3W دو کانال استریو PAM8403
+skyt|1099692|pk1|orig|too_high|ماژول آمپلی فایر با بلوتوث PAM8403 MODULE XH-A151 With bluetooth
+### board:Arduino Uno | form=board offers=35 shops=6 fromO=833000 fromC=1135462 fromU=719000 flagged=1
+eca|None|pk1|unkn||برد آردوینو Arduino UNO R3 CH340 با ورودی Micro USB
+volt|719000|pk1|unkn||برد آردوینو اونو Arduino UNO SMD با درایور CH340G
+giga|731500|pk20|unkn||برد آردوینو Arduino UNO CH340 با پین هدر - بسته 20 عددی
+giga|744700|pk1|unkn||برد آردوینو Arduino UNO CH340 با پین هدر - بسته 1 عددی (تکی)
+robo|833000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|864000|pk1|unkn||برد آردوینو Arduino UNO برند KeeYees
+eca|920000|pk1|unkn||برد آردوینو Arduino UNO R3 CH340 با ورودی USB Type-C
+robo|934000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+icka|935000|pk1|unkn||Arduino UNO R3
+eca|970000|pk1|unkn||برد آردوینو Arduino UNO CH340 مدل UNO R3 مناسب پروژه های آموزشی، رباتیک و IoT
+robo|980000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|999000|pk1|unkn||برد آردوینو SMD Arduino UNO FTDI
+volt|1007841|pk1|unkn||برد آردوینو Uno R3 با پردازنده ATmega328P
+robo|1050000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+skyt|1135462|pk1|copy||برد توسعه ی آردینو Arduino UNO SMD
+robo|1150000|pk1|orig||برد آردوینو UNO مدل Arduino 328 PLUS برند KEYSTUDIO
+robo|1170000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1190000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1200000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+robo|1220000|pk1|orig||بردآردوینو SMD Arduino UNO CH340G
+eca|1340000|pk1|unkn||برد آردوینو Arduino UNO R3 با میکروکنترلر ATmega328P
+skyt|1411650|pk1|orig||برد توسعه آردوینو UNO ARDUINO UNO R3 (DIP Version Atmega328P)
+icka|1416910|pk1|unkn||ARDUINO UNO SMD
+robo|1500000|pk1|orig||برد آردوینو Arduino UNO R3
+robo|1530000|pk1|orig||برد آردوینو Arduino UNO R3
+icka|1885620|pk1|unkn||ARDUINO UNO R3
+icka|1888040|pk1|unkn||ARDUINO UNO-DIP + Cable USB
+robo|1930000|pk1|orig||برد آردوینو Arduino UNO R3
+icka|2013220|pk1|unkn||ARDUINO UNO SMD (ATMEGA328PB)
+icka|2019930|pk1|unkn||آردوینو UNO SMD با مبدل CH340G
+volt|2415815|pk1|unkn||برد آردوینو Arduino UNO R3 + کابل USB با پردازنده ATmega328P
+icka|2540780|pk1|unkn||ARDUINO UNO R3
+giga|9845000|pk1|orig|too_high|برد آردوینو Arduino UNO R3 اورجینال اصلی
+robo|13200000|pk1|genu||برد آردوینو UNO R3 اصل ایتالیا
+robo|17100000|pk1|genu||برد آردوینو SMD Arduino UNO اصل ایتالیا
+### chip:LM324:DIP | form=chip offers=35 shops=7 fromO=34974 fromC=14000 fromU=14740 flagged=2
+giga|None|pk25|unkn||آی سی LM324 پکیج DIP-14 نوع Op-Amp فروش عمده (بسته 25 عددی)
+giga|None|pk1|unkn||آی سی LM324 پکیج DIP-14 نوع Op-Amp - بسته 1 عددی (تکی)
+giga|None|pk25|unkn||آی سی LM324 پکیج DIP-14 نوع Op-Amp - بسته 25 عددی
+eca|None|pk1|unkn||تراشه آپ امپ LM324 پکیج DIP
+icka|2926|pk1|unkn|too_low|LM324N
+icka|11550|pk1|unkn|too_low|LM324N
+robo|14000|pk1|copy||آی سی آپ امپ LM324N کپی
+icka|14740|pk1|unkn||LM324N
+icka|16500|pk1|unkn||LM324N
+robo|16500|pk1|copy||آی سی آپ امپ LM324N کپی
+icka|17600|pk1|unkn||LM324N
+volt|22273|pk1|unkn||آی سی LM324 پکیج DIP
+robo|22400|pk1|copy||آی سی آپ امپ LM324N کپی
+elec|22403|pk1|copy||ٰآیسی LM324N-copy
+robo|22900|pk1|copy||آی سی آپ امپ LM324N کپی
+skyt|34974|pk1|orig||تقویت کننده عملیاتی LM324N
+robo|38700|pk1|copy||آی سی آپ امپ LM324N کپی
+robo|44700|pk1|copy||آی سی آپ امپ LM324N کپی
+icka|46200|pk1|unkn||LM324N
+robo|48000|pk1|unkn||آی سی آپ امپ LM324N
+robo|48100|pk1|unkn||آی سی آپ امپ LM324N
+icka|49500|pk1|copy||LM324N-COPY
+icka|53240|pk1|unkn||LM324N
+icka|65780|pk1|unkn||LM324N DIP-14
+icka|65780|pk1|unkn||LM324N DIP-14
+robo|79500|pk1|unkn||آی سی آپ امپ LM324N
+robo|81500|pk1|unkn||آی سی آپ امپ LM324N
+robo|82500|pk1|unkn||آی سی آپ امپ LM324N
+elec|84141|pk1|unkn||آیسی LM324N
+icka|98120|pk1|unkn||LM324N
+robo|99000|pk1|unkn||آی سی آپ امپ LM324N
+robo|107000|pk1|unkn||آی سی آپ امپ LM324N
+icka|110440|pk1|unkn||LM324N
+robo|114000|pk1|unkn||آی سی آپ امپ LM324N
+icka|123750|pk1|unkn||LM324N-ORG
+### board:Arduino Nano | form=board offers=33 shops=6 fromO=669000 fromC=None fromU=628000 flagged=1
+eca|None|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با ورودی USB Type-C
+robo|564000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340C با پورت Micro USB
+volt|604251|pk1|unkn||برد آردوینو نانو Arduino Nano CH340G
+eca|628000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با میکروکنترلر ATmega328P و Mini USB
+giga|654500|pk20|unkn||برد آردوینو نانو Arduino Nano CH340 - بسته 20 عددی
+robo|669000|pk1|orig||برد آردوینو نانو Arduino Nano CH340G با پورت Micro USB
+volt|686805|pk1|unkn||برد آردوینو نانو V3.0 – مدل Arduino Nano V3.0 با تراشه CH340
+robo|693000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با پورت mini USB
+robo|716000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با پورت mini USB
+robo|720000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 مدل LGT8F328P با پورت mini USB
+giga|720500|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 - بسته 1 عددی (تکی)
+robo|728000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با پورت mini USB
+icka|738100|pk1|unkn||Arduino Nano-CH340C Converter & ATMega328P Micro-USB
+robo|755000|pk1|orig||برد آردوینو نانو Arduino Nano CH340G با پورت USB Type-C
+robo|818000|pk1|orig||برد آردوینو نانو Arduino Nano CH340G با پورت USB Type-C
+eca|870000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با تراشه ATMEGA168
+eca|874800|pk1|unkn||برد آردوینو نانو Arduino Nano V3.0 مبتنی بر ATmega328P با پورت Mini USB
+robo|881000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با پورت mini USB
+robo|884000|pk1|unkn||برد آردوینو نانو مینی Arduino Nano mini CH340 با پورت USB Type-C
+skyt|888912|pk1|copy||برد توسعه ی آردینو ARDUINO NANO
+robo|900000|pk1|unkn||برد آردوینو نانو مینی Arduino Nano mini CH340 با پورت USB Type-C
+robo|910000|pk1|unkn||برد آردوینو نانو Arduino Nano R3 با پورت USB Type-C
+eca|960000|pk1|unkn||آردوینو نانو مینی Arduino Nano mini با ورودی USB Type-C و رابط سریال CH340
+volt|1013339|pk1|unkn||آردوینو نانو Arduino Nano V3.0 با تراشه FT232
+robo|1030000|pk1|orig||برد آردوینو نانو Arduino Nano R3 V3.0 با پورت mini USB
+robo|1040000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 برند keyestudio
+robo|1060000|pk1|orig||برد آردوینو نانو Arduino Nano CH340 با تراشه ATMEGA168
+icka|1123540|pk1|unkn||ARDUINO NANO WITH IC CH340
+robo|1190000|pk1|unkn||برد آردوینو نانو Arduino Nano CH340 با پورت mini USB
+icka|1368950|pk1|unkn||ARDUINO NANO (CH340)
+skyt|1515276|pk1|orig||برد توسعه اردینو Arduino NANO V3 CH340
+icka|2749120|pk1|unkn||ARDUINO NANO FT232
+icka|9260240|pk1|unkn|too_high|ARDUINO NANO FT232
+### chip:1N4007:THT | form=chip offers=33 shops=6 fromO=2754 fromC=None fromU=1210 flagged=2
+eca|None|pk5000|unkn||دیود 1N4007 بسته 5000 تایی
+icka|627|pk1|unkn|too_low|1N4007
+icka|1210|pk1|unkn||1N4007 Axial
+icka|1320|pk1|unkn||1N4007
+volt|1648|pk1|unkn||دیود 1N4007ضخامت 0.5mm پکیج DIP
+icka|1782|pk1|unkn||1N4007
+giga|1900|pk5000|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm فروش عمده (بسته 5000 عددی)
+giga|1900|pk5000|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm - بسته 5000 عددی
+eca|2040|pk1|unkn||دیود 1N4007
+giga|2640|pk1000|orig||دیود 1N4007 پکیج DIP DO41 اورجینال فروش عمده (بسته 1000 عددی)
+giga|2640|pk1000|orig||دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1000 عددی
+skyt|2754|pk1|orig||یکسوکننده 1N4007
+giga|3000|pk1|unkn||دیود 1N4007 پکیج DIP DO41 با ضخامت 0.5mm - بسته 1 عددی (تکی)
+icka|3025|pk1|unkn||1n4007
+robo|3150|pk1|orig||دیود 1N4007
+robo|3190|pk1|orig||دیود 1N4007
+volt|3525|pk1|orig||دیود 1N4007 پکیج DIP اورجینال
+robo|3560|pk1|orig||دیود 1N4007
+giga|3660|pk1|orig||دیود 1N4007 پکیج DIP DO41 اورجینال - بسته 1 عددی (تکی)
+robo|3740|pk1|orig||دیود 1N4007
+robo|3950|pk1|orig||دیود 1N4007
+robo|4170|pk1|orig||دیود 1N4007 برند MIC
+robo|4250|pk1|orig||دیود 1N4007 برند MIC
+robo|4320|pk1|orig||دیود 1N4007
+robo|4390|pk1|orig||دیود 1N4007
+robo|4460|pk1|orig||دیود 1N4007
+robo|4620|pk1|orig||دیود 1N4007 برند MIC
+icka|4752|pk1|unkn||1N4007
+robo|5060|pk1|orig||دیود 1N4007
+icka|5060|pk1|unkn||1N4007
+robo|5090|pk1|orig||دیود 1N4007
+robo|8200|pk1|orig||دیود 1N4007 برند MIC
+robo|55900|pk1|orig|too_high|دیود 1N4007
+### chip:LM317:TO-220 | form=chip offers=33 shops=6 fromO=None fromC=43600 fromU=29150 flagged=0
+eca|None|pk1|unkn||رگولاتور LM317 پکیج TO-220
+giga|29150|pk50|unkn||آی سی رگولاتور LM317T پکیج TO-220 فروش عمده (بسته 50 عددی)
+giga|29150|pk50|unkn||آی سی رگولاتور LM317T پکیج TO-220 - بسته 50 عددی
+giga|33000|pk1|unkn||آی سی رگولاتور LM317T پکیج TO-220 - بسته 1 عددی (تکی)
+volt|34364|pk1|unkn||رگولاتور LM317T پکیج TO-220
+icka|36190|pk1|unkn||LM317T
+robo|43600|pk1|copy||رگولاتور LM317T کپی
+robo|44300|pk1|copy||رگولاتور LM317T کپی
+elec|44798|pk1|copy||ولتاژ رگولاتور LM317T-copy
+robo|47500|pk1|unkn||رگولاتور LM317T
+robo|47600|pk1|unkn||رگولاتور LM317T
+robo|47700|pk1|unkn||رگولاتور LM317T
+icka|55000|pk1|unkn||LM317T ST
+icka|55660|pk1|unkn||LM317T
+robo|58600|pk1|copy||رگولاتور LM317T کپی
+robo|60600|pk1|copy||رگولاتور LM317T کپی
+icka|60940|pk1|unkn||LM317T
+icka|71060|pk1|unkn||LM317T
+icka|77880|pk1|copy||رگولاتور LM317 کپی
+robo|85800|pk1|unkn||رگولاتور LM317T
+robo|86700|pk1|unkn||رگولاتور LM317T
+robo|92200|pk1|unkn||رگولاتور LM317T
+icka|102850|pk1|unkn||LM317T
+icka|110000|pk1|unkn||LM317T ST
+icka|123420|pk1|unkn||LM317T
+icka|128370|pk1|unkn||LM317T
+elec|130751|pk1|unkn||ولتاژ رگولاتور LM317T
+robo|132000|pk1|unkn||رگولاتور LM317T
+robo|136000|pk1|unkn||رگولاتور LM317T
+robo|137000|pk1|unkn||رگولاتور LM317T
+icka|146300|pk1|unkn||رگولاتور LM317 پکیج TO-220
+robo|156000|pk1|unkn||رگولاتور LM317T
+robo|157000|pk1|unkn||رگولاتور LM317T
+### chip:250G: | form=chip offers=31 shops=1 fromO=3000000 fromC=None fromU=2970000 flagged=6
+robo|None|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ASAHI ساخت چین
+robo|58900|pk1|unkn|too_low|پودر پاک کننده لامینت 250 گرمی
+robo|187000|pk1|unkn|too_low|پودر ظهور لامینت 250 گرمی
+robo|534000|pk1|unkn|too_low|پودر اسید فریک کلراید مدار چاپی 250 گرمی
+robo|746000|pk1|unkn|too_low|چکش 250 گرمی دوشاخ دسته کوتاه
+robo|764000|pk1|unkn|too_low|چکش 250 گرمی دوشاخ دسته فایبر
+robo|782000|pk1|unkn|too_low|پودر اسید مایع مدار چاپی آمونیومی 250 گرمی
+robo|2330000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم
+robo|2970000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AA
+robo|2990000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AA
+robo|3000000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AAA
+robo|3050000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AAA
+robo|3070000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AA
+robo|3200000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ZHONG SHI
+robo|3380000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید A
+robo|3390000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرمی طرح ASAHI
+robo|3440000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید A
+robo|3570000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ACTIVITY SOLDER گرید AA
+robo|3730000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرمی WOLLER
+robo|4220000|pk1|unkn||سیم لحیم 2 میلی متر 250 گرمی 63 درصد
+robo|4440000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرمی Behinex
+robo|4560000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرمی Behinex
+robo|5000000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرمی Behinex
+robo|5260000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ZHONG SHI
+robo|5510000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم ASAHI
+robo|5600000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم ASAHI
+robo|5620000|pk1|unkn||سیم لحیم 0.8 میلی متر 250 گرم ELECTROLOY
+robo|5820000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرمی Behinex
+robo|6260000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرم ASAHI
+robo|6420000|pk1|orig||سیم لحیم 0.8 میلی متر 250 گرمی Behinex
+robo|19400000|pk1|unkn||سیم لحیم 0.3 میلی متر ژاپنی 250 گرمی
+### chip:DB15: | form=chip offers=31 shops=2 fromO=None fromC=None fromU=33000 flagged=0
+eca|None|pk1|unkn||کانکتور DB15 سه ردیفه VGA مادگی روپنلی
+robo|31600|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی سوزنی DB15
+robo|33000|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15 VGA
+robo|40000|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|41800|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|47100|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15
+robo|49200|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15 VGA
+robo|49900|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15
+robo|49900|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|51700|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|58400|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15 VGA
+robo|61800|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|64800|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15
+robo|70100|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15
+robo|71300|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15 VGA
+robo|75400|pk1|unkn||سوکت کامپیوتری 15 پین صاف مادگی DB15 VGA
+robo|77600|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری DB15
+robo|85000|pk1|unkn||سوکت کامپیوتری 15 پین صاف نری سوزنی DB15
+robo|87100|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15 VGA
+robo|95500|pk1|unkn||سوکت کامپیوتری 15 پین رایت نری DB15
+robo|95500|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15
+robo|101000|pk1|unkn||سوکت کامپیوتری 15 پین رایت نری DB15
+robo|104000|pk1|unkn||سوکت کامپیوتری 15 پین رایت نری DB15
+robo|106000|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15 VGA
+robo|113000|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15
+robo|126000|pk1|unkn||سوکت کامپیوتری 15 پین مادگی فلت خور DB15
+robo|126000|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15
+robo|127000|pk1|unkn||سوکت کامپیوتری 15 پین رایت نری DB15
+robo|141000|pk1|unkn||سوکت کامپیوتری 15 پین مادگی فلت خور DB15
+robo|180000|pk1|unkn||سوکت کامپیوتری 15 پین رایت نری DB15 VGA
+robo|198000|pk1|unkn||سوکت کامپیوتری 15 پین رایت مادگی DB15 VGA
+### chip:LM2576T:TO-220 | form=chip offers=31 shops=2 fromO=None fromC=44700 fromU=46750 flagged=3
+robo|44700|pk1|copy||رگولاتور LM2576T ADJ کپی
+eca|46750|pk1|unkn||رگولاتور 3.3+ولت LM2576T پکیج TO-220-5
+robo|48500|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+eca|48700|pk1|unkn||رگولاتور متغیر LM2576T ADJ پکیج TO-220-5
+robo|50600|pk1|copy||رگولاتور 3.3 ولت LM2576T کپی
+robo|50800|pk1|copy||رگولاتور 12 ولت LM2576T کپی
+robo|58600|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+robo|58700|pk1|copy||رگولاتور 12 ولت LM2576T کپی
+robo|59900|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+robo|60200|pk1|copy||رگولاتور LM2576T ADJ کپی
+robo|67200|pk1|copy||رگولاتور 3.3 ولت LM2576T کپی
+robo|70600|pk1|copy||رگولاتور 12 ولت LM2576T کپی
+robo|72100|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+robo|75200|pk1|copy||رگولاتور LM2576T ADJ کپی
+robo|78200|pk1|copy||رگولاتور 12 ولت LM2576T کپی
+robo|79000|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+robo|81200|pk1|copy||رگولاتور 3.3 ولت LM2576T کپی
+robo|81900|pk1|copy||رگولاتور 5 ولت LM2576T کپی
+robo|88700|pk1|copy||رگولاتور 3.3 ولت LM2576T کپی
+robo|106000|pk1|copy||رگولاتور 12 ولت LM2576T کپی
+robo|214000|pk1|unkn||رگولاتور 5 ولت LM2576T برند HTC
+robo|233000|pk1|unkn||رگولاتور 5 ولت LM2576T
+robo|250000|pk1|unkn||رگولاتور سوئیچینگ قابل تنظیم LM2576T برند HTC
+robo|255000|pk1|unkn||رگولاتور 3.3 ولت LM2576T
+robo|256000|pk1|unkn||رگولاتور 5 ولت LM2576T برند HTC
+robo|348000|pk1|unkn||رگولاتور 5 ولت LM2576T
+robo|393000|pk1|unkn||رگولاتور 5 ولت LM2576T
+robo|462000|pk1|unkn||رگولاتور 5 ولت LM2576T
+robo|490000|pk1|unkn|too_high|رگولاتور 5 ولت LM2576T
+robo|604000|pk1|unkn|too_high|رگولاتور 5 ولت LM2576T
+robo|659000|pk1|unkn|too_high|رگولاتور 12 ولت LM2576T
+### chip:TIP122:TO-220 | form=chip offers=31 shops=6 fromO=None fromC=27000 fromU=26400 flagged=3
+icka|9119|pk1|unkn|too_low|TIP122
+icka|11660|pk1|unkn|too_low|TIP122
+icka|11660|pk1|unkn|too_low|TIP122
+giga|26400|pk50|unkn||ترانزیستور TIP122 پکیج TO-220 فروش عمده (بسته 50 عددی)
+giga|26400|pk50|unkn||ترانزیستور TIP122 پکیج TO-220 - بسته 50 عددی
+robo|27000|pk1|copy||ترانزیستور TIP122 کپی
+giga|27500|pk1|unkn||ترانزیستور TIP122 پکیج TO-220 - بسته 1 عددی (تکی)
+robo|28500|pk1|unkn||ترانزیستور TIP122
+robo|28600|pk1|copy||ترانزیستور TIP122 کپی
+eca|31900|pk1|unkn||ترانزیستور قدرت TIP122 نوع NPN پکیج TO-220
+robo|38400|pk1|copy||ترانزیستور TIP122 کپی
+robo|40400|pk1|copy||ترانزیستور TIP122 کپی
+elec|42175|pk1|copy||ترانزیستور TIP122-copy
+robo|45300|pk1|copy||ترانزیستور TIP122 کپی
+icka|47630|pk1|copy||TIP122-COPY
+robo|51300|pk1|copy||ترانزیستور TIP122 کپی
+icka|61710|pk1|unkn||TIP122
+robo|63900|pk1|unkn||ترانزیستور TIP122
+skyt|65739|pk1|copy||ترانزیستور دارلینگتون NPN TIP122
+robo|69900|pk1|unkn||ترانزیستور TIP122
+robo|72700|pk1|copy||ترانزیستور TIP122 کپی
+robo|75100|pk1|unkn||ترانزیستور TIP122
+robo|86500|pk1|unkn||ترانزیستور TIP122
+icka|88770|pk1|unkn||TIP122
+elec|92504|pk1|unkn||ترانزیستور TIP122
+robo|93500|pk1|unkn||ترانزیستور TIP122
+robo|96300|pk1|unkn||ترانزیستور TIP122
+icka|106480|pk1|unkn||TIP122 TO-220 STM
+icka|111320|pk1|unkn||TIP122
+icka|112640|pk1|unkn||TIP122
+icka|180180|pk1|unkn||TIP122
+### chip:555:DIP | form=chip offers=30 shops=7 fromO=10700 fromC=11871 fromU=10100 flagged=7
+icka|605|pk1|unkn|too_low|NE555N
+giga|8030|pk100|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 فروش عمده (بسته 100 عددی)
+giga|8030|pk100|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 - بسته 100 عددی
+volt|8165|pk1|unkn|too_low|آی سی NE555 پکیج DIP
+giga|8800|pk1|unkn|too_low|آی سی تایمر NE555 پکیج DIP-8 - بسته 1 عددی (تکی)
+icka|9900|pk1|unkn|too_low|NE555P
+eca|10100|pk1|unkn||تراشه تایمر NE555 پکیج DIP
+robo|10700|pk1|orig||آی سی تایمر NE555
+icka|11550|pk1|unkn||NE555P
+elec|11871|pk1|copy||آیسی تایمر NE555P-copy
+icka|15400|pk1|unkn||NE555-dip
+icka|19360|pk1|unkn||NE555N
+robo|19600|pk1|orig||آی سی تایمر NE555
+icka|22440|pk1|copy||NE555P کپی
+icka|31900|pk1|unkn||NE555P
+icka|39930|pk1|unkn||NE555P
+robo|44000|pk1|orig||آی سی تایمر NE555
+giga|46590|pk1|orig||آی سی NE555 DIP 8PIN ORGINAL
+icka|48400|pk1|unkn||NE555CN DIP-8 ST
+skyt|58392|pk1|orig||تراشه تایمر NE555P
+elec|60536|pk1|unkn||آیسی تایمر NE555P
+robo|61100|pk1|orig||آی سی تایمر NE555
+icka|66550|pk1|unkn||NE555P
+icka|72160|pk1|unkn||NE555N
+robo|73700|pk1|orig||آی سی تایمر NE555
+icka|106480|pk1|orig||NE555P اصلی
+robo|114000|pk1|orig||آی سی تایمر NE555
+robo|116000|pk1|orig||آی سی تایمر NE555
+icka|132770|pk1|unkn||NE555P
+skyt|282690|pk1|orig|too_high|تراشه تایمر NE555N
+### chip:BD139:DIP | form=chip offers=28 shops=6 fromO=None fromC=8650 fromU=5775 flagged=0
+eca|None|pk1|unkn||ترانزیستور BD139 نوع NPN پکیج TO-126
+icka|5775|pk1|unkn||BD139
+giga|7150|pk200|unkn||ترانزیستور BD139 پکیج TO126 فروش عمده (بسته 200 عددی)
+giga|7150|pk200|unkn||ترانزیستور BD139 پکیج TO126 - بسته 200 عددی
+giga|7700|pk1|unkn||ترانزیستور BD139 پکیج TO126 - بسته 1 عددی (تکی)
+volt|8530|pk1|unkn||ترانزیستور BD139 پکیج DIP
+robo|8650|pk1|copy||ترانزیستور BD139 کپی
+elec|9531|pk1|copy||ترانزیستور BD139-copy
+icka|9900|pk1|unkn||BD139
+robo|10500|pk1|unkn||ترانزیستور BD139
+robo|10600|pk1|unkn||ترانزیستور BD139
+robo|10600|pk1|unkn||ترانزیستور BD139
+robo|11300|pk1|copy||ترانزیستور BD139 کپی
+robo|12000|pk1|copy||ترانزیستور BD139 کپی
+robo|12500|pk1|copy||ترانزیستور BD139 کپی
+robo|17200|pk1|copy||ترانزیستور BD139 کپی
+robo|25700|pk1|copy||ترانزیستور BD139 کپی
+icka|27720|pk1|unkn||BD139
+icka|29150|pk1|unkn||BD139
+icka|33330|pk1|unkn||BD139
+robo|42500|pk1|unkn||ترانزیستور BD139
+eca|47600|pk1|unkn||ترانزیستور BD139 نوع NPN مارک ST پکیج TO-126
+robo|55200|pk1|unkn||ترانزیستور BD139
+robo|58700|pk1|unkn||ترانزیستور BD139
+elec|66659|pk1|unkn||ترانزیستور BD139
+icka|69080|pk1|unkn||BD139
+robo|69100|pk1|unkn||ترانزیستور BD139
+icka|72600|pk1|unkn||BD139
+### module:LM2596 BUCK CONVERTER | form=module offers=28 shops=7 fromO=159000 fromC=None fromU=199000 flagged=0
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ 1.5 تا 30 ولت LM2596 خازن کوچک
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با کنترل جریان خروجی
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با خروجی 1.23V-30V 3A
+eca|None|pk1|unkn||ماژول مبدل DC-DC LM2596 کاهنده خروجی 1.23V-30V 3A
+volt|155068|pk1|unkn||ماژول تغذیه کاهنده LM2596 جریان 3A
+robo|159000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|184000|pk1|unkn||ماژول مبدل DC به DC کاهنده 5 ولت 3 آمپر LM2596S
+robo|199000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.23 ولت 3 آمپر LM2596
+robo|200000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|208000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.23 ولت 3 آمپر LM2596
+icka|291390|pk1|unkn||LM2596 DC-DC MODULE
+robo|292000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 3 آمپر LM2596S
+robo|301000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.25 ولت 3 آمپر LM2596S با قابلیت تنظیم جریان
+robo|312000|pk1|unkn||ماژول مبدل DC به DC کاهنده 30-1.25 ولت 3 آمپر LM2596S با قابلیت تنظیم جریان
+eca|350000|pk1|unkn||ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی
+elec|359700|pk1|unkn||LM2596 ماژول کاهنده مدل HVS جریان 3A ولتاژ 50V
+skyt|377021|pk1|orig||ماژول مبدل DC-DC LM2596 THREE POTENSIOMETER CONVERTER MODULE
+giga|380000|pk10|unkn||ماژول کاهنده ولتاژ LM2596 با نمایشگر سون سگمنت - بسته 10 عددی
+eca|398000|pk1|unkn||ماژول مبدل DC-DC LM2596 کاهنده خروجی به همراه نمایشگر
+robo|401000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+volt|422638|pk1|unkn||ماژول تغذیه کاهنده LM2596 با نمایشگر و جریان 3A
+giga|425000|pk1|unkn||ماژول کاهنده ولتاژ LM2596 با نمایشگر سون سگمنت - بسته 1 عددی (تکی)
+robo|434000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+robo|528000|pk1|orig||ماژول مبدل DC به DC کاهنده 37-1.25 ولت 3 آمپر LM2596 به همراه نمایشگر
+giga|781000|pk10|unkn||ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577 - بسته 10 عددی
+giga|825000|pk1|unkn||ماژول افزاینده و کاهنده ولتاژ و تغذیه اتوماتیک 3 آمپر با 2 چیپ LM2596 و LM2577 - بسته 1 عددی (ت
+icka|1014640|pk1|unkn||LM2596 MODULE WITH VOLTAGE DISPLAY
+icka|1263240|pk1|unkn||ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریان خروجی
+### chip:LM358:DIP | form=chip offers=27 shops=7 fromO=45500 fromC=29124 fromU=13200 flagged=7
+elec|None|pk1|unkn||آیسی LM358N
+giga|7700|pk50|unkn|too_low|آی سی آپ امپ LM358 پکیج DIP 8Pin فروش عمده (بسته 50 عددی)
+giga|7700|pk50|unkn|too_low|آی سی آپ امپ LM358 پکیج DIP 8Pin - بسته 50 عددی
+volt|8720|pk1|unkn|too_low|آی سی آپ امپ LM358 پکیج DIP
+eca|9790|pk1|unkn|too_low|تراشه آپ امپ LM358 پکیج DIP
+giga|9900|pk1|unkn|too_low|آی سی آپ امپ LM358 پکیج DIP 8Pin - بسته 1 عددی (تکی)
+elec|11871|pk1|copy|too_low|آیسی LM358P-copy
+robo|13200|pk1|unkn||آی سی آپ امپ LM358P
+robo|13300|pk1|unkn||آی سی آپ امپ LM358P
+robo|13300|pk1|unkn||آی سی آپ امپ LM358P
+icka|13640|pk1|unkn||LM358N
+skyt|29124|pk1|copy||تقویت کننده عملیاتی LM358N
+robo|45500|pk1|orig||آی سی آپ امپ LM358N
+robo|46500|pk1|orig||آی سی آپ امپ LM358N
+elec|49640|pk1|unkn||آیسی LM358P
+icka|50270|pk1|unkn||LM358N
+skyt|53271|pk1|copy||تقویت کننده عملیاتی LM358 (HLF)
+robo|56300|pk1|unkn||آی سی آپ امپ LM358P
+robo|62000|pk1|orig||آی سی آپ امپ LM358N
+icka|66330|pk1|unkn||LM358N
+icka|90090|pk1|unkn||LM358N
+icka|102520|pk1|unkn||LM358N
+robo|134000|pk1|orig||آی سی آپ امپ LM358N
+skyt|138456|pk1|orig||تقویت کننده عملیاتی LM358N (ST)
+skyt|218430|pk1|orig||تقویت کننده عملیاتی LM358N (TI)
+robo|234000|pk1|orig||آی سی آپ امپ LM358N
+skyt|318125|pk1|orig|too_high|تقویت کننده عملیاتی LM358N (NSC)
+### chip:ULN2803:DIP | form=chip offers=27 shops=7 fromO=327420 fromC=39600 fromU=25300 flagged=0
+eca|None|pk1|unkn||تراشه درایور ULN2803 پکیج DIP
+giga|25300|pk40|unkn||آی سی درایور ULN2803 پکیج DIP-18 فروش عمده (بسته 40 عددی)
+giga|25300|pk40|unkn||آی سی درایور ULN2803 پکیج DIP-18 - بسته 40 عددی
+giga|26400|pk1|unkn||آی سی درایور ULN2803 پکیج DIP-18 - بسته 1 عددی (تکی)
+robo|39600|pk1|copy||آی سی درایور ULN2803APG کپی
+elec|45404|pk1|copy||آیسی ULN2803APG-copy
+robo|46000|pk1|copy||آی سی درایور ULN2803APG کپی
+icka|46420|pk1|unkn||ULN2803A
+skyt|47748|pk1|orig||ترانزیستور دارلینگتون ULN2803AG
+volt|55885|pk1|unkn||آی سی درایور ULN2803 پکیج DIP
+robo|58500|pk1|copy||آی سی درایور ULN2803APG کپی
+icka|60940|pk1|unkn||ULN2803APG
+robo|70800|pk1|copy||آی سی درایور ULN2803AG SMD کپی
+icka|94050|pk1|copy||ULN2803APG - DIP معمولی
+robo|95000|pk1|unkn||آی سی درایور ULN2803APG
+icka|115060|pk1|unkn||ULN2803A
+robo|155000|pk1|unkn||آی سی درایور ULN2803APG
+robo|157000|pk1|unkn||آی سی درایور ULN2803APG
+icka|207900|pk1|unkn||ULN2803APG
+skyt|327420|pk1|orig||ترانزیستور دارلینگتون NPN ULN2803APG
+icka|385000|pk1|unkn||ULN2803A
+robo|387000|pk1|unkn||آی سی درایور ULN2803APG
+skyt|432360|pk1|orig||ترانزیستور دارلینگتون NPN ULN2803APG
+robo|433000|pk1|unkn||آی سی درایور ULN2803APG
+robo|446000|pk1|unkn||آی سی درایور ULN2803APG
+elec|453977|pk1|unkn||آیسی ULN2803APG
+robo|562000|pk1|unkn||آی سی درایور ULN2803APG
+### chip:7812:TO-220 | form=chip offers=26 shops=5 fromO=None fromC=30700 fromU=33400 flagged=0
+robo|30700|pk1|copy||رگولاتور 12 ولت 7812 کپی
+eca|33400|pk1|unkn||رگولاتور 12+ ولت L7812CV پکیج TO-220
+icka|35200|pk1|unkn||L7812CV پکیج TO220
+robo|38500|pk1|unkn||رگولاتور 12 ولت L7812CV
+robo|38600|pk1|unkn||رگولاتور 12 ولت L7812CV
+elec|38746|pk1|copy||ولتاژ رگولاتور L7812CV-copy
+robo|40400|pk1|copy||رگولاتور 12 ولت 7812 کپی
+robo|42500|pk1|copy||رگولاتور 12 ولت 7812 کپی
+icka|50820|pk1|unkn||LM7812CV TO-220 STM
+robo|52200|pk1|unkn||رگولاتور 12 ولت L7812CV
+icka|55000|pk1|unkn||L7812CV ST Pulls NEW
+robo|55800|pk1|unkn||رگولاتور 12 ولت L7812CV
+eca|57700|pk1|unkn||رگولاتور 12+ ولت 7812 پکیج TO-220 تایوانی مارک UTC
+skyt|59292|pk1|orig||تنظیم کننده مثبت L7812CV
+robo|65600|pk1|copy||رگولاتور 12 ولت 7812 کپی
+robo|66100|pk1|unkn||رگولاتور 12 ولت L7812CV
+robo|70000|pk1|unkn||رگولاتور 12 ولت L7812CV
+robo|73400|pk1|unkn||رگولاتور 12 ولت L7812CV
+icka|78210|pk1|unkn||L7812CV
+icka|78540|pk1|unkn||L7812CV
+elec|78695|pk1|unkn||ولتاژ رگولاتور L7812CV
+icka|80080|pk1|unkn||L7812CV
+robo|81100|pk1|unkn||رگولاتور 12 ولت L7812CV
+icka|88000|pk1|unkn||L7812CV St
+icka|110000|pk1|orig||L7812CV ST Original
+robo|147000|pk1|unkn||رگولاتور 12 ولت L7812CV
+### module:WS2812 MODULE | form=module offers=26 shops=3 fromO=None fromC=None fromU=12325 flagged=2
+eca|None|pk8|unkn||ماژول LED RGB حلقه ای 8 تایی WS2812
+eca|None|pk1|unkn||ماژول LED RGB مدل WS2812/WS2811
+eca|12325|pk8|unkn||ماژول LED RGB خطی 8 تایی WS2812
+robo|13125|pk16|unkn||ماژول ال ای دی RGB 5050 مربعی 16 تایی برنامه پذیر WS2812
+robo|13438|pk16|unkn||ماژول ال ای دی RGB 5050 مربعی 16 تایی برنامه پذیر WS2812
+volt|14332|pk8|unkn||ماژول LED RGB خطی 8 تایی WS2812
+volt|14583|pk16|unkn||ماژول LED RGB حلقه ای 16 تایی WS2812
+eca|15125|pk16|unkn||ماژول LED RGB حلقه ای 16 تایی WS2812
+eca|16083|pk12|unkn||ماژول LED RGB حلقه ای 12 تایی WS2812
+robo|16188|pk16|unkn||ماژول ال ای دی RGB 5050 دایره ای 16 تایی برنامه پذیر WS2812
+robo|16667|pk24|unkn||ماژول ال ای دی RGB 5050 دایره ای 24 تایی برنامه پذیر WS2812
+robo|17000|pk16|unkn||ماژول ال ای دی RGB 5050 دایره ای 16 تایی برنامه پذیر WS2812
+robo|18000|pk8|unkn||ماژول ال ای دی RGB 5050 دایره ای 8 تایی برنامه پذیر WS2812
+eca|19600|pk1|unkn||ماژول LED RGB تکی WS2812
+robo|19875|pk8|unkn||ماژول ال ای دی RGB خطی 8 تایی WS2812
+robo|21667|pk12|unkn||ماژول ال ای دی RGB 5050 دایره ای 12 تایی برنامه پذیر WS2812
+robo|22875|pk8|unkn||ماژول ال ای دی RGB 5050 دایره ای 8 تایی برنامه پذیر WS2812
+robo|28000|pk7|unkn||ماژول ال ای دی RGB 5050 دایره ای 7 تایی برنامه پذیر WS2812
+volt|36032|pk1|unkn||ماژول LED RGB تکی WS2812
+volt|54050|pk1|unkn||ماژول LED RGB مدل WS2812/WS2811
+robo|56800|pk1|unkn||ماژول ال ای دی RGB 5050 برنامه پذیر WS2812
+robo|60000|pk1|unkn||ماژول ال ای دی RGB 5050 برنامه پذیر WS2812
+robo|69500|pk1|unkn||ماژول ال ای دی RGB 5050 برنامه پذیر WS2812
+robo|70400|pk1|unkn||ماژول ال ای دی RGB 5050 برنامه پذیر WS2812
+eca|184000|pk1|unkn|too_high|ماژول LED RGB هفت تایی WS2812
+volt|196546|pk1|unkn|too_high|ماژول LED RGB هفت تایی WS2812
+### module:XL4015 BUCK CONVERTER | form=module offers=26 shops=6 fromO=140508 fromC=None fromU=383993 flagged=0
+elec|None|pk1|unkn||ماژول کاهنده ولتاژ 5 آمپر XL4015-همراه با نمایشگر
+giga|None|pk1|unkn||ماژول کاهنده ولتاژ DC-DC مدل XL4015 بدون نمایشگر - بسته 1 عددی (تکی)
+giga|None|pk10|unkn||ماژول کاهنده ولتاژ DC-DC مدل XL4015 بدون نمایشگر - بسته 10 عددی
+eca|None|pk1|unkn||ماژول مبدل DC-DC کاهنده 5 آمپر XL4015
+eca|None|pk1|unkn||ماژول مبدل DC-DC کاهنده 5 آمپر XL4015 با کنترل شارژ باتری
+skyt|140508|pk1|orig||مبدل کاهنده XL4015
+volt|252233|pk1|unkn||ماژول تغذیه کاهنده XL4015
+robo|280000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|284000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|292000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|299000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|324000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|367000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+robo|368000|pk1|orig||ماژول مبدل DC به DC کاهنده 35-1.25 ولت 5 آمپر XL4015
+elec|383993|pk1|unkn||ماژول کاهنده XL4015 5A
+robo|410000|pk1|orig||ماژول مبدل DC به DC کاهنده 32-1.25 ولت 5 آمپر XL4015 با کنترل شارژ باتری
+robo|415000|pk1|unkn||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 5 آمپر XL4015 با کنترل جریان و شارژ باتری
+robo|431000|pk1|unkn||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 5 آمپر XL4015 با کنترل جریان و شارژ باتری
+robo|519000|pk1|orig||ماژول مبدل DC به DC کاهنده 32-1.25 ولت 5 آمپر XL4015 با کنترل شارژ باتری
+skyt|538920|pk1|orig||ماژول کاهنده ی ولتاژ XL4015E1 module
+robo|577000|pk1|orig||ماژول مبدل DC به DC کاهنده 32-1.25 ولت 5 آمپر XL4015 با کنترل شارژ باتری
+eca|730000|pk1|unkn||ماژول مبدل DC-DC کاهنده XL4015 به همراه نمایشگر
+eca|850000|pk1|unkn||ماژول مبدل DC-DC کاهنده XL4015 دارای نمایشگر با امکان کنترل جریان و ولتاژ خروجی
+robo|869000|pk1|unkn||ماژول کاهنده ولتاژ 5 آمپر XL4015 همراه با نمایشگر و پورت USB و ولتاژ و جریان خروجی قابل تنظیم
+robo|1100000|pk1|unkn||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 5 آمپر XL4015 با نمایشگر
+robo|1220000|pk1|unkn||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 5 آمپر XL4015 با نمایشگر
+### module:NRF24L01 MODULE | form=module offers=25 shops=7 fromO=208000 fromC=None fromU=192500 flagged=2
+eca|None|pk1|unkn||ماژول تبدیل + NRF24L01 به USB
+eca|None|pk1|unkn||ماژول +Wireless NRF24L01 تایوانی
+giga|192500|pk20|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 بدون آنتن - بسته 20 عددی
+robo|208000|pk1|orig||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+giga|209000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 بدون آنتن - بسته 1 عددی (تکی)
+volt|217852|pk1|unkn||ماژول +NRF24L01 بدون آنتن – فرستنده و گیرنده
+eca|250000|pk1|unkn||ماژول Mini NRF24L01+ SMD wireless
+skyt|264960|pk1|orig||ماژول گیرنده فرستنده بی سیم MINI NRF24L01+ SMD WIRELESS
+robo|267000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+skyt|268398|pk1|copy||ماژول وایرلس NRF24L01+ Made in China
+volt|283353|pk1|unkn||ماژول +NRF24L01 بدون آنتن SMD – فرستنده و گیرنده
+robo|288000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+giga|290400|pk1|unkn||ماژول فرستنده و گیرنده MINI NRF24L01+ SMD
+robo|291000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+robo|319000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم +NRF24L01
+icka|377190|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+robo|403000|pk1|orig||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+elec|430550|pk1|unkn||ماژول NRF24L01
+giga|535000|pk10|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 برد 1 کیلومتر PA +LNA+ با آنتن - بسته 10 عددی
+giga|590000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 برد 1 کیلومتر PA +LNA+ با آنتن - بسته 1 عددی (تکی)
+robo|668000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 آنتن جدا
+giga|786500|pk10|unkn||ماژول تبدیل NRF24L01 به USB - بسته 10 عددی
+giga|968000|pk1|unkn||ماژول تبدیل NRF24L01 به USB - بسته 1 عددی (تکی)
+skyt|2788140|pk1|orig|too_high|ماژول فرستنده و گیرنده NRF24L01+ LNA
+robo|4580000|pk1|unkn|too_high|ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 بزرگ
+### board:NodeMCU ESP8266 | form=board offers=24 shops=5 fromO=833000 fromC=None fromU=621408 flagged=0
+giga|None|pk10|unkn||برد توسعه NodeMCU با ماژول WiFi ESP8266 و مبدل CH340 - بسته 10 عددی
+giga|None|pk1|unkn||برد توسعه NodeMCU با ماژول WiFi ESP8266 و مبدل CH340 - بسته 1 عددی (تکی)
+eca|None|pk1|unkn||برد توسعه وای فای NodeMCU به همراه ماژول ESP8266-12F دارای کانکتور Micro-USB
+eca|None|pk1|unkn||برد توسعه وای فای NodeMCU
+eca|None|pk1|unkn||برد NodeMCU LUA WIFI توسعه ماژول های ESP826612E/12F
+eca|None|pk1|unkn||برد NodeMCU به همراه برد توسعه LOLIN
+eca|None|pk1|unkn||برد توسعه LOLIN بر مبنای برد NodeMCU
+volt|621408|pk1|unkn||برد توسعه NodeMcu دارای هسته ESP8266 و مبدل CH340G
+elec|633317|pk1|unkn||ماژول وای فای ESP8266-07 برد آبی
+volt|687909|pk1|unkn||برد توسعه NodeMcu دارای هسته ESP8266 و مبدل CH340G و TYPE-C
+eca|732000|pk1|unkn||برد توسعه NodeMCU LUA V3 دارای هسته وایفای ESP8266 دارای کانکتور Micro-USB
+eca|757000|pk1|unkn||برد توسعه NodeMCU LUA V3 دارای هسته وایفای ESP8266 دارای کانکتور USB Type-C
+eca|801000|pk1|unkn||برد توسعه وای فای NodeMCU به همراه ماژول ESP8266-12E دارای کانکتور USB Type-C
+giga|820000|pk10|unkn||برد توسعه NodeMCU با ماژول WiFi ESP8266 و مبدل CP2102 - بسته 10 عددی
+robo|833000|pk1|orig||برد توسعه NodeMCU با ماژول وای فای ESP8266 و مبدل CH340G
+volt|841855|pk1|unkn||برد توسعه وای فای NodeMCU
+giga|850000|pk1|unkn||برد توسعه NodeMCU با ماژول WiFi ESP8266 و مبدل CP2102 - بسته 1 عددی (تکی)
+robo|897000|pk1|orig||برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت micro USB
+eca|902000|pk1|unkn||برد توسعه وای فای NodeMCU به همراه ماژول ESP8266-12E
+eca|990000|pk1|unkn||برد توسعه NodeMCU LoLin V3 با هسته ESP-07 دارای کانکتور USB Type-C
+robo|1030000|pk1|orig||برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت micro USB
+robo|1050000|pk1|unkn||برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت USB type C
+robo|1320000|pk1|orig||برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت micro USB
+robo|1380000|pk1|orig||برد توسعه NodeMCU دارای هسته وای فای ESP8266 و مبدل CP2102 با پورت micro USB
+### chip:BD140:TO-220 | form=chip offers=24 shops=6 fromO=44280 fromC=6500 fromU=7150 flagged=2
+robo|6500|pk1|copy||ترانزیستور BD140 کپی
+robo|6510|pk1|copy||ترانزیستور BD140 کپی
+giga|7150|pk20|unkn||ترانزیستور BD140 پکیج TO-126 فروش عمده (بسته 20 عددی)
+giga|7150|pk20|unkn||ترانزیستور BD140 پکیج TO-126 - بسته 20 عددی
+giga|7700|pk1|unkn||ترانزیستور BD140 پکیج TO-126 - بسته 1 عددی (تکی)
+eca|8400|pk1|unkn||ترانزیستور BD140 نوع PNP پکیج TO-126
+robo|8630|pk1|copy||ترانزیستور BD140 کپی
+elec|9531|pk1|copy||ترانزیستور BD140-copy
+icka|9900|pk1|unkn||BD140
+robo|10400|pk1|unkn||ترانزیستور BD140
+robo|10500|pk1|unkn||ترانزیستور BD140
+robo|11700|pk1|copy||ترانزیستور BD140 کپی
+robo|11800|pk1|copy||ترانزیستور BD140 کپی
+robo|16200|pk1|copy||ترانزیستور BD140 کپی
+robo|25700|pk1|copy||ترانزیستور BD140 کپی
+skyt|44280|pk1|orig||ترانزیستور PNP BD140
+robo|45700|pk1|unkn||ترانزیستور BD140
+icka|48510|pk1|unkn||BD140
+robo|49900|pk1|unkn||ترانزیستور BD140
+robo|55700|pk1|unkn||ترانزیستور BD140
+robo|55700|pk1|unkn||ترانزیستور BD140
+elec|66659|pk1|unkn||ترانزیستور BD140
+icka|72600|pk1|unkn|too_high|BD140
+icka|79420|pk1|unkn|too_high|BD140
+### passive:capacitor electrolytic 1000µf 16v | form=passive offers=24 shops=3 fromO=25500 fromC=None fromU=8280 flagged=0
+eca|None|pk1|unkn||خازن الکترولیتی 1000uF / 16V ژاپنی مارک NICHICON
+eca|None|pk1|unkn||خازن الکترولیتی 1000uF / 16V تایوانی مارک CAPXON
+eca|None|pk1|unkn||خازن الکترولیتی 1000uF / 16V کره ای مارک SAMWHA
+eca|None|pk1|unkn||خازن الکترولیتی 1000uF / 16V تایوانی مارک TAICON با طول عمر بالا
+robo|8280|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت 10*14
+robo|8900|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت 10.3*20.5
+robo|9400|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت
+robo|9500|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت
+robo|9930|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت
+volt|11079|pk1|unkn||خازن الکترولیتی 1000 میکروفاراد 16 ولت – 1000UF/16V
+eca|12400|pk1|unkn||خازن الکترولیتی 1000uF / 16V
+eca|13100|pk1|unkn||خازن الکترولیتی 1000uF / 16V سری RXK مارک LELON
+robo|14000|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت HITANO
+robo|14500|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت TYCON
+robo|15000|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت TYCON
+robo|15000|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت DAEWOO کره ای
+robo|15200|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت LELON اصل تایوانی
+robo|20800|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت
+robo|25500|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت NIPPON سری ky
+robo|25500|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت NIPPON سری KY اصل ژاپن 16*10
+eca|28100|pk1|unkn||خازن الکترولیتی امپدانس پایین 1000uF / 16V ژاپنی مارک Panasonic با طول عمر بالا
+robo|39600|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت LELON اصل تایوانی
+robo|41400|pk1|orig||خازن الکترولیت 1000 میکرو فاراد 16 ولت ELNA سری RKD
+robo|45200|pk1|unkn||خازن الکترولیت 1000 میکرو فاراد 16 ولت samwha
+### passive:crystal 32.768khz | form=passive offers=24 shops=4 fromO=15840 fromC=None fromU=8910 flagged=4
+robo|8910|pk1|unkn||کریستال 32.768 کیلو هرتز NC20610
+eca|9240|pk1|unkn||کریستال ساعت ریز 32.768KHZ سایز 2x6mm
+eca|9240|pk1|unkn||کریستال ساعت 32.768KHZ سایز 3x8mm
+robo|9590|pk1|unkn||کریستال 32.768 کیلو هرتز NC308
+robo|11700|pk1|unkn||کریستال 32.768 کیلو هرتز NC308
+robo|11800|pk1|unkn||کریستال 32.768 کیلو هرتز NC20610
+robo|12500|pk1|unkn||کریستال 32.768 کیلو هرتز NC308
+robo|12700|pk1|unkn||کریستال 32.768 کیلو هرتز NC20610
+volt|15840|pk1|orig||کریستال ساعت 32.768KHZ اورجینال
+robo|18000|pk1|unkn||کریستال 32.768 کیلوهرتز SMD سایز 3.2x1.5
+robo|18700|pk1|unkn||کریستال 32.768 کیلو هرتز NC308
+icka|36630|pk1|unkn||CRYSTAL 32.768KHZ-NC206 10PPM
+icka|36630|pk1|unkn||CRYSTAL 32.768 KHZ-NC308 10PPM
+icka|45760|pk1|unkn||Crystal 32.768KHZ-2X6MM
+robo|48700|pk1|unkn||کریستال 32.768 کیلوهرتز SMD سایز 4.1x1.5
+robo|48900|pk1|unkn||کریستال 32.768 کیلوهرتز SMD MC-306
+robo|49900|pk1|unkn||کریستال 32.768 کیلوهرتز SMD سایز 4.1x1.5
+robo|65100|pk1|unkn||کریستال 32.768 کیلوهرتز SMD سایز 4.1x1.5
+robo|84900|pk1|unkn||کریستال 32.768 کیلوهرتز MC-405
+robo|88500|pk1|unkn||کریستال 32.768 کیلوهرتز MC-405
+icka|197670|pk1|unkn|too_high|CRYSTAL 32.768 KHZ SMD
+robo|257000|pk1|unkn|too_high|کریستال 32.768 کیلوهرتز SMD MC-406
+icka|271480|pk1|unkn|too_high|Crystal 32.768KHZ SMD 0805
+icka|289080|pk1|unkn|too_high|Crystal 32.768KHZ SMD 1206
+### chip:KSD-301:TO-3 | form=chip offers=23 shops=1 fromO=None fromC=None fromU=78300 flagged=0
+eca|None|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 80 درجه 10 آمپر NC کد KSD-301
+eca|None|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 90 درجه 10 آمپر NC کد KSD-301
+eca|78300|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 45 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 50 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 60 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 65 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 110 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 45 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 100 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 110 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 120 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 140 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 90 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 80 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 100 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 40 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 120 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 140 درجه 10 آمپر NC کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 65 درجه 10 آمپر NO کد KSD-301
+eca|78900|pk1|unkn||ترموسوئیچ حرارتی قابلمه ای 50 درجه 10 آمپر NO کد KSD-301
+eca|122000|pk1|unkn||ترموسوئیچ حرارتی بدنه سرامیکی قابلمه ای 260 درجه 10 آمپر NC کد KSD-301
+eca|122000|pk1|unkn||ترموسوئیچ حرارتی بدنه سرامیکی قابلمه ای 270 درجه 10 آمپر NC کد KSD-301
+eca|144000|pk1|unkn||ترموسوئیچ حرارتی بدنه سرامیکی قابلمه ای 300 درجه 10 آمپر NC کد KSD-301
+### chip:LM393:DIP | form=chip offers=23 shops=6 fromO=201978 fromC=16300 fromU=44000 flagged=6
+icka|8668|pk1|unkn|too_low|LM393P
+volt|8965|pk1|unkn|too_low|آی سی LM393 پکیج DIP
+eca|10000|pk1|unkn|too_low|تراشه آپ امپ LM393 پکیج DIP
+elec|12717|pk1|copy|too_low|آیسی LM393P-copy
+robo|13300|pk1|copy|too_low|آی سی آپ امپ LM393 کپی
+robo|13400|pk1|copy|too_low|آی سی آپ امپ LM393 کپی
+robo|16300|pk1|copy||آی سی آپ امپ LM393 کپی
+robo|44000|pk1|unkn||آی سی مقایسه کننده ولتاژ LM393P
+robo|45000|pk1|unkn||آی سی مقایسه کننده ولتاژ LM393P
+elec|50852|pk1|unkn||آیسی LM393P
+icka|58850|pk1|unkn||LM393P
+robo|62400|pk1|unkn||آی سی مقایسه کننده ولتاژ LM393P
+icka|62920|pk1|unkn||LM393N DIP-8
+robo|66800|pk1|unkn||آی سی مقایسه کننده ولتاژ LM393N
+icka|69300|pk1|unkn||LM393N
+icka|69630|pk1|unkn||LM393P
+icka|80080|pk1|unkn||LM393N
+icka|85470|pk1|unkn||LM393P
+icka|88000|pk1|unkn||LM393N
+robo|107000|pk1|unkn||آی سی مقایسه کننده ولتاژ LM393P
+icka|109890|pk1|unkn||LM393P
+skyt|141660|pk1|orig||مقایسه کننده LM393P
+skyt|201978|pk1|orig||مقایسه کننده LM393N
+### module:QC3.0 CHARGER | form=module offers=23 shops=3 fromO=None fromC=None fromU=1710000 flagged=5
+eca|None|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با ON/OFF لمسی و نمایشگر ولتاژ
+eca|None|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با نمایشگر ولتاژ و کلید ON/OFF
+eca|None|pk1|unkn||شارژر USB خودرویی روپنلی گرد QC3.0 + Type-C با کلید ON/OFF و نشانگر ولتاژ
+robo|167000|pk1|orig|too_low|ماژول فست شارژ QC3.0 با پورت USB
+robo|190000|pk1|orig|too_low|ماژول فست شارژ QC3.0 با پورت USB
+robo|236000|pk1|orig|too_low|ماژول فست شارژ QC3.0 با پورت USB
+robo|238000|pk1|orig|too_low|ماژول فست شارژ QC3.0 با پورت USB
+robo|243000|pk1|orig|too_low|ماژول فست شارژ QC3.0 با پورت USB
+eca|1710000|pk1|unkn||شارژر USB خودرویی روپنلی گرد فلزی قرمز با دو خروجی فست شارژ QC3.0 با نمایشگر ولتاژ و کلید ON/OF
+eca|1770000|pk1|unkn||شارژر USB خودرویی روپنلی گرد QC3.0 + Type-C با نمایشگر ولتاژ و کلید ON/OFF
+volt|1908204|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با نشانگر ولتاژ
+eca|1930000|pk1|unkn||شارژر USB خودرویی روپنلی گرد آبی دو خروجی فست شارژ QC3.0 با نمایشگر ولتاژ و کلید ON/OFF
+eca|1990000|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با ON/OFF لمسی
+volt|1994037|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با ON/OFF لمسی و فیوز بین راهی
+eca|2000000|pk1|unkn||شارژر USB خودرویی روپنلی گرد با دو خروجی USB فست شارژ QC3.0 ولتاژ و کلید ON/OFF
+volt|2030966|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز QC3.0 + Type-C با نمایشگر ولتاژ و کلید ON/OFF
+volt|2047347|pk1|unkn||شارژر USB خودرویی روپنلی گرد QC3.0 + Type-C با کلید ON/OFF و نشانگر ولتاژ
+volt|2099777|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با نمایشگر ولتاژ و کلید ON/OFF
+eca|2100000|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با نشانگر ولتاژ
+volt|2109491|pk1|unkn||شارژر USB خودرویی روپنلی گرد آبی QC3.0 + Type-C با نمایشگر ولتاژ و کلید ON/OFF
+volt|2226241|pk1|unkn||شارژر USB خودرویی روپنلی گرد قرمز دو خروجی فست شارژ QC3.0 با ON/OFF لمسی، نمایشگر ولتاژ و فیوز 
+volt|2494390|pk1|unkn||شارژر USB خودرویی روپنلی دوبل فندکی و دو خروجی فست شارژ QC3.0 با ON/OFF لمسی
+eca|2540000|pk1|unkn||شارژر USB خودرویی روپنلی دوبل فندکی و دو خروجی فست شارژ QC3.0 با ON/OFF لمسی
+### chip:10CC: | form=chip offers=22 shops=3 fromO=665000 fromC=None fromU=308000 flagged=0
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV مشکی 10cc مارک Mechanic
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV سفید 10cc مارک Mechanic
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV زرد 10cc مارک Mechanic
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV قرمز 10cc مارک Mechanic
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV آبی 10cc مارک Mechanic
+eca|None|pk1|unkn||رنگ محافظ مدار چاپی UV سبز 10cc مارک Mechanic
+volt|241956|pk1|unkn||خمیر فلاکس سرنگی 10cc
+robo|308000|pk1|unkn||خمیر فلاکس 10CC سرنگی F.L.D
+eca|317000|pk1|unkn||خمیر فلاکس 10cc سرنگی F.L.D
+volt|320860|pk1|unkn||خمیر فلاکس سرنگی 10cc مرغوب
+robo|364000|pk1|unkn||خمیر فلاکس 10CC سرنگی F.L.D
+eca|385000|pk1|unkn||خمیر فلاکس 10cc سرنگی F.L.D مدل حرفه ای
+robo|411000|pk1|unkn||رنگ محافظ مدار چاپی UV سفید 10CC
+robo|665000|pk1|orig||رنگ محافظ مدار چاپی UV سبز 10CC
+robo|675000|pk1|unkn||رنگ محافظ مدار چاپی UV مشکی 10CC
+robo|679000|pk1|unkn||رنگ محافظ مدار چاپی UV مشکی 10CC
+robo|740000|pk1|orig||رنگ محافظ مدار چاپی UV آبی 10CC
+robo|746000|pk1|unkn||رنگ محافظ مدار چاپی UV قرمز 10CC
+robo|792000|pk1|unkn||رنگ محافظ مدار چاپی UV خردلی 10CC
+robo|893000|pk1|unkn||رنگ محافظ مدار چاپی UV آبی 10 سی سی RELIFE
+eca|919000|pk1|unkn||رنگ محافظ مدار چاپی UV سبز 10cc مدل SC55 مارک 2UUL
+robo|1390000|pk1|unkn||خمیر فلاکس 10CC سرنگی AMTECH
+### chip:IRF3205:TO-220 | form=chip offers=22 shops=6 fromO=102762 fromC=54200 fromU=52000 flagged=0
+icka|40370|pk1|unkn||IRF3205PBF
+elec|42000|pk1|copy||ماسفت IRF3205PBF-copy
+eca|52000|pk1|unkn||ماسفت IRF3205 نوع N-channel پکیج TO-220
+robo|54200|pk1|copy||ماسفت قدرت IRF3205 N-Channel کپی
+icka|55660|pk1|unkn||IRF3205
+robo|60300|pk1|copy||ماسفت قدرت IRF3205 N-Channel کپی
+icka|87780|pk1|unkn||IRF3205PBF
+icka|100870|pk1|unkn||IRF3205PBF
+skyt|102762|pk1|orig||ماسفت کانال N IRF3205PBF
+volt|108690|pk1|unkn||ترانزیستور ماسفت IRF3205PBF پکیج TO-220
+skyt|109818|pk1|orig||ماسفت کانال N IRF3205PBF
+icka|112970|pk1|unkn||IRF3205
+robo|116000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|124000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|127000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|128000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+robo|141000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+elec|142831|pk1|unkn||ماسفت IRF3205PBF
+icka|158840|pk1|unkn||IRF3205
+robo|159000|pk1|unkn||ماسفت قدرت IRF3205 N-Channel
+icka|209220|pk1|unkn||IRF3205
+icka|277200|pk1|unkn||IRF3205
+### chip:TIP41C:TO-220 | form=chip offers=22 shops=6 fromO=71010 fromC=31700 fromU=17270 flagged=0
+icka|17270|pk1|unkn||TIP41C
+eca|31300|pk1|unkn||ترانزیستور قدرت TIP41C نوع NPN پکیج TO-220
+robo|31700|pk1|copy||ترانزیستور TIP41C کپی
+elec|39455|pk1|copy||ترانزیستور TIP41C-copy
+robo|41200|pk1|copy||ترانزیستور TIP41C کپی
+robo|41300|pk1|copy||ترانزیستور TIP41C کپی
+robo|41400|pk1|copy||ترانزیستور TIP41C کپی
+icka|43450|pk1|unkn||TIP41C
+icka|43890|pk1|unkn||TIP41C
+robo|47400|pk1|copy||ترانزیستور TIP41C کپی
+volt|48928|pk1|unkn||ترانزیستور TIP41C پکیج TO-220
+skyt|71010|pk1|orig||ترانزیستور NPN TIP41C
+robo|73700|pk1|orig||ترانزیستور TIP41C
+robo|92100|pk1|orig||ترانزیستور TIP41C
+icka|103290|pk1|unkn||TIP41C
+robo|107000|pk1|orig||ترانزیستور TIP41C
+icka|113850|pk1|unkn||TIP41C
+elec|130589|pk1|unkn||ترانزیستور TIP41C
+robo|132000|pk1|orig||ترانزیستور TIP41C
+robo|132000|pk1|orig||ترانزیستور TIP41C
+icka|141900|pk1|unkn||TIP41C
+icka|202180|pk1|unkn||TIP41C
+### chip:ZGA12: | form=chip offers=22 shops=2 fromO=None fromC=None fromU=606000 flagged=1
+eca|None|pk1|unkn||موتور گیربکس ZGA12 100RPM
+eca|None|pk1|unkn||موتور گیربکس ZGA12 50RPM
+eca|None|pk1|unkn||موتور گیربکس ZGA12 600RPM
+eca|None|pk1|unkn||موتور گیربکس ZGA12 800RPM
+robo|22100|pk1|unkn|too_low|جا مینی موتوری ZGA12
+eca|606000|pk1|unkn||موتور گیربکس ZGA12 30RPM
+eca|606000|pk1|unkn||موتور گیربکس ZGA12 400RPM
+eca|606000|pk1|unkn||موتور گیربکس ZGA12 500RPM
+eca|606000|pk1|unkn||موتور گیربکس ZGA12 1000RPM
+eca|617000|pk1|unkn||موتور گیربکس ZGA12 300RPM
+eca|647000|pk1|unkn||موتور گیربکس ZGA12 200RPM
+robo|686000|pk1|unkn||موتور گیربکس 6 ولت 50 دور مینی ZGA12
+robo|850000|pk1|unkn||موتور گیربکس 6 ولت 200 دور مینی ZGA12
+robo|1090000|pk1|unkn||موتور گیربکس 6 ولت 380 دور مینی ZGA12
+robo|1130000|pk1|unkn||موتور گیربکس 6 ولت 10 دور مینی ZGA12
+robo|1320000|pk1|unkn||موتور گیربکس 6 ولت 800 دور مینی ZGA12
+robo|1320000|pk1|unkn||موتور گیربکس 6 ولت 400 دور مینی ZGA12
+robo|1330000|pk1|unkn||موتور گیربکس 6 ولت 330 دور مینی ZGA12
+robo|1330000|pk1|unkn||موتور گیربکس 6 ولت 800 دور مینی ZGA12
+robo|1330000|pk1|unkn||موتور گیربکس 6 ولت 400 دور مینی ZGA12
+robo|1450000|pk1|unkn||موتور گیربکس 6 ولت 330 دور مینی ZGA12
+robo|2700000|pk1|unkn||موتور گیربکس 6 ولت 140 دور مینی ZGA12
+### module:CP2102 MODULE | form=module offers=22 shops=6 fromO=433000 fromC=None fromU=280000 flagged=0
+giga|None|pk1|unkn||ماژول مبدل USB به TTL با تراشه CP2102 برد مشکی دارای پین DTR
+eca|None|pk1|unkn||ماژول مبدل USB به سریال CP2102 میکرو USB
+robo|280000|pk1|unkn||ماژول مبدل Micro USB به سریال TTL با تراشه CP2102
+robo|401000|pk1|unkn||ماژول مبدل USB به سریال TTL تراشه CP2102 به همراه سیم جامپر
+giga|403000|pk10|unkn||ماژول USB به TTL با تراشه CP2102 فروش عمده (بسته 10 عددی)
+giga|403000|pk10|unkn||ماژول USB به TTL با تراشه CP2102 - بسته 10 عددی
+robo|404000|pk1|unkn||ماژول مبدل USB به سریال TTL تراشه CP2102 به همراه سیم جامپر
+giga|420000|pk1|unkn||ماژول USB به TTL با تراشه CP2102 - بسته 1 عددی (تکی)
+robo|433000|pk1|orig||ماژول مبدل USB به سریال TTL تراشه CP2102
+volt|438951|pk1|unkn||مبدل USB به سریال CP2102
+eca|443000|pk1|unkn||ماژول مبدل USB به TTL با تراشه CP2102
+robo|459000|pk1|unkn||ماژول مبدل USB به سریال TTL تراشه CP2102 به همراه سیم جامپر
+robo|539000|pk1|orig||ماژول مبدل USB به سریال TTL تراشه CP2102
+robo|576000|pk1|orig||ماژول مبدل USB به سریال TTL تراشه CP2102
+robo|576000|pk1|unkn||ماژول مبدل USB به سریال TTL تراشه CP2102 برد مشکی
+volt|603540|pk1|unkn||کابل مبدل USB به سریال TTL مدل CP2102
+skyt|609300|pk1|orig||ماژول مبدل دیتای سریال USB to Serial Converter Module (CP2102) USB-A
+robo|672000|pk1|orig||ماژول مبدل چند کاره USB / TTL / RS232 / RS485 با تراشه CP2102
+giga|726000|pk1|unkn||کابل مبدل USB به TTL با تراشه CP2102
+robo|753000|pk1|orig||ماژول مبدل چند کاره USB / TTL / RS232 / RS485 با تراشه CP2102
+robo|862000|pk1|orig||ماژول مبدل چند کاره USB / TTL / RS232 / RS485 با تراشه CP2102
+icka|876040|pk1|unkn||USB to Serial CP2102 RED Module
+### passive:crystal 8mhz | form=passive offers=22 shops=3 fromO=18681 fromC=None fromU=12200 flagged=5
+eca|12200|pk1|unkn||کریستال 8MHZ پکیج HC-49US
+volt|13530|pk1|unkn||کریستال 8MHZ پکیج HC-49US
+robo|13900|pk1|unkn||کریستال 8 مگاهرتز
+robo|14100|pk1|unkn||کریستال 8 مگاهرتز پکیج HC-49U
+robo|15000|pk1|unkn||کریستال کوتاه 8MHZ 10PPM
+robo|15500|pk1|unkn||کریستال 8 مگاهرتز
+robo|16100|pk1|unkn||کریستال 8 مگاهرتز
+eca|18400|pk1|unkn||کریستال 8MHZ SMD پکیج HC-49USM
+volt|18681|pk1|orig||کریستال 8MHz SMD پکیج HC-49USM اورجینال
+robo|19400|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|20000|pk1|unkn||کریستال 8 مگاهرتز
+robo|22600|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|23300|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|24700|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|27200|pk1|unkn||کریستال 8 مگاهرتز
+robo|116000|pk1|unkn||کریستال 8 مگاهرتز SMD سایز 20PPM 7x5
+robo|134000|pk1|unkn||کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|165000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز
+robo|167000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|199000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز
+robo|203000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|380000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 5x3.2
+### board:Arduino Mega 2560 | form=board offers=21 shops=5 fromO=3400000 fromC=4418280 fromU=1980000 flagged=0
+eca|None|pk1|unkn||برد آردوینو مگا 2560 Arduino MEGA CH340
+eca|None|pk1|unkn||برد آردوینو مگا 2560 Arduino Mega R3 با میکروکنترلر ATmega2560
+icka|1980000|pk1|unkn||ARDUINO MEGA
+icka|3060090|pk1|unkn||ARDUINO MEGA2560 CH340G
+volt|3190398|pk1|unkn||برد آردوینو مگا 2560 – Arduino Mega2560 R3
+volt|3211522|pk1|unkn||آردوینو مگا 2560 – Arduino MEGA2560 CH340G
+robo|3400000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+icka|3634510|pk1|unkn||ARDUINO MEGA2560 R3
+robo|3780000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+robo|3840000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+robo|3960000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+icka|4074510|pk1|unkn||ARDUINO MEGA2560
+eca|4090000|pk1|unkn||برد آردوینو مگا 2560 Arduino MEGA CH340 دارای کانکتور USB Type-C
+skyt|4418280|pk1|copy||برد توسعه آردینو ARDUINO MEGA2560 R3 CH340
+robo|4660000|pk1|orig||برد آردوینو مگا Arduino MEGA2560 CH340G
+robo|4680000|pk1|orig||برد آردوینو مگا Arduino MEGA2560 CH340G
+skyt|5623500|pk1|orig||برد توسعه آردوینو مگا Arduino Mega2560 R3
+icka|5797880|pk1|unkn||ARDUINO MEGA 2560 (CH340)
+icka|5797880|pk1|unkn||ARDUINO MEGA 2560 R3
+icka|5846170|pk1|unkn||ARDUINO MEGA2560
+robo|18700000|pk1|orig||برد آردوینو مگا MEGA 2560
+### chip:1N4148:THT | form=chip offers=21 shops=6 fromO=1830 fromC=None fromU=1012 flagged=3
+eca|546|pk6250|unkn|too_low|دیود 1N4148 بدون چاپ پلاریته بسته6250 تایی
+icka|1012|pk1|unkn||1n4148
+icka|1331|pk1|unkn||1N4148
+eca|1480|pk1|unkn||دیود 1N4148
+volt|1489|pk1|unkn||دیود 1N4148 پکیج DIP
+robo|1830|pk1|orig||دیود 1N4148
+giga|1860|pk100|unkn||دیود 1N4148 DO35 فروش عمده (بسته 100 عددی)
+giga|1860|pk100|unkn||دیود 1N4148 DO35 - بسته 100 عددی
+robo|2300|pk1|orig||دیود 1N4148
+robo|2350|pk1|orig||دیود 1N4148
+robo|2620|pk1|orig||دیود 1N4148
+giga|2660|pk1|unkn||دیود 1N4148 DO35 - بسته 1 عددی (تکی)
+icka|2684|pk1|unkn||1N4148
+robo|2740|pk1|orig||دیود 1N4148
+icka|2750|pk1|unkn||1N4148
+robo|3370|pk1|orig||دیود 1N4148
+skyt|3661|pk1|orig||یکسوکننده زنر 1N4148
+icka|4246|pk1|unkn||1N4148
+robo|4270|pk1|orig||دیود 1N4148
+robo|21100|pk1|orig|too_high|دیود 1N4148
+robo|90000|pk1|orig|too_high|دیود 1N4148

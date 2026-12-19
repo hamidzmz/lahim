@@ -1,0 +1,41 @@
+part_key	source	offers	verdict	defect_kinds	note
+chip:7-SEGMENT:	top40	64	WRONG_MERGE	K1	64 single 7-segment displays: common anode vs cathode, 1310 vs 2013 vs 3015 size, colours, 1 or 4 digits
+chip:7805:TO-220	top40	41	OK		L7805CV/LM7805/7805 one part; spread 9,691-162,000 is shop pricing; 2 flagged
+chip:100G:SMD	top40	40	WRONG_MERGE	K1	40 offers: solder wire 0.4/0.5/0.8 mm, etching powders, flux, soldering oil; all '100 g'; 6 priced too_low; SMD comes from a solder-wire title
+chip:DS18B20:TO-92	top40	39	MINOR_MIX	K3	about 14 of 39 are waterproof probes/cables, a steel cover (90,100, shown as the lowest original price) and an audio-plug lead, not the TO-92 chip
+module:TP4056 CHARGER	top40	38	MINOR_MIX	K3	3 of 38 differ: 2 A charge/discharge+boost, 6-channel board, board with battery holder; Type-C/micro connector is an attribute
+chip:ULN2003:DIP	top40	36	MINOR_MIX	K5	1 of 36 says SMD ('ULN2003A - SMD' 94,050)
+module:PAM8403 MODULE	top40	36	MINOR_MIX	K3	2 Bluetooth amplifier boards (596,000; 1,099,692 flagged) among plain stereo modules
+board:Arduino Uno	top40	35	MINOR_MIX	K2,K3,K8	CH340 clones and R3 together by owner decision; also 'ARDUINO UNO SMD (ATMEGA328PB)', an 'Uno + USB cable' kit; genuine 17.1M and 9.8M (original) priced against 833k clones
+chip:LM324:DIP	top40	35	OK		LM324N/P; 25-packs priced per piece
+board:Arduino Nano	top40	33	MINOR_MIX	K2	3-4 of 33 differ: 'Nano mini' x3, ATMEGA168 variant, FT232 board 9,260,240 flagged too_high
+chip:1N4007:THT	top40	33	OK		packs of 1/1000/5000 priced per piece (1,900-3,660); 55,900 flagged
+chip:LM317:TO-220	top40	33	OK		LM317T / LM317 TO-220
+chip:250G:	top40	31	WRONG_MERGE	K1	31 offers: solder wire 250 g, etching powder, a hammer, all '250 g'
+chip:DB15:	top40	31	WRONG_MERGE	K1	31 VGA/DB15 sockets: male vs female, straight vs right-angle vs ribbon-cable: different products
+chip:LM2576T:TO-220	top40	31	WRONG_MERGE	K6	LM2576T 3.3 V / 5 V / 12 V / ADJ are different parts; titles of all four versions share one group
+chip:TIP122:TO-220	top40	31	OK		TIP122 copies and unknown
+chip:555:DIP	top40	30	OK		NE555N/P; 7 flagged
+chip:BD139:DIP	top40	28	WRONG_LABEL	K5	BD139 is TO-126; titles say TO-126 (5) and the key says DIP: 'TO-126' is not in the package list, DIP taken from one shop package field
+module:LM2596 BUCK CONVERTER	top40	28	MINOR_MIX	K2	display versions (398k-1.26M), current-limit versions and one 2-chip LM2596+LM2577 board (781,000 for 10) lumped with the plain module (155k)
+chip:LM358:DIP	top40	27	OK		LM358N/P
+chip:ULN2803:DIP	top40	27	MINOR_MIX	K5,K8	1 SMD 'ULN2803AG SMD'; ULN2803APG at 446,000-562,000 unflagged vs median about 95,000
+chip:7812:TO-220	top40	26	OK		
+module:WS2812 MODULE	top40	26	WRONG_MERGE	K2,K7	LED ring 8/12/16/24, linear 8, single, 7-LED: different products; 'N تایی' read as a pack of N so the unit price is price/N (12,325 for an 8-LED ring)
+module:XL4015 BUCK CONVERTER	top40	26	OK		with/without display and charge control are variants of one module (252k-1.22M)
+module:NRF24L01 MODULE	top40	25	MINOR_MIX	K3	USB adapter for NRF24L01 (968,000), PA+LNA antenna board (535,000), SMD mini; 4,580,000 'large' flagged
+board:NodeMCU ESP8266	top40	24	MINOR_MIX	K3	1 bare 'ESP8266-07' module among NodeMCU boards; CH340 vs CP2102 is an attribute by rule
+chip:BD140:TO-220	top40	24	WRONG_LABEL	K5	BD140 is TO-126: titles say TO-126 (4); key says TO-220 (and 1 offer under DIP)
+passive:capacitor electrolytic 1000µf 16v	top40	24	OK		
+passive:crystal 32.768khz	top40	24	MINOR_MIX	K4	3 SMD 0805/1206 oscillator-priced listings (197k-289k) flagged too_high
+chip:KSD-301:TO-3	top40	23	WRONG_MERGE	K2	23 thermoswitches with different trip temperature (45-300 deg) and NO/NC: different parts; 'TO-3' comes from the word قابلمه
+chip:LM393:DIP	top40	23	OK		LM393N/P
+module:QC3.0 CHARGER	top40	23	MINOR_MIX	K3	21 car USB panel chargers and 2 bare QC3.0 modules (190,000; 238,000 flagged too_low)
+chip:10CC:	top40	22	WRONG_MERGE	K1	22 offers: UV solder-mask paint in 6 colours and flux syringes, all '10 cc'
+chip:IRF3205:TO-220	top40	22	OK		IRF3205 / IRF3205PBF
+chip:TIP41C:TO-220	top40	22	OK		
+chip:ZGA12:	top40	22	WRONG_MERGE	K1,K2	22 gear motors of different RPM (10-1000), 6 V; one motor holder (22,100 flagged); 606,000-2,700,000
+module:CP2102 MODULE	top40	22	MINOR_MIX	K3	USB-TTL cable (726,000), RS232/485 multi-converter (862,000)
+passive:crystal 8mhz	top40	22	MINOR_MIX	K4	4 SMD 7x5/5x3.2 active oscillators (134k-380k, 3 flagged) next to 12k-27k crystals
+board:Arduino Mega 2560	top40	21	OK		owner decision (CH340 same part); bare 'ARDUINO MEGA' 1,980,000 stays (model not stated)
+chip:1N4148:THT	top40	21	OK		pack of 6250 at 546 per piece flagged too_low; 90,000 flagged

@@ -1,0 +1,24 @@
+﻿parts total 32294 with >=3 offers 3677
+copy_dearer_than_original: 6 groups
+    board:Arduino Uno                              35 orig 833000 copy 1135462 
+    module:HC05 MODULE                             23 orig 500000 copy 600000 
+    board:Arduino Mega 2560                        21 orig 3400000 copy 4418280 
+    chip:IRF640N:TO-220                            12 orig 61580 copy 85703 
+    chip:C945:SMD                                  7 orig 1170 copy 2170 
+    passive:capacitor electrolytic 470µf 10v       7 orig 4420 copy 8980 
+pack_sizes_mixed: 258 groups
+    chip:7805:TO-220                               41 [1, 50] 
+    module:TP4056 CHARGER                          38 [1, 200] 
+    chip:ULN2003:DIP                               36 [1, 50] 
+    module:PAM8403 MODULE                          36 [1, 20, 50] 
+    board:Arduino Uno                              35 [1, 20] 
+    chip:LM324:DIP                                 35 [1, 25] 
+    board:Arduino Nano                             33 [1, 20] 
+    chip:1N4007:THT                                33 [1, 1000, 5000] 
+unflagged_price_outlier: 1 groups
+    board:Arduino Uno                              35 2 high / 0 low vs median 1190000 
+mixed_package_in_chip_group: 4 groups
+    chip:MAX232:DIP                                9 {'DIP': 2, 'SMD': 5} 
+    chip:78M05:TO-252                              7 {'TO-252': 3, 'SMD': 2} 
+    chip:AMS1117-3.3:TO-252                        6 {'TO-252': 6, 'SMD': 5} 
+    chip:LM317:TO-252                              4 {'TO-252': 4, 'SMD': 2} 
