@@ -163,6 +163,7 @@ _NOT_MPN = re.compile(
     r"|D2PAK|IPAK|TO-?3PE"
     r"|\d+(\.\d+)?-\d+(\.\d+)?V"
     r"|\d+(\.\d+)?KG\.?CM|\d+P\d+C"
+    r"|DIP-W-\d+|\d+K?M?OHM|SMD-SO\d+|DIN\d{3,5}|GX\d{2}|RG-?\d{2,3}|CAT\d[A-Z]?|UL\d{3,5}|\d+AWG|\d+-CONTACT|SMD\d{4}|\d+-TOW"
     r"|\d+(\.\d+)?(G|GR|KG|CC|ML|LM|PPM)|DB(9|15|25|37)|RJ(11|12|45)|AWG-?\d+[A-Z]?|OD\d+MM|NEMA(8|11|14|17|23|34)"
     r"|USB\d(\.\d)?|\d+-(SEGMENT|PIN|LIGHT)"
     r"|\d+/\d+W?|R\d|\d+(\.\d+)?X\d+(\.\d+)?(X\d+(\.\d+)?)?(MM|CM|M)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",

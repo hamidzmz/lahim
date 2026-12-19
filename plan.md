@@ -54,6 +54,8 @@ Fixes after run 4 (spec section 10): MSOP, VSSOP and QSOP join the SSOP guard; t
 
 Owner decision (chat of 2026-12-19, answering "Accept the last verifier verdict and take the open items later?"): **"Accept"**. Recorded as: the run 4 verdict (FAIL, latent items only, judged non-blocking) is accepted, and the open latent items go to a follow-up intent. No fifth run. The status stays `IN_PROGRESS`, not `VERIFIED`, because no independent run passed; nothing is merged, pushed or rebuilt. The owner's answer did not separately name the spec section 6 thresholds or the saved-link churn below, so they are listed as open for the owner.
 
+After run 4 and the owner's acceptance, the owner asked for the new crawl (run 2026-12-19) to be added to the product and the grouping hand-checked. A provisional build on a scratch copy found and fixed defects specific to the new data (ickala shorthand resistors, standards and cable types read as chips, `A60KTYZ` motors, more relay models); see `docs/reports/2026-12-19-new-crawl-grouping-check.md`. **Those changes have had no independent verifier run.** Skytech is still crawling, so no snapshot was committed, pushed or deployed.
+
 Owner waivers wanted (not separately answered): spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.

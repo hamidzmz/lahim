@@ -86,9 +86,28 @@ def _first_part_number_at(text: str) -> int:
     return len(text)
 
 
+# ickala writes resistors as "R10K 0805 5%" or "R47k-3W": the value is glued to an R, the size, tolerance or power follows.
+_SHORT_RESISTOR = re.compile(r"^R(\d+(?:\.\d+)?)([KMR]?)(\d*)(?=[\s\-_/]|$)", re.I)
+_SHORT_RESISTOR_MORE = re.compile(r"\b(?:0201|0402|0603|0805|1206|1210|2010|2512)\b|\d+(?:\.\d+)?\s*%|-\d+(?:\.\d+)?\s*W\b", re.I)
+
+
+def short_resistor(text: str):
+    """(value, multiplier, watt, size) for an "R10K 0805 5%" title, else None. A bare "R250-B" is not enough."""
+    m = _SHORT_RESISTOR.match(text.strip())
+    if not m or not _SHORT_RESISTOR_MORE.search(text):
+        return None
+    value = f"{m.group(1)}.{m.group(3)}" if m.group(3) else m.group(1)
+    mult = {"K": "k", "M": "M", "R": ""}.get(m.group(2).upper(), "")
+    watt = re.search(r"-(\d+(?:\.\d+)?)\s*W\b", text, re.I)
+    size = re.search(r"\b(0201|0402|0603|0805|1206|1210|2010|2512)\b", text)
+    return value, mult, (watt.group(1) if watt else ""), (size.group(1) if size else "")
+
+
 def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
     text = clean_text(title)
     cat = clean_text(category)
+    if short_resistor(text):
+        return "passive", "shorthand resistor title (R10K 0805 5%)"
     if _ACCESSORY.search(text):
         return "accessory", "title names an accessory (shield/case/tester/programmer/kit)"
     if _KIT.search(text) and not re.match(r"\s*(?:ماژول|module)", text, re.I):
@@ -482,6 +501,14 @@ _NOT_A_RESISTOR = re.compile(
 def passive_identity(title: str, package: str) -> tuple[str, float, str]:
     text = clean_text(title)
     low = text.lower()
+    short = short_resistor(text)
+    if short:
+        value, mult, watt, size = short
+        pkg = package or ("SMD" if size else "THT")
+        if pkg.upper() == "AXIAL":
+            pkg = "THT"
+        return (f"resistor {value}{mult}Ω {watt + 'W' if watt else ''} {size or pkg}".replace("  ", " "),
+                0.8 if watt or size else 0.65, "shorthand resistor value parsed")
     if re.search(r"مقاومت|resistor", low) and not _NOT_A_RESISTOR.search(low):
         m = re.search(r"(\d+(?:\.\d+)?)\s*(k|m|r|کیلو|مگا)?\s*(?:اهم|ohm|Ω)", low) or re.search(
             r"\b(\d+(?:\.\d+)?)(k|m|r)\b", low)
@@ -655,10 +682,10 @@ def _first(pattern: str, suffix: str):
 
 
 _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
-    (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|\d+KTYZ)$"), _motor_spec),
+    (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|[A-Z]?\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?301$"), _temperature_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
-    (re.compile(r"^(?:HLS6-23F|G5V-1)$"), lambda t: _coil_spec(t)),
+    (re.compile(r"^(?:HLS6-23F|G5V-1|G2RL-1-E|G5NB-1A-E|JQC-3FP|HJR-3FF-S-Z|HJR-78F-S-Z|JZC-22F|TR5V)$"), lambda t: _coil_spec(t)),
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
 ]
 

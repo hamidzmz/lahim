@@ -440,3 +440,59 @@ def test_other_small_outline_cases_are_not_moved_into_soic(word):
     resolve_packages(idents)
     assert idents[0].key.endswith(":SOIC")
     assert not idents[4].key.endswith(":SOIC")
+
+
+# --- the 2026-12-19 crawl brought ickala's whole catalog: shorthand passives, standards and cable types ---------------
+@pytest.mark.parametrize("a, b", [
+    ("R10K 0402 5%", "R10K 0805 5%"),
+    ("R10K 0805 5%", "R4.7K 0805 5%"),
+    ("R100 0805 5%", "R100 1206 5%"),
+    ("R47k-3W", "R47k-2W"),
+])
+def test_shorthand_resistors_differ_by_value_size_and_power(a, b):
+    assert key(a) != key(b)
+
+
+def test_shorthand_resistors_of_one_value_and_size_are_one_part_whatever_the_tolerance():
+    assert key("R10K 0805 5%") == key("R10k 0805 1%") == key("مقاومت 10 کیلو اهم SMD 0805")
+    assert key("R10K 0805 5%").startswith("passive:resistor 10kω")
+
+
+def test_a_bare_r_token_is_not_a_resistor():
+    assert not key("R250-B").startswith("passive:")
+
+
+@pytest.mark.parametrize("token", ["DIN41612", "GX16", "GX12", "RG58", "RG-174", "CAT6", "CAT6A", "UL1332", "24AWG", "16AWG",
+                                   "2-CONTACT", "SMD5050", "SMD3528", "3000-TOW"])
+def test_connector_standards_cable_types_and_strip_codes_are_spec_tokens(token):
+    assert is_spec_token(token)
+
+
+@pytest.mark.parametrize("token", ["CAT24C256", "CAT809", "GX1234", "RG2", "DIN74HC"])
+def test_real_part_numbers_that_look_like_those_are_not(token):
+    assert not is_spec_token(token)
+
+
+def test_a60ktyz_motors_are_keyed_by_speed():
+    assert key("موتور گیربکس A60KTYZ 220V 15 RPM") != key("موتور گیربکس A60KTYZ 220V 50 RPM")
+    assert key("موتور گیربکس A60KTYZ 220V 15 RPM") == key("موتور گیربکس 220 ولت 15RPM مدل A60KTYZ")
+
+
+def test_relays_of_more_models_differ_by_coil_voltage():
+    assert key("HJR-3FF-S-Z 12V") != key("HJR-3FF-S-Z 24V")
+    assert key("JQC-3FP 12V T73") != key("JQC-3FP 5V T73")
+
+
+@pytest.mark.parametrize("token", ["DIP-W-24", "DIP-W-40", "100KOHM", "10MOHM", "SMD-SO14", "SMD-SO16"])
+def test_more_package_and_value_words_are_spec_tokens(token):
+    assert is_spec_token(token)
+
+
+def test_unrelated_chips_that_share_a_package_word_do_not_share_a_page():
+    assert key("D3636-1 Intel Ceramic DIP-W-24") != key("SN74181N DIP-W-24")
+    assert key("آی سی گیت منطقی 4001 پکیج SMD-SO14") != key("آی سی گیت منطقی 7400 پکیج SMD-SO14")
+    assert key("TRIMPOT 100KOHM TOP ADJUST") != key("ولوم یکدور فلزی B104M RV12YN 100Kohm")
+
+
+def test_g2rl_relays_differ_by_coil_voltage():
+    assert key("G2RL-1-E 24V") != key("G2RL-1-E 12VDC")
