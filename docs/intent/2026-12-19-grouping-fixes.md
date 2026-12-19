@@ -3,9 +3,9 @@
 - **Date**: 2026-12-19
 - **Author**: Claude (side session, drafted from `docs/reports/2026-12-19-grouping-review.md`)
 - **Branch**: `fix/grouping-review-defects` (to be created at implementation; this record lives on `docs/grouping-fixes-spec`)
-- **Status**: Draft
-- **Authorized-By**: pending
-- **Authorization Evidence**: pending. The review was requested by the Product Owner on 2026-12-19, and the owner answered "Yes, draft fixes" to drafting this chain. That approves the drafting only, not any rule change.
+- **Status**: Approved (implementation in progress)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization Evidence**: chat of 2026-12-19, in the session that started this work. After that session reported the draft chain (`Authorized-By` pending, six open decisions) and asked "Do you want me to list them for you?", the owner replied "Yes, fix them". That session relayed the reply to this one and named it as approval to implement. I read the reply in that session's transcript. Note the question it answered was about listing the decisions, so the wording is read as "go ahead and fix the defects"; the owner gave no separate answer to the six decisions, so the spec's recommended options are used as defaults (section 7).
 
 ---
 
@@ -95,7 +95,9 @@
 
 ---
 
-## 7. Open Owner Decisions
+## 7. Owner Decisions (defaults taken from "Yes, fix them", 2026-12-19)
+
+The owner did not answer these separately. The spec's recommended options were taken as defaults; the owner can still reverse any of them. Decisions 1 and 2 stay exactly as today.
 
 1. **LM2596 modules**: keep display, current-limit (CC-CV), HV and fixed-12 V versions on one page (today, by the rubric) or split them? The card check shows 22 of Lahim's 48 merged Torob cards are exactly this. Splitting makes pages more exact and adds repeated pages.
 2. **ESP32 boards**: S3, C3, C6 and display boards share one page per chip; 13 merged cards. Split by board model (DevKitC, Super Mini, specific Waveshare boards) or keep per chip?

@@ -3,7 +3,7 @@
 - **Document ID**: SPEC-20261219-GROUPING-FIXES
 - **Date**: 2026-12-19
 - **Author**: Claude (side session)
-- **Status**: Draft (not approved; section 9 lists the owner decisions that gate implementation)
+- **Status**: Approved for implementation by "Yes, fix them" (owner, chat of 2026-12-19); section 9 records the defaults taken
 - **Target Branch**: `fix/grouping-review-defects` (created at implementation)
 - **Intent Reference**: `docs/intent/2026-12-19-grouping-fixes.md`
 - **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/` (dumps, verdict TSVs, detector output). Counts below are from that report on the snapshot of 2026-12-17 (51,115 offers, 32,032 parts).
@@ -182,7 +182,9 @@ Failure taxonomy as in `.claude/rules/agent-independent-verification.md`. A flak
 
 ---
 
-## 9. Open Owner Decisions (gate for implementation)
+## 9. Owner Decisions (defaults taken from "Yes, fix them")
+
+The owner approved fixing the defects but gave no separate answer to these. Defaults used: 1 and 2 unchanged (not touched), 3 = D1 Option A with B, 4 = own keys for SOT-223, SOT-89 and TO-263, 5 = one piece, 6 = re-derive `pack_qty` offline but do not rebuild or commit `data/parts.db`, push or merge yet (a fresh full crawl is running; the new snapshot is built from it after these rule changes).
 
 1. LM2596 modules: keep display, current-limit, HV and fixed-12 V versions together (today) or split them. Not changed by this spec unless answered.
 2. ESP32 boards: one page per chip (today) or one per board model. Not changed unless answered.
@@ -190,3 +192,27 @@ Failure taxonomy as in `.claude/rules/agent-independent-verification.md`. A flak
 4. D5: own keys for SOT-223, SOT-89 and TO-263 (recommended) or fold into the `SMD` key.
 5. D6: for sets and position counts ("سیم برد بوردی 65 تایی", "دیپ سوئیچ 10 تایی"), keep one piece (recommended) or divide.
 6. Whether to rebuild and commit a new `data/parts.db` (Git LFS) after the merge, and whether D6 re-derives `pack_qty` offline (recommended) or waits for the next crawl.
+
+---
+
+## 10. Implementation notes (deviations from sections 4 and 9, found while measuring)
+
+Recorded so the spec matches the code at the implementing commit.
+
+- **D6 guard nouns narrowed.** The first version also guarded `ترمینال`, `پین هدر`, `ولوم` and `کانکتور`. The offline re-derivation list showed those hits are mostly real packs ("ولوم 5 تایی هولدر دار مدل P120" at 35,600 is a 5-pack; "ترمینال بلندگو 4 تایی" is probably a 4-pack), so only nouns seen to count positions or elements stay: DIP and piano switch, LED module or ring, breaker panel, LED string. 85 offers are corrected (54 DIP switches, the LED modules and rings, the breaker panels), against about 100 to 130 estimated in the report.
+- **D2e module hyphen is corpus-aware.** A blanket hyphen strip renamed 296 module keys (582 offers) to merge about ten. It now runs in `resolve_packages` and joins `HC-05` to `HC05` only when both spellings are in the build.
+- **Generic SMD package field.** A shop's own package field of `SMD` is weaker than a specific case in the title (`SOT-223`, `SOT-89`, `TO-263`, `SOIC`, ...): 16 SOT-223 and 11 SOT-89 titles were still keyed `SMD` after D5 for this reason.
+- **`S` suffix.** `LM2575/76/96` ending in `S` is TO-263 (`T` is TO-220). Without it, after TO-263 became a package the bare `LM2596S-ADJ` titles dropped from 16 offers in one page to 7 package-less ones, because the family no longer had one dominant package.
+- **`LQFP` and `TQFP`.** The title regex reads both words as `TQFP`, the STM32 suffix table returns `LQFP`; when both appear the part-number suffix wins, which keeps the existing test for `chip:STM32F103C8:LQFP` unchanged (no existing test was edited).
+- **`AMS1117CD`.** The voltage rule keeps the `CD` (TO-252) family separate from `AMS1117`, as the old data did.
+- **D1 Option B scope.** The series table covers `ZG[AB]nn`, `25GA`, `nnKTYZ` (RPM), `KSD-301` (temperature, NO/NC), `KFnnn` (pins, pitch), `HLS6-23F` (coil voltage), `HD44780`, `ST7789V`, `ST7920` (size). The gear motors are keyed by RPM only, because voltage is missing from many titles and would split the same motor.
+- **Not done (as specified):** word-order normalization of `unknown:` keys; the `ATMEGA328P-U` suffix; Option C; the LM2596 and ESP32 variant questions.
+- **Residual groups** the review called wrong merges that no rule here addresses: `module:WS2812 MODULE`, `module:ST7789V DRIVER`, `chip:P120`, `module:XH-M543 MODULE`, `passive:crystal 25.000mhz`. They are candidates for a follow-up intent.
+
+### Changes after verifier run 1 (FAIL on `f7ee10c`, findings F1 to F9)
+
+- **D4 thermistors**: no shared `passive:thermistor …` page. The key mixed SMD, bead, axial and waterproof-probe thermistors (F3) and its English name had no Persian label (F2, `web/src/lib/labels.ts` `PASSIVE_FA`). Thermistors now keep a title key like arrays and pots, so the spec's "own key" sentence in D4 is withdrawn. No web change.
+- **D3 rules** live in `_VOLTAGE_RULES`, consulted by `chip_identity` only. `_pick_mpn` once preferred `LM2596` over a module's own model (`HW411`) because a rule recognised it (F4).
+- **D2b denominator** counts TO-252, TO-263, SOT-89 and SOT-223 as specific SMD cases, so "LM317 SMD" is no longer guessed to be SOIC (F5).
+- **D1B motors**: RPM keeps decimals (7.5 is not 5; F1) and the voltage joins the key when the title states it (F6); `G5V-1` joins the relay series; `4KG.CM` and `6P4C` are spec tokens (F9).
+- **Spec section 6 thresholds not met, for the owner to waive or set again (F7)**: audit "copy dearer than original" is 6 against 5 (the new group is `module:HC05 MODULE`, a 535k original against a 600k copy from the shops' own labels, after `HC-05` and `HC05` merged); the non-part chip candidates fell from 273 to 212 groups, not under 100 (the rest are mostly coherent model-number groups such as servos and switches, which Option C would cut); S5 word-order variants of `unknown:` keys rose from 257 to 263 groups because arrays and thermistors now have title keys; the spec's hand-verdict re-read was done only for the 20 groups that were wrong merges (15 coherent now), not for all 160.

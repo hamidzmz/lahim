@@ -180,19 +180,24 @@ _CHIP_RULES: list[tuple[re.Pattern[str], callable]] = [
      lambda m: (m.group(1), {"A": "DIP", "AN": "DIP", "APG": "DIP", "AG": "SOIC", "D": "SOIC", "AFWG": "SOIC"}.get(m.group(2) or ""))),
     (re.compile(r"^(1N\d{3,4}[A-Z]?)(-T|-TP|RLG|G)?$"), lambda m: (m.group(1), None)),
     (re.compile(r"^(2N\d{3,4}A?|BC\d{3}[A-C]?|BD\d{3}|TIP\d{2,3}[A-C]?|MJE\d{3,5}[A-Z]?)$"), lambda m: (m.group(1), None)),
-    # Fixed-voltage versions are different parts: LM2576T-5.0 is not LM2576T-12 (spellings -5, -5V, -5.0 are one).
-    (re.compile(r"^(LM25(?:75|76|96)(?:HV)?[ST]?)(?:-?(3\.3|5\.0|5|12|15|ADJ)V?)?$"),
-     lambda m: (m.group(1) + (f"-{_volt(m.group(2))}" if m.group(2) else ""),
-                {"T": "TO-220", "S": "TO-263"}.get(m.group(1)[-1]))),
-    (re.compile(r"^((?:LM|AMS)1117(?:CD)?)(?:-?(1\.2|1\.5|1\.8|2\.5|2\.85|3\.3|5\.0|5|ADJ)V?)?$"),
-     lambda m: (m.group(1) + (f"-{_volt(m.group(2))}" if m.group(2) else ""), None)),
     # Suffix T = TO-220, K = TO-3 metal can (LM317K, LM338K): a K part never joins the TO-220 or SMD group.
     (re.compile(r"^(LM317|LM337|LM338|LM350|LM1117|AMS1117)(T|K|-3\.3|-5\.0|-ADJ)?$"),
      lambda m: (m.group(1) + (m.group(2) if m.group(2) and m.group(2).startswith("-") else ""),
                 {"T": "TO-220", "K": "TO-3"}.get(m.group(2) or ""))),
 ]
 
-_SPECIFIC_SMD_CASES = {"SOIC", "TQFP", "QFN", "SOT-23", "SOT-223", "SOT-89", "TO-252", "TO-263"}
+# Fixed-voltage versions are different parts: LM2576T-5.0 is not LM2576T-12 (spellings -5, -5V, -5.0 are one).
+# Kept apart from _CHIP_RULES on purpose: `_pick_mpn` prefers a token a _CHIP_RULES entry recognizes, and a module
+# titled "LM2596 buck converter HW-411" must keep its own model, as before.
+_VOLTAGE_RULES: list[tuple[re.Pattern[str], callable]] = [
+    (re.compile(r"^(LM25(?:75|76|96)(?:HV)?[ST]?)(?:-?(3\.3|5\.0|5|12|15|ADJ)V?)?$"),
+     lambda m: (m.group(1) + (f"-{_volt(m.group(2))}" if m.group(2) else ""),
+                {"T": "TO-220", "S": "TO-263"}.get(m.group(1)[-1]))),
+    (re.compile(r"^((?:LM|AMS)1117(?:CD)?)(?:-?(1\.2|1\.5|1\.8|2\.5|2\.85|3\.3|5\.0|5|ADJ)V?)?$"),
+     lambda m: (m.group(1) + (f"-{_volt(m.group(2))}" if m.group(2) else ""), None)),
+]
+
+_SPECIFIC_SMD_CASES = {"SOIC", "TQFP", "QFN", "TSSOP", "SOT-23", "SOT-223", "SOT-89", "TO-252", "TO-263"}
 _PKG_ALIASES = {"PDIP": "DIP", "DIP": "DIP", "SOIC": "SOIC", "SMD": "SMD", "TQFP": "TQFP", "QFN": "QFN",
                 "TO-220": "TO-220", "TO-92": "TO-92", "SOT-23": "SOT-23", "TO-247": "TO-247", "TO-252": "TO-252",
                 "TO-3": "TO-3", "TO-126": "TO-126", "TO-263": "TO-263", "SOT-223": "SOT-223", "SOT-89": "SOT-89",
@@ -249,7 +254,7 @@ def title_voltage(title: str) -> str:
 def chip_identity(mpn: str, title_package: str, title: str = "") -> tuple[str, str, float, str]:
     """-> (family, package, confidence, reason)"""
     clean = _clean_mpn(mpn)
-    for pattern, rule in _CHIP_RULES:
+    for pattern, rule in _VOLTAGE_RULES + _CHIP_RULES:
         m = pattern.match(clean)
         if m:
             family, suffix_pkg = rule(m)
@@ -466,25 +471,17 @@ _CAP_KINDS = [
 _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
 
 
-# Not fixed resistors, whatever the title calls them: thermistors, resistor arrays and networks, pots, light
-# sensors, varistors and shunts. "اری" is matched as a whole word ("قاری" is not an array).
-_THERMISTOR = re.compile(r"حرارتی|\bntc\b|\bptc\b|ترمیستور|thermistor", re.I)
+# Not fixed resistors, whatever the title calls them: thermistors (their sizes, beads and probes differ, so they keep
+# a title key), resistor arrays and networks, pots, light sensors, varistors and shunts. "اری" is matched as a whole word ("قاری" is not an array).
 _NOT_A_RESISTOR = re.compile(
-    r"متغیر|پتانسیومتر|ولوم|trim|(?<![\u0600-\u06FF])اری(?![\u0600-\u06FF])|\barray\b|شبکه|\bldr\b|نوری|فتو"
+    r"حرارتی|\bntc\b|\bptc\b|ترمیستور|thermistor|متغیر|پتانسیومتر|ولوم|trim|(?<![\u0600-\u06FF])اری(?![\u0600-\u06FF])|\barray\b|شبکه|\bldr\b|نوری|فتو"
     r"|varistor|وریستور|ورایستور|شانت|shunt", re.I)
 
 
 def passive_identity(title: str, package: str) -> tuple[str, float, str]:
     text = clean_text(title)
     low = text.lower()
-    if _THERMISTOR.search(low) and not _NOT_A_RESISTOR.search(low):
-        tm = re.search(r"(\d+(?:\.\d+)?)\s*(k|m|r|کیلو|مگا)?\s*(?:اهم|ohm|Ω)", low) or re.search(
-            r"\b(\d+(?:\.\d+)?)(k|m|r)\b", low)
-        if tm:
-            tmult = {"k": "k", "کیلو": "k", "m": "M", "مگا": "M", "r": "", None: ""}[tm.group(2)]
-            kind = "ptc" if re.search(r"\bptc\b", low) else ("ntc" if re.search(r"\bntc\b", low) else "")
-            return re.sub(r"\s+", " ", f"thermistor {kind} {tm.group(1)}{tmult}Ω").strip(), 0.7, "thermistor value parsed"
-    if re.search(r"مقاومت|resistor", low) and not _NOT_A_RESISTOR.search(low) and not _THERMISTOR.search(low):
+    if re.search(r"مقاومت|resistor", low) and not _NOT_A_RESISTOR.search(low):
         m = re.search(r"(\d+(?:\.\d+)?)\s*(k|m|r|کیلو|مگا)?\s*(?:اهم|ohm|Ω)", low) or re.search(
             r"\b(\d+(?:\.\d+)?)(k|m|r)\b", low)
         watt = re.search(r"(\d+/\d+|\d+(?:\.\d+)?)\s*(?:w|وات)", low)
@@ -569,16 +566,16 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
             ident.reason += "; model spelled with a hyphen elsewhere, joined to the hyphenless spelling"
 
     # A generic "SMD" title joins the family's specific surface-mount package when that one dominates the
-    # family's specifically packaged offers ("NE555 SMD" next to NE555D in SOIC). SOT-23 and TO-252 are not counted:
-    # SOT-23 already shares the SMD key and TO-252 has its own footprint.
+    # family's specifically packaged surface-mount offers ("NE555 SMD" next to NE555D in SOIC). A family that also
+    # sells TO-252, TO-263, SOT-89 or SOT-223 parts counts them too, so "LM317 SMD" is not guessed to be SOIC.
     specific: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for ident in idents:
-        if ident.form == "chip" and ident.package in ("SOIC", "TQFP", "QFN", "TSSOP"):
+        if ident.form == "chip" and ident.package in _SPECIFIC_SMD_CASES:
             specific[ident.family][ident.package] += 1
     for ident in idents:
         if ident.form == "chip" and ident.package == "SMD" and specific.get(ident.family):
             top, count = specific[ident.family].most_common(1)[0]
-            if count / sum(specific[ident.family].values()) >= dominant_share:
+            if top in ("SOIC", "TQFP", "QFN", "TSSOP") and count / sum(specific[ident.family].values()) >= dominant_share:
                 ident.key, ident.package = f"chip:{ident.family}:{top}", top
                 ident.name = f"{ident.family} · {top}"
                 ident.reason += f"; generic SMD read as {top} (dominant SMD package of {ident.family})"
@@ -632,15 +629,21 @@ def _temperature_spec(text: str) -> str:
     return " ".join(x for x in ((f"{deg.group(1)}C" if deg else ""), (contact.group(1) if contact else "")) if x)
 
 
+def _motor_spec(text: str) -> str:
+    rpm = re.search(r"(\d+(?:\.\d+)?)\s*(?:rpm|دور)", text, re.I)
+    volt = re.search(r"(\d+(?:\.\d+)?)\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I)
+    return " ".join(x for x in ((f"{volt.group(1)}V" if volt else ""), (f"{rpm.group(1)}RPM" if rpm else "")) if x)
+
+
 def _first(pattern: str, suffix: str):
     return lambda t: (lambda m: f"{m.group(1)}{suffix}" if m else "")(re.search(pattern, t, re.I))
 
 
 _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
-    (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|\d+KTYZ)$"), _first(r"(\d+)\s*(?:rpm|دور)", "RPM")),
+    (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?301$"), _temperature_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
-    (re.compile(r"^HLS6-23F$"), _first(r"(\d+)\s*(?:vdc|vac|v|ولت)", "V")),
+    (re.compile(r"^(?:HLS6-23F|G5V-1)$"), _first(r"(\d+)\s*(?:vdc|vac|v|ولت)", "V")),
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
 ]
 

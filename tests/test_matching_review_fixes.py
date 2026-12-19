@@ -77,11 +77,13 @@ def test_thermistors_arrays_ldr_and_shunts_are_not_resistor_pages(title):
     assert not key(title).startswith("passive:resistor")
 
 
-def test_ntc_thermistors_of_one_value_share_a_page_and_values_differ():
+def test_thermistors_keep_a_title_key_not_a_shared_page():
+    # Sizes, beads and waterproof probes differ; a shared "thermistor 10k" page would merge them (verifier F3), and a
+    # new English-named page would reach the interface (F2).
     a = key("مقاومت حرارتی 10 کیلو اهم 5 درصد NTC")
-    assert a == key("NTC مقاومت حرارتی 10K")
-    assert a != key("مقاومت حرارتی ( ترمیستور ) 100 کیلو اهم NTC")
-    assert a.startswith("passive:thermistor")
+    assert a.startswith("unknown:") or a.startswith("chip:")
+    assert a != key("NTC مقاومت حرارتی 10K")
+    assert not key("سنسور حرارتی ضد آب NTC 10K").startswith("passive:")
 
 
 def test_array_widths_do_not_merge():
@@ -275,7 +277,7 @@ def test_led_by_lumen_value_is_not_a_part_family():
 def test_gear_motors_of_different_speed_are_different_parts():
     a = key("موتور گیربکس ZGA12 100RPM")
     assert a != key("موتور گیربکس ZGA12 600RPM")
-    assert a == key("موتور گیربکس 6 ولت 100 دور مینی ZGA12")  # same spec, different wording
+    assert key("موتور گیربکس 6 ولت 100 دور مینی ZGA12") == key("موتور گیربکس 6V 100RPM ZGA12")  # same spec, other wording
 
 
 def test_thermoswitches_differ_by_temperature_and_contact():
@@ -323,3 +325,36 @@ def test_a_specific_case_in_the_title_beats_a_generic_smd_package_field():
     assert key("رگولاتور 5 ولت AMS1117 SMD پکیج SOT-89", package="SMD").endswith(":SOT-89")
     assert key("رگولاتور LM2576T-5V 3A SMD پکیج TO-263-5", package="SMD").endswith(":TO-263")
     assert key("رگولاتور AMS1117-3.3 SMD", package="SMD") == "chip:AMS1117-3.3:SMD"  # no specific case named: unchanged
+
+
+def test_motor_rpm_keeps_its_decimals():
+    assert key("موتور گیربکس 12 ولت 7.5 دور نامی ZGA25") != key("موتور گیربکس 12 ولت 5 دور ZGA25")
+    assert key("موتور گیربکس 12 ولت 7.5 دور نامی ZGA25") != key("موتور گیربکس 12 ولت 2.5 دور ZGA25")
+
+
+def test_motors_of_one_speed_and_another_voltage_are_different_parts():
+    assert key("موتور گیربکس 12 ولت 300 دور ZGA25") != key("موتور گیربکس 6 ولت 300 دور ZGA25")
+    assert key("موتور 220 ولت 1 دور 60KTYZ AC") != key("موتور 24 ولت 1 دور 60KTYZ")
+
+
+def test_relay_series_g5v1_differs_by_coil_voltage():
+    assert key('Relay 12V/1C 6-pin "G5V-1"') != key('Relay 5V/1C 6-pin "G5V-1"')
+
+
+@pytest.mark.parametrize("token", ["4KG.CM", "6P4C"])
+def test_stepper_torque_and_telephone_plug_codes_are_spec_tokens(token):
+    assert is_spec_token(token)
+
+
+def test_a_module_keeps_its_own_model_when_the_title_also_names_an_lm25xx_chip():
+    # verifier F4: the LM25xx voltage rules must not make LM2596 outrank the module's own model name
+    a = key("ماژول مبدل کاهنده HW411 LM2596 BUCK CONVERTER DC-DC", mpn="HW411")  # the shop's own model field
+    assert "HW411" in a
+
+
+def test_generic_smd_is_not_guessed_soic_when_the_family_sells_other_smd_cases():
+    titles = ["رگولاتور LM317 SMD", "رگولاتور LM317 SMD", "LM317 پکیج TO-252", "LM317 پکیج TO-252", "LM317 پکیج TO-263",
+              "LM317 پکیج TO-252", "LM317M پکیج SOIC"]
+    idents = [identify(t, "", "", "") for t in titles]
+    resolve_packages(idents)
+    assert not idents[0].key.endswith(":SOIC")

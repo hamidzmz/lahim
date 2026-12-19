@@ -6,14 +6,14 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 # Grouping fixes from the 2026-12-19 review: non-part keys, splits, voltage versions, thermistors, packages, pack price — Implementation Plan
 
-- **Branch**: `fix/grouping-review-defects` (to be cut from `claude/kind-ishizaka-579266` / `docs/grouping-fixes-spec` at implementation; the artifacts are drafted on `docs/grouping-fixes-spec`)
+- **Branch**: `fix/grouping-review-defects` (cut from `docs/grouping-fixes-spec`, where the intent, spec and this entry were drafted)
 - **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
 - **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
 - **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
-- **Status**: DRAFT
-- **Authorized-By**: pending
-- **Authorization-Date**: pending
-- **Authorization Evidence**: pending. The owner's "Yes, draft fixes" (chat of 2026-12-19) approved drafting these documents only; no matching rule may change until the owner answers the open decisions and approves the plan.
+- **Status**: IN_PROGRESS (verifier run 1 FAIL, fixes applied, run 2 pending)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "Yes, fix them", answering "Do you want me to list them for you?" after the draft chain was reported with six open decisions. Relayed to this session by the session that talks to the owner; I checked the wording in that session's transcript. Defaults for the six decisions are the spec's recommended options (spec section 9); decisions 1 and 2 (LM2596 and ESP32 variants) stay as today. No rebuild or commit of `data/parts.db`, no push, no merge until the owner says so (a full crawl is still running).
 
 ## 1. Scope
 
@@ -21,20 +21,28 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ## 2. Steps (nothing started)
 
-- [ ] Owner answers the six open decisions in section 9 of the spec.
-- [ ] D5 unknown packages (TO-126, TO-263, SOT-223, SOT-89, TO-3P, TO-39, TO-251): table entries and tests.
-- [ ] D4 thermistors, arrays, pots, LDR, varistors, shunts out of the resistor key.
-- [ ] D6 `pack_qty` guard for "N تایی" next to position and element nouns; decide re-derivation of stored `pack_qty` and `unit_price_toman` versus waiting for the next crawl.
-- [ ] D2 splits: resistor `tht`/`axial`, generic `SMD` to the family's specific package, `LQFP`/`TQFP`, module hyphen (word-order keys deliberately not done).
-- [ ] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
-- [ ] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
-- [ ] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
-- [ ] Independent verifier run; verdict recorded below.
+- [x] Owner decisions: defaults taken from "Yes, fix them" (spec section 9).
+- [x] D5 unknown packages (TO-126, TO-263, SOT-223, SOT-89, TO-3P, TO-39, TO-251): table entries and tests.
+- [x] D4 thermistors, arrays, pots, LDR, varistors, shunts out of the resistor key.
+- [x] D6 `pack_qty` guard for "N تایی" next to position and element nouns; decide re-derivation of stored `pack_qty` and `unit_price_toman` versus waiting for the next crawl.
+- [x] D2 splits: resistor `tht`/`axial`, generic `SMD` to the family's specific package, `LQFP`/`TQFP`, module hyphen (word-order keys deliberately not done).
+- [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
+- [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
+- [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
+- [ ] Independent verifier run on the fix commit (run 1 FAIL recorded below; run 2 pending).
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 
 ## 3. Verification Gate (Verifier Agent)
 
-Pending. Nothing has been implemented, run or verified for this entry. Baseline to beat, measured on commit `0aab6df` against the snapshot of 2026-12-17 (SHA-256 `5bef05fb…bdcd`): evaluation dev 7 wrong merges (0.972 / 0.959), held-out 1 (0.992 / 0.989), Torob titles 10 wrong (0.971 / 0.920), 48 of 513 Torob cards merged, 23 extra pages; hand review 9 of 40 largest and 10 of 100 random groups wrong merges.
+Implementation notes: the rules deviate from the spec in the ways listed in spec section 10 (D6 guard nouns narrowed; corpus-aware module hyphen merge; a specific case in the title beats a generic `SMD` field; `S` = TO-263; LQFP/TQFP one key). Owner decisions are the defaults of spec section 9. No rebuild or commit of `data/parts.db`, no push, no merge.
+
+Run 1, commit `f7ee10c`, verifier agent: **FAIL (narrow)**. Rebuild from the committed snapshot copy (sha256 `5bef05fb…bdcd`, never written), `scripts/rederive_pack_qty.py --apply` (85 offers), `partscan.matching.build`, `partscan.search.index`: all exit 0. Evaluation identical to the implementer's: dev 5 wrong merges (0.977 / 0.970), held-out 1, Torob titles 10 (0.971 / 0.923). Audit: copy dearer 6, mixed package 4, outlier 1. `git diff 5d38f95..HEAD -- data/eval` empty; `tests/test_matching_grouping.py` unchanged. Pytest: targeted 355 passed; full suite with the rebuilt copy as `data/parts.db` 1045 passed (the file was restored, sha256 `5bef05fb…bdcd`). Findings (all PRODUCT_FAILURE unless noted): F1 RPM decimals truncated (7.5 read as 5); F2 `thermistor ntc 10kΩ` had no Persian label (L4); F3 thermistor key merged sizes and waterproof probes (L2); F4 `_pick_mpn` preferred `LM2596` over a module's own model (`HW411`) and put two new wrong merges into `module:LM2596 BUCK CONVERTER`; F5 generic `SMD` guessed SOIC for `LM317`; F6 gear motors of one speed and different voltage merged; F7 spec section 6 thresholds not met (acceptance); F8 plan and spec still DRAFT at HEAD (process); F9 residual spec tokens (`4KG.CM`, `6P4C`, `G5V-1` relays merged); F10 old keys return an English 404 (pre-existing gap, not this change).
+
+Fixes after run 1 (see spec section 10): thermistors keep title keys; `_VOLTAGE_RULES` separate from `_CHIP_RULES`; D2b denominator includes all specific SMD cases; motor key carries decimal RPM and stated voltage; `G5V-1` relay series; `4KG.CM`, `6P4C` spec tokens; this plan and the spec committed with the authorization.
+
+Run 2: pending (to be recorded here after the verifier runs on the fix commit).
+
+Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
 
 ---
 

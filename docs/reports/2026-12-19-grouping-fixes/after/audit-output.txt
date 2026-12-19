@@ -1,4 +1,4 @@
-﻿parts total 32185 with >=3 offers 3691
+﻿parts total 32277 with >=3 offers 3679
 copy_dearer_than_original: 6 groups
     board:Arduino Uno                              35 orig 833000 copy 1135462 
     module:HC05 MODULE                             23 orig 500000 copy 600000 
@@ -18,7 +18,7 @@ pack_sizes_mixed: 258 groups
 unflagged_price_outlier: 1 groups
     board:Arduino Uno                              35 2 high / 0 low vs median 1190000 
 mixed_package_in_chip_group: 4 groups
-    chip:AMS1117CD-3.3:TO-252                      9 {'TO-252': 5, 'SMD': 5} 
     chip:MAX232:DIP                                9 {'DIP': 2, 'SMD': 5} 
     chip:78M05:TO-252                              7 {'TO-252': 3, 'SMD': 2} 
+    chip:AMS1117-3.3:TO-252                        6 {'TO-252': 6, 'SMD': 5} 
     chip:LM317:TO-252                              4 {'TO-252': 4, 'SMD': 2} 

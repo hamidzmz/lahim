@@ -1,4 +1,4 @@
-our_data dev: labelled 314 wrong 5 P 0.977 R 0.97
+our_data dev: labelled 314 wrong 4 P 0.981 R 0.97
 titles   dev: labelled 314 wrong 5 P 0.977 R 0.97
 our_data heldout: labelled 125 wrong 1 P 0.992 R 0.989
 titles   heldout: labelled 125 wrong 1 P 0.992 R 0.989

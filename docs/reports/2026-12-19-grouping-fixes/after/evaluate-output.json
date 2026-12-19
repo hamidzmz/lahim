@@ -284,8 +284,8 @@
   "dev": {
    "offers": 343,
    "labelled": 314,
-   "wrong_merges": 5,
-   "bcubed_precision": 0.977,
+   "wrong_merges": 4,
+   "bcubed_precision": 0.981,
    "bcubed_recall": 0.97
   },
   "heldout": {

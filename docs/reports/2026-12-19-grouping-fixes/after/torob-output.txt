@@ -22,7 +22,7 @@ Lahim wrong-merged offers:
     d_6 | gold module:TP4056 charger without protection | in group module:TP4056 CHARGER | شارژر باتری لیتیوم تک چیپ یک آمپر TYPE C TP4056
 search cards: per query (labelled part cards, gold parts, Torob repeated cards, same-pack repeats, Lahim pages-1 per part)
   q0: cards= 63 parts= 23 Torob repeats= 40 (same pack  38) Lahim extra pages=0
-  q1: cards= 69 parts= 18 Torob repeats= 51 (same pack  48) Lahim extra pages=7
+  q1: cards= 69 parts= 18 Torob repeats= 51 (same pack  48) Lahim extra pages=8
   q2: cards= 52 parts= 37 Torob repeats= 15 (same pack  15) Lahim extra pages=2
   q3: cards= 49 parts=  8 Torob repeats= 41 (same pack  35) Lahim extra pages=1
   q4: cards= 67 parts= 42 Torob repeats= 25 (same pack  24) Lahim extra pages=3
@@ -30,8 +30,8 @@ search cards: per query (labelled part cards, gold parts, Torob repeated cards, 
   q6: cards= 28 parts= 27 Torob repeats=  1 (same pack   1) Lahim extra pages=0
   q7: cards= 73 parts=  6 Torob repeats= 67 (same pack  58) Lahim extra pages=3
   q8: cards= 65 parts= 47 Torob repeats= 18 (same pack  14) Lahim extra pages=5
-TOTAL {'cards': 513, 'parts': 231, 'torob': 282, 'samepack': 257, 'lahim': 21}
-Lahim on the 513 deduplicated part cards: wrong merges 48 (9.4%), B-cubed precision 0.881, recall 0.933
+TOTAL {'cards': 513, 'parts': 231, 'torob': 282, 'samepack': 257, 'lahim': 22}
+Lahim on the 513 deduplicated part cards: wrong merges 45 (8.8%), B-cubed precision 0.889, recall 0.929
    card merged away from its gold part: board:Arduino Nano LGT8F328P | group board:Arduino Nano | majority board:Arduino Nano V3
    card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
@@ -50,8 +50,6 @@ Lahim on the 513 deduplicated part cards: wrong merges 48 (9.4%), B-cubed precis
    card merged away from its gold part: module:LM2596 buck converter fixed 12V | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596HV buck converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
-   card merged away from its gold part: module:LM2596 dual buck converter 5V HW-272 | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
-   card merged away from its gold part: module:Mini360 buck converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596+LM2577 buck-boost converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
    card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
@@ -79,6 +77,5 @@ Lahim on the 513 deduplicated part cards: wrong merges 48 (9.4%), B-cubed precis
    card merged away from its gold part: chip:1N4007:SOD-123 | group chip:1N4007:SMD | majority chip:1N4007:SMA
    card merged away from its gold part: chip:1N4007:SOD-123FL | group chip:1N4007:SMD | majority chip:1N4007:SMA
    card merged away from its gold part: passive:resistor 10k 1/2W THT | group passive:resistor 10kω tht | majority passive:resistor network 10k 9-pin SIP
-   card merged away from its gold part: passive:thermistor NTC 10k 5mm | group passive:thermistor ntc 10kω | majority passive:thermistor NTC 10k 3mm
 Torob cluster offers: price 0 (no price): 190 | 0<price<=1000: 2 | gold notes 'placeholder' or 'implausible': 2
 Torob unique cards 639 | title states a pack >1: 57

@@ -140,25 +140,38 @@ chip:10CC:	22	22	unknown:رنگ محافظ مدار چاپی uv زرد 10cc ما
 chip:10CC:	22	22	unknown:رنگ محافظ مدار چاپی uv قرمز 10cc مارک mechanic	1	1	D1A non-part token no longer a chip family
 chip:10CC:	22	22	unknown:رنگ محافظ مدار چاپی uv آبی 10cc مارک mechanic	1	1	D1A non-part token no longer a chip family
 chip:10CC:	22	22	unknown:رنگ محافظ مدار چاپی uv سبز 10cc مارک mechanic	1	1	D1A non-part token no longer a chip family
-passive:resistor 10kω tht	21	21	passive:thermistor ntc 10kω	16	30	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	chip:103AT-2:	3	3	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم 20 درصد ntc	3	3	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω tht	21	21	unknown:مقاومت اری 10k اهم 9 پایه	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم ntc یک درصد	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم 5 درصد ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω tht	21	21	unknown:مقاومت اری 10k اهم 5 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم ntc قطر 3 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω tht	21	21	unknown:مقاومت اری 10k اهم 7 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 10kω tht	21	21	passive:thermistor 10kω	1	3	D4 thermistor, array, pot or shunt leaves the resistor key
-chip:ZGA12:	22	21	chip:ZGA12 400RPM:	3	3	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 800RPM:	3	3	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 50RPM:	2	2	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 200RPM:	2	2	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 330RPM:	2	2	D1B series keyed with its spec
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم ntc اکسیال 1 درصد	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم ntc اکسیال 5 درصد	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی 10 کیلو اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:مقاومت حرارتی ( ترمیستور ) 10 کیلو اهم مناسب برای پرینتر های	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:ntc مقاومت حرارتی 10k 1%	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω tht	21	21	unknown:ntc مقاومت حرارتی 10k	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:ZGA12:	22	21	chip:ZGA12 6V 330RPM:	2	2	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 800RPM:	2	2	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 400RPM:	2	2	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 50RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 30RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 400RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 200RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 50RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 500RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 600RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 800RPM:	1	1	D1B series keyed with its spec
 chip:ZGA12:	22	21	chip:ZGA12 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 140RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12:	22	21	chip:ZGA12 380RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 200RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 140RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12:	22	21	chip:ZGA12 6V 380RPM:	1	1	D1B series keyed with its spec
 chip:RJ45:	20	20	accessory:سوکت شبکه رایت پلاستیکی rj45	4	4	other
 chip:RJ45:	20	20	accessory:کانکتور شبکه کابل خور rj45	3	3	other
 chip:RJ45:	20	20	unknown:سوکت شبکه رایت led دار rj45	3	3	D1A non-part token no longer a chip family
@@ -176,22 +189,23 @@ chip:LM2576S:SMD	19	19	chip:LM2576S-12:TO-263	4	10	D3 voltage version
 chip:LM2576S:SMD	19	19	chip:LM2576S-3.3:TO-263	3	5	D3 voltage version
 chip:LM2576S:SMD	19	19	chip:LM2576S-ADJ:TO-263	2	10	D3 voltage version
 chip:LM2576S:SMD	19	19	chip:LM2576S:TO-263	1	1	D5 package word now known
-chip:ZGA25:	19	19	chip:ZGA25 400RPM:	2	2	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 800RPM:	2	2	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 300RPM:	2	2	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 40RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 50RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 30RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 600RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 5RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 35RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 80RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 60RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25:	19	19	chip:ZGA25 250RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 400RPM:	2	2	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 800RPM:	2	2	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 6V 40RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 30RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 600RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 1000RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 7.5RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 35RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 80RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 60RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 12V 250RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25:	19	19	chip:ZGA25 6V 300RPM:	1	1	D1B series keyed with its spec
 chip:DB25:	18	18	accessory:سوکت کامپیوتری 25 پین رایت مادگی db25	3	3	other
 chip:DB25:	18	18	accessory:سوکت کامپیوتری 25 پین رایت نری db25	3	3	other
 chip:DB25:	18	18	accessory:سوکت کامپیوتری 25 پین نری فلت خور db25	3	3	other
@@ -247,39 +261,55 @@ chip:KF128:	16	16	chip:KF128 2PIN 7.5MM:	1	1	D1B series keyed with its spec
 chip:KF128:	16	16	chip:KF128 3PIN 7.5MM:	1	1	D1B series keyed with its spec
 chip:KF128:	16	16	chip:KF128 3PIN 5.0MM:	1	1	D1B series keyed with its spec
 chip:LM2596S-ADJ:SMD	16	16	chip:LM2596S-ADJ:TO-263	16	16	D5 package word now known
-chip:ZGA25RP:	13	13	chip:ZGA25RP 5RPM:	2	2	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 1200RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 560RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 120RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 150RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 600RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA25RP:	13	13	chip:ZGA25RP 200RPM:	1	1	D1B series keyed with its spec
+chip:8P8C:	14	14	accessory:کاور سر سوکت شبکه 8p8c رنگ قرمز	1	1	other
+chip:8P8C:	14	14	accessory:کاور سر سوکت شبکه 8p8c رنگ مشکی	1	1	other
+chip:8P8C:	14	14	accessory:کاور سر سوکت شبکه 8p8c رنگ سفید	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c خاکستری	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c طوسی	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c قهوه ای	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c نارنجی	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c سبز	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c بنفش	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c سفید	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c زرد	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c آبی	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c مشکی	1	1	other
+chip:8P8C:	14	14	accessory:کاور سوکت شبکه 8p8c قرمز	1	1	other
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 1200RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 560RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 8.5RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 120RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 1000RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 150RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 5RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 600RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA25RP:	13	13	chip:ZGA25RP 12V 200RPM:	1	1	D1B series keyed with its spec
 chip:KF300:	13	13	chip:KF300 2PIN:	7	7	D1B series keyed with its spec
 chip:KF300:	13	13	chip:KF300 3PIN:	6	6	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 70RPM:	2	2	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 1000RPM:	2	2	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 330RPM:	2	2	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 50RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 20RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 16RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 150RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 2000RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 1500RPM:	1	1	D1B series keyed with its spec
-chip:25GA:	13	13	chip:25GA 800RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 70RPM:	2	2	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 1000RPM:	2	2	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 330RPM:	2	2	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 50RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 20RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 16RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 150RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 2000RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 1500RPM:	1	1	D1B series keyed with its spec
+chip:25GA:	13	13	chip:25GA 12V 800RPM:	1	1	D1B series keyed with its spec
 chip:BD135:DIP	13	12	chip:BD135:TO-126	12	12	D5 package word now known
-chip:50KTYZ:	12	12	chip:50KTYZ 1RPM:	4	4	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 3RPM:	2	2	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 10RPM:	1	1	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 110RPM:	1	1	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 30RPM:	1	1	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 50RPM:	1	1	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 5RPM:	1	1	D1B series keyed with its spec
-chip:50KTYZ:	12	12	chip:50KTYZ 100RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 1RPM:	3	3	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 8.3RPM:	2	2	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 10RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 110RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 30RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 50RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 2.5RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 220V 100RPM:	1	1	D1B series keyed with its spec
+chip:50KTYZ:	12	12	chip:50KTYZ 24V 1RPM:	1	1	D1B series keyed with its spec
 chip:STM32F103C8:TQFP	11	11	chip:STM32F103C8:LQFP	11	19	package changed (other)
 module:HC-05 MODULE	11	11	module:HC05 MODULE	11	23	D2e module model hyphen
 chip:KF301:	11	11	chip:KF301 3PIN:	7	7	D1B series keyed with its spec
@@ -287,13 +317,16 @@ chip:KF301:	11	11	chip:KF301 2PIN:	4	4	D1B series keyed with its spec
 chip:ST7920:	11	11	chip:ST7920 64X128:	10	10	D1B series keyed with its spec
 chip:ST7920:	11	11	chip:ST7920 64X192:	1	1	D1B series keyed with its spec
 passive:resistor 10kω 1/4w axial	11	11	passive:resistor 10kω 1/4w tht	11	13	D2a resistor axial and tht joined
-passive:resistor 100kω tht	11	11	passive:thermistor ntc 100kω	5	9	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 100kω tht	11	11	passive:thermistor 100kω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω tht	11	11	unknown:مقاومت حرارتی 100 کیلو اهم 1 درصد ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω tht	11	11	unknown:مقاومت حرارتی ( ترمیستور ) 100 کیلو اهم مناسب برای پرینتر ها	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω tht	11	11	unknown:مقاومت حرارتی ( ترمیستور ) 100 کیلو اهم ntc مناسب برای پرینت	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω tht	11	11	unknown:مقاومت اری 100k اهم 6 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω tht	11	11	unknown:مقاومت اری 100k اهم 8 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω tht	11	11	unknown:مقاومت اری 100k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω tht	11	11	unknown:مقاومت اری 100k اهم 12 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω tht	11	11	unknown:مقاومت اری 100k اهم 5 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω tht	11	11	unknown:ntc مقاومت حرارتی 100k	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω tht	11	11	unknown:ntc مقاومت حرارتی 100k 1%	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:500G:	11	11	unknown:شمش قلع 63 درصد 500 گرم (مالزی)	2	2	D1A non-part token no longer a chip family
 chip:500G:	11	11	unknown:شمش قلع 63 درصد 500 گرم	2	2	D1A non-part token no longer a chip family
 chip:500G:	11	11	unknown:شمش قلع 100 درصد 500 گرم	1	1	D1A non-part token no longer a chip family
@@ -319,16 +352,16 @@ chip:RJ11:	11	11	accessory:سوکت تلفن 6 پین نری rj11	2	2	other
 chip:RJ11:	11	11	accessory:سوکت تلفن رایت rj11 مادگی 6 پین	2	2	other
 chip:RJ11:	11	11	accessory:سوکت تلفن rj11 نری 4 پین	2	2	other
 chip:RJ11:	11	11	accessory:سوکت تلفن rj11 مادگی صاف 4 پین	1	1	other
-chip:RJ11:	11	11	chip:6P4C:	1	5	other
+chip:RJ11:	11	11	accessory:سوکت تلفن rj11 مادگی صاف 4 پایه مدل 6p4c	1	1	other
 passive:resistor 1mω 1/4w axial	11	11	passive:resistor 1mω 1/4w tht	11	13	D2a resistor axial and tht joined
-chip:ZGA60FM:	10	10	chip:ZGA60FM 10RPM:	3	3	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 3RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 380RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 220RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 110RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60FM:	10	10	chip:ZGA60FM 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 10RPM:	3	3	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 3RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 380RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 220RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 110RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60FM:	10	10	chip:ZGA60FM 12V 50RPM:	1	1	D1B series keyed with its spec
 chip:BD136:DIP	11	10	chip:BD136:TO-126	10	10	D5 package word now known
 chip:BD137:DIP	11	10	chip:BD137:TO-126	10	10	D5 package word now known
 chip:BD138:DIP	11	10	chip:BD138:TO-126	10	10	D5 package word now known
@@ -340,28 +373,27 @@ passive:resistor 220ω 1/4w axial	10	10	passive:resistor 220ω 1/4w tht	10	12	D2
 passive:resistor 4.7kω 1/4w axial	10	10	passive:resistor 4.7kω 1/4w tht	10	12	D2a resistor axial and tht joined
 passive:resistor 100ω 1/4w axial	10	10	passive:resistor 100ω 1/4w tht	10	12	D2a resistor axial and tht joined
 passive:resistor 10ω 1/4w axial	10	10	passive:resistor 10ω 1/4w tht	10	12	D2a resistor axial and tht joined
-chip:ZGA28RO:	10	10	chip:ZGA28RO 454RPM:	2	2	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 56RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 57RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 12RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 770RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 110RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 400RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RO:	10	10	chip:ZGA28RO 320RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 5RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 12RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 32RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 50RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 20RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37FH:	9	9	chip:ZGA37FH 70RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 454RPM:	2	2	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 56RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 57RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 12RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 770RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 110RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 400RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RO:	10	10	chip:ZGA28RO 12V 320RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 5RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 12RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 32RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 20RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37FH:	9	9	chip:ZGA37FH 12V 70RPM:	1	1	D1B series keyed with its spec
 chip:LM2596S:SMD	9	9	chip:LM2596S-5.0:TO-263	8	16	D3 voltage version
 chip:LM2596S:SMD	9	9	chip:LM2596S:TO-263	1	1	D5 package word now known
-chip:AMS1117:TO-252	9	9	chip:AMS1117CD-3.3:TO-252	5	9	D3 voltage version
-chip:AMS1117:TO-252	9	9	chip:AMS1117-3.3:TO-252	1	1	D3 voltage version
+chip:AMS1117:TO-252	9	9	chip:AMS1117-3.3:TO-252	6	6	D3 voltage version
 chip:AMS1117:TO-252	9	9	chip:AMS1117-2.5:TO-252	1	1	D3 voltage version
 chip:AMS1117:TO-252	9	9	chip:AMS1117-1.8:TO-252	1	1	D3 voltage version
 chip:AMS1117:TO-252	9	9	chip:AMS1117-5.0:TO-252	1	1	D3 voltage version
@@ -392,15 +424,15 @@ chip:AWG-28A:	9	9	unknown:سیم افشان سایز awg-28a زرد - 10 متر�
 passive:resistor 47ω 1/4w axial	9	9	passive:resistor 47ω 1/4w tht	9	11	D2a resistor axial and tht joined
 passive:resistor 27kω 1/4w axial	9	9	passive:resistor 27kω 1/4w tht	9	12	D2a resistor axial and tht joined
 passive:resistor 180ω 1/4w axial	9	9	passive:resistor 180ω 1/4w tht	9	11	D2a resistor axial and tht joined
-chip:60KTYZ:	9	9	chip:60KTYZ 1RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 110RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 15RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 5RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 20RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 30RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 80RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 10RPM:	1	1	D1B series keyed with its spec
-chip:60KTYZ:	9	9	chip:60KTYZ 60RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 1RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 110RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 15RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 2.5RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 20RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 30RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 80RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 10RPM:	1	1	D1B series keyed with its spec
+chip:60KTYZ:	9	9	chip:60KTYZ 220V 60RPM:	1	1	D1B series keyed with its spec
 chip:200ML:	8	8	unknown:ظرف مخصوص نگهداری تینر 200 میلی لیتری پمپی	3	3	D1A non-part token no longer a chip family
 chip:200ML:	8	8	unknown:ظرف مخصوص نگهداری تینر 200 میلی لیتری	2	2	D1A non-part token no longer a chip family
 chip:200ML:	8	8	unknown:بطری جا الکلی فشاری بزرگ 200ml	1	1	D1A non-part token no longer a chip family
@@ -449,26 +481,25 @@ chip:10-SEGMENT:	8	8	unknown:ال ای دی بارگراف ده تایی چها�
 chip:10-SEGMENT:	8	8	unknown:ال ای دی بارگراف ده تایی سبز	1	1	D1A non-part token no longer a chip family
 chip:10-SEGMENT:	8	8	unknown:ال ای دی بارگراف ده تایی سبز-زرد-قرمز	1	1	D1A non-part token no longer a chip family
 chip:LM2576S-ADJ:	8	8	chip:LM2576S-ADJ:TO-263	8	10	D5 package word now known
-chip:ZGB25:	8	8	chip:ZGB25 130RPM:	2	2	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 470RPM:	1	1	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 340RPM:	1	1	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 80RPM:	1	1	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGB25:	8	8	chip:ZGB25 400RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 130RPM:	2	2	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 470RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 340RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 80RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 1000RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGB25:	8	8	chip:ZGB25 12V 400RPM:	1	1	D1B series keyed with its spec
 passive:resistor 270kω 1/4w axial	8	8	passive:resistor 270kω 1/4w tht	8	9	D2a resistor axial and tht joined
 passive:resistor 68ω 1/4w axial	8	8	passive:resistor 68ω 1/4w tht	8	10	D2a resistor axial and tht joined
 passive:resistor 330ω 1/4w axial	8	8	passive:resistor 330ω 1/4w tht	8	10	D2a resistor axial and tht joined
 passive:resistor 560ω 1/4w axial	8	8	passive:resistor 560ω 1/4w tht	8	11	D2a resistor axial and tht joined
 passive:resistor 18kω 1/4w axial	8	8	passive:resistor 18kω 1/4w tht	8	10	D2a resistor axial and tht joined
 passive:resistor 560kω 1/4w axial	8	8	passive:resistor 560kω 1/4w tht	8	10	D2a resistor axial and tht joined
-chip:68KTYZ:	8	8	chip:68KTYZ 5RPM:	3	3	D1B series keyed with its spec
-chip:68KTYZ:	8	8	chip:68KTYZ 1RPM:	2	2	D1B series keyed with its spec
-chip:68KTYZ:	8	8	chip:68KTYZ 110RPM:	1	1	D1B series keyed with its spec
-chip:68KTYZ:	8	8	chip:68KTYZ 50RPM:	1	1	D1B series keyed with its spec
-chip:68KTYZ:	8	8	chip:68KTYZ 10RPM:	1	1	D1B series keyed with its spec
-chip:78L05:SMD	7	7	chip:78L05:SOIC	6	9	D2b generic SMD or LQFP joins the specific package
-chip:78L05:SMD	7	7	chip:78L05:SOT-89	1	3	D5 package word now known
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 2.5RPM:	2	2	D1B series keyed with its spec
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 1RPM:	2	2	D1B series keyed with its spec
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 110RPM:	1	1	D1B series keyed with its spec
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 50RPM:	1	1	D1B series keyed with its spec
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 5RPM:	1	1	D1B series keyed with its spec
+chip:68KTYZ:	8	8	chip:68KTYZ 220V 10RPM:	1	1	D1B series keyed with its spec
 chip:MJE340:	7	7	chip:MJE340:TO-126	7	7	D5 package word now known
 chip:LM2576T-ADJ:	7	7	chip:LM2576T-ADJ:TO-220	7	14	package changed (other)
 chip:LM386:SMD	7	7	chip:LM386:SOIC	7	14	D2b generic SMD or LQFP joins the specific package
@@ -502,11 +533,12 @@ passive:resistor 4.7kω sip	7	7	unknown:مقاومت اری 9 پین 4.7 کیل�
 passive:resistor 4.7kω sip	7	7	unknown:مقاومت اری 5 پین 4.7 کیلو اهم	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 4.7kω sip	7	7	unknown:مقاومت اری 8 پین 4.7 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 220kω 1/4w axial	7	7	passive:resistor 220kω 1/4w tht	7	8	D2a resistor axial and tht joined
-chip:NEMA17:	7	7	chip:4KG.CM:	2	2	other
 chip:NEMA17:	7	7	unknown:استپ موتور nema17 میکس مرغوب	1	1	D1A non-part token no longer a chip family
 chip:NEMA17:	7	7	unknown:استپ موتور nema17 میکس کارکرده	1	1	D1A non-part token no longer a chip family
 chip:NEMA17:	7	7	unknown:پد ضد لرزش مناسب استپ موتورهای nema17 سایز 42mm	1	1	D1A non-part token no longer a chip family
+chip:NEMA17:	7	7	unknown:استپ موتور nema17 دو فاز 1.8 درجه 4 سیمه 4kg.cm مدل cd-cb	1	1	D1A non-part token no longer a chip family
 chip:NEMA17:	7	7	unknown:دمپر استپ موتور nema17	1	1	D1A non-part token no longer a chip family
+chip:NEMA17:	7	7	unknown:استپ موتور nema17 دو فاز 1.8 درجه 5 سیمه 4kg.cm	1	1	D1A non-part token no longer a chip family
 chip:NEMA17:	7	7	unknown:جا موتوری استپ موتور 42mm	1	1	D1A non-part token no longer a chip family
 chip:KF127:	7	7	chip:KF127 3PIN:	4	4	D1B series keyed with its spec
 chip:KF127:	7	7	chip:KF127 2PIN:	3	3	D1B series keyed with its spec
@@ -518,12 +550,12 @@ passive:resistor 1ω 1/4w axial	7	7	passive:resistor 1ω 1/4w tht	7	9	D2a resist
 passive:resistor 1kω 1/4w axial	7	7	passive:resistor 1kω 1/4w tht	7	9	D2a resistor axial and tht joined
 passive:resistor 1.8kω 1/4w axial	7	7	passive:resistor 1.8kω 1/4w tht	7	9	D2a resistor axial and tht joined
 chip:LM2576HVT-ADJ:	6	6	chip:LM2576HVT-ADJ:TO-220	6	12	package changed (other)
-chip:ZGA12FT:	6	6	chip:ZGA12FT 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12FT:	6	6	chip:ZGA12FT 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12FT:	6	6	chip:ZGA12FT 200RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12FT:	6	6	chip:ZGA12FT 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12FT:	6	6	chip:ZGA12FT 50RPM:	1	1	D1B series keyed with its spec
-chip:ZGA12FT:	6	6	chip:ZGA12FT 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 1000RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 200RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA12FT:	6	6	chip:ZGA12FT 5V 500RPM:	1	1	D1B series keyed with its spec
 chip:LM2576:SMD	6	6	chip:LM2576-ADJ:SMD	5	5	D3 voltage version
 chip:LM2576:SMD	6	6	chip:LM2576-5.0:TO-263	1	1	D3 voltage version
 chip:BD680:	6	6	chip:BD680:TO-126	6	6	D5 package word now known
@@ -549,11 +581,17 @@ passive:resistor 5.6kω 1/4w axial	6	6	passive:resistor 5.6kω 1/4w tht	6	10	D2a
 passive:resistor 150kω 1/4w axial	6	6	passive:resistor 150kω 1/4w tht	6	8	D2a resistor axial and tht joined
 passive:resistor 1kω sip	6	6	unknown:مقاومت اری 9 پین 1 کیلو اهم	4	4	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 1kω sip	6	6	unknown:مقاومت اری 5 پین 1 کیلو اهم	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 10ω tht	6	6	passive:thermistor ntc 10ω	6	6	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10ω tht	6	6	unknown:مقاومت حرارتی 10 اهم ntc	4	4	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10ω tht	6	6	unknown:ntc مقاومت حرارتی 10 اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10ω tht	6	6	chip:10D-7:	1	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 3.9kω 1/4w axial	6	6	passive:resistor 3.9kω 1/4w tht	6	9	D2a resistor axial and tht joined
 passive:resistor 820ω 1/4w axial	6	6	passive:resistor 820ω 1/4w tht	6	8	D2a resistor axial and tht joined
 passive:resistor 82kω 1/4w axial	6	6	passive:resistor 82kω 1/4w tht	6	7	D2a resistor axial and tht joined
-passive:resistor 5kω tht	6	6	passive:thermistor ntc 5kω	6	10	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω tht	6	6	unknown:مقاومت حرارتی 5 کیلو اهم ntc قطر 2 میلیمتر	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω tht	6	6	unknown:ntc مقاومت حرارتی شیشه ای 5k 1%	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω tht	6	6	unknown:مقاومت حرارتی 5 کیلو اهم ntc قطر 5 میلیمتر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω tht	6	6	unknown:ntc مقاومت حرارتی 5k 1%	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω tht	6	6	unknown:ntc مقاومت حرارتی 5k	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 33ω 1/4w axial	6	6	passive:resistor 33ω 1/4w tht	6	8	D2a resistor axial and tht joined
 passive:resistor 330kω 1/4w axial	6	6	passive:resistor 330kω 1/4w tht	6	9	D2a resistor axial and tht joined
 chip:LM2596S-5.0:	6	6	chip:LM2596S-5.0:TO-263	6	16	D5 package word now known
@@ -573,18 +611,18 @@ chip:OD19MM:	6	6	unknown:کوپلینگ فلکسی بل قطر 19 شفت 8*8	1	1
 chip:OD19MM:	6	6	unknown:کوپلینگ فلکسی بل قطر 19 شفت 6*6	1	1	D1A non-part token no longer a chip family
 chip:OD19MM:	6	6	unknown:کوپلینگ فلکسی بل قطر 19 شفت 4*4	1	1	D1A non-part token no longer a chip family
 chip:OD19MM:	6	6	unknown:کوپلینگ فلکسی بل قطر 19 شفت 3*3	1	1	D1A non-part token no longer a chip family
-chip:ZGA42FH:	6	6	chip:ZGA42FH 200RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FH:	6	6	chip:ZGA42FH 330RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FH:	6	6	chip:ZGA42FH 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FH:	6	6	chip:ZGA42FH 50RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FH:	6	6	chip:ZGA42FH 150RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FH:	6	6	chip:ZGA42FH 30RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 100RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 215RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 50RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 1000RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28RP:	6	6	chip:ZGA28RP 150RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 200RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 330RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 150RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FH:	6	6	chip:ZGA42FH 12V 30RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 215RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 50RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 1000RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28RP:	6	6	chip:ZGA28RP 12V 150RPM:	1	1	D1B series keyed with its spec
 chip:MJE350:	5	5	chip:MJE350:TO-126	5	5	D5 package word now known
 chip:100CC:	5	5	unknown:محلول آسان چاپ pcb حجم 100cc	1	1	D1A non-part token no longer a chip family
 chip:100CC:	5	5	unknown:محلول چاپ pcb میکروپلاس حجم 100cc	1	1	D1A non-part token no longer a chip family
@@ -594,15 +632,17 @@ chip:100CC:	5	5	unknown:اسپری محلول چاپ آسان pcb حجم 100cc	1
 chip:BT134-600E:	5	5	chip:BT134-600E:TO-126	5	5	D5 package word now known
 chip:ADM485JRZ:SMD	5	5	chip:ADM485JRZ:SOIC	5	6	D2b generic SMD or LQFP joins the specific package
 chip:DS1307:SMD	5	5	chip:DS1307:SOIC	5	17	D2b generic SMD or LQFP joins the specific package
-passive:resistor 1kω tht	5	5	passive:thermistor ntc 1kω	3	7	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 1kω tht	5	5	unknown:مقاومت حرارتی 1 کیلو اهم ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 1kω tht	5	5	unknown:مقاومت اری 1k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 1kω tht	5	5	unknown:مقاومت اری 1k اهم 10 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 1kω tht	5	5	unknown:ntc مقاومت حرارتی 1k اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 module:HC-06 MODULE	5	5	module:HC06 MODULE	5	8	D2e module model hyphen
 module:400ML SENSOR	5	5	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تک سنسور بخار آب سرد التراسونیک 400ml/h به همراه ال ای	4	4	D2e module model hyphen
 module:400ML SENSOR	5	5	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تولید بخار سرد اولتراسونیک (اتومیزر) سنسوردار 400ml در	1	1	D2e module model hyphen
 chip:6-PIN:	5	5	chip:TR5V:	2	9	other
-chip:6-PIN:	5	5	chip:G5V-1:	2	2	other
 chip:6-PIN:	5	5	chip:DG2U:	1	1	other
+chip:6-PIN:	5	5	chip:G5V-1 5V:	1	1	other
+chip:6-PIN:	5	5	chip:G5V-1 12V:	1	1	other
 module:550ML SENSOR	5	5	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تک سنسور بخار آب سرد التراسونیک 550ml/h به همراه ال ای	3	3	D2e module model hyphen
 module:550ML SENSOR	5	5	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تک سنسور بخار آب سرد التراسونیک 550ml/h	2	2	D2e module model hyphen
 chip:TS02N:SMD	5	5	chip:TS02N:SOIC	5	6	D2b generic SMD or LQFP joins the specific package
@@ -613,16 +653,17 @@ passive:resistor 56kω 1/4w axial	5	5	passive:resistor 56kω 1/4w tht	5	8	D2a re
 passive:resistor 3.9ω 1/4w axial	5	5	passive:resistor 3.9ω 1/4w tht	5	6	D2a resistor axial and tht joined
 passive:resistor 330ω tht	5	5	unknown:مقاومت اری 220/330 اهم 8 پایه مارک yageo	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 330ω tht	5	5	unknown:مقاومت اری 220/330 اهم 10 پایه مارک yageo	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 330ω tht	5	5	passive:thermistor ntc 330ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 330ω tht	5	5	unknown:مقاومت حرارتی 330 اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 330ω tht	5	5	unknown:مقاومت اری 330 اهم 10 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 330ω tht	5	5	unknown:مقاومت اری 330 اهم 8 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10ω 5w axial	5	5	passive:resistor 10ω 5w tht	5	6	D2a resistor axial and tht joined
-passive:resistor 20kω tht	5	5	passive:thermistor ntc 20kω	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 20kω tht	5	5	unknown:مقاومت حرارتی 20 کیلو اهم ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 20kω tht	5	5	unknown:مقاومت اری 20k اهم 10 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 20kω tht	5	5	unknown:مقاومت اری 20k اهم 8 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 20kω tht	5	5	unknown:مقاومت اری 20k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10ω 2w axial	5	5	passive:resistor 10ω 2w tht	5	7	D2a resistor axial and tht joined
-passive:resistor 5ω tht	5	5	passive:thermistor ntc 5ω	5	6	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5ω tht	5	5	unknown:مقاومت حرارتی 5 اهم ntc	4	4	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5ω tht	5	5	unknown:مقاومت حرارتی 5 اهم ntc با قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100ω sip	5	5	unknown:مقاومت اری 9 پین 100 اهم	3	3	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100ω sip	5	5	unknown:مقاومت اری 5 پین 100 اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100ω sip	5	5	unknown:مقاومت اری 10 پین 100 اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -641,10 +682,11 @@ passive:resistor 22ω 1/4w axial	5	5	passive:resistor 22ω 1/4w tht	5	7	D2a resi
 passive:resistor 8.2ω 1/4w axial	5	5	passive:resistor 8.2ω 1/4w tht	5	6	D2a resistor axial and tht joined
 passive:resistor 820kω 1/4w axial	5	5	passive:resistor 820kω 1/4w tht	5	8	D2a resistor axial and tht joined
 chip:IRF540NS:	5	5	chip:IRF540NS:TO-263	5	5	D5 package word now known
-chip:ZGA37:	5	5	chip:ZGA37 400RPM:	2	2	D1B series keyed with its spec
-chip:ZGA37:	5	5	chip:ZGA37 600RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37:	5	5	chip:ZGA37 700RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37:	5	5	chip:ZGA37 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37:	5	5	chip:ZGA37 12V 600RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37:	5	5	chip:ZGA37 12V 700RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37:	5	5	chip:ZGA37 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37:	5	5	chip:ZGA37 12V 400RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37:	5	5	chip:ZGA37 24V 400RPM:	1	1	D1B series keyed with its spec
 passive:resistor 390kω 1/4w axial	5	5	passive:resistor 390kω 1/4w tht	5	7	D2a resistor axial and tht joined
 passive:resistor 5.6ω 1/4w axial	5	5	passive:resistor 5.6ω 1/4w tht	5	9	D2a resistor axial and tht joined
 chip:STM32F030C8:TQFP	5	5	chip:STM32F030C8:LQFP	5	8	package changed (other)
@@ -659,14 +701,10 @@ passive:resistor 18ω 1/4w axial	5	5	passive:resistor 18ω 1/4w tht	5	8	D2a resi
 passive:resistor 1.5mω 1/4w axial	5	5	passive:resistor 1.5mω 1/4w tht	5	8	D2a resistor axial and tht joined
 passive:resistor 1ω 5w axial	5	5	passive:resistor 1ω 5w tht	5	8	D2a resistor axial and tht joined
 passive:resistor 470kω 1/4w axial	5	5	passive:resistor 470kω 1/4w tht	5	8	D2a resistor axial and tht joined
-chip:ZGB60FM:	4	4	chip:ZGB60FM 120RPM:	1	1	D1B series keyed with its spec
-chip:ZGB60FM:	4	4	chip:ZGB60FM 490RPM:	1	1	D1B series keyed with its spec
-chip:ZGB60FM:	4	4	chip:ZGB60FM 25RPM:	1	1	D1B series keyed with its spec
-chip:ZGB60FM:	4	4	chip:ZGB60FM 500RPM:	1	1	D1B series keyed with its spec
-chip:MF11:	4	4	passive:thermistor ntc 1kω	1	7	D4 thermistor, array, pot or shunt leaves the resistor key
-chip:MF11:	4	4	passive:thermistor ntc 2kω	1	5	D4 thermistor, array, pot or shunt leaves the resistor key
-chip:MF11:	4	4	passive:thermistor ntc 5kω	1	10	D4 thermistor, array, pot or shunt leaves the resistor key
-chip:MF11:	4	4	passive:thermistor ntc 50kω	1	5	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:ZGB60FM:	4	4	chip:ZGB60FM 12V 120RPM:	1	1	D1B series keyed with its spec
+chip:ZGB60FM:	4	4	chip:ZGB60FM 24V 490RPM:	1	1	D1B series keyed with its spec
+chip:ZGB60FM:	4	4	chip:ZGB60FM 12V 25RPM:	1	1	D1B series keyed with its spec
+chip:ZGB60FM:	4	4	chip:ZGB60FM 12V 500RPM:	1	1	D1B series keyed with its spec
 chip:LM2576T-12:	4	4	chip:LM2576T-12:TO-220	4	11	package changed (other)
 chip:120ML:	4	4	unknown:بطری جا الکلی فشاری بزرگ 120ml	1	1	D1A non-part token no longer a chip family
 chip:120ML:	4	4	unknown:جا مایعی فشاری (جا الکلی) 120ml سفید	1	1	D1A non-part token no longer a chip family
@@ -680,7 +718,11 @@ chip:KF128R:	4	4	chip:KF128R 2PIN 5.0MM:	1	1	D1B series keyed with its spec
 chip:KF128R:	4	4	chip:KF128R 3PIN 3.81MM:	1	1	D1B series keyed with its spec
 chip:KF128R:	4	4	chip:KF128R 2PIN 7.5MM:	1	1	D1B series keyed with its spec
 chip:KF128R:	4	4	chip:KF128R 3PIN 7.5MM:	1	1	D1B series keyed with its spec
-passive:resistor 3kω tht	4	4	passive:thermistor ntc 3kω	2	3	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:6P4C:	4	4	accessory:سر سوکت نری خط تلفن 6p4c	1	1	other
+chip:6P4C:	4	4	accessory:سوکت تلفن رایت مادگی 6p4c با هولدر فلزی	1	1	other
+chip:6P4C:	4	4	accessory:سوکت تلفن رایت مادگی 6p4c	1	1	other
+chip:6P4C:	4	4	accessory:سرسوکت نری تلفن 6p4c	1	1	other
+passive:resistor 3kω tht	4	4	unknown:مقاومت حرارتی 3 کیلو اهم ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 3kω tht	4	4	unknown:مقاومت اری 3k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 3kω tht	4	4	unknown:مقاومت اری 3k اهم 5 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:2N2219:	4	4	chip:2N2219:TO-39	4	4	D5 package word now known
@@ -688,14 +730,13 @@ chip:2SK2611:	4	4	chip:2SK2611:TO-3P	4	4	D5 package word now known
 chip:BD679:	4	4	chip:BD679:TO-126	4	4	D5 package word now known
 chip:BD238:	4	4	chip:BD238:TO-126	4	4	D5 package word now known
 chip:2N2219A:	4	4	chip:2N2219A:TO-39	4	4	D5 package word now known
-chip:LM317:SMD	4	4	chip:LM317:SOIC	4	6	D2b generic SMD or LQFP joins the specific package
 chip:LM2575:TO-220	4	4	chip:LM2575-5.0:TO-220	4	4	D3 voltage version
 chip:LM2576:TO-220	4	4	chip:LM2576-ADJ:TO-220	4	4	D3 voltage version
 chip:2SD1047:	4	4	chip:2SD1047:TO-3P	4	4	D5 package word now known
 chip:FGA25N120ANTD:	4	4	chip:FGA25N120ANTD:TO-3P	4	4	D5 package word now known
 passive:resistor 0.1ω 5w axial	4	4	passive:resistor 0.1ω 5w tht	4	7	D2a resistor axial and tht joined
-passive:resistor 10kω 0805	14	4	passive:thermistor 10kω	2	3	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 10kω 0805	14	4	passive:thermistor ntc 10kω	2	30	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 0805	14	4	unknown:مقاومت حرارتی 10 کیلو اهم 5 درصد smd 0805	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 0805	14	4	unknown:مقاومت حرارتی 10 کیلو اهم ntc 0805 smd	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10ω 10w axial	4	4	passive:resistor 10ω 10w tht	4	4	D2a resistor axial and tht joined
 passive:resistor 560ω 5w axial	4	4	passive:resistor 560ω 5w tht	4	4	D2a resistor axial and tht joined
 passive:resistor 68kω 1w axial	4	4	passive:resistor 68kω 1w tht	4	5	D2a resistor axial and tht joined
@@ -740,6 +781,10 @@ chip:100GR:	4	4	unknown:محلول عایق پلاستیک 100gr مارک alpha	
 chip:100GR:	4	4	unknown:سیم لحیم 0.8mm 100gr مارک asahi	1	1	D1A non-part token no longer a chip family
 chip:100GR:	4	4	unknown:سیم لحیم 0.8mm 100gr مارک activity	1	1	D1A non-part token no longer a chip family
 chip:STM32L053R8:TQFP	4	4	chip:STM32L053R8:LQFP	4	4	package changed (other)
+chip:6P2C:	4	4	accessory:سوکت تلفن رایت مادگی 6p2c	1	1	other
+chip:6P2C:	4	4	accessory:سوکت تلفن مادگی سیم دار 6p2c	1	1	other
+chip:6P2C:	4	4	accessory:سوکت تلفن رایت مادگی 6p2c چهارتایی	1	1	other
+chip:6P2C:	4	4	accessory:سرسوکت نری تلفن 6p2c	1	1	other
 passive:resistor 82ω 1/4w axial	4	4	passive:resistor 82ω 1/4w tht	4	5	D2a resistor axial and tht joined
 passive:resistor 39ω 1/4w axial	4	4	passive:resistor 39ω 1/4w tht	4	8	D2a resistor axial and tht joined
 passive:resistor 6.8ω 1/4w axial	4	4	passive:resistor 6.8ω 1/4w tht	4	6	D2a resistor axial and tht joined
@@ -771,15 +816,15 @@ passive:resistor 1.5ω 1/4w axial	4	4	passive:resistor 1.5ω 1/4w tht	4	5	D2a re
 passive:resistor 10mω 1/4w axial	4	4	passive:resistor 10mω 1/4w tht	4	5	D2a resistor axial and tht joined
 passive:resistor 100ω 1w axial	4	4	passive:resistor 100ω 1w tht	4	7	D2a resistor axial and tht joined
 passive:resistor 10ω 3w axial	4	4	passive:resistor 10ω 3w tht	4	4	D2a resistor axial and tht joined
-chip:ZGA28:	4	4	chip:ZGA28 400RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28:	4	4	chip:ZGA28 900RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28:	4	4	chip:ZGA28 800RPM:	1	1	D1B series keyed with its spec
-chip:ZGA28:	4	4	chip:ZGA28 700RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28:	4	4	chip:ZGA28 12V 400RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28:	4	4	chip:ZGA28 12V 900RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28:	4	4	chip:ZGA28 12V 800RPM:	1	1	D1B series keyed with its spec
+chip:ZGA28:	4	4	chip:ZGA28 12V 700RPM:	1	1	D1B series keyed with its spec
 passive:resistor 1.2ω 1/4w axial	4	4	passive:resistor 1.2ω 1/4w tht	4	7	D2a resistor axial and tht joined
-chip:ZGB37:	4	4	chip:ZGB37 190RPM:	1	1	D1B series keyed with its spec
-chip:ZGB37:	4	4	chip:ZGB37 560RPM:	1	1	D1B series keyed with its spec
-chip:ZGB37:	4	4	chip:ZGB37 150RPM:	1	1	D1B series keyed with its spec
-chip:ZGB37:	4	4	chip:ZGB37 120RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37:	4	4	chip:ZGB37 12V 190RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37:	4	4	chip:ZGB37 12V 560RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37:	4	4	chip:ZGB37 12V 150RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37:	4	4	chip:ZGB37 12V 120RPM:	1	1	D1B series keyed with its spec
 chip:AMS1117-ADJ:	3	3	chip:AMS1117-ADJ:SOT-223	3	9	D5 package word now known
 chip:LM2596S-12:	3	3	chip:LM2596S-12:TO-263	3	3	D5 package word now known
 chip:KF635:	3	3	chip:KF635 2PIN:	2	2	D1B series keyed with its spec
@@ -787,8 +832,12 @@ chip:KF635:	3	3	chip:KF635 3PIN:	1	1	D1B series keyed with its spec
 chip:LM2576T-5:	3	3	chip:LM2576T-5.0:TO-220	3	24	D3 voltage version
 chip:HD44780:	3	3	chip:HD44780 4X20:	2	2	D1B series keyed with its spec
 chip:HD44780:	3	3	chip:HD44780 2X16:	1	1	D1B series keyed with its spec
-passive:resistor 10kω 1206	13	3	passive:thermistor ntc 10kω	2	30	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 10kω 1206	13	3	unknown:مقاومت اری 10k اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 1206	13	3	unknown:مقاومت حرارتی 10 کیلو اهم 1206 ntc smd	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 1206	13	3	unknown:ntc مقاومت حرارتی 10k اهم پکیج smd 1206	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:4P4C:	3	3	accessory:سرسوکت نری گوشی تلفن 4p4c	1	1	other
+chip:4P4C:	3	3	accessory:سوکت تلفن رایت مادگی 4p4c	1	1	other
+chip:4P4C:	3	3	accessory:سرسوکت نری تلفن 4p4c	1	1	other
 chip:LM358:SMD	3	3	chip:LM358:SOIC	3	22	D2b generic SMD or LQFP joins the specific package
 chip:78L12:SMD	4	3	chip:78L12:SOT-89	3	3	D5 package word now known
 module:550ML MODULE	3	3	unknown:ماژول تولید بخار سرد آلتراسونیک 550ml در ساعت (اتومیزر) با l	1	1	other
@@ -816,7 +865,9 @@ passive:resistor 4.7kω smd	3	3	unknown:مقاومت اری 8 پین 4.7 کیل�
 passive:resistor 4.7kω smd	3	3	unknown:مقاومت اری 4.7k اهم 0402x4	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 4.7kω smd	3	3	unknown:مقاومت اری 4.7k اهم 0603x5	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 3.3mω 1/2w axial	3	3	passive:resistor 3.3mω 1/2w tht	3	3	D2a resistor axial and tht joined
-passive:resistor 2.5ω tht	3	3	passive:thermistor ntc 2.5ω	3	3	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2.5ω tht	3	3	unknown:مقاومت حرارتی 2.5 اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2.5ω tht	3	3	unknown:مقاومت حرارتی 2.5 اهم ntc قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2.5ω tht	3	3	unknown:مقاومت حرارتی 2.5 اهم ntc قطر 20 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:28LM:SMD	3	3	unknown:smd led پکیج 2835 سفید مهتابی 3v 0.2w 28lm	2	2	D1A non-part token no longer a chip family
 chip:28LM:SMD	3	3	unknown:ال ای دی سفید مهتابی 2835 smd با شار نوری 28lm	1	1	D1A non-part token no longer a chip family
 passive:resistor 4.7kω 1w axial	3	3	passive:resistor 4.7kω 1w tht	3	3	D2a resistor axial and tht joined
@@ -894,6 +945,9 @@ chip:500CC:	3	3	unknown:محلول شوینده-کلینر صنعتی 500cc تک
 chip:209G:	3	3	unknown:پتانسیومتر 100k اهم خوابیده صنعتی مدل 209g	1	1	D1A non-part token no longer a chip family
 chip:209G:	3	3	unknown:پتانسیومتر 47k اهم خوابیده صنعتی مدل 209g	1	1	D1A non-part token no longer a chip family
 chip:209G:	3	3	unknown:پتانسیومتر 470 اهم خوابیده صنعتی مدل 209g	1	1	D1A non-part token no longer a chip family
+chip:6P6C:	3	3	accessory:سوکت تلفن رایت مادگی 6p6c با هولدر فلزی	1	1	other
+chip:6P6C:	3	3	accessory:سرسوکت نری تلفن 6p6c	1	1	other
+chip:6P6C:	3	3	accessory:سوکت تلفن رایت مادگی 6p6c	1	1	other
 chip:65LM:SMD	3	3	unknown:ال ای دی نچرال 2835 smd با شار نوری 65lm	2	2	D1A non-part token no longer a chip family
 chip:65LM:SMD	3	3	unknown:ال ای دی سفید مهتابی 2835 smd با شار نوری 65lm	1	1	D1A non-part token no longer a chip family
 passive:resistor 200kω 1/4w axial	3	3	passive:resistor 200kω 1/4w tht	3	3	D2a resistor axial and tht joined
@@ -938,7 +992,9 @@ passive:resistor 1.8mω 1/8w axial	3	3	passive:resistor 1.8mω 1/8w tht	3	3	D2a 
 passive:resistor 1.8kω 1/8w axial	3	3	passive:resistor 1.8kω 1/8w tht	3	3	D2a resistor axial and tht joined
 passive:resistor 1.2mω 1/8w axial	3	3	passive:resistor 1.2mω 1/8w tht	3	5	D2a resistor axial and tht joined
 passive:resistor 1mω 1/8w axial	3	3	passive:resistor 1mω 1/8w tht	3	3	D2a resistor axial and tht joined
-passive:resistor 2kω tht	3	3	passive:thermistor ntc 2kω	3	5	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2kω tht	3	3	unknown:مقاومت حرارتی 2 کیلو اهم ntc قطر 6 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2kω tht	3	3	unknown:میکرو مقاومت حرارتی 2 کیلو اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 2kω tht	3	3	unknown:مقاومت حرارتی 2 کیلواهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 6.8ω 10w axial	3	3	passive:resistor 6.8ω 10w tht	3	5	D2a resistor axial and tht joined
 passive:resistor 56ω 10w axial	3	3	passive:resistor 56ω 10w tht	3	3	D2a resistor axial and tht joined
 passive:resistor 4.7ω 10w axial	3	3	passive:resistor 4.7ω 10w tht	3	4	D2a resistor axial and tht joined
@@ -961,11 +1017,11 @@ chip:OD9MM:	3	3	unknown:کوپلینگ یونیورسال قطر 9 شفت 4*3	1	
 chip:OD14MM:	3	3	unknown:کوپلینگ یونیورسال قطر 14 شفت 8*6	1	1	D1A non-part token no longer a chip family
 chip:OD14MM:	3	3	unknown:کوپلینگ یونیورسال قطر 14 شفت 8*8	1	1	D1A non-part token no longer a chip family
 chip:OD14MM:	3	3	unknown:کوپلینگ فلکسی بل قطر 14 شفت 6*4	1	1	D1A non-part token no longer a chip family
-chip:ZGA42FM:	3	3	chip:ZGA42FM 60RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FM:	3	3	chip:ZGA42FM 300RPM:	1	1	D1B series keyed with its spec
-chip:ZGA42FM:	3	3	chip:ZGA42FM 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGB42:	2	2	chip:ZGB42 10RPM:	1	1	D1B series keyed with its spec
-chip:ZGB42:	2	2	chip:ZGB42 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FM:	3	3	chip:ZGA42FM 12V 60RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FM:	3	3	chip:ZGA42FM 12V 300RPM:	1	1	D1B series keyed with its spec
+chip:ZGA42FM:	3	3	chip:ZGA42FM 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGB42:	2	2	chip:ZGB42 12V 10RPM:	1	1	D1B series keyed with its spec
+chip:ZGB42:	2	2	chip:ZGB42 12V 500RPM:	1	1	D1B series keyed with its spec
 chip:ULN2003ADR:SMD	2	2	chip:ULN2003ADR:SOIC	2	5	D2b generic SMD or LQFP joins the specific package
 chip:LM2576HVT-5:	2	2	chip:LM2576HVT-5.0:TO-220	2	3	D3 voltage version
 chip:2SA1941:	2	2	chip:2SA1941:TO-3P	2	2	D5 package word now known
@@ -975,14 +1031,14 @@ chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc مرغوب	1	1	D1A non-
 chip:20CC:	2	2	unknown:روغن مایع فلاکس 20cc جنرال	1	1	D1A non-part token no longer a chip family
 chip:LM2596T-3.3:	2	2	chip:LM2596T-3.3:TO-220	2	4	package changed (other)
 chip:HCPL3120:	2	2	chip:HCPL3120:SOIC	2	4	D2b generic SMD or LQFP joins the specific package
-chip:AMS1117CD-3.3V:TO-252	2	2	chip:AMS1117CD-3.3:TO-252	2	9	D3 voltage version
+chip:AMS1117CD-3.3V:TO-252	2	2	chip:AMS1117CD-3.3:TO-252	2	4	D3 voltage version
 chip:2SC5198:	2	2	chip:2SC5198:TO-3P	2	2	D5 package word now known
 chip:2SB817:	2	2	chip:2SB817:TO-3P	2	2	D5 package word now known
 chip:ULN2803:SMD	2	2	chip:ULN2803:SOIC	2	16	D2b generic SMD or LQFP joins the specific package
 chip:V5036S:SMD	3	2	chip:V5036S:TO-263	2	2	D5 package word now known
 chip:DS3231SN:SMD	2	2	chip:DS3231SN:SOIC	2	9	D2b generic SMD or LQFP joins the specific package
 passive:resistor 1kω 1206	9	2	unknown:مقاومت اری 1k اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 1kω 1206	9	2	passive:thermistor ntc 1kω	1	7	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 1kω 1206	9	2	unknown:ntc مقاومت حرارتی 1k اهم پکیج smd 1206	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 module:HW-685 MODULE	2	2	module:HW685 MODULE	2	3	D2e module model hyphen
 chip:LM2576S-5V:	2	2	chip:LM2576S-5.0:TO-263	2	15	D3 voltage version
 chip:74HC595:SMD	2	2	chip:74HC595:SOIC	2	22	D2b generic SMD or LQFP joins the specific package
@@ -1034,10 +1090,14 @@ passive:resistor 1.5mω 1/2w axial	2	2	passive:resistor 1.5mω 1/2w tht	2	5	D2a 
 passive:resistor 75kω 1/8w axial	2	2	passive:resistor 75kω 1/8w tht	2	2	D2a resistor axial and tht joined
 passive:resistor 300ω 1/4w axial	2	2	passive:resistor 300ω 1/4w tht	2	3	D2a resistor axial and tht joined
 passive:resistor 47kω 3w axial	2	2	passive:resistor 47kω 3w tht	2	2	D2a resistor axial and tht joined
-passive:resistor 100kω 0805	12	2	passive:thermistor ntc 100kω	2	9	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 1kω 0805	12	2	passive:thermistor ntc 1kω	2	7	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 5kω 0805	2	2	passive:thermistor ntc 5kω	2	10	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 10kω 0603	10	2	passive:thermistor ntc 10kω	2	30	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω 0805	12	2	unknown:مقاومت حرارتی 100 کیلو اهم ntc smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω 0805	12	2	unknown:ntc مقاومت حرارتی 100k اهم پکیج smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 1kω 0805	12	2	unknown:مقاومت حرارتی 1 کیلو اهم ntc smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 1kω 0805	12	2	unknown:ntc مقاومت حرارتی 1k اهم پکیج smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω 0805	2	2	unknown:مقاومت حرارتی 5 کیلو اهم ntc smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω 0805	2	2	unknown:ntc مقاومت حرارتی 5k اهم پکیج smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 0603	10	2	unknown:مقاومت حرارتی 10 کیلو اهم ntc smd 0603	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 10kω 0603	10	2	unknown:ntc مقاومت حرارتی 10k اهم پکیج smd 0603	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 47ω 2w axial	2	2	passive:resistor 47ω 2w tht	2	3	D2a resistor axial and tht joined
 passive:resistor 1.8kω 3w axial	2	2	passive:resistor 1.8kω 3w tht	2	2	D2a resistor axial and tht joined
 passive:resistor 240ω 1/4w axial	2	2	passive:resistor 240ω 1/4w tht	2	2	D2a resistor axial and tht joined
@@ -1045,9 +1105,9 @@ passive:resistor 82ω 1/2w axial	2	2	passive:resistor 82ω 1/2w tht	2	5	D2a resi
 passive:resistor 8.2ω 3w axial	2	2	passive:resistor 8.2ω 3w tht	2	2	D2a resistor axial and tht joined
 passive:resistor 100kω sip	2	2	unknown:مقاومت اری 9 پین 100 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100kω sip	2	2	unknown:مقاومت اری 10 پین 100 کیلو اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 500ω tht	2	2	passive:thermistor ntc 500ω	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 50kω tht	2	2	passive:thermistor ntc 50kω	2	5	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 100ω tht	2	2	passive:thermistor ntc 100ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 500ω tht	2	2	unknown:مقاومت حرارتی 500 اهم ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 50kω tht	2	2	unknown:مقاومت حرارتی 50 کیلو اهم ntc	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100ω tht	2	2	unknown:مقاومت حرارتی 100 اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 100ω tht	2	2	unknown:مقاومت اری 100 اهم 1% دقیق 9 تایی	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 68ω 5w axial	2	2	passive:resistor 68ω 5w tht	2	3	D2a resistor axial and tht joined
 passive:resistor 6.8ω 5w axial	2	2	passive:resistor 6.8ω 5w tht	2	4	D2a resistor axial and tht joined
@@ -1115,7 +1175,8 @@ chip:800G:	2	2	unknown:پودر اسید مایع مدار چاپی آمونیو
 chip:800G:	2	2	unknown:پودر اسید فریک کلراید مدار چاپی 800 گرمی	1	1	D1A non-part token no longer a chip family
 passive:resistor 33kω tht	2	2	unknown:مقاومت اری 33k اهم 6 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 33kω tht	2	2	unknown:مقاومت اری 33k اهم 6 پایه مارک abco	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 47ω tht	2	2	passive:thermistor ntc 47ω	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 47ω tht	2	2	unknown:ntc مقاومت حرارتی 47 اهم قطر 4.5mm	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 47ω tht	2	2	unknown:مقاومت حرارتی 47 اهم ntc با قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:DB37:	2	2	accessory:سوکت کامپیوتری 37 پین رایت نری db37	1	1	other
 chip:DB37:	2	2	accessory:سوکت کامپیوتری 37 پین رایت مادگی db37	1	1	other
 chip:RJ12:	2	2	accessory:سوکت تلفن 6 پین rj12	2	2	other
@@ -1291,11 +1352,13 @@ chip:OD25MM:	2	2	unknown:کوپلینگ فلکسی بل قطر 25 شفت 6*6	1	1
 chip:OD25MM:	2	2	unknown:کوپلینگ فلکسی بل قطر 25 شفت 8*8	1	1	D1A non-part token no longer a chip family
 chip:AWG22:	2	2	unknown:سیم افشان 0.5 قلع اندود قرمز awg22	1	1	D1A non-part token no longer a chip family
 chip:AWG22:	2	2	unknown:سیم 0.3 افشان قلع اندود سبز awg22 1*22	1	1	D1A non-part token no longer a chip family
-chip:ZGA15:	2	2	chip:ZGA15 600RPM:	1	1	D1B series keyed with its spec
-chip:ZGA15:	2	2	chip:ZGA15 120RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37RG:	2	2	chip:ZGA37RG 140RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37RG:	2	2	chip:ZGA37RG 12RPM:	1	1	D1B series keyed with its spec
-passive:resistor 20ω dip	2	2	passive:thermistor ntc 20ω	2	2	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:ZGA15:	2	2	chip:ZGA15 12V 600RPM:	1	1	D1B series keyed with its spec
+chip:ZGA15:	2	2	chip:ZGA15 12V 120RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37RG:	2	2	chip:ZGA37RG 24V 140RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37RG:	2	2	chip:ZGA37RG 12V 12RPM:	1	1	D1B series keyed with its spec
+passive:resistor 20ω dip	2	2	unknown:مقاومت حرارتی 20 اهم ntc با قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 20ω dip	2	2	unknown:مقاومت حرارتی 20 اهم ntc با قطر 20 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:78L05:SMD	7	1	chip:78L05:SOT-89	1	3	D5 package word now known
 chip:ULN2003:SMD	1	1	chip:ULN2003:SOIC	1	13	D2b generic SMD or LQFP joins the specific package
 chip:B196:	1	1	chip:B196:TO-126	1	1	D5 package word now known
 chip:DS1307ZN:SMD	1	1	chip:DS1307ZN:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
@@ -1305,10 +1368,7 @@ chip:LM2575T-12:	1	1	chip:LM2575T-12:TO-220	1	5	package changed (other)
 chip:LM2575T-5:	1	1	chip:LM2575T-5.0:TO-220	1	2	D3 voltage version
 chip:LM2575T-ADJ:	1	1	chip:LM2575T-ADJ:TO-220	1	6	package changed (other)
 chip:RT9001-33GG:	1	1	chip:RT9001-33GG:SOT-223	1	1	D5 package word now known
-module:HW411 BUCK CONVERTER	1	1	module:LM2596 BUCK CONVERTER	1	30	D2e module model hyphen
-module:LM2596S-3.3/NOPB BUCK CONVERTER	1	1	module:LM2596S-3.3 BUCK CONVERTER	1	1	D2e module model hyphen
 chip:LM2596HVS:	1	1	chip:LM2596HVS-ADJ:TO-263	1	2	D3 voltage version
-unknown:سنسور حرارتی ntc 2k مدل 3mm 1%	1	1	passive:thermistor ntc 2kω	1	5	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:IRF7307:SMD	1	1	chip:IRF7307:SOIC	1	6	D2b generic SMD or LQFP joins the specific package
 chip:IRF7317:SMD	1	1	chip:IRF7317:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:75CC:	1	1	unknown:بطری جاتینری و جاالکلی 75cc شلنگ دار	1	1	D1A non-part token no longer a chip family
@@ -1328,11 +1388,8 @@ chip:SN75176BD:SMD	1	1	chip:SN75176BD:SOIC	1	4	D2b generic SMD or LQFP joins the
 chip:LM2576T-3.3V:SMD	1	1	chip:LM2576T-3.3:TO-263	1	1	D3 voltage version
 passive:resistor 470ω 1206	6	1	unknown:مقاومت اری 470 اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 4.7kω 1206	9	1	unknown:مقاومت اری 4.7k اهم smd 1206 مدل (4×603)	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-unknown:سنسور حرارتی ntc 3k مدل 3mm 1%	1	1	passive:thermistor ntc 3kω	1	3	D4 thermistor, array, pot or shunt leaves the resistor key
-unknown:سنسور حرارتی ntc 50k مدل 3mm 1%	1	1	passive:thermistor ntc 50kω	1	5	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:MP1584EN:SMD	1	1	chip:MP1584EN:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
 chip:TO-263-5:	1	1	chip:TO-263-5:TO-263	1	1	D5 package word now known
-unknown:سنسور حرارتی ntc 10k مدل 3mm 1%	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:LM2576HVS-3.3:	1	1	chip:LM2576HVS-3.3:TO-263	1	1	D5 package word now known
 passive:resistor 1kω 0603	9	1	unknown:مقاومت اری 1k اهم smd 0603	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 4.7kω 0603	6	1	unknown:مقاومت اری 4.7k اهم smd 0603	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -1352,8 +1409,6 @@ chip:AT24C02C-SSHM-T:SMD	1	1	chip:AT24C02C-SSHM-T:SOIC	1	2	D2b generic SMD or LQ
 chip:IP5322:SMD	1	1	chip:IP5322:QFN	1	3	package changed (other)
 chip:IP5209:SMD	1	1	chip:IP5209:QFN	1	2	package changed (other)
 chip:TPS54331:SMD	1	1	chip:TPS54331:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
-module:LM2596S-ADJ/NOPB BUCK CONVERTER	1	1	module:LM2596 BUCK CONVERTER	1	30	D2e module model hyphen
-unknown:سنسور دمای ntc 10k ضد آب سیمدار با پوشش استیل ضد زنگ	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:4051:SMD	1	1	chip:4051:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
 chip:LM1117:SMD	1	1	chip:LM1117-3.3:SMD	1	3	D3 voltage version
 chip:GTZ817SC:SMD	1	1	chip:GTZ817SC:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
@@ -1384,16 +1439,13 @@ module:ESP-32 MODULE	1	1	module:ESP32 MODULE	1	2	D2e module model hyphen
 chip:KT601A:	1	1	chip:KT601A:TO-39	1	1	D5 package word now known
 chip:MP41A:	1	1	chip:MP41A:TO-39	1	1	D5 package word now known
 chip:2N327A:	1	1	chip:2N327A:TO-39	1	1	D5 package word now known
-unknown:سنسور دمای ضد آب ntc 10k با پوشش استیل ضد زنگ 30 میلی متر	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:MP14B:	1	1	chip:MP14B:TO-39	1	1	D5 package word now known
 chip:MP20B:	1	1	chip:MP20B:TO-39	1	1	D5 package word now known
 chip:2SC1846:	1	1	chip:2SC1846:TO-126	1	1	D5 package word now known
 chip:P403A:	1	1	chip:P403A:TO-39	1	1	D5 package word now known
-unknown:سنسور دمای ضد آب ntc 10k با پوشش پلاستیکی	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:TL494:SMD	1	1	chip:TL494:SOIC	1	6	D2b generic SMD or LQFP joins the specific package
 chip:KT608B:	1	1	chip:KT608B:TO-39	1	1	D5 package word now known
 chip:P403:	1	1	chip:P403:TO-39	1	1	D5 package word now known
-unknown:سنسور دمای ضد آب ntc 10k با پوشش استیل ضد زنگ 25mm با طول سی	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:IR2110S:	1	1	chip:IR2110S:SOIC	1	4	D2b generic SMD or LQFP joins the specific package
 chip:LM317:TO-3	5	1	chip:LM317:TO-263	1	1	D5 package word now known
 chip:7824:SMD	1	1	chip:7824:TO-263	1	1	D5 package word now known
@@ -1419,13 +1471,11 @@ chip:BU705F:	1	1	chip:BU705F:TO-3P	1	1	D5 package word now known
 chip:MN2488:	1	1	chip:MN2488:TO-3P	1	1	D5 package word now known
 chip:BU908F:	1	1	chip:BU908F:TO-3P	1	1	D5 package word now known
 chip:30N03:TO-252	2	1	chip:30N03:TO-263	1	1	D5 package word now known
-unknown:سنسور دمای ntc 100k ضد آب سیم دار با پوشش استیل ضد زنگ	1	1	passive:thermistor ntc 100kω	1	9	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:CS3N150:	1	1	chip:CS3N150:TO-3P	1	1	D5 package word now known
 chip:2T608B:	1	1	chip:2T608B:TO-39	1	1	D5 package word now known
 chip:TCS3200:SMD	1	1	chip:TCS3200:SOIC	1	3	D2b generic SMD or LQFP joins the specific package
 chip:MLX90614ESF-DAA:	1	1	chip:MLX90614ESF-DAA:TO-39	1	1	D5 package word now known
 chip:D1858:	1	1	chip:D1858:TO-251	1	1	D5 package word now known
-unknown:سنسور دمای ضد آب ntc 10k با پوشش استیل ضد زنگ 20mm	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:SG60N12I:	1	1	chip:SG60N12I:TO-251	1	1	D5 package word now known
 chip:SG200N02I:	1	1	chip:SG200N02I:TO-251	1	1	D5 package word now known
 chip:SG60N10SI:	1	1	chip:SG60N10SI:TO-251	1	1	D5 package word now known
@@ -1440,7 +1490,6 @@ module:350ML SENSOR	1	1	module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول تک 
 module:APDS-9960 SENSOR	1	1	module:APDS9960 SENSOR	1	2	D2e module model hyphen
 chip:GT50JR22:	1	1	chip:GT50JR22:TO-3P	1	1	D5 package word now known
 chip:MP20A:	1	1	chip:MP20A:TO-39	1	1	D5 package word now known
-unknown:سنسور دمای ضد آب ntc 10k با پوشش استیل ضد زنگ 25mm	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:BSP318S:	1	1	chip:BSP318S:SOT-223	1	1	D5 package word now known
 chip:FZT851TA:	1	1	chip:FZT851TA:SOT-223	1	1	D5 package word now known
 chip:FZT853TA:SMD	2	1	chip:FZT853TA:SOT-223	1	1	D5 package word now known
@@ -1461,7 +1510,6 @@ chip:LM2576HV:TO-220	1	1	chip:LM2576HV-ADJ:TO-220	1	3	D3 voltage version
 chip:7805-D2PAK:	1	1	chip:7805-D2PAK:TO-263	1	1	D5 package word now known
 module:2.4G RELAY	1	1	module:RELAY MODULE (UNSPECIFIED CHIP):ماژول رله تک کاناله با قابلیت کنترل wifi 2.4g توسط موبایل	1	1	D2e module model hyphen
 chip:2SC3950:	1	1	chip:2SC3950:TO-126	1	1	D5 package word now known
-unknown:سنسور دمای ntc 10k ضد آب سیم دار با پوشش استیل ضد زنگ	1	1	passive:thermistor ntc 10kω	1	30	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:BCX56:	1	1	chip:BCX56:SOT-89	1	1	D5 package word now known
 chip:2SC2371:	1	1	chip:2SC2371:TO-126	1	1	D5 package word now known
 chip:BD681:	1	1	chip:BD681:TO-126	1	1	D5 package word now known
@@ -1517,7 +1565,7 @@ passive:resistor 6.8mω 1/2w axial	1	1	passive:resistor 6.8mω 1/2w tht	1	1	D2a 
 passive:resistor 7.5mω 1/2w axial	1	1	passive:resistor 7.5mω 1/2w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 3.9mω 1/2w axial	1	1	passive:resistor 3.9mω 1/2w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 470kω 3w axial	1	1	passive:resistor 470kω 3w tht	1	1	D2a resistor axial and tht joined
-passive:resistor 750ω tht	1	1	passive:thermistor ptc 750ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 750ω tht	1	1	unknown:مقاومت حرارتی 750 اهم ptc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 12mω 1/2w axial	1	1	passive:resistor 12mω 1/2w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 165ω 1/4w axial	1	1	passive:resistor 165ω 1/4w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 220ω sip	1	1	unknown:مقاومت اری 9 پین 220 اهم	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -1563,7 +1611,7 @@ passive:resistor 0.82ω 3w axial	1	1	passive:resistor 0.82ω 3w tht	1	1	D2a resi
 passive:resistor 68ω 1w axial	1	1	passive:resistor 68ω 1w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 5.6ω 1w axial	1	1	passive:resistor 5.6ω 1w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 270kω 1w axial	1	1	passive:resistor 270kω 1w tht	1	1	D2a resistor axial and tht joined
-passive:resistor 3.3kω tht	1	1	passive:thermistor ntc 3.3kω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 3.3kω tht	1	1	unknown:مقاومت حرارتی 3.3 کیلو اهم ntc	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 242ω 1/8w axial	1	1	passive:resistor 242ω 1/8w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 0.5ω 1w axial	1	1	passive:resistor 0.5ω 1w tht	1	2	D2a resistor axial and tht joined
 passive:resistor 0.68ω 1w axial	1	1	passive:resistor 0.68ω 1w tht	1	1	D2a resistor axial and tht joined
@@ -1572,6 +1620,9 @@ chip:STM32G030K6:TQFP	1	1	chip:STM32G030K6:LQFP	1	3	package changed (other)
 chip:500GR:	1	1	unknown:ترازو دیجیتال 500gr گرمی notebook مدل 1108	1	1	D1A non-part token no longer a chip family
 chip:40N60NPFD:	1	1	chip:40N60NPFD:TO-3P	1	1	D5 package word now known
 chip:L7805C2T-D2PAK:	1	1	chip:L7805C2T-D2PAK:TO-263	1	1	D5 package word now known
+chip:0.5KG.CM:	1	1	chip:35P048L8:	1	1	other
+chip:0.3KG.CM:	1	1	chip:35BY48B1:	1	1	other
+chip:16.5KG.CM:	1	1	chip:23HS3416:	1	1	other
 chip:60CC:	1	1	unknown:روغن سیلیکون 60cc تکنوشیمی	1	1	D1A non-part token no longer a chip family
 chip:2N3440:	1	1	chip:2N3440:TO-39	1	1	D5 package word now known
 chip:2N4036:	1	1	chip:2N4036:TO-39	1	1	D5 package word now known
@@ -1584,15 +1635,17 @@ chip:900G:	1	1	unknown:شمش قلع 99.3 درصد 900 گرم	1	1	D1A non-part t
 chip:700G:	1	1	unknown:پودر پاک کننده لامینت 700 گرمی	1	1	D1A non-part token no longer a chip family
 chip:300G:	1	1	unknown:پودر اسید نیتراتی مدار چاپی 300 گرمی	1	1	D1A non-part token no longer a chip family
 chip:ACST67S:	1	1	chip:ACST67S:TO-263	1	1	D5 package word now known
-unknown:ترمیستور حفاظتی ptc حرارتی 150 اهم	1	1	passive:thermistor ptc 150ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 43kω tht	1	1	unknown:مقاومت اری 43k اهم 6 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 200kω tht	1	1	unknown:مقاومت اری 200k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 75kω tht	1	1	unknown:مقاومت اری 75k اهم 9 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 8ω tht	1	1	passive:thermistor ntc 8ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 8ω tht	1	1	chip:SCK-086:	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 module:MB-102 MODULE	1	1	module:MB102 MODULE	1	6	D2e module model hyphen
 chip:STM32F072C8:TQFP	1	1	chip:STM32F072C8:LQFP	1	2	package changed (other)
-passive:resistor 15ω tht	1	1	passive:thermistor ntc 15ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 25ω tht	1	1	passive:thermistor ntc 25ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 15ω tht	1	1	unknown:ntc مقاومت حرارتی 15 اهم قطر 7.5mm	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 25ω tht	1	1	unknown:ntc مقاومت حرارتی 25 اهم قطر 7.5mm	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:2.4KG.CM:	1	1	chip:17HS1402:	1	1	other
+chip:3.2KG.CM:	1	1	chip:AX05:	1	1	other
+chip:3.5KG.CM:	1	1	chip:17HD8001:	1	2	other
 chip:6-LIGHT:	1	1	unknown:لوستر سقفی 6 شعله لوکس لایت مشکی مدل l6	1	1	D1A non-part token no longer a chip family
 chip:55LM:SMD	1	1	unknown:ال ای دی سفید مهتابی 2835 smd با شار نوری 55lm	1	1	D1A non-part token no longer a chip family
 chip:35LM:SMD	1	1	unknown:ال ای دی سفید مهتابی 2835 smd با شار نوری 35lm	1	1	D1A non-part token no longer a chip family
@@ -1629,11 +1682,14 @@ passive:resistor 100kω sip-8	1	1	unknown:مقاومت اری 8 پین 100 کی�
 passive:resistor 22ω 3w axial	1	1	passive:resistor 22ω 3w tht	1	2	D2a resistor axial and tht joined
 chip:PIC16F1829:SMD	1	1	chip:PIC16F1829:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
 chip:LM2596HVS-ADJ:	1	1	chip:LM2596HVS-ADJ:TO-263	1	2	D5 package word now known
+chip:1.4KG.CM:	1	1	chip:17HS4023:	1	1	other
+chip:5.2KG.CM:	1	1	chip:17HS8401:	1	2	other
+chip:2.8KG.CM:	1	1	chip:17HS3401:	1	1	other
 passive:resistor 820kω 1/2w axial	1	1	passive:resistor 820kω 1/2w tht	1	3	D2a resistor axial and tht joined
 chip:10ML:	1	1	unknown:خمیر فلاکس 10ml سرنگی تکنوشیمی	1	1	D1A non-part token no longer a chip family
 chip:1000CC:	1	1	unknown:الکل ایزوپروپیل 99 درصد صنعتی 1000cc تکنوشیمی	1	1	D1A non-part token no longer a chip family
 passive:resistor 360ω 1/4w axial	1	1	passive:resistor 360ω 1/4w tht	1	1	D2a resistor axial and tht joined
-chip:ZGA17:	1	1	chip:ZGA17 105RPM:	1	1	D1B series keyed with its spec
+chip:ZGA17:	1	1	chip:ZGA17 6V 105RPM:	1	1	D1B series keyed with its spec
 passive:resistor 510kω 1/4w axial	1	1	passive:resistor 510kω 1/4w tht	1	1	D2a resistor axial and tht joined
 passive:resistor 1.5kω 3w axial	1	1	passive:resistor 1.5kω 3w tht	1	2	D2a resistor axial and tht joined
 chip:AT24C02N-10SU:SMD	1	1	chip:AT24C02N-10SU:SOIC	1	2	D2b generic SMD or LQFP joins the specific package
@@ -1642,6 +1698,7 @@ passive:resistor 9.1kω 1/8w axial	1	1	passive:resistor 9.1kω 1/8w tht	1	1	D2a 
 chip:190LM:SMD	1	1	unknown:ال ای دی سفید 2835 smd با شار نوری 190lm	1	1	D1A non-part token no longer a chip family
 chip:ULN2003ADR:	1	1	chip:ULN2003ADR:SOIC	1	5	D2b generic SMD or LQFP joins the specific package
 chip:LM2576-3.3V:	1	1	chip:LM2576-3.3:	1	1	D3 voltage version
+chip:5.5KG.CM:	1	1	unknown:استپ موتور nema17 دو فاز 1.8 درجه 6 سیمه 5.5kg.cm	1	1	D1A non-part token no longer a chip family
 chip:60LM:SMD	1	1	unknown:smd led پکیج 2835 سفید مهتابی 6v 0.5w 60lm	1	1	D1A non-part token no longer a chip family
 passive:resistor 4.3kω 1/8w axial	1	1	passive:resistor 4.3kω 1/8w tht	1	2	D2a resistor axial and tht joined
 passive:resistor 13ω 1/4w axial	1	1	passive:resistor 13ω 1/4w tht	1	1	D2a resistor axial and tht joined
@@ -1668,9 +1725,9 @@ chip:16GR:	1	1	unknown:چسب دوقلو 16 گرم مات رازی مدل pox	1	
 passive:resistor 680ω tht	1	1	unknown:مقاومت اری 680 اهم 6 پایه	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 passive:resistor 470kω tht	1	1	unknown:مقاومت اری 470k اهم 9 پایه مارک abco	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:BT169:	1	1	chip:BT169:SOT-89	1	1	D5 package word now known
-passive:resistor 50kω 0805	1	1	passive:thermistor ntc 50kω	1	5	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 5kω 1206	1	1	passive:thermistor ntc 5kω	1	10	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 100kω 1206	9	1	passive:thermistor ntc 100kω	1	9	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 50kω 0805	1	1	unknown:ntc مقاومت حرارتی 50k اهم پکیج smd 0805	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5kω 1206	1	1	unknown:ntc مقاومت حرارتی 5k اهم پکیج smd 1206	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 100kω 1206	9	1	unknown:ntc مقاومت حرارتی 100k اهم پکیج smd 1206	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:STM32F334R8:TQFP	1	1	chip:STM32F334R8:LQFP	1	1	package changed (other)
 chip:LM2596HVS-12:	1	1	chip:LM2596HVS-12:TO-263	1	1	D5 package word now known
 chip:STM32L051C8:TQFP	1	1	chip:STM32L051C8:LQFP	1	1	package changed (other)
@@ -1689,7 +1746,7 @@ chip:LM2576HVT-12:	1	1	chip:LM2576HVT-12:TO-220	1	1	package changed (other)
 chip:LM2576T-15:	1	1	chip:LM2576T-15:TO-220	1	1	package changed (other)
 chip:LM2576HVT-5.0:	1	1	chip:LM2576HVT-5.0:TO-220	1	3	package changed (other)
 chip:AMS1117-5:	1	1	chip:AMS1117-5.0:	1	5	D3 voltage version
-passive:resistor 30ω tht	1	1	passive:thermistor ntc 30ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 30ω tht	1	1	unknown:مقاومت حرارتی 30 اهم ntc با قطر 15 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:500ML:	1	1	unknown:مایع فلاکس 500ml بدون نیاز به شستشو f.l.d	1	1	D1A non-part token no longer a chip family
 chip:400ML:	1	1	unknown:چسب 123 حجم 400ml مارک packlord	1	1	D1A non-part token no longer a chip family
 passive:resistor 6.8kω smd	1	1	unknown:مقاومت اری 6.8k اهم 0603x5	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
@@ -1898,20 +1955,20 @@ passive:resistor 360kω 1/4w axial	1	1	passive:resistor 360kω 1/4w tht	1	1	D2a 
 passive:resistor 1kω 3w axial	1	1	passive:resistor 1kω 3w tht	1	1	D2a resistor axial and tht joined
 chip:AWG20:	1	1	accessory:کابل 20*6 افشان شش رشته ای awg20	1	1	other
 chip:STM32F030R8:TQFP	1	1	chip:STM32F030R8:LQFP	1	1	package changed (other)
-chip:ZGA14:	1	1	chip:ZGA14 500RPM:	1	1	D1B series keyed with its spec
-passive:resistor 0.125ω tht	1	1	passive:thermistor ntc 0.125ω	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
-passive:resistor 5ω dip	1	1	passive:thermistor ntc 5ω	1	6	D4 thermistor, array, pot or shunt leaves the resistor key
+chip:ZGA14:	1	1	chip:ZGA14 6V 500RPM:	1	1	D1B series keyed with its spec
+passive:resistor 0.125ω tht	1	1	chip:NTC5D13:	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
+passive:resistor 5ω dip	1	1	unknown:مقاومت حرارتی 5 اهم ntc با قطر 20 میلی متر	1	1	D4 thermistor, array, pot or shunt leaves the resistor key
 chip:30ML:	1	1	unknown:مایع فلاکس لحیم کاری آلومینیوم پیمان پوشش حجم 30 میلی لیتر r	1	1	D1A non-part token no longer a chip family
 chip:AWG16:	1	1	unknown:سیم 1.3 افشان قلع اندود قرمز awg16 1*16	1	1	D1A non-part token no longer a chip family
 chip:KF950:	1	1	chip:KF950 3PIN:	1	1	D1B series keyed with its spec
 passive:resistor 169kω 1/4w axial	1	1	passive:resistor 169kω 1/4w tht	1	1	D2a resistor axial and tht joined
 chip:STM32L031K6:TQFP	1	1	chip:STM32L031K6:LQFP	1	1	package changed (other)
-chip:ZGA17RU:	1	1	chip:ZGA17RU 80RPM:	1	1	D1B series keyed with its spec
-chip:ZGB80R:	1	1	chip:ZGB80R 440RPM:	1	1	D1B series keyed with its spec
-chip:ZGB102FEE:	1	1	chip:ZGB102FEE 60RPM:	1	1	D1B series keyed with its spec
-chip:ZGB37GB:	1	1	chip:ZGB37GB 80RPM:	1	1	D1B series keyed with its spec
-chip:ZGB37REE:	1	1	chip:ZGB37REE 20RPM:	1	1	D1B series keyed with its spec
-chip:ZGA37RH:	1	1	chip:ZGA37RH 250RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60RM:	1	1	chip:ZGA60RM 500RPM:	1	1	D1B series keyed with its spec
-chip:ZGB42FH:	1	1	chip:ZGB42FH 120RPM:	1	1	D1B series keyed with its spec
-chip:ZGA60:	1	1	chip:ZGA60 100RPM:	1	1	D1B series keyed with its spec
+chip:ZGA17RU:	1	1	chip:ZGA17RU 12V 80RPM:	1	1	D1B series keyed with its spec
+chip:ZGB80R:	1	1	chip:ZGB80R 12V 440RPM:	1	1	D1B series keyed with its spec
+chip:ZGB102FEE:	1	1	chip:ZGB102FEE 12V 60RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37GB:	1	1	chip:ZGB37GB 12V 80RPM:	1	1	D1B series keyed with its spec
+chip:ZGB37REE:	1	1	chip:ZGB37REE 12V 20RPM:	1	1	D1B series keyed with its spec
+chip:ZGA37RH:	1	1	chip:ZGA37RH 12V 250RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60RM:	1	1	chip:ZGA60RM 12V 500RPM:	1	1	D1B series keyed with its spec
+chip:ZGB42FH:	1	1	chip:ZGB42FH 12V 120RPM:	1	1	D1B series keyed with its spec
+chip:ZGA60:	1	1	chip:ZGA60 12V 100RPM:	1	1	D1B series keyed with its spec

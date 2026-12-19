@@ -1,14 +1,14 @@
 ﻿offers in both builds: 51115 | only in old: 0 | only in new: 0
-offers whose key changed: 3704 | old keys touched: 1337 | new keys receiving: 1839
+offers whose key changed: 3712 | old keys touched: 1334 | new keys receiving: 1926
 cause                                                       offers  old keys  new keys
 D2a resistor axial and tht joined                             1693       698       698
-D1A non-part token no longer a chip family                     446       103       373
+D1A non-part token no longer a chip family                     449       104       376
 D5 package word now known                                      435       200       200
-D1B series keyed with its spec                                 277        45       189
-D4 thermistor, array, pot or shunt leaves the resistor key     252       117       148
+D1B series keyed with its spec                                 277        45       198
+D4 thermistor, array, pot or shunt leaves the resistor key     235       103       190
 D3 voltage version                                             201        39        74
-D2b generic SMD or LQFP joins the specific package             172        78        66
-other                                                           99        18        54
+D2b generic SMD or LQFP joins the specific package             162        76        64
+other                                                          134        31        91
 package changed (other)                                         87        37        36
-D2e module model hyphen                                         42        17        18
-old keys that no longer exist: 1282 | new keys that did not exist: 1435
+D2e module model hyphen                                         39        14        16
+old keys that no longer exist: 1278 | new keys that did not exist: 1523
