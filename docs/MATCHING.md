@@ -205,7 +205,7 @@ Parts in total went from 30,915 to 32,001; flagged offers from 699 to 582.
 
 ### Grouping rules added 2026-12-19 (review fixes)
 
-Source: `docs/reports/2026-12-19-grouping-review.md`; spec `docs/specs/2026-12-19-grouping-fixes-spec.md`; pinned by `tests/test_matching_review_fixes.py` (130 titles) and `tests/test_rederive_pack_qty.py`. Owner approval: "Yes, fix them" (2026-12-19). Matcher changes only; gold labels in `data/eval` untouched.
+Source: `docs/reports/2026-12-19-grouping-review.md`; spec `docs/specs/2026-12-19-grouping-fixes-spec.md`; pinned by `tests/test_matching_review_fixes.py` (162 tests) and `tests/test_rederive_pack_qty.py`. Owner approval: "Yes, fix them" (2026-12-19). Matcher changes only; gold labels in `data/eval` untouched.
 
 | Defect | Rule (`partscan/normalize.py` unless named) |
 |---|---|

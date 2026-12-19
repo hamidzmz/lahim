@@ -623,7 +623,7 @@ def _size_spec(text: str) -> str:
 
 def _pin_spec(text: str) -> str:
     pins = re.search(r"(\d+)\s*(?:پین|pin|پایه)", text, re.I)
-    pitch = re.search(r"(2\.54|3\.5|3\.81|5\.0|5\.08|5|7\.5|7\.62|10\.16)\s*mm\b", text, re.I)
+    pitch = re.search(r"(?<![\d.])(2\.54|3\.5|3\.81|5\.0|5\.08|5|7\.5|7\.62|10\.16)\s*mm\b", text, re.I)
     return (f"{pins.group(1)}PIN" if pins else "") + (f" {pitch.group(1)}MM" if pins and pitch else "")
 
 
@@ -744,7 +744,7 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         # TO-252 (DPAK) has its own footprint: AMS1117 in TO-252 is not the SOT-223 part.
         pkg_key = "SMD" if pkg in _SMD_FAMILY and pkg not in ("SOIC", "TQFP", "QFN", "TO-252") else pkg
         name = f"{family} · {pkg}" if pkg else family
-        attrs = {"case_word": "SS"} if re.search(r"\bM?T?SSOP\b|(?<![A-Za-z0-9])SS(?![A-Za-z0-9])", clean_text(title)) else {}
+        attrs = {"case_word": "SS"} if re.search(r"\b(?:[TVQ]?SSOP|MSOP|QSOP)\b|(?<![A-Za-z0-9])SS(?![A-Za-z0-9])", clean_text(title)) else {}
         return Identity("chip", f"chip:{family}:{pkg_key}", name, family, pkg, conf if pkg else conf - 0.15,
                         f"{form_reason}; {reason}", attrs)
     name = re.sub(r"\s+", " ", clean_text(title))[:60]

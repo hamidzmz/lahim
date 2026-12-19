@@ -10,7 +10,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
 - **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
 - **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
-- **Status**: IN_PROGRESS (verifier runs 1 to 3 FAIL, fixes applied, run 4 pending)
+- **Status**: IN_PROGRESS (verifier runs 1 to 4 FAIL, the last only latent items; fixes applied; no run 5)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-19
 - **Authorization Evidence**: chat of 2026-12-19: "Yes, fix them", answering "Do you want me to list them for you?" after the draft chain was reported with six open decisions. Relayed to this session by the session that talks to the owner; I checked the wording in that session's transcript. Defaults for the six decisions are the spec's recommended options (spec section 9); decisions 1 and 2 (LM2596 and ESP32 variants) stay as today. No rebuild or commit of `data/parts.db`, no push, no merge until the owner says so (a full crawl is still running).
@@ -29,7 +29,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
 - [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
 - [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
-- [ ] Independent verifier run on the fix commit (runs 1 to 3 FAIL recorded below; run 4 pending).
+- [ ] Independent verifier run on the fix commit (runs 1 to 4 FAIL recorded below; no run 5).
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 
 ## 3. Verification Gate (Verifier Agent)
@@ -48,7 +48,11 @@ Run 3, commit `1b4aad0`, verifier agent: **FAIL (narrow)**. Numbers reproduce (d
 
 Fixes after run 3 (spec section 10): coil-voltage set, SSOP/`SS` guard on the SMD move, font and pitch guards, `6-12V` token, stale text corrected. The new tests fail on `1b4aad0` (7 failed, 149 passed on the old code) and pass after.
 
-Run 4: pending (to be recorded here after the verifier runs on the fix commit).
+Run 4, commit `7ccc13d`, verifier agent: **FAIL (narrow, latent only)**. Reproduced exactly: rederive 85 offers, 32,294 parts, evaluation JSON byte-identical to the committed one (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923), audit 6 / 4 / 1 / 258, Torob cards 45 of 513 merged (0.889 / 0.929), keymove 3,701 offers in 1,327 old keys; targeted pytest `376 passed`; full suite with the rebuilt copy `1066 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `data/eval` and `tests/test_matching_grouping.py` diffs empty; 192 new-seed moves, all 235 D4 moves and the 12 offers that differ from `1b4aad0` read, 0 wrong; run-3 findings V3-1, V3-4 closed, V3-2 closed for the live offer. Remaining findings, all latent (0 real offers): V4-1 the MSOP claim in the spec was not true of the regex; V4-2 pitch regex had no left boundary; V4-3 stale "130 titles"; V4-4 Latin unit words in new key names (L4 observation); V4-5 to V4-8 contrived titles. The verifier judged nothing remaining to be blocking for the snapshot rebuild.
+
+Fixes after run 4 (spec section 10): MSOP, VSSOP and QSOP join the SSOP guard; the pitch needs a left boundary; the test count corrected. The rebuild on the snapshot is identical before and after these three fixes (the cases are latent). **No fifth independent run was done**; the fixes are pinned by tests (`382 passed` in the three matching files) and the full suite passed again. Status therefore stays `IN_PROGRESS`, not `VERIFIED`: the last independent verdict on record is FAIL (narrow, latent, judged non-blocking), and the owner decides whether to accept it, to ask for a run 5, or to take the open latent items (spec section 10) into a follow-up.
+
+Owner waivers wanted: spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
 

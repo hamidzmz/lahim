@@ -425,3 +425,18 @@ def test_a_title_that_says_ss_is_not_moved_into_soic():
     assert idents[0].key.endswith(":SOIC")  # the shop's part-number field carries the /SO suffix
     assert idents[3].key.endswith(":SOIC")
     assert not idents[2].key.endswith(":SOIC")
+
+
+# --- verifier run 4 -----------------------------------------------------------------------------------
+def test_a_pitch_is_not_the_tail_of_a_longer_number():
+    assert key("KF301 2 پین ارتفاع 15mm") == key("ترمینال پیچی 2 پین KF301")  # 15mm is not 5mm
+    assert key("KF301 2 پین 5mm") != key("KF301 2 پین 7.5mm")
+
+
+@pytest.mark.parametrize("word", ["MSOP-8", "VSSOP-8", "QSOP-16", "SSOP-20", "TSSOP-14"])
+def test_other_small_outline_cases_are_not_moved_into_soic(word):
+    titles = ["LM358D", "LM358D", "LM358D", "LM358D", f"LM358 SMD {word}"]
+    idents = [identify(t, "", "SMD" if "SMD" in t else "", "") for t in titles]
+    resolve_packages(idents)
+    assert idents[0].key.endswith(":SOIC")
+    assert not idents[4].key.endswith(":SOIC")
