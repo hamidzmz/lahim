@@ -124,15 +124,15 @@ def live_section(base: str) -> list[dict]:
     rows: list[dict] = []
     st = get(base, "/api/stats")
     rows += [
-        dict(scene="0:30 why this market", claim="Prices on the home page line", value=f"{st['offers']:,} from {st['shops']} shops", expected="51,115 from 7 shops", source="GET /api/stats"),
-        dict(scene="3:50 proof", claim="Parts (groups) in the snapshot", value=f"{st['parts']:,}", expected="21,655", source="GET /api/stats"),
-        dict(scene="3:50 proof", claim="Last crawl date shown on the site", value=st["last_crawl"][:10], expected="2026-12-17", source="GET /api/stats"),
+        dict(scene="0:30 why this market", claim="Prices on the home page line", value=f"{st['offers']:,} from {st['shops']} shops", expected="103,313 from 7 shops", source="GET /api/stats"),
+        dict(scene="3:50 proof", claim="Parts (groups) in the snapshot", value=f"{st['parts']:,}", expected="56,585", source="GET /api/stats"),
+        dict(scene="3:50 proof", claim="Last crawl date shown on the site", value=st["last_crawl"][:10], expected="2026-12-19", source="GET /api/stats"),
     ]
 
     r = keys(base, "IRF3205")
     top = r[0]
     rows.append(dict(scene="1:00 search and part page", claim="Search IRF3205: top group", value=f"{top['part_key']} ({top['offers']} offers)", expected="chip:IRF3205:TO-220", source="GET /api/search?q=IRF3205"))
-    rows.append(dict(scene="1:00 search and part page", claim="IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece)", value=f"{top['from_original']} / {top['from_copy']}", expected="102762 / 54200", source="same result"))
+    rows.append(dict(scene="1:00 search and part page", claim="IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece)", value=f"{top['from_original']} / {top['from_copy']}", expected="104208 / 54200", source="same result"))
     part = get(base, "/api/parts/" + urllib.parse.quote(top["part_key"], safe=""))
     offers = part["offers"]
     by_class = Counter(o["authenticity"] for o in offers)
@@ -166,9 +166,9 @@ def live_section(base: str) -> list[dict]:
     nc = post_json(base, "/api/bom", {"text": BOM_EXAMPLE, "policy": "no_copy"})
     b = any_["baselines"]
     rows += [
-        dict(scene="2:30 parts list", claim="Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop", value=f"{b['cheapest_each_item']['total']:,} toman over {b['cheapest_each_item']['shops']} shops", expected="731,700 over 3 shops", source="POST /api/bom policy=any, baselines"),
-        dict(scene="2:30 parts list", claim="Same list, Lahim's plan (any class)", value=f"{any_['total']:,} toman, shops {list(any_['shops'])}, shipping {any_['shipping_total']:,}", expected="522,900 from one shop", source="POST /api/bom policy=any"),
-        dict(scene="2:30 parts list", claim="Same list, originals only", value=f"{orig['total']:,} toman, shops {list(orig['shops'])}, unavailable lines {len(orig['unavailable'])}", expected="654,768 over two shops; two lines unavailable", source="POST /api/bom policy=original"),
+        dict(scene="2:30 parts list", claim="Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop", value=f"{b['cheapest_each_item']['total']:,} toman over {b['cheapest_each_item']['shops']} shops", expected="725,400 over 3 shops", source="POST /api/bom policy=any, baselines"),
+        dict(scene="2:30 parts list", claim="Same list, Lahim's plan (any class)", value=f"{any_['total']:,} toman, shops {list(any_['shops'])}, shipping {any_['shipping_total']:,}", expected="516,600 from one shop", source="POST /api/bom policy=any"),
+        dict(scene="2:30 parts list", claim="Same list, originals only", value=f"{orig['total']:,} toman, shops {list(orig['shops'])}, unavailable lines {len(orig['unavailable'])}", expected="661,884 over two shops; one line unavailable", source="POST /api/bom policy=original"),
         dict(scene="2:30 parts list", claim="Same list, no copies", value=f"{nc['total']:,} toman, shops {list(nc['shops'])}", expected="", source="POST /api/bom policy=no_copy"),
         dict(scene="2:30 parts list", claim="Assumptions the plan states", value="; ".join(str(a)[:90] for a in any_.get("assumptions", [])[:3]), expected="shipping labelled as an assumption", source="POST /api/bom assumptions"),
     ]

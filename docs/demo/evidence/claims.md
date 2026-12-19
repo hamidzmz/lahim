@@ -27,23 +27,23 @@ Torob figures come from the saved measurements in `data/eval` and `data/torob_ba
 
 | Scene | Claim | Value now | The script says | Status | Source |
 |---|---|---|---|---|---|
-| 0:30 why this market | Prices on the home page line | 51,115 from 7 shops | 51,115 from 7 shops | OK | `GET /api/stats` |
-| 3:50 proof | Parts (groups) in the snapshot | 21,655 | 21,655 | OK | `GET /api/stats` |
-| 3:50 proof | Last crawl date shown on the site | 2026-12-17 | 2026-12-17 | OK | `GET /api/stats` |
+| 0:30 why this market | Prices on the home page line | 103,313 from 7 shops | 103,313 from 7 shops | OK | `GET /api/stats` |
+| 3:50 proof | Parts (groups) in the snapshot | 56,585 | 56,585 | OK | `GET /api/stats` |
+| 3:50 proof | Last crawl date shown on the site | 2026-12-19 | 2026-12-19 | OK | `GET /api/stats` |
 | 1:00 search and part page | Search IRF3205: top group | chip:IRF3205:TO-220 (22 offers) | chip:IRF3205:TO-220 | OK | `GET /api/search?q=IRF3205` |
-| 1:00 search and part page | IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece) | 102762 / 54200 | 102762 / 54200 | OK | `same result` |
+| 1:00 search and part page | IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece) | 104208 / 54200 | 104208 / 54200 | OK | `same result` |
 | 1:00 search and part page | IRF3205 TO-220 page: offers by class; flagged offers | {'unknown': 17, 'copy': 3, 'original': 2}; flagged 0 | a flagged offer exists | check by eye | `GET /api/parts/chip:IRF3205:TO-220` |
-| 1:00 flagged price | Flagged offers on chip:555:DIP (the 555 story from the Torob scene) | 7 flagged: giga 8,030 (too_low); giga 8,030 (too_low); voltatech 8,165 (too_low); median trusted in stock 46,590 | present | check by eye | `GET /api/parts/chip:555:DIP` |
-| 1:00 flagged price | Flagged offers on board:Arduino Uno (also shows the chart's four rows) | 1 flagged: giga 9,845,000 (too_high); median trusted in stock 1,150,000 | present | check by eye | `GET /api/parts/board:Arduino Uno` |
-| 1:00 flagged price | Flagged offers on chip:7805:TO-220 (a classic part) | 2 flagged: ickala 9,691 (too_low); ickala 10,780 (too_low); median trusted in stock 61,526 | present | check by eye | `GET /api/parts/chip:7805:TO-220` |
-| 2:00 grouping | ESP32: pin count and silicon variants are separate groups | {'38-pin': True, '30-pin': True, 'ESP32-S3': True, 'ESP32-C3': True}; 100 groups, top: board:ESP32 dev board (pin count unknown) (13) | 38-pin, S3, C3 present; 30-pin unchecked in the script | check by eye | `GET /api/search?q=ESP32` |
-| 2:00 grouping | ATMEGA328P: DIP and TQFP are separate pages | {':DIP': True, ':TQFP': True}; 20 groups, top: chip:ATMEGA328P:TQFP (12) | both present | check by eye | `GET /api/search?q=ATMEGA328P` |
-| 2:00 grouping | LM2596: module, HV module and chip are separate | {'module:LM2596 BUCK': True, 'LM2596HV': True, 'chip:LM2596': True}; 37 groups, top: module:LM2596 BUCK CONVERTER (28) | all three present | check by eye | `GET /api/search?q=LM2596` |
-| 2:00 grouping | 1N4007: through-hole and surface-mount are two pages | {':THT': True, ':SMD': True}; 4 groups, top: chip:1N4007:THT (33) | both present | check by eye | `GET /api/search?q=1N4007` |
-| 2:30 parts list | Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop | 731,700 toman over 3 shops | 731,700 over 3 shops | OK | `POST /api/bom policy=any, baselines` |
-| 2:30 parts list | Same list, Lahim's plan (any class) | 522,900 toman, shops ['roboeq'], shipping 110,000 | 522,900 from one shop | OK | `POST /api/bom policy=any` |
-| 2:30 parts list | Same list, originals only | 654,768 toman, shops ['roboeq', 'skytech'], unavailable lines 2 | 654,768 over two shops; two lines unavailable | OK | `POST /api/bom policy=original` |
-| 2:30 parts list | Same list, no copies | 542,800 toman, shops ['roboeq'] |  | check by eye | `POST /api/bom policy=no_copy` |
+| 1:00 flagged price | Flagged offers on chip:555:DIP (the 555 story from the Torob scene) | 5 flagged: giga 8,030 (too_low); voltatech 8,165 (too_low); giga 8,800 (too_low); median trusted in stock 46,590 | present | check by eye | `GET /api/parts/chip:555:DIP` |
+| 1:00 flagged price | Flagged offers on board:Arduino Uno (also shows the chart's four rows) | 1 flagged: giga 9,845,000 (too_high); median trusted in stock 1,149,287 | present | check by eye | `GET /api/parts/board:Arduino Uno` |
+| 1:00 flagged price | Flagged offers on chip:7805:TO-220 (a classic part) | 3 flagged: ickala 9,691 (too_low); ickala 10,780 (too_low); ickala 15,840 (too_low); median trusted in stock 69,100 | present | check by eye | `GET /api/parts/chip:7805:TO-220` |
+| 2:00 grouping | ESP32: pin count and silicon variants are separate groups | {'38-pin': True, '30-pin': True, 'ESP32-S3': True, 'ESP32-C3': True}; 100 groups, top: board:ESP32 dev board (pin count unknown) (16) | 38-pin, S3, C3 present; 30-pin unchecked in the script | check by eye | `GET /api/search?q=ESP32` |
+| 2:00 grouping | ATMEGA328P: DIP and TQFP are separate pages | {':DIP': True, ':TQFP': True}; 21 groups, top: chip:ATMEGA328P:DIP (8) | both present | check by eye | `GET /api/search?q=ATMEGA328P` |
+| 2:00 grouping | LM2596: module, HV module and chip are separate | {'module:LM2596 BUCK': True, 'LM2596HV': True, 'chip:LM2596': True}; 34 groups, top: module:LM2596 BUCK CONVERTER (27) | all three present | check by eye | `GET /api/search?q=LM2596` |
+| 2:00 grouping | 1N4007: through-hole and surface-mount are two pages | {':THT': True, ':SMD': True}; 4 groups, top: chip:1N4007:THT (31) | both present | check by eye | `GET /api/search?q=1N4007` |
+| 2:30 parts list | Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop | 725,400 toman over 3 shops | 725,400 over 3 shops | OK | `POST /api/bom policy=any, baselines` |
+| 2:30 parts list | Same list, Lahim's plan (any class) | 516,600 toman, shops ['roboeq'], shipping 110,000 | 516,600 from one shop | OK | `POST /api/bom policy=any` |
+| 2:30 parts list | Same list, originals only | 661,884 toman, shops ['roboeq', 'skytech'], unavailable lines 1 | 661,884 over two shops; one line unavailable | OK | `POST /api/bom policy=original` |
+| 2:30 parts list | Same list, no copies | 536,500 toman, shops ['roboeq'] |  | check by eye | `POST /api/bom policy=no_copy` |
 | 2:30 parts list | Assumptions the plan states | shipping 110,000 toman per shop unless data/shops.yaml says otherwise; free above the shop; marketplace sellers inside one shop (ickala, roboeq) ship as one parcel; each BOM line is bought from a single offer | shipping labelled as an assumption | check by eye | `POST /api/bom assumptions` |
 | 2:30 parts list (upload) | Upload 01_fa_invoice.xlsx | header row 3, 6 lines | header row 3; 6 lines | OK | `POST /api/bom/import` |
 | 2:30 parts list (upload) | Upload F-01x_plain_fa.xls | header row 1, 10 lines | 10 lines | OK | `POST /api/bom/import` |

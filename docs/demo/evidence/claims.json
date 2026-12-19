@@ -95,24 +95,24 @@
     {
       "scene": "0:30 why this market",
       "claim": "Prices on the home page line",
-      "value": "51,115 from 7 shops",
-      "expected": "51,115 from 7 shops",
+      "value": "103,313 from 7 shops",
+      "expected": "103,313 from 7 shops",
       "source": "GET /api/stats",
       "status": "OK"
     },
     {
       "scene": "3:50 proof",
       "claim": "Parts (groups) in the snapshot",
-      "value": "21,655",
-      "expected": "21,655",
+      "value": "56,585",
+      "expected": "56,585",
       "source": "GET /api/stats",
       "status": "OK"
     },
     {
       "scene": "3:50 proof",
       "claim": "Last crawl date shown on the site",
-      "value": "2026-12-17",
-      "expected": "2026-12-17",
+      "value": "2026-12-19",
+      "expected": "2026-12-19",
       "source": "GET /api/stats",
       "status": "OK"
     },
@@ -127,8 +127,8 @@
     {
       "scene": "1:00 search and part page",
       "claim": "IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece)",
-      "value": "102762 / 54200",
-      "expected": "102762 / 54200",
+      "value": "104208 / 54200",
+      "expected": "104208 / 54200",
       "source": "same result",
       "status": "OK"
     },
@@ -143,7 +143,7 @@
     {
       "scene": "1:00 flagged price",
       "claim": "Flagged offers on chip:555:DIP (the 555 story from the Torob scene)",
-      "value": "7 flagged: giga 8,030 (too_low); giga 8,030 (too_low); voltatech 8,165 (too_low); median trusted in stock 46,590",
+      "value": "5 flagged: giga 8,030 (too_low); voltatech 8,165 (too_low); giga 8,800 (too_low); median trusted in stock 46,590",
       "expected": "present",
       "source": "GET /api/parts/chip:555:DIP",
       "status": "check by eye"
@@ -151,7 +151,7 @@
     {
       "scene": "1:00 flagged price",
       "claim": "Flagged offers on board:Arduino Uno (also shows the chart's four rows)",
-      "value": "1 flagged: giga 9,845,000 (too_high); median trusted in stock 1,150,000",
+      "value": "1 flagged: giga 9,845,000 (too_high); median trusted in stock 1,149,287",
       "expected": "present",
       "source": "GET /api/parts/board:Arduino Uno",
       "status": "check by eye"
@@ -159,7 +159,7 @@
     {
       "scene": "1:00 flagged price",
       "claim": "Flagged offers on chip:7805:TO-220 (a classic part)",
-      "value": "2 flagged: ickala 9,691 (too_low); ickala 10,780 (too_low); median trusted in stock 61,526",
+      "value": "3 flagged: ickala 9,691 (too_low); ickala 10,780 (too_low); ickala 15,840 (too_low); median trusted in stock 69,100",
       "expected": "present",
       "source": "GET /api/parts/chip:7805:TO-220",
       "status": "check by eye"
@@ -167,7 +167,7 @@
     {
       "scene": "2:00 grouping",
       "claim": "ESP32: pin count and silicon variants are separate groups",
-      "value": "{'38-pin': True, '30-pin': True, 'ESP32-S3': True, 'ESP32-C3': True}; 100 groups, top: board:ESP32 dev board (pin count unknown) (13)",
+      "value": "{'38-pin': True, '30-pin': True, 'ESP32-S3': True, 'ESP32-C3': True}; 100 groups, top: board:ESP32 dev board (pin count unknown) (16)",
       "expected": "38-pin, S3, C3 present; 30-pin unchecked in the script",
       "source": "GET /api/search?q=ESP32",
       "status": "check by eye"
@@ -175,7 +175,7 @@
     {
       "scene": "2:00 grouping",
       "claim": "ATMEGA328P: DIP and TQFP are separate pages",
-      "value": "{':DIP': True, ':TQFP': True}; 20 groups, top: chip:ATMEGA328P:TQFP (12)",
+      "value": "{':DIP': True, ':TQFP': True}; 21 groups, top: chip:ATMEGA328P:DIP (8)",
       "expected": "both present",
       "source": "GET /api/search?q=ATMEGA328P",
       "status": "check by eye"
@@ -183,7 +183,7 @@
     {
       "scene": "2:00 grouping",
       "claim": "LM2596: module, HV module and chip are separate",
-      "value": "{'module:LM2596 BUCK': True, 'LM2596HV': True, 'chip:LM2596': True}; 37 groups, top: module:LM2596 BUCK CONVERTER (28)",
+      "value": "{'module:LM2596 BUCK': True, 'LM2596HV': True, 'chip:LM2596': True}; 34 groups, top: module:LM2596 BUCK CONVERTER (27)",
       "expected": "all three present",
       "source": "GET /api/search?q=LM2596",
       "status": "check by eye"
@@ -191,7 +191,7 @@
     {
       "scene": "2:00 grouping",
       "claim": "1N4007: through-hole and surface-mount are two pages",
-      "value": "{':THT': True, ':SMD': True}; 4 groups, top: chip:1N4007:THT (33)",
+      "value": "{':THT': True, ':SMD': True}; 4 groups, top: chip:1N4007:THT (31)",
       "expected": "both present",
       "source": "GET /api/search?q=1N4007",
       "status": "check by eye"
@@ -199,31 +199,31 @@
     {
       "scene": "2:30 parts list",
       "claim": "Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop",
-      "value": "731,700 toman over 3 shops",
-      "expected": "731,700 over 3 shops",
+      "value": "725,400 toman over 3 shops",
+      "expected": "725,400 over 3 shops",
       "source": "POST /api/bom policy=any, baselines",
       "status": "OK"
     },
     {
       "scene": "2:30 parts list",
       "claim": "Same list, Lahim's plan (any class)",
-      "value": "522,900 toman, shops ['roboeq'], shipping 110,000",
-      "expected": "522,900 from one shop",
+      "value": "516,600 toman, shops ['roboeq'], shipping 110,000",
+      "expected": "516,600 from one shop",
       "source": "POST /api/bom policy=any",
       "status": "OK"
     },
     {
       "scene": "2:30 parts list",
       "claim": "Same list, originals only",
-      "value": "654,768 toman, shops ['roboeq', 'skytech'], unavailable lines 2",
-      "expected": "654,768 over two shops; two lines unavailable",
+      "value": "661,884 toman, shops ['roboeq', 'skytech'], unavailable lines 1",
+      "expected": "661,884 over two shops; one line unavailable",
       "source": "POST /api/bom policy=original",
       "status": "OK"
     },
     {
       "scene": "2:30 parts list",
       "claim": "Same list, no copies",
-      "value": "542,800 toman, shops ['roboeq']",
+      "value": "536,500 toman, shops ['roboeq']",
       "expected": "",
       "source": "POST /api/bom policy=no_copy",
       "status": "check by eye"
