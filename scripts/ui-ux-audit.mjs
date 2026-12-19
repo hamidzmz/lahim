@@ -543,8 +543,9 @@ async function main() {
     const chart = await c.ev(`(()=>{const s=document.getElementById('spread-h')?.closest('section');if(!s)return null;const b=[...s.querySelectorAll('button')];return {dots:b.length,stops:b.filter(x=>x.tabIndex===0).length,small:b.filter(x=>{const r=x.getBoundingClientRect();return r.width<24||r.height<24}).length,lanes:s.querySelectorAll('[role=group] > div.mb-2').length,noLabel:b.filter(x=>!x.getAttribute('aria-label')).length}})()`);
     if (chart) {
       check("Spread chart: dots are buttons with an accessible name, 24px targets, one tab stop", chart.dots >= 3 && chart.noLabel === 0 && chart.small === 0 && chart.stops === 1, chart);
-      await c.ev(`document.getElementById('spread-h').closest('section').querySelector('button').focus()`);
+      // The idle text is read before the first dot is focused (focusing a dot fills the readout).
       const idle = await c.ev(`document.getElementById('spread-h').closest('section').querySelector('[aria-live]').textContent`);
+      await c.ev(`document.getElementById('spread-h').closest('section').querySelector('button').focus()`);
       await press("ArrowLeft");
       const moved = await c.ev(`(()=>{const s=document.getElementById('spread-h').closest('section');return {label:document.activeElement.getAttribute('aria-label'),readout:s.querySelector('[aria-live]').textContent,pressed:document.activeElement.getAttribute('aria-pressed')}})()`);
       check("Spread chart: arrow key moves focus and the readout names the shop and price", !!moved.label && moved.pressed === "true" && moved.readout !== idle && /تومان/.test(moved.readout), moved);
@@ -706,7 +707,7 @@ async function main() {
       }
       check("Upload: removing the bad lines enables the build" + tag, (await buildDisabled()) === false);
       // refusals are in Persian, never a code
-      for (const [id, word] of [["F-06", "رمزدار"], ["F-01x", "پشتیبانی نمی‌شود"], ["F-03", "خالی"], ["F-07", "ایمن نیست"], ["F-05", "خراب"]]) {
+      for (const [id, word] of [["F-06", "رمزدار"], ["F-11", "پشتیبانی نمی‌شود"], ["F-03", "خالی"], ["F-07", "ایمن نیست"], ["F-05", "خراب"]]) {
         await upload(id, "en");
         const t = await alertText();
         check(`Upload: ${id} is refused in Persian` + tag, t.includes(word) && !/import_|[A-Za-z]{5,}/.test(t), t);
