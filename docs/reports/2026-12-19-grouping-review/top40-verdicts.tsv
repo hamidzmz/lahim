@@ -6,7 +6,7 @@ chip:DS18B20:TO-92	top40	39	MINOR_MIX	K3	about 14 of 39 are waterproof probes/ca
 module:TP4056 CHARGER	top40	38	MINOR_MIX	K3	3 of 38 differ: 2 A charge/discharge+boost, 6-channel board, board with battery holder; Type-C/micro connector is an attribute
 chip:ULN2003:DIP	top40	36	MINOR_MIX	K5	1 of 36 says SMD ('ULN2003A - SMD' 94,050)
 module:PAM8403 MODULE	top40	36	MINOR_MIX	K3	2 Bluetooth amplifier boards (596,000; 1,099,692 flagged) among plain stereo modules
-board:Arduino Uno	top40	35	OK	K8	CH340 clones and R3 together by owner decision; genuine 17.1M and 9.8M (original) priced against 833k clones; 'Uno + cable' kit and SMD/DIP/PB variants inside
+board:Arduino Uno	top40	35	MINOR_MIX	K2,K3,K8	CH340 clones and R3 together by owner decision; also 'ARDUINO UNO SMD (ATMEGA328PB)', an 'Uno + USB cable' kit; genuine 17.1M and 9.8M (original) priced against 833k clones
 chip:LM324:DIP	top40	35	OK		LM324N/P; 25-packs priced per piece
 board:Arduino Nano	top40	33	MINOR_MIX	K2	3-4 of 33 differ: 'Nano mini' x3, ATMEGA168 variant, FT232 board 9,260,240 flagged too_high
 chip:1N4007:THT	top40	33	OK		packs of 1/1000/5000 priced per piece (1,900-3,660); 55,900 flagged

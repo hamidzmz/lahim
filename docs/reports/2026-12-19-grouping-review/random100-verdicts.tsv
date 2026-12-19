@@ -51,24 +51,24 @@ module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول سنسور ضربه و برخ
 module:LORA-RA01 MODULE	random100	3	OK		
 unknown:ولوم 50 کیلو اهم	random100	4	OK		
 module:ESP-12E MODULE	random100	9	OK		
-passive:capacitor electrolytic 47µf 6.3v	random100	7	OK		
+passive:capacitor electrolytic 47µf 6.3v	random100	7	MINOR_MIX	K2	2 of 7 are non-polarized electrolytics (944; 2,930) among polarized 47 uF / 6.3 V
 passive:crystal 8mhz	random100	22	MINOR_MIX	K4	crystal 8 MHz group, see top-40
 chip:DM74ALS175N:DIP	random100	3	OK		
 chip:G2R-1-24VDC:	random100	3	WRONG_LABEL	K1	relay keyed as a chip family
 passive:resistor 3.9ω 5w axial	random100	3	OK		
 module:MH-M28 MODULE	random100	7	OK		
-module:DHT11 SENSOR	random100	7	OK		
+module:DHT11 SENSOR	random100	7	MINOR_MIX	K3	1 bare DHT11 sensor (426,636) among DHT11 boards
 passive:resistor 330ω smd	random100	3	WRONG_MERGE	K4,K5	resistor arrays 0603x4/0603x5 and a 1210 resistor in one '330 ohm smd' group
 module:LM317 MODULE	random100	3	OK		
 unknown:ولوم مولتی ترن 100 کیلو اهم	random100	4	OK		
 module:GY-302 SENSOR	random100	3	OK		
-passive:resistor 470ω 1/4w axial	random100	9	OK		
+passive:resistor 470ω 1/4w axial	random100	9	MINOR_MIX	K2	1 of 9 is 1% tolerance (1,470) among 5% resistors (474)
 unknown:ماژول جک هدفن 3.5 میلی متر استریو	random100	3	OK		
-chip:KF350:	random100	8	MINOR_MIX	K2,K1	2-pin and 3-pin KF350 terminals together
+chip:KF350:	random100	8	WRONG_MERGE	K1,K2	KF350 terminals: 4 offers 2-pin and 4 offers 3-pin together
 passive:capacitor electrolytic 680µf 63v	random100	4	OK		
 chip:1N4937:THT	random100	6	OK		
 passive:capacitor electrolytic 470µf 16v smd	random100	6	OK		
-chip:80LM:SMD	random100	3	WRONG_LABEL	K1	LED 2835 80 lm in three colour temperatures keyed by the lumen value
+chip:80LM:SMD	random100	3	WRONG_MERGE	K1	LED 2835 80 lm in three colour temperatures (sunny, white, natural) keyed by the lumen value
 passive:resistor 1.8ω 5w axial	random100	4	OK		
 module:XH-M401 BUCK CONVERTER	random100	6	OK		
 chip:LM358:SOIC	random100	19	OK		

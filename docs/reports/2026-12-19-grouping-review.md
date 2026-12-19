@@ -7,11 +7,11 @@ Evidence folder: `docs/reports/2026-12-19-grouping-review/` (dumps, verdict TSVs
 
 ## 1. Answer in plain words
 
-1. **On the popular parts Torob was measured on, Lahim is clearly better at grouping.** On the same 668 labelled offers, Lahim wrongly merges 10 (1.5%) and Torob 30 (4.5%). On the same 513 search-result cards for 231 real parts, Torob shows 282 repeated cards (257 with the same pack size); Lahim's matcher would show 23 extra pages. Without the ESP32 cluster (where Torob does worst) the gap is 1.6% against 2.5%, so the honest size of the lead is "about 1 to 3 percentage points on wrong merges, and a very large lead on repeated cards".
-2. **"The grouping is correct" is not supported for the whole catalogue.** The 0.9–1.5% figure comes from titles of popular parts. When I opened groups the way a technician would, **9 of the 40 largest groups and 8 of 100 random groups of 3+ offers are wrong merges** (95% interval for the random figure: about 4% to 15%), and another 15 of the 40 and 18 of the 100 have a smaller defect or a wrong label. The evaluation cannot see most of these, because they sit in shop categories (tools, connectors, motors, solder, thermistors) that its 487-offer sample barely covers.
-3. **Nothing regressed.** The evaluation on the current snapshot reproduces exactly the "after" numbers in `docs/MATCHING.md`. The committed `data/eval/report.json` is simply stale (written 2026-12-17, before the two grouping fixes).
-4. **Where Torob is better or the sample says nothing:** Torob has far more shops and offers per product (373 shops vs 7); that is coverage, not grouping, and is not measured here. Per labelled cluster Lahim is never worse than Torob (it wins 5 of 9, ties 4), but each cluster has between 10 and 173 labelled offers and the gold labels were written with the Lahim matcher's vocabulary in view; only the 125-offer held-out split is clean. Do not quote the 1.5% as a catalogue-wide error rate.
-5. **The defects are fixable and mostly cheap:** the ranked list is in section 6. The two that a technician is most likely to hit are "resistor 10k" returning thermistors as its first result, and AMS1117/LM2576 voltage versions sharing one page.
+1. **On the popular parts Torob was measured on, Lahim groups better, with a clear lead only on repeated cards.** On the same 668 labelled offers, Lahim wrongly merges 10 (1.5%) and Torob 30 (4.5%); the gap is concentrated in two clusters (ESP32: 14 against 0; ATmega328P-AU: 3 against 0). Without the ESP32 cluster it is 1.6% against 2.5%, a modest gap. On the same 513 search-result cards for 231 real parts, Torob shows 282 repeated cards (257 with the same pack size) while Lahim's matcher would show 23 extra pages. That is not a free win: the same matcher merges 48 of those 513 cards (9.4%) into a page whose majority is a different gold part (precision 0.881, recall 0.919; Torob on the same cards: precision 1.00 by construction, recall 0.44). 22 of the 48 are LM2596 module variants (display and current-limit versions, which the rubric keeps together on purpose, plus HV, fixed 12 V, LM2577 two-chip and USB-charger boards, which look like different parts); 13 are ESP32 boards (S3, C3, C6 and display boards share one page per chip); 4 are NTC thermistors in a resistor page, a real defect; 4 are 1N4007 SMD case variants; 3 are NE555 module variants. So Lahim trades some distinctions for far fewer repeated pages; the evidence supports "fewer duplicate pages, similar or fewer wrong merges on popular parts", not "more accurate everywhere".
+2. **"The grouping is correct" is not supported for the whole catalogue.** The 0.9–1.5% figure comes from titles of popular parts. When I opened groups the way a technician would, **9 of the 40 largest groups and 10 of 100 random groups of 3+ offers are wrong merges** (95% interval for the random figure: about 5.5% to 17.4%), and another 16 of the 40 and 19 of the 100 have a smaller defect or a wrong label. The evaluation cannot see most of these, because they sit in shop categories (tools, connectors, motors, solder, thermistors) that its 487-offer sample barely covers.
+3. **No regression against the last recorded numbers; one small recall drop against `report.json`.** The evaluation on the current snapshot reproduces exactly the "after" numbers in `docs/MATCHING.md` (dev 7 wrong merges, held-out 1, Torob titles 10). Against the committed `data/eval/report.json` (2026-12-17, written before the two grouping fixes) everything is unchanged or better except B-cubed recall on Torob titles, 0.928 to 0.920, caused by 3 TP4056 charger titles and traceable to commit `a0b3a86`; that drop was never recorded before (details in section 2).
+4. **Where Torob is better or the sample says nothing:** Torob has far more shops and offers per product (373 shops vs 7); that is coverage, not grouping, and is not measured here. Per labelled cluster Lahim has clearly fewer wrong merges on d_0 (3 against 0) and d_2 (14 against 0), is within one offer on d_1, d_6 and d_7, and ties on d_3, d_4, d_5 and d_8. Each cluster has between 10 and 173 labelled offers and the gold labels were written with the Lahim matcher's vocabulary in view; only the 125-offer held-out split is clean. Do not quote the 1.5% as a catalogue-wide error rate.
+5. **The defects are fixable and mostly cheap:** the ranked list is in section 6. The two that a technician is most likely to hit are "resistor 10k" returning thermistors as its first result, and AMS1117/LM2576 voltage versions sharing one page. The Torob card check shows the other side: Lahim's coarser variants (display or current-limit LM2596, ESP32 board models) are a product choice worth confirming with the owner.
 
 ## 2. Evaluation and audit against the current snapshot
 
@@ -44,25 +44,25 @@ Failure taxonomy for this run: `INFRA_FAILURE` none (the worktree's `data/parts.
 
 ## 3. Hand review of the groups
 
-Method: `python scripts/grouping_review.py sample --db <snapshot> --out docs/reports/2026-12-19-grouping-review` writes the dumps (key, shop, unit price, pack size, authenticity, flag, title). Samples: the 40 groups with the most offers; the 20 groups behind the 9 evaluation topics; 100 groups of 3+ offers drawn with seed 20261219 from the 3,669 candidates. I read the titles and prices of each group (groups longer than about 12 offers were read as a price-ordered spread of 11 to 14 titles, not every row) and recorded one verdict per group in `top40-verdicts.tsv`, `random100-verdicts.tsv`, `eval9-verdicts.tsv`. Counts below come from `python scripts/grouping_review.py tally` (output in `tally-output.txt`).
+Method: `python scripts/grouping_review.py sample --db <snapshot> --out docs/reports/2026-12-19-grouping-review` writes the dumps (key, shop, unit price, pack size, authenticity, flag, title). Samples: the 40 groups with the most offers; the 20 groups behind the 9 evaluation topics; 100 groups of 3+ offers drawn with seed 20261219 from the 3,669 candidates. I read titles and prices and recorded one verdict per group in `top40-verdicts.tsv`, `random100-verdicts.tsv`, `eval9-verdicts.tsv`. Reading depth: the 40 largest and the evaluation groups were read as a price-ordered spread of 9 to 14 titles per group (not every row); the random groups with 6 or fewer offers were read in full; the 26 random groups with more than 6 offers were first read as a spread and then re-read in full (identical titles collapsed) after a review of this report, which changed 5 verdicts (KF350, the 80 lm LEDs, and three smaller mixes). Groups of 3 to 6 offers whose verdict is `OK` were read in full and found coherent, but a small variant inside them (tolerance, a plain vs a cased version) can still have been missed. Counts below come from `python scripts/grouping_review.py tally` (output in `tally-output.txt`).
 
 Verdicts: `OK` (differences are attributes: brand, colour, pack size, connector, authenticity); `MINOR_MIX` (a minority of offers is a different product, package or rating); `WRONG_MERGE` (about half or more of the offers are different parts, or the key is not a part identity); `WRONG_LABEL` (coherent group, but the package or form label is wrong).
 
 | Sample | Groups | OK | MINOR_MIX | WRONG_LABEL | WRONG_MERGE | Offers in WRONG_MERGE groups |
 |---|---|---|---|---|---|---|
-| 40 largest | 40 | 16 | 13 | 2 | **9** | 290 of 1,169 |
-| 100 random (3+ offers) | 100 | 74 | 11 | 7 | **8** | 33 of 573 |
+| 40 largest | 40 | 15 | 14 | 2 | **9** | 290 of 1,169 |
+| 100 random (3+ offers) | 100 | 71 | 13 | 6 | **10** | 44 of 573 |
 | 20 groups of the 9 evaluation topics | 20 | 13 | 6 | 0 | **1** | 21 of 319 |
 
-The random sample is the best estimate for "a group a user might open": 8% wrong merges (Wilson 95% interval 4.1%–15.0%), 26% with any problem. Because the sample is by group, not by offer, it is not directly comparable with the offer-level 1.5%.
+The random sample is the best estimate for "a group a user might open": 10% wrong merges (Wilson 95% interval 5.5%–17.4%), 29% with any problem (a floor: small variants inside groups read as `OK` may be missed). Because the sample is by group, not by offer, it is not directly comparable with the offer-level 1.5%.
 
 Defect kinds (K = wrong merge or label, S = wrong split, P = price), with groups per sample from the tally:
 
 | Kind | Meaning | top 40 | random 100 |
 |---|---|---|---|
 | K1 | Series, size, weight or volume token keyed as a chip (not a part identity) | 6 | 14 |
-| K2 | Variants with different rating, size or value lumped | 5 | 6 |
-| K3 | Another product type inside (probe, adapter, cable, car charger, kit) | 7 | 4 |
+| K2 | Variants with different rating, size or value lumped | 6 | 8 |
+| K3 | Another product type inside (probe, adapter, cable, car charger, kit) | 8 | 5 |
 | K4 | Passive class mix (thermistor or array as resistor; oscillator as crystal) | 2 | 4 |
 | K5 | Wrong or missing package label | 4 | 2 |
 | K6 | Different voltage version or silicon lumped | 1 | 1 |
@@ -71,7 +71,7 @@ Defect kinds (K = wrong merge or label, S = wrong split, P = price), with groups
 
 ### Three concrete examples per defect kind
 
-**K1: junk and series keys.** Seven of the 40 largest groups are not parts.
+**K1: junk and series keys.** Seven of the 40 largest groups are not a single part (six are K1 keys; `chip:KSD-301:TO-3` is K2).
 - `chip:100G:SMD` (40 offers) — "سیم لحیم 0.8 میلی متر 100 گرم طرح ASAHI" (1,420,000), "پودر اسید فریک کلراید مدار چاپی 100 گرمی" (555,000), "روغن لحیم 100 گرمی BEST" (615,000); six are flagged `too_low`; the "SMD" is a word in one solder-wire title.
 - `chip:7-SEGMENT:` (64 offers) — "سون سگمنت تکی کاتد مشترک 2013 قرمز" next to "سون سگمنت تکی آند مشترک 2013 قرمز" (common cathode vs common anode are different parts) and 4-digit "ساعتی" displays.
 - `chip:DB15:` (31) — "سوکت کامپیوتری 15 پین صاف مادگی DB15" (31,600) with "… رایت نری DB15 VGA" (180,000). Also `chip:250G:` (31), `chip:10CC:` (22: UV paint in six colours with flux syringes), `chip:ZGA12:` (22 gear motors, 10 to 1000 RPM, 606,000 to 2,700,000).
@@ -153,16 +153,18 @@ Everything here uses `data/eval/torob_cluster_offers.tsv` (798 offers in 9 Torob
 | **Total** | **668** | **30 (4.5%)** | **10 (1.5%)** |
 | Without d_2 | 640 | 16 (2.5%) | 10 (1.6%) |
 
-Lahim is never worse than Torob on a cluster: it wins d_0, d_1, d_2, d_6, d_7, ties d_3, d_4, d_5, d_8. Caveats stated plainly: nine clusters, each the *largest* page of one query (the noisiest kind of page); gold labels were written by an AI reviewer, fixed before tuning but rules were later tuned while looking at these same titles, so only the 125-offer held-out split (1 wrong merge) is untouched; d_2's 14 Torob errors are 30-pin against 38-pin boards, which Lahim avoids partly by putting unknown-pin boards in a coarse bucket (not scored).
+Lahim is never worse than Torob on a cluster, but the differences are small except two: clear wins on d_0 (3 against 0) and d_2 (14 against 0); within one offer on d_1 (6 against 5), d_6 (5 against 4) and d_7 (1 against 0); ties on d_3, d_4, d_5, d_8. Without d_2 the 16 against 10 gap is d_0's 3 plus three single-offer differences. Caveats stated plainly: nine clusters, each the *largest* page of one query (the noisiest kind of page); gold labels were written by an AI reviewer, fixed before tuning but rules were later tuned while looking at these same titles, so only the 125-offer held-out split (1 wrong merge) is untouched; d_2's 14 Torob errors are 30-pin against 38-pin boards, which Lahim avoids partly by putting unknown-pin boards in a coarse bucket (not scored).
 
 **Repeated cards for one part** (`torob_splits` in `evaluate.py`, plus Lahim's matcher on the same card titles):
 
 | | Cards (labelled parts) | Real parts | Repeated cards | Same part and same pack |
 |---|---|---|---|---|
 | Torob | 513 | 231 | **282** | **257** |
-| Lahim matcher on those titles | 513 | 231 | 23 extra pages | n/a (pack size is not a split) |
+| Lahim matcher on those titles | 513 | 231 | 23 extra pages (and 48 cards merged into a different gold part) | n/a (pack size is not a split) |
 
-Per query the extra Lahim pages are: q0 1, q1 (LM2596) 8, q2 2, q3 2, q4 3, q5 0, q6 0, q7 3, q8 4 (the causes were not hand-classified). Caution: the matcher alone resolves packages only within these 513 titles; inside the snapshot the S2 to S6 splits in section 3 add more, so 23 is a floor for a full search.
+Merge check on the same cards (`cmd_torob`, deduplicated by query, title and price, part cards only): **Lahim wrong merges 48 of 513 (9.4%); B-cubed precision 0.881, recall 0.919, F1 0.900. Torob on the same cards: precision 1.000 (each card is its own page), recall 0.441, F1 0.612.** Breakdown of Lahim's 48: LM2596 module variants 22, ESP32 boards 13, 1N4007 SMD case variants (MELF, SOD-123, SOD-123FL against SMA) 4, resistor and NTC page 4, NE555 module variants 3, other 2 (the full list is at the end of `torob-output.txt`). Many are by design (coarser than the card-level gold), but they are the price of the low repeated-card count and must be reported with it. The cluster numbers above (1.5%) and this number (9.4%) measure different things: the first compares offers inside Torob's biggest pages, the second compares one card per listing against a finer gold.
+
+Per query the extra Lahim pages (same gold part on several Lahim pages) are: q0 1, q1 (LM2596) 8, q2 2, q3 2, q4 3, q5 0, q6 0, q7 3, q8 4 (the causes were not hand-classified). Caution: the matcher alone resolves packages only within these 513 titles; inside the snapshot the S2 to S6 splits in section 3 add more, so 23 is a floor for a full search.
 
 **Placeholder and per-pack prices.**
 - Torob: 2 of 798 cluster offers are placeholders by the gold notes (498 toman for an ATmega328P-AU, 111 toman for an IRF3205); 190 of 798 are saved with price 0 (no price shown). Torob card prices are per listing: 57 of 639 unique cards state a pack above 1 ("دیود 1N4007 میک کد Silvana-D03 بسته 50 عددی" at 135,000), and nothing divides them.
@@ -191,8 +193,10 @@ An open measurement gap, not a defect: recall inside the 12,747 `unknown`-form o
 ## 7. Limits of this review
 
 - The hand verdicts are one reviewer's judgement of titles and prices; part identity was judged from the titles, no datasheet or shop page was opened. Groups of 13 or more offers were read as a spread of titles, not every row; the full dumps are in the evidence folder so any verdict can be re-checked.
+- The hand verdicts for groups of 3 to 6 offers marked `OK` mean "read in full, nothing found", not proof; the first pass of the 26 larger random groups was a spread and some verdicts moved when I re-read them, so expect a few more small misses.
 - The 100 random groups include only groups of 3 or more offers (3,669 of 32,032 groups, 19,495 of 51,115 offers); 25,106 groups hold a single offer and cannot be wrongly merged. Splits in those are the S-kind counts above.
-- Detector counts are lower bounds and some overlap; the K1 estimate rests on a 30-group sample.
+- Detector counts are lower bounds and some overlap; the K1 estimate rests on a 30-group sample (13 wrong; I judged them once, no second reviewer).
+- The 513-card merge check uses card titles only (no snapshot package resolution) and a finer gold than the 668-offer cluster check; the two are not comparable with each other.
 - The Torob queries were reconstructed from card titles; the saved Torob data has no query text.
 - No rule, label, snapshot or `data/eval` file was changed. Nothing was merged or pushed.
 

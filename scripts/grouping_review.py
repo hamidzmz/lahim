@@ -240,6 +240,28 @@ def cmd_torob(a) -> None:
         print(f"  q{qn}: cards={len(lab):3} parts={len(cnt):3} Torob repeats={tex:3} (same pack {sp:3}) Lahim extra pages={lex}")
         tot.update(cards=len(lab), parts=len(cnt), torob=tex, samepack=sp, lahim=lex)
     print("TOTAL", dict(tot))
+    # Merge check on the same cards: fewer pages is only good if the pages are right.
+    from partscan.matching.evaluate import bcubed
+    seen, ck_d, gd = set(), [], []
+    for r, k in zip(cards, ck):
+        g = r["gold_key"].strip()
+        sig = (r["query"], r["card_title"], r["price_toman"])
+        if sig in seen or not g or "?" in g or g.startswith(("other:", "accessory:")):
+            continue
+        seen.add(sig)
+        ck_d.append(k)
+        gd.append(g)
+    w, t = wrong_merges(ck_d, gd)
+    p, rec = bcubed(ck_d, gd)
+    print(f"Lahim on the {t} deduplicated part cards: wrong merges {w} ({w / t:.1%}), B-cubed precision {p:.3f}, recall {rec:.3f}")
+    members_c = collections.defaultdict(list)
+    for i, k in enumerate(ck_d):
+        members_c[k].append(i)
+    for k, ix in members_c.items():
+        maj = collections.Counter(gd[i] for i in ix).most_common(1)[0][0]
+        for i in ix:
+            if gd[i] != maj:
+                print("   card merged away from its gold part:", gd[i], "| group", k[:34], "| majority", maj)
     pr = [int(r["price_toman"]) for r in rows if r["price_toman"]]
     print("Torob cluster offers: price 0 (no price):", sum(p == 0 for p in pr), "| 0<price<=1000:", sum(0 < p <= 1000 for p in pr),
           "| gold notes 'placeholder' or 'implausible':", sum(("placeholder" in r["gold_note"].lower() or "implausible" in r["gold_note"].lower()) for r in rows))

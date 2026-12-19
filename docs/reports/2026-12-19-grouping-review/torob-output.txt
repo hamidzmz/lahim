@@ -31,5 +31,54 @@ search cards: per query (labelled part cards, gold parts, Torob repeated cards, 
   q7: cards= 73 parts=  6 Torob repeats= 67 (same pack  58) Lahim extra pages=3
   q8: cards= 65 parts= 47 Torob repeats= 18 (same pack  14) Lahim extra pages=4
 TOTAL {'cards': 513, 'parts': 231, 'torob': 282, 'samepack': 257, 'lahim': 23}
+Lahim on the 513 deduplicated part cards: wrong merges 48 (9.4%), B-cubed precision 0.881, recall 0.919
+   card merged away from its gold part: board:Arduino Nano LGT8F328P | group board:Arduino Nano | majority board:Arduino Nano V3
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596HV buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596HV buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter fixed 12V | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter fixed 12V | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596HV buck converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter with display | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596+LM2577 buck-boost converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 buck converter CC/CV | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596+LM2577 buck-boost converter | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: module:LM2596 dual USB charger | group module:LM2596 BUCK CONVERTER | majority module:LM2596 buck converter
+   card merged away from its gold part: board:TTGO T-Energy ESP32 18650 | group module:ESP32 MODULE | majority module:ESP32-WROVER wifi module
+   card merged away from its gold part: board:ESP32 3.5in TFT display board | group board:ESP32 dev board with display | majority board:WeMos ESP32 with OLED
+   card merged away from its gold part: board:ESP32-2432S028 2.8in touch | group board:ESP32 dev board with display | majority board:WeMos ESP32 with OLED
+   card merged away from its gold part: board:ESP32-C3 1.47in LCD | group board:ESP32-C3 dev board | majority board:ESP32-C3 Super Mini
+   card merged away from its gold part: board:ESP32-C3 0.42in OLED | group board:ESP32-C3 dev board | majority board:ESP32-C3 Super Mini
+   card merged away from its gold part: board:ESP32-S3 dev board N16R8 ext-antenna | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:Waveshare ESP32-S3-DEV-KIT-N8R8 | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:Seeed XIAO ESP32-S3 Sense | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:Waveshare ESP32-S3-LR1121-OLED-1.54 | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:ESP32-S3-Touch-AMOLED-2.06 | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:ESP32-S3 dev board N8R2 | group board:ESP32-S3 dev board | majority board:ESP32-S3R8 3.49in touch IPS 172x640
+   card merged away from its gold part: board:ESP32-C6 SuperMini | group board:ESP32-C6 dev board | majority board:ESP32-P4-Module dev board
+   card merged away from its gold part: board:Waveshare ESP32-C6 1.8in AMOLED touch | group board:ESP32-C6 dev board | majority board:ESP32-P4-Module dev board
+   card merged away from its gold part: module:NE555 timer 12V | group module:NE555 MODULE | majority module:NE555 pulse generator
+   card merged away from its gold part: module:NE555 relay timer 5V | group module:NE555 RELAY | majority module:NE555 timer 5V no relay
+   card merged away from its gold part: module:NE555 relay timer 12V | group module:NE555 RELAY | majority module:NE555 timer 5V no relay
+   card merged away from its gold part: module:TP4056 charger | group module:TP4056 CHARGER | majority module:TP4056 charger with protection
+   card merged away from its gold part: chip:1N4007:MELF | group chip:1N4007:SMD | majority chip:1N4007:SMA
+   card merged away from its gold part: chip:1N4007:SOD-123FL | group chip:1N4007:SMD | majority chip:1N4007:SMA
+   card merged away from its gold part: chip:1N4007:SOD-123 | group chip:1N4007:SMD | majority chip:1N4007:SMA
+   card merged away from its gold part: chip:1N4007:SOD-123FL | group chip:1N4007:SMD | majority chip:1N4007:SMA
+   card merged away from its gold part: passive:thermistor NTC 10k 3mm | group passive:resistor 10kω tht | majority passive:resistor network 10k 9-pin SIP
+   card merged away from its gold part: passive:thermistor NTC 10k 5mm | group passive:resistor 10kω tht | majority passive:resistor network 10k 9-pin SIP
+   card merged away from its gold part: passive:resistor 10k 1/2W THT | group passive:resistor 10kω tht | majority passive:resistor network 10k 9-pin SIP
+   card merged away from its gold part: passive:resistor network 10k 5-pin SIP | group passive:resistor 10kω tht | majority passive:resistor network 10k 9-pin SIP
 Torob cluster offers: price 0 (no price): 190 | 0<price<=1000: 2 | gold notes 'placeholder' or 'implausible': 2
 Torob unique cards 639 | title states a pack >1: 57
