@@ -1,0 +1,21 @@
+part_key	source	offers	verdict	defect_kinds	note
+chip:ATMEGA328P:TQFP	eval9	12	OK		genuine, copy (20-packs priced per piece) and unknown in separate classes
+chip:ATMEGA328P:DIP	eval9	8	OK		
+chip:ATMEGA328P-U:	eval9	2	OK	S2	2 identical icka offers 'ATMEGA328P-U' (a DIP part) not merged with ATMEGA328P:DIP
+module:LM2596 BUCK CONVERTER	eval9	28	MINOR_MIX	K2	see top-40
+board:ESP32 dev board (pin count unknown)	eval9	13	MINOR_MIX	K6	2 'WEMOS S2 mini' (ESP32-S2) in the plain ESP32 bucket; WROOM/DevKit/NodeMCU-32 boards of unstated pin count
+board:ESP32 dev board 38-pin	eval9	11	MINOR_MIX	K3	1 'ESP32 Devkitc V4' sold without the ESP module (836,000)
+board:ESP32 dev board 30-pin	eval9	6	OK		6 offers, 2 shops
+chip:555:DIP	eval9	30	OK		see top-40
+chip:555:SOIC	eval9	18	OK	S3	NE555D/DR SOIC-8; 2 offers titled only 'NE555' placed here by the dominant-package rule
+chip:555:	eval9	10	MINOR_MIX	K3,S2	10 offers with no package: 7 NE555 copies, a motor-speed controller 'LM555' (eca)
+chip:555:SMD	eval9	2	OK	S3	2 offers: same part as chip:555:SOIC, labelled SMD
+chip:IRF3205:TO-220	eval9	22	OK		
+board:Arduino Uno	eval9	35	OK	K8	see top-40
+module:TP4056 CHARGER	eval9	38	MINOR_MIX	K3	see top-40
+chip:TP4056:SOIC	eval9	7	OK		the bare SOP-8 IC, kept apart from the module
+chip:1N4007:THT	eval9	33	OK		
+chip:1N4007:SMD	eval9	19	MINOR_MIX	K5	2 'SOD-123' offers among M7/DO-214AC offers (different case, same electrical part)
+passive:resistor 10kω tht	eval9	21	WRONG_MERGE	K4	21 of 21 are NTC thermistors and resistor arrays, not fixed resistors; the first result for 'resistor 10k'
+passive:resistor 10kω 1/4w tht	eval9	2	OK	S6	2 offers; same part as 'resistor 10kω 1/4w axial' (11 offers)
+passive:resistor 10kω 1w tht	eval9	2	OK	S6	2 offers: carbon or metal-oxide 1 W; the 'axial' sibling has 4

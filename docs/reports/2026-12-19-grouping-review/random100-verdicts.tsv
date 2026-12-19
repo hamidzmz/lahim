@@ -1,0 +1,101 @@
+part_key	source	offers	verdict	defect_kinds	note
+passive:capacitor polyester 4.7nf 250v	random100	4	MINOR_MIX	K2	1 'MKT class X2' safety capacitor (14,500) among MKT 250 V
+chip:SS36:SMD	random100	5	OK		
+chip:LM338:TO-220	random100	7	OK		
+chip:L293B:DIP	random100	6	OK		
+chip:TNY268PN:DIP	random100	7	OK		
+module:ST7789V DRIVER	random100	3	WRONG_MERGE	K2	ST7789V displays of 1.3 in and 1.69 in (856,000 vs 1,310,000-1,420,000)
+chip:G2R-1-E-12VDC-OMRON:	random100	3	WRONG_LABEL	K1	relay keyed as a chip family; coherent group
+chip:NE556:DIP	random100	13	OK		
+module:NRF24L01 MODULE	random100	25	MINOR_MIX	K3	same NRF24L01 group as top-40
+accessory:درایور و تستر سرو موتور	random100	8	OK		
+passive:capacitor polyester 680nf 250v	random100	3	OK		
+chip:OD9MM:	random100	3	WRONG_MERGE	K1	universal couplings with different shaft sizes (4x4, 4x2, 4x3)
+chip:MOC3063:DIP	random100	9	OK		
+passive:capacitor 1000µf 10v	random100	10	MINOR_MIX	K4	1 solid-polymer capacitor among electrolytics
+chip:1N5822:THT	random100	15	MINOR_MIX	K5	1 'SS34 SMC-Package' surface-mount diode in the THT group
+unknown:کانکتور xh نری 3 پین رایت	random100	3	OK		
+chip:KF128R:	random100	4	WRONG_MERGE	K1	KF128R terminals: 3.81 mm 3-pin, 5.0 mm 2-pin, 7.5 mm 2-pin, 7.5 mm 3-pin: every offer a different part
+module:DISPLAY MODULE (UNSPECIFIED CHIP):ماژول نمایشگر oled تک رنگ 0.91 اینچ دارای ارتباط i2c	random100	6	OK		
+passive:resistor 22ω 1w axial	random100	3	OK		
+chip:ATMEGA16A:TQFP	random100	14	OK		
+passive:resistor 330kω 1206	random100	6	OK		
+unknown:دیود زنر 0.5 وات 18 ولت	random100	6	OK		
+passive:resistor 470kω 1/2w axial	random100	3	OK		
+module:TDA7388 MODULE	random100	3	MINOR_MIX	K3	Bluetooth TDA7388 amplifier among plain modules
+chip:74HC366:DIP	random100	3	OK		
+chip:HJR-4102-L-5V:	random100	3	WRONG_LABEL	K1	relay keyed as a chip family
+chip:SW-420:	random100	4	MINOR_MIX	K3,K1	'HDX-2 SW-420 NC' switch among vibration-sensor boards
+chip:BPS-L3251:	random100	3	WRONG_LABEL	K1	bench power supply keyed as a chip
+passive:capacitor ceramic 220nf 50v	random100	7	OK		
+passive:resistor 390kω 1/2w axial	random100	3	OK		
+chip:BC847B:SMD	random100	4	OK		
+unknown:کانکتور usb type c مادگی شش پین smd پایه dip	random100	3	OK		
+chip:MJE2955T:	random100	3	OK		
+passive:capacitor polyester 56nf 630v	random100	3	OK		
+chip:XC95144XL:TQFP	random100	5	OK		
+module:XH-M510 MODULE	random100	8	OK		
+passive:capacitor 4.7µf 1206	random100	6	OK		
+chip:AWG-26A:	random100	11	WRONG_LABEL	K1	10 m wire in 11 colours keyed as chip AWG-26A
+module:MAX6675K MODULE	random100	3	MINOR_MIX	K3	bare MAX6675 module (769,000) vs module with K probe (1.2-1.37M)
+passive:capacitor polyester 1µf 250v	random100	4	OK		
+chip:20PPM:	random100	3	WRONG_MERGE	K1	oscillators of 8 MHz, 1 MHz and 100 MHz in one '20PPM' group
+passive:resistor 1.5ω 10w axial	random100	3	OK		
+passive:crystal 25.000mhz	random100	5	WRONG_MERGE	K4	3 of 5 are SMD oscillators (196k-554k) next to crystals (41k-51k)
+chip:SMBJ5A:	random100	3	OK		
+chip:PC817:DIP	random100	10	OK		
+chip:IRFBC40PBF:TO-220	random100	3	OK		
+module:XH-W1209 DISPLAY	random100	11	OK		
+passive:capacitor 15pf 0805	random100	4	OK		
+module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول سنسور ضربه و برخورد به مانع	random100	3	OK		
+module:LORA-RA01 MODULE	random100	3	OK		
+unknown:ولوم 50 کیلو اهم	random100	4	OK		
+module:ESP-12E MODULE	random100	9	OK		
+passive:capacitor electrolytic 47µf 6.3v	random100	7	OK		
+passive:crystal 8mhz	random100	22	MINOR_MIX	K4	crystal 8 MHz group, see top-40
+chip:DM74ALS175N:DIP	random100	3	OK		
+chip:G2R-1-24VDC:	random100	3	WRONG_LABEL	K1	relay keyed as a chip family
+passive:resistor 3.9ω 5w axial	random100	3	OK		
+module:MH-M28 MODULE	random100	7	OK		
+module:DHT11 SENSOR	random100	7	OK		
+passive:resistor 330ω smd	random100	3	WRONG_MERGE	K4,K5	resistor arrays 0603x4/0603x5 and a 1210 resistor in one '330 ohm smd' group
+module:LM317 MODULE	random100	3	OK		
+unknown:ولوم مولتی ترن 100 کیلو اهم	random100	4	OK		
+module:GY-302 SENSOR	random100	3	OK		
+passive:resistor 470ω 1/4w axial	random100	9	OK		
+unknown:ماژول جک هدفن 3.5 میلی متر استریو	random100	3	OK		
+chip:KF350:	random100	8	MINOR_MIX	K2,K1	2-pin and 3-pin KF350 terminals together
+passive:capacitor electrolytic 680µf 63v	random100	4	OK		
+chip:1N4937:THT	random100	6	OK		
+passive:capacitor electrolytic 470µf 16v smd	random100	6	OK		
+chip:80LM:SMD	random100	3	WRONG_LABEL	K1	LED 2835 80 lm in three colour temperatures keyed by the lumen value
+passive:resistor 1.8ω 5w axial	random100	4	OK		
+module:XH-M401 BUCK CONVERTER	random100	6	OK		
+chip:LM358:SOIC	random100	19	OK		
+passive:capacitor 47nf 1206	random100	3	OK		
+module:AHT20 SENSOR	random100	3	MINOR_MIX	K2	1 cased AHT20 (736,000) vs bare (237,000-371,000)
+board:Arduino Mega 2560	random100	21	OK		
+chip:MT2213:	random100	5	MINOR_MIX	K2,K1,K8	CW and CCW motors, with and without propeller; 10,600,000 vs 4,100,000 unflagged
+chip:RS-280:	random100	3	WRONG_LABEL	K1	DC motors RS-280 with different shafts keyed as chip
+module:GP2Y0A21YK MODULE	random100	6	OK		
+chip:P120:	random100	5	WRONG_MERGE	K1,K2	P120 potentiometers of 1k, 20k, 1M and a pack of 5: different resistances
+chip:SMBJ3.3CA:	random100	4	OK		
+passive:capacitor electrolytic 10µf 400v	random100	8	OK		
+chip:L6203:	random100	5	OK		
+unknown:تک سوئیچ 4.5*6*6 چهار پین	random100	3	OK		
+module:XH-M543 MODULE	random100	7	WRONG_MERGE	K6	XH-M543 sold as 40 W CS8673 and 120 W TPA3116D2: different chips; copies and unknown mixed
+passive:resistor 680kω 0603	random100	3	OK		
+chip:ATMEGA2560:TQFP	random100	15	OK		
+unknown:کانکتور sma آنتن gpsm صاف	random100	4	OK		
+chip:74HC08:SMD	random100	4	OK		
+passive:resistor 220ω 1/2w axial	random100	3	OK		
+passive:resistor 270kω 1/2w axial	random100	3	OK	K8	270 kohm resistor at 216,000 toman unflagged (median 1,740)
+chip:LM311DR:SOIC	random100	4	OK		
+unknown:پتانسیومتر 20 کیلو اهم خوابیده	random100	3	OK	K8	potentiometer 20k at 126,000 unflagged (median about 14,800)
+chip:BC847C:SMD	random100	3	OK		
+unknown:تک سوئیچ 5*6*6 دو پین	random100	5	OK		
+passive:resistor 33kω 1w axial	random100	3	OK		
+unknown:پتانسیومتر 50 کیلو اهم خوابیده	random100	4	OK		
+passive:resistor 220ω 2w axial	random100	3	OK		
+chip:GBJ3510:	random100	3	OK		
+module:XFW-KC42-2 BUCK CONVERTER	random100	4	OK		

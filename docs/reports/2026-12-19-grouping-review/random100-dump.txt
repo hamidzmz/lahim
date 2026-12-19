@@ -1,0 +1,673 @@
+### passive:capacitor polyester 4.7nf 250v | form=passive offers=4 shops=1 fromO=None fromC=None fromU=4200 flagged=0
+eca|4200|pk250|unkn||خازن 4.7nF / 250V MKT بسته 250 تایی
+eca|4800|pk1|unkn||خازن پلی استر %5 / 4.7nF / 250V
+eca|6280|pk1|unkn||خازن 4.7nF / 250V MKT
+eca|14500|pk1|unkn||خازن 4.7nF / 250V MKT کلاس X2
+### chip:SS36:SMD | form=chip offers=5 shops=2 fromO=None fromC=None fromU=8520 flagged=0
+eca|None|pk1|unkn||دیود شاتکی 3A-60V مدل SS36 پکیج SMA
+robo|8520|pk1|unkn||دیود شاتکی SMD SS36
+robo|8950|pk1|unkn||دیود شاتکی SMD SS36
+robo|9540|pk1|unkn||دیود شاتکی SMD SS36
+robo|10700|pk1|unkn||دیود شاتکی SMD SS36
+### chip:LM338:TO-220 | form=chip offers=7 shops=2 fromO=None fromC=None fromU=642000 flagged=3
+robo|56100|pk1|copy|too_low|رگولاتور LM338T کپی
+robo|108000|pk1|copy|too_low|رگولاتور LM338T کپی
+icka|157300|pk1|unkn|too_low|LM338T National TO-220
+robo|642000|pk1|unkn||رگولاتور LM338T
+robo|730000|pk1|unkn||رگولاتور LM338T
+robo|772000|pk1|unkn||رگولاتور LM338T
+robo|795000|pk1|unkn||رگولاتور LM338T
+### chip:L293B:DIP | form=chip offers=6 shops=2 fromO=None fromC=None fromU=389000 flagged=0
+robo|297000|pk1|copy||آی سی L293B کپی
+robo|389000|pk1|unkn||آی سی L293B
+robo|481000|pk1|unkn||آی سی L293B
+robo|492000|pk1|refu||آی سی L293B بازسازی شده
+robo|961000|pk1|unkn||آی سی L293B
+elec|980582|pk1|unkn||آیسی درایور L293B
+### chip:TNY268PN:DIP | form=chip offers=7 shops=3 fromO=None fromC=145277 fromU=116000 flagged=0
+eca|116000|pk1|unkn||تراشه سوئیچینگ TNY268PN پکیج DIP-7
+elec|145277|pk1|copy||آیسی مبدل TNY268PN-copy
+robo|296000|pk1|unkn||آی سی مبدل سوئیچینگ TNY268PN
+robo|301000|pk1|unkn||آی سی مبدل سوئیچینگ TNY268PN
+robo|315000|pk1|unkn||آی سی مبدل سوئیچینگ TNY268PN
+elec|322023|pk1|unkn||آیسی مبدل TNY268PN
+robo|586000|pk1|unkn||آی سی مبدل سوئیچینگ TNY268PN
+### module:ST7789V DRIVER | form=module offers=3 shops=1 fromO=None fromC=None fromU=856000 flagged=0
+robo|856000|pk1|unkn||ماژول نمایشگر 1.3 اینچ TFT تمام رنگ IPS دارای ارتباط SPI و درایور ST7789V
+robo|1310000|pk1|unkn||نمایشگر رنگی 1.69 اینچ TFT LCD دارای ارتباط SPI و درایور ST7789V
+robo|1420000|pk1|unkn||ماژول نمایشگر رنگی 1.69 اینچ TFT LCD دارای ارتباط SPI و درایور ST7789V
+### chip:G2R-1-E-12VDC-OMRON: | form=chip offers=3 shops=1 fromO=806000 fromC=None fromU=None flagged=0
+robo|806000|pk1|orig||رله 12 ولت تک کنتاکت 16 آمپر شیشه ای
+robo|809000|pk1|orig||رله 12 ولت تک کنتاکت 16 آمپر شیشه ای
+robo|831000|pk1|orig||رله 12 ولت تک کنتاکت 16 آمپر شیشه ای
+### chip:NE556:DIP | form=chip offers=13 shops=5 fromO=101043 fromC=31482 fromU=35500 flagged=0
+elec|31482|pk1|copy||آیسی تایمر NE556N-copy
+eca|35500|pk1|unkn||تراشه تایمر دوبل NE556 پکیج DIP
+icka|55000|pk1|unkn||NE556N Ti
+icka|75680|pk1|unkn||NE556N
+robo|82900|pk1|unkn||آی سی تایمر NE556N
+skyt|97076|pk1|refu||تراشه تایمر NE556N
+robo|101000|pk1|unkn||آی سی تایمر NE556N
+skyt|101043|pk1|orig||تراشه تایمر دوقطبی NE556N
+robo|115000|pk1|unkn||آی سی تایمر NE556N
+robo|123000|pk1|unkn||آی سی تایمر NE556N
+robo|124000|pk1|unkn||آی سی تایمر NE556N
+elec|133171|pk1|unkn||آیسی تایمر NE556N
+icka|138600|pk1|unkn||NE556N
+### module:NRF24L01 MODULE | form=module offers=25 shops=7 fromO=208000 fromC=None fromU=192500 flagged=2
+eca|None|pk1|unkn||ماژول تبدیل + NRF24L01 به USB
+eca|None|pk1|unkn||ماژول +Wireless NRF24L01 تایوانی
+giga|192500|pk20|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 بدون آنتن - بسته 20 عددی
+robo|208000|pk1|orig||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+giga|209000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 بدون آنتن - بسته 1 عددی (تکی)
+volt|217852|pk1|unkn||ماژول +NRF24L01 بدون آنتن – فرستنده و گیرنده
+eca|250000|pk1|unkn||ماژول Mini NRF24L01+ SMD wireless
+skyt|264960|pk1|orig||ماژول گیرنده فرستنده بی سیم MINI NRF24L01+ SMD WIRELESS
+robo|267000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+skyt|268398|pk1|copy||ماژول وایرلس NRF24L01+ Made in China
+volt|283353|pk1|unkn||ماژول +NRF24L01 بدون آنتن SMD – فرستنده و گیرنده
+robo|288000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+giga|290400|pk1|unkn||ماژول فرستنده و گیرنده MINI NRF24L01+ SMD
+robo|291000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 SMD
+robo|319000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم +NRF24L01
+icka|377190|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+robo|403000|pk1|orig||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01
+elec|430550|pk1|unkn||ماژول NRF24L01
+giga|535000|pk10|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 برد 1 کیلومتر PA +LNA+ با آنتن - بسته 10 عددی
+giga|590000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی NRF24L01 برد 1 کیلومتر PA +LNA+ با آنتن - بسته 1 عددی (تکی)
+robo|668000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 آنتن جدا
+giga|786500|pk10|unkn||ماژول تبدیل NRF24L01 به USB - بسته 10 عددی
+giga|968000|pk1|unkn||ماژول تبدیل NRF24L01 به USB - بسته 1 عددی (تکی)
+skyt|2788140|pk1|orig|too_high|ماژول فرستنده و گیرنده NRF24L01+ LNA
+robo|4580000|pk1|unkn|too_high|ماژول فرستنده و گیرنده رادیویی بی سیم NRF24L01 بزرگ
+### accessory:درایور و تستر سرو موتور | form=accessory offers=8 shops=3 fromO=265000 fromC=None fromU=303239 flagged=0
+robo|265000|pk1|orig||درایور و تستر سرو موتور
+robo|299000|pk1|orig||درایور و تستر سرو موتور
+volt|303239|pk1|unkn||درایور و تستر سرو موتور
+eca|314000|pk1|unkn||درایور و تستر سرو موتور
+robo|361000|pk1|orig||درایور و تستر سرو موتور
+robo|367000|pk1|orig||درایور و تستر سرو موتور
+robo|418000|pk1|orig||درایور و تستر سرو موتور
+robo|447000|pk1|orig||درایور و تستر سرو موتور
+### passive:capacitor polyester 680nf 250v | form=passive offers=3 shops=1 fromO=None fromC=None fromU=None flagged=0
+eca|None|pk1|unkn||خازن پلی استر %5 / 680nF / 250V
+eca|None|pk1|unkn||خازن 680nF / 250V MKT
+eca|None|pk1|unkn||خازن پلی استر %10 / 680nF / 250V
+### chip:OD9MM: | form=chip offers=3 shops=1 fromO=None fromC=None fromU=None flagged=0
+robo|621000|pk1|unkn||کوپلینگ یونیورسال قطر 9 شفت 4*4
+robo|648000|pk1|unkn||کوپلینگ یونیورسال قطر 9 شفت 4*2
+robo|937000|pk1|unkn||کوپلینگ یونیورسال قطر 9 شفت 4*3
+### chip:MOC3063:DIP | form=chip offers=9 shops=5 fromO=93672 fromC=None fromU=36400 flagged=0
+eca|36400|pk1|unkn||تراشه اپتوکوپلر MOC3063 پکیج DIP
+robo|41000|pk1|unkn||اپتوترایاک MOC3063
+robo|44400|pk1|unkn||اپتوترایاک MOC3063
+robo|45100|pk1|unkn||اپتوترایاک MOC3063
+volt|47039|pk1|unkn||آی سی MOC3063 پکیج DIP
+icka|75020|pk1|unkn||MOC3063 DIP-6 QTC
+skyt|93672|pk1|orig||اپتوکوپلر MOC3063
+robo|102000|pk1|unkn||اپتوترایاک MOC3063
+robo|128000|pk1|unkn||اپتوترایاک MOC3063
+### passive:capacitor 1000µf 10v | form=passive offers=10 shops=2 fromO=11700 fromC=None fromU=6700 flagged=0
+eca|None|pk1|unkn||خازن جامد - سالید 1000uF / 10V ژاپنی
+robo|6700|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|6900|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|7100|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|7180|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|11700|pk1|orig||خازن 1000 میکرو فاراد 10 ولت HITANO سری EXR
+robo|14800|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|15300|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت JWCO
+robo|20800|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت
+robo|22500|pk1|unkn||خازن 1000 میکرو فاراد 10 ولت JWCO
+### chip:1N5822:THT | form=chip offers=15 shops=5 fromO=8827 fromC=None fromU=5632 flagged=0
+icka|5632|pk1|unkn||1N5822 (SS34) SMC-Package
+skyt|8827|pk1|orig||یکسوکننده شاتکی SS34 (1N5822)
+robo|9050|pk1|unkn||دیود شاتکی 1N5822
+icka|10780|pk1|unkn||1N5822(SS34)
+eca|11800|pk1|unkn||دیود شاتکی 1N5822
+volt|13124|pk1|unkn||دیود شاتکی 1N5822 پکیج DIP
+robo|13400|pk1|unkn||دیود شاتکی 1N5822
+robo|13500|pk1|unkn||دیود شاتکی 1N5822
+robo|15700|pk1|unkn||دیود شاتکی 1N5822
+robo|17200|pk1|unkn||دیود شاتکی 1N5822
+robo|17300|pk1|unkn||دیود شاتکی 1N5822
+icka|20130|pk1|unkn||1N5822
+robo|27300|pk1|unkn||دیود شاتکی 1N5822
+skyt|31542|pk1|orig||یکسوکننده شاتکی 1N5822
+skyt|36756|pk1|orig||یکسوکننده شاتکی 1N5822
+### unknown:کانکتور xh نری 3 پین رایت | form=unknown offers=3 shops=1 fromO=None fromC=None fromU=3000 flagged=0
+robo|3000|pk1|unkn||کانکتور XH نری 3 پین رایت
+robo|7200|pk1|unkn||کانکتور XH نری 3 پین رایت
+robo|7430|pk1|unkn||کانکتور XH نری 3 پین رایت
+### chip:KF128R: | form=chip offers=4 shops=1 fromO=None fromC=None fromU=18548 flagged=0
+volt|18548|pk1|unkn||ترمینال پیچی 3پین KF128R 3.81mm
+volt|27284|pk1|unkn||ترمینال پیچی 2پین KF128R 5.0mm
+volt|48316|pk1|unkn||ترمینال پیچی 2پین KF128R 7.5mm
+volt|75385|pk1|unkn||ترمینال پیچی 3 پین KF128R 7.5mm
+### module:DISPLAY MODULE (UNSPECIFIED CHIP):ماژول نمایشگر oled تک رنگ 0.91 اینچ دارای ارتباط i2c | form=module offers=6 shops=1 fromO=410000 fromC=None fromU=None flagged=0
+robo|410000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+robo|461000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+robo|507000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+robo|518000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+robo|525000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+robo|559000|pk1|orig||ماژول نمایشگر OLED تک رنگ 0.91 اینچ دارای ارتباط I2C
+### passive:resistor 22ω 1w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1930 flagged=0
+robo|1930|pk1|unkn||مقاومت 22 اهم 1 وات
+robo|2100|pk1|unkn||مقاومت 22 اهم 1 وات
+robo|2880|pk1|unkn||مقاومت 22 اهم 1 وات
+### chip:ATMEGA16A:TQFP | form=chip offers=14 shops=5 fromO=452901 fromC=515000 fromU=142670 flagged=0
+eca|None|pk1|unkn||میکرو کنترلر ATMEGA16A-AU پکیج SMD TQFP-44
+icka|142670|pk1|unkn||ATMEGA16A-AU
+robo|369000|pk1|refu||میکروکنترلر ATMEGA16A-AU اصل بازسازی شده SMD (تست شده)
+robo|389000|pk1|refu||میکروکنترلر ATMEGA16A-AU اصل بازسازی شده SMD (تست شده)
+robo|396000|pk1|refu||میکروکنترلر SMD ATMEGA16A-AU بازسازی شده
+robo|407000|pk1|unkn||میکروکنترلر SMD ATMEGA16A-AU
+volt|452901|pk1|orig||میکروکنترلر ATMEGA16A-AU پکیج SMD اورجینال
+robo|505000|pk1|unkn||میکروکنترلر SMD ATMEGA16A-AU
+robo|515000|pk1|copy||میکروکنترلر ATMEGA16A-AU کپی SMD
+elec|522981|pk1|unkn||میکروکنترلر ATMEGA16A-AU
+robo|534000|pk1|unkn||میکروکنترلر SMD ATMEGA16A-AU
+robo|558000|pk1|unkn||میکروکنترلر SMD ATMEGA16A-AU
+icka|669900|pk1|unkn||ATMEGA16A-AU
+icka|895180|pk1|unkn||ATMEGA16A-AU
+### passive:resistor 330kω 1206 | form=passive offers=6 shops=3 fromO=None fromC=None fromU=563 flagged=1
+eca|None|pk5000|unkn||مقاومت 330K اهم پکیج 1206 SMD رول 5000 عددی
+volt|563|pk1|unkn||مقاومت 330K اهم SMD 1206
+eca|904|pk1|unkn||مقاومت 330K اهم پکیج SMD 1206
+robo|1040|pk1|unkn||مقاومت 330 کیلو اهم SMD 1206
+robo|1050|pk1|unkn||مقاومت 330 کیلو اهم SMD 1206
+robo|51900|pk1|unkn|too_high|مقاومت 330 کیلو اهم SMD 1206
+### unknown:دیود زنر 0.5 وات 18 ولت | form=unknown offers=6 shops=2 fromO=None fromC=None fromU=1718 flagged=2
+volt|1718|pk1|unkn||دیود زنر 0.5 وات 18 ولت
+robo|1800|pk1|unkn||دیود زنر 0.5 وات 18 ولت
+robo|4350|pk1|unkn||دیود زنر 0.5 وات 18 ولت
+robo|5270|pk1|unkn||دیود زنر 0.5 وات 18 ولت
+robo|30500|pk1|unkn|too_high|دیود زنر 0.5 وات 18 ولت
+robo|70400|pk1|unkn|too_high|دیود زنر 0.5 وات 18 ولت
+### passive:resistor 470kω 1/2w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1230 flagged=0
+robo|1230|pk1|unkn||مقاومت 470 کیلو اهم 1/2 وات 5 درصد
+robo|1280|pk1|unkn||مقاومت 470 کیلو اهم 1/2 وات 5 درصد
+robo|1740|pk1|unkn||مقاومت 470 کیلو اهم 1/2 وات 5 درصد
+### module:TDA7388 MODULE | form=module offers=3 shops=2 fromO=None fromC=None fromU=1890000 flagged=0
+eca|None|pk1|unkn||ماژول آمپلی فایر بلوتوثی 4x45W با تراشه TDA7388 ایرانیک
+robo|1660000|pk1|unkn||ماژول آمپلی فایر 45 وات 4 کانال با تراشه TDA7388 ایرانیک
+eca|1890000|pk1|unkn||ماژول آمپلی فایر 4x45W چهار کاناله با تراشه TDA7388 ایرانیک
+### chip:74HC366:DIP | form=chip offers=3 shops=1 fromO=None fromC=None fromU=21700 flagged=0
+robo|21700|pk1|unkn||آی سی بافر/لاین درایور معکوس کننده 74HC366
+robo|71200|pk1|unkn||آی سی بافر/لاین درایور معکوس کننده 74HC366
+robo|87100|pk1|unkn||آی سی بافر/لاین درایور معکوس کننده 74HC366
+### chip:HJR-4102-L-5V: | form=chip offers=3 shops=1 fromO=None fromC=None fromU=96300 flagged=0
+robo|96300|pk1|unkn||رله 5 ولت تک کنتاکت 3 آمپر 6 پین TIANBO
+robo|110000|pk1|unkn||رله 5 ولت تک کنتاکت 3 آمپر 6 پین TIANBO
+robo|135000|pk1|unkn||رله 5 ولت تک کنتاکت 3 آمپر 6 پین TIANBO
+### chip:SW-420: | form=chip offers=4 shops=3 fromO=None fromC=None fromU=13000 flagged=0
+volt|13000|pk1|unkn||سنسور لرزش و ویبره SW-420
+eca|14770|pk1|unkn||سنسور لرزش و ویبره SW-420
+icka|41580|pk1|unkn||SW-420
+icka|48510|pk1|unkn||HDX-2 SW-420 NC
+### chip:BPS-L3251: | form=chip offers=3 shops=2 fromO=18100000 fromC=None fromU=None flagged=0
+eca|None|pk1|unkn||منبع تغذیه دیجیتال 0 تا 32 ولت 5 آمپر BETA مدل BPS-L3251
+robo|18100000|pk1|orig||منبع تغذیه متغیر 0 تا 32 ولت 5 آمپر بتا مدل BPS-L3251 دارای خروجی USB و فست شارژ
+robo|23700000|pk1|unkn||منبع تغذیه متغیر 0 تا 32 ولت 5 آمپر بتا مدل BPS-L3251
+### passive:capacitor ceramic 220nf 50v | form=passive offers=7 shops=1 fromO=None fromC=None fromU=1400 flagged=0
+robo|1400|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|2180|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|3900|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|4570|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|6200|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|7760|pk1|unkn||خازن 220 نانو فاراد 50 ولت مولتی لایر
+robo|13900|pk1|unkn||خازن سرامیکی 220 نانو فاراد 50 ولت مولتی لایر
+### passive:resistor 390kω 1/2w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1740 flagged=0
+robo|1740|pk1|unkn||مقاومت 390 کیلو اهم 1/2 وات 5 درصد
+robo|1800|pk1|unkn||مقاومت 390 کیلو اهم 1/2 وات 5 درصد
+robo|3050|pk1|unkn||مقاومت 390 کیلو اهم 1/2 وات 5 درصد
+### chip:BC847B:SMD | form=chip offers=4 shops=2 fromO=None fromC=None fromU=1800 flagged=0
+eca|1800|pk1|unkn||ترانزیستور BC847B نوع NPN پکیج SOT-23
+robo|2080|pk1|unkn||ترانزیستور BC847B NPN SMD
+robo|4440|pk1|unkn||ترانزیستور BC847B NPN SMD
+robo|4810|pk1|unkn||ترانزیستور BC847B NPN SMD
+### unknown:کانکتور usb type c مادگی شش پین smd پایه dip | form=unknown offers=3 shops=1 fromO=None fromC=None fromU=15700 flagged=0
+robo|15700|pk1|unkn||کانکتور USB Type C مادگی شش پین SMD پایه DIP
+robo|49600|pk1|unkn||کانکتور USB Type C مادگی شش پین SMD پایه DIP
+robo|56100|pk1|unkn||کانکتور USB Type C مادگی شش پین SMD پایه DIP
+### chip:MJE2955T: | form=chip offers=3 shops=2 fromO=None fromC=None fromU=71500 flagged=0
+elec|None|pk1|copy||ترانزیستور MJE2955T-copy
+icka|71500|pk1|unkn||MJE2955T
+elec|160515|pk1|unkn||ترانزیستور MJE2955T
+### passive:capacitor polyester 56nf 630v | form=passive offers=3 shops=2 fromO=None fromC=None fromU=3860 flagged=0
+eca|3860|pk1|unkn||خازن پلی استر 56nF / 630V / 5%
+robo|6220|pk1|unkn||خازن 56 نانو فاراد 630 ولت پلی استر
+eca|48000|pk1|unkn||خازن 56nF / 630V MKT
+### chip:XC95144XL:TQFP | form=chip offers=5 shops=1 fromO=None fromC=None fromU=3520000 flagged=0
+robo|3520000|pk1|unkn||CPLCD XC95144XL
+robo|4140000|pk1|unkn||CPLCD XC95144XL
+robo|4690000|pk1|unkn||CPLD XC95144XL TQG100
+robo|4920000|pk1|unkn||CPLD XC95144XL TQG100
+robo|5160000|pk1|unkn||CPLD XC95144XL TQG100
+### module:XH-M510 MODULE | form=module offers=8 shops=4 fromO=None fromC=None fromU=2338488 flagged=0
+volt|2338488|pk1|unkn||ماژول آمپلی فایر مدل XH-M510 استریو 2X100W
+robo|2510000|pk1|unkn||ماژول آمپلی فایر 100 وات دو کانال استریو مدل XH-M510
+robo|2670000|pk1|unkn||ماژول آمپلی فایر 100 وات دو کانال استریو مدل XH-M510
+eca|2700000|pk1|unkn||ماژول آمپلی فایر 2X100W وات استریو XH-M510
+robo|2810000|pk1|unkn||ماژول آمپلی فایر 100 وات دو کانال استریو مدل XH-M510
+robo|2860000|pk1|unkn||ماژول آمپلی فایر 100 وات دو کانال استریو مدل XH-M510
+elec|3597000|pk1|unkn||ماژول تقویت کننده XH-M510 با تراشه TDA7498
+robo|3770000|pk1|unkn||ماژول آمپلی فایر 100 وات دو کانال استریو مدل XH-M510
+### passive:capacitor 4.7µf 1206 | form=passive offers=6 shops=2 fromO=None fromC=None fromU=4790 flagged=1
+eca|4790|pk1|unkn||خازن 4.7uF پکیج SMD 1206
+robo|5010|pk1|unkn||خازن 4.7 میکرو فاراد SMD 1206
+robo|5330|pk1|unkn||خازن 4.7 میکرو فاراد SMD 1206
+robo|12000|pk1|unkn||خازن 4.7 میکرو فاراد SMD 1206
+robo|13500|pk1|unkn||خازن 4.7 میکرو فاراد SMD 1206
+robo|56400|pk1|unkn|too_high|خازن 4.7 میکرو فاراد SMD 1206
+### chip:AWG-26A: | form=chip offers=11 shops=1 fromO=None fromC=None fromU=172000 flagged=0
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A صورتی - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A قهوه ای - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A بنفش - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A نارنجی - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A زرد - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A آبی - 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A طوسی- 10 متری
+eca|172000|pk1|unkn||سیم افشان سایز AWG-26A سیاه - 10 متری
+eca|173000|pk1|unkn||سیم افشان سایز AWG-26A سبز - 10 متری
+eca|173000|pk1|unkn||سیم افشان سایز AWG-26A سفید - 10 متری
+eca|173000|pk1|unkn||سیم افشان سایز AWG-26A قرمز - 10 متری
+### module:MAX6675K MODULE | form=module offers=3 shops=1 fromO=1210000 fromC=None fromU=None flagged=0
+robo|769000|pk1|unkn||ماژول ترموکوپل MAX6675k
+robo|1210000|pk1|orig||ماژول ترموکوپل MAX6675k و ترموکوپل نوع K
+robo|1370000|pk1|orig||ماژول ترموکوپل MAX6675k و ترموکوپل نوع K
+### passive:capacitor polyester 1µf 250v | form=passive offers=4 shops=2 fromO=None fromC=None fromU=7940 flagged=0
+eca|None|pk1|unkn||خازن پلی استر %10 / 1uF / 250V
+eca|None|pk1|unkn||خازن پلی استر 5% / 1uF / 250V
+eca|7940|pk1|unkn||خازن پلی استر %10 / 1uF / 250V
+robo|85700|pk1|unkn||خازن 1 میکرو فاراد 250 ولت MKT برند RIFA
+### chip:20PPM: | form=chip offers=3 shops=1 fromO=None fromC=None fromU=263560 flagged=0
+icka|263560|pk1|unkn||OSCILLATOR 8.000MHZ 5x7 20PPM
+icka|439230|pk1|unkn||OSCILLATOR 1.000000MHZ-FULL 20PPM
+icka|951720|pk1|unkn||OSCILLATOR 100.000000MHZ-FULL 20PPM
+### passive:resistor 1.5ω 10w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=29000 flagged=0
+robo|29000|pk1|unkn||مقاومت 1.5 اهم 10 وات آجری
+robo|35900|pk1|unkn||مقاومت 1.5 اهم 10 وات آجری
+robo|58500|pk1|unkn||مقاومت 1.5 اهم 10 وات آجری
+### passive:crystal 25.000mhz | form=passive offers=5 shops=2 fromO=None fromC=None fromU=51260 flagged=1
+icka|41030|pk1|unkn|too_low|CRYSTAL 25.000 MHZ
+icka|51260|pk1|unkn||CRYSTAL 25.000 MHZ SMD
+robo|196000|pk1|unkn||کریستال اسیلاتور 25.000 مگاهرتز
+icka|554400|pk1|unkn||Crystal25.000MHz3225smd
+icka|554400|pk1|unkn||Crystal25.000MHz5x7SMD
+### chip:SMBJ5A: | form=chip offers=3 shops=1 fromO=None fromC=5340 fromU=10400 flagged=0
+robo|5340|pk1|copy||دیود TVS مدل SMBJ5A کپی
+robo|7180|pk1|copy||دیود TVS مدل SMBJ5A کپی
+robo|10400|pk1|unkn||دیود TVS مدل SMBJ5A
+### chip:PC817:DIP | form=chip offers=10 shops=3 fromO=13500 fromC=8790 fromU=7400 flagged=1
+eca|7400|pk1|unkn||تراشه اپتوکوپلر PC817 پکیج DIP
+robo|8790|pk1|copy||اپتوکوپلر PC817 کپی
+robo|9690|pk1|copy||اپتوکوپلر PC817 کپی
+robo|10100|pk1|copy||اپتوکوپلر PC817 کپی
+robo|13500|pk1|orig||اپتوکوپلر PC817
+robo|14000|pk1|orig||اپتوکوپلر PC817
+robo|17900|pk1|orig||اپتوکوپلر PC817
+robo|18500|pk1|orig||اپتوکوپلر PC817
+robo|18500|pk1|orig||اپتوکوپلر PC817
+skyt|173844|pk1|orig|too_high|اپتوکوپلر PC817
+### chip:IRFBC40PBF:TO-220 | form=chip offers=3 shops=1 fromO=None fromC=None fromU=347000 flagged=0
+robo|347000|pk1|unkn||ماسفت قدرت IRFBC40PBF N-Channel
+robo|427000|pk1|unkn||ماسفت قدرت IRFBC40PBF N-Channel
+robo|485000|pk1|unkn||ماسفت قدرت IRFBC40PBF N-Channel
+### module:XH-W1209 DISPLAY | form=module offers=11 shops=3 fromO=None fromC=None fromU=252000 flagged=0
+robo|252000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|300000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+volt|303239|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 دارای نمایشگر و کلیدهای کنترلی
+robo|325000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|335000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|353000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+eca|360000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 دارای نمایشگر و کلیدهای کنترلی
+robo|383000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|433000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|436000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+robo|440000|pk1|unkn||ماژول ترموستات دیجیتال XH-W1209 به همراه نمایشگر و کلید کنترلی
+### passive:capacitor 15pf 0805 | form=passive offers=4 shops=3 fromO=None fromC=None fromU=1201 flagged=0
+volt|1201|pk1|unkn||خازن 15 پیکو فاراد پکیج 0805 – 15PF
+robo|1210|pk1|unkn||خازن 15 پیکو فاراد SMD 0805
+robo|1660|pk1|unkn||خازن 15 پیکو فاراد SMD 0805
+eca|2150|pk1|unkn||خازن 15pF پکیج 0805 SMD
+### module:SENSOR MODULE (UNSPECIFIED CHIP):ماژول سنسور ضربه و برخورد به مانع | form=module offers=3 shops=2 fromO=None fromC=None fromU=72000 flagged=0
+eca|72000|pk1|unkn||ماژول سنسور ضربه و برخورد به مانع
+robo|149000|pk1|unkn||ماژول سنسور ضربه و برخورد به مانع
+robo|161000|pk1|unkn||ماژول سنسور ضربه و برخورد به مانع
+### module:LORA-RA01 MODULE | form=module offers=3 shops=1 fromO=None fromC=None fromU=1590000 flagged=0
+robo|1430000|pk1|unkn||ماژول فرستنده و گیرنده رادیویی LORA-RA01 همراه با برد کمکی
+robo|1590000|pk1|unkn||ماژول فرستنده گیرنده LORA-RA01 دارای چیپ SX1278 و فرکانس 433MHz با آنتن
+robo|1660000|pk1|unkn||ماژول فرستنده گیرنده LORA-RA01 دارای چیپ SX1278 و فرکانس 433MHz با آنتن
+### unknown:ولوم 50 کیلو اهم | form=unknown offers=4 shops=1 fromO=None fromC=None fromU=39000 flagged=0
+robo|39000|pk1|unkn||ولوم 50 کیلو اهم
+robo|41200|pk1|unkn||ولوم 50 کیلو اهم
+robo|41500|pk1|unkn||ولوم 50 کیلو اهم
+robo|52300|pk1|unkn||ولوم 50 کیلو اهم
+### module:ESP-12E MODULE | form=module offers=9 shops=2 fromO=None fromC=None fromU=350000 flagged=0
+robo|350000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+robo|360000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+eca|409000|pk1|unkn||ماژول وای فای ESP8266 ESP-12E
+robo|490000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+robo|541000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+robo|736000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+robo|739000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266 ساخت AI-THINKER
+robo|757000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266 ساخت AI-THINKER
+robo|778000|pk1|unkn||ماژول ESP-12E دارای هسته وای فای ESP8266
+### passive:capacitor electrolytic 47µf 6.3v | form=passive offers=7 shops=2 fromO=1380 fromC=None fromU=944 flagged=0
+eca|944|pk1|unkn||خازن الکترولیتی بدون پلاریته 47uF / 6.3V ژاپنی مارک RUBYCON
+eca|1340|pk1|unkn||خازن الکترولیتی 47uF / 6.3V ژاپنی مارک ELNA
+robo|1380|pk1|orig||خازن الکترولیتی 47 میکرو فاراد 6.3 ولت RUBYCON اصل ژاپن
+robo|1490|pk1|orig||خازن الکترولیتی 47 میکرو فاراد 6.3 ولت RUBYCON اصل ژاپن
+robo|1660|pk1|unkn||خازن الکترولیت 47 میکرو فاراد 6.3 ولت
+eca|1800|pk1|unkn||خازن الکترولیتی 47uF / 6.3V ژاپنی مارک TK
+eca|2930|pk1|unkn||خازن الکترولیتی بدون پلاریته 47uF / 6.3V ژاپنی مارک ELNA
+### passive:crystal 8mhz | form=passive offers=22 shops=3 fromO=18681 fromC=None fromU=12200 flagged=5
+eca|12200|pk1|unkn||کریستال 8MHZ پکیج HC-49US
+volt|13530|pk1|unkn||کریستال 8MHZ پکیج HC-49US
+robo|13900|pk1|unkn||کریستال 8 مگاهرتز
+robo|14100|pk1|unkn||کریستال 8 مگاهرتز پکیج HC-49U
+robo|15000|pk1|unkn||کریستال کوتاه 8MHZ 10PPM
+robo|15500|pk1|unkn||کریستال 8 مگاهرتز
+robo|16100|pk1|unkn||کریستال 8 مگاهرتز
+eca|18400|pk1|unkn||کریستال 8MHZ SMD پکیج HC-49USM
+volt|18681|pk1|orig||کریستال 8MHz SMD پکیج HC-49USM اورجینال
+robo|19400|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|20000|pk1|unkn||کریستال 8 مگاهرتز
+robo|22600|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|23300|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|24700|pk1|unkn||کریستال 8 مگاهرتز SMD
+robo|27200|pk1|unkn||کریستال 8 مگاهرتز
+robo|116000|pk1|unkn||کریستال 8 مگاهرتز SMD سایز 20PPM 7x5
+robo|134000|pk1|unkn||کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|165000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز
+robo|167000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|199000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز
+robo|203000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 7x5
+robo|380000|pk1|unkn|too_high|کریستال اسیلاتور 8 مگاهرتز SMD سایز 5x3.2
+### chip:DM74ALS175N:DIP | form=chip offers=3 shops=1 fromO=None fromC=None fromU=14200 flagged=0
+robo|14200|pk1|unkn||آی سی فلیپ فلاپ D شماره DM74ALS175N
+robo|71200|pk1|unkn||آی سی فلیپ فلاپ D شماره DM74ALS175N
+robo|87100|pk1|unkn||آی سی فلیپ فلاپ D شماره DM74ALS175N
+### chip:G2R-1-24VDC: | form=chip offers=3 shops=2 fromO=None fromC=None fromU=567000 flagged=0
+robo|567000|pk1|unkn||رله 24 ولت تک کنتاکت 10 آمپر شیشه ای
+robo|743000|pk1|unkn||رله 24 ولت تک کنتاکت 10 آمپر شیشه ای
+icka|839300|pk1|unkn||G2R-1-24VDC
+### passive:resistor 3.9ω 5w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=18900 flagged=0
+robo|18900|pk1|unkn||مقاومت 3.9 اهم 5 وات آجری
+robo|20800|pk1|unkn||مقاومت 3.9 اهم 5 وات آجری
+robo|26300|pk1|unkn||مقاومت 3.9 اهم 5 وات آجری
+### module:MH-M28 MODULE | form=module offers=7 shops=4 fromO=404000 fromC=None fromU=258000 flagged=0
+volt|231489|pk1|unkn||ماژول بلوتوث صوتی MH-M28 دارای جک هدفن
+robo|258000|pk1|unkn||ماژول گیرنده بلوتوث صوتی استریو MH-M28
+robo|275000|pk1|unkn||ماژول گیرنده بلوتوث صوتی استریو MH-M28
+eca|315000|pk1|unkn||ماژول بلوتوث صوتی MH-M28 دارای جک هدفون
+robo|345000|pk1|unkn||ماژول گیرنده بلوتوث صوتی استریو MH-M28
+elec|369326|pk1|unkn||ماژول بلوتوث صوتی MH-M28 دارای جک هدفن سوکت MICRO
+robo|404000|pk1|orig||ماژول گیرنده بلوتوث صوتی استریو MH-M28 با پورت USB Type-C
+### module:DHT11 SENSOR | form=module offers=7 shops=4 fromO=200000 fromC=None fromU=170500 flagged=0
+giga|148500|pk10|unkn||ماژول سنسور دما و رطوبت DHT11 - بسته 10 عددی
+giga|170500|pk1|unkn||ماژول سنسور دما و رطوبت DHT11 - بسته 1 عددی (تکی)
+robo|200000|pk1|orig||ماژول سنسور دما و رطوبت DHT11 به همراه کابل جامپر
+volt|207346|pk1|unkn||ماژول سنسور دما و رطوبت DHT11
+robo|244000|pk1|unkn||ماژول سنسور دما و رطوبت DHT11 همراه با ال ای دی
+robo|257000|pk1|unkn||ماژول سنسور دما و رطوبت DHT11 بدون کابل جامپر
+skyt|426636|pk1|orig||سنسور دما و رطوبت DHT11
+### passive:resistor 330ω smd | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1720 flagged=0
+eca|None|pk1|unkn||مقاومت اری 330 اهم 0603x5
+eca|None|pk1|unkn||مقاومت اری 330 اهم SMD 0603x4
+eca|1720|pk1|unkn||مقاومت 330 اهم SMD 1210
+### module:LM317 MODULE | form=module offers=3 shops=1 fromO=208000 fromC=None fromU=None flagged=0
+robo|208000|pk1|orig||ماژول رگولاتور خطی LM317 با قابلیت تنظیم ولتاژ
+robo|208000|pk1|orig||ماژول رگولاتور خطی LM317 با قابلیت تنظیم ولتاژ
+robo|250000|pk1|orig||ماژول رگولاتور خطی LM317 با قابلیت تنظیم ولتاژ
+### unknown:ولوم مولتی ترن 100 کیلو اهم | form=unknown offers=4 shops=1 fromO=None fromC=None fromU=416000 flagged=0
+robo|416000|pk1|unkn||ولوم مولتی ترن 100 کیلو اهم
+robo|493000|pk1|unkn||ولوم مولتی ترن 100 کیلو اهم
+robo|536000|pk1|unkn||ولوم مولتی ترن 100 کیلو اهم
+robo|581000|pk1|unkn||ولوم مولتی ترن 100 کیلو اهم
+### module:GY-302 SENSOR | form=module offers=3 shops=2 fromO=None fromC=None fromU=300000 flagged=0
+robo|300000|pk1|unkn||ماژول سنسور تشخیص شدت نور BH1750 مدل GY-302
+eca|306000|pk1|unkn||ماژول سنسور شدت روشنایی دیجیتالی GY-302
+robo|343000|pk1|unkn||ماژول سنسور تشخیص شدت نور BH1750 مدل GY-302
+### passive:resistor 470ω 1/4w axial | form=passive offers=9 shops=1 fromO=None fromC=None fromU=474 flagged=2
+robo|474|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|516|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|864|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|960|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|1100|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|1160|pk1|unkn||مقاومت 470 اهم 1/4 وات 5 درصد
+robo|1470|pk1|unkn||مقاومت 470 اهم 1/4 وات 1 درصد
+robo|32800|pk1|unkn|too_high|مقاومت 470 اهم 1/4 وات 5 درصد
+robo|90000|pk1|unkn|too_high|مقاومت 470 اهم 1/4 وات 5 درصد
+### unknown:ماژول جک هدفن 3.5 میلی متر استریو | form=unknown offers=3 shops=1 fromO=None fromC=None fromU=56100 flagged=0
+robo|56100|pk1|unkn||ماژول جک هدفن 3.5 میلی متر استریو
+robo|67200|pk1|unkn||ماژول جک هدفن 3.5 میلی متر استریو
+robo|94600|pk1|unkn||ماژول جک هدفن 3.5 میلی متر استریو
+### chip:KF350: | form=chip offers=8 shops=1 fromO=None fromC=None fromU=22500 flagged=0
+robo|22500|pk1|unkn||ترمینال پیچی 2 پین KF350
+robo|25000|pk1|unkn||ترمینال پیچی 2 پین KF350
+robo|30600|pk1|unkn||ترمینال پیچی 2 پین KF350
+robo|32600|pk1|unkn||ترمینال پیچی 3 پین KF350
+robo|35100|pk1|unkn||ترمینال پیچی 3 پین KF350
+robo|35800|pk1|unkn||ترمینال پیچی 2 پین KF350
+robo|39000|pk1|unkn||ترمینال پیچی 3 پین KF350
+robo|40500|pk1|unkn||ترمینال پیچی 3 پین KF350
+### passive:capacitor electrolytic 680µf 63v | form=passive offers=4 shops=2 fromO=34600 fromC=None fromU=49200 flagged=0
+eca|None|pk1|unkn||خازن الکترولیتی 680uF / 63V تایوانی مارک TAICON با طول عمر بالا
+robo|8400|pk1|unkn||خازن الکترولیت 680 میکرو فاراد 63 ولت
+robo|34600|pk1|orig||خازن الکترولیت 680 میکرو فاراد 63 ولت ELNA سری RJJ اصل ژاپن
+eca|49200|pk1|unkn||خازن الکترولیتی 680uF / 63V مارک CAPXON
+### chip:1N4937:THT | form=chip offers=6 shops=2 fromO=None fromC=None fromU=1970 flagged=0
+eca|1970|pk1|unkn||دیود سریع 1N4937
+robo|2600|pk1|unkn||دیود 1N4937
+robo|4220|pk1|unkn||دیود 1N4937
+robo|4570|pk1|unkn||دیود 1N4937
+robo|4950|pk1|unkn||دیود 1N4937
+robo|8070|pk1|unkn||دیود 1N4937
+### passive:capacitor electrolytic 470µf 16v smd | form=passive offers=6 shops=2 fromO=None fromC=None fromU=9000 flagged=0
+eca|None|pk1|unkn||خازن SMD الکترولیت 470uF / 16V سایز 8x10.5
+robo|9000|pk1|unkn||خازن الکترولیت 470 میکرو فاراد 16 ولت SMD
+robo|12800|pk1|unkn||خازن الکترولیت 470 میکرو فاراد 16 ولت SMD
+robo|14500|pk1|unkn||خازن الکترولیت 470 میکرو فاراد 16 ولت SMD
+robo|15300|pk1|unkn||خازن الکترولیت 470 میکرو فاراد 16 ولت SMD
+robo|19500|pk1|unkn||خازن الکترولیت 470 میکرو فاراد 16 ولت SMD
+### chip:80LM:SMD | form=chip offers=3 shops=1 fromO=None fromC=None fromU=866 flagged=0
+robo|866|pk1|unkn||ال ای دی آفتابی 2835 smd با شار نوری 80LM
+robo|1000|pk1|unkn||ال ای دی سفید 2835 smd با شار نوری 80LM
+robo|1660|pk1|unkn||ال ای دی نچرال 2835 smd با شار نوری 80LM
+### passive:resistor 1.8ω 5w axial | form=passive offers=4 shops=1 fromO=None fromC=None fromU=18900 flagged=0
+robo|18900|pk1|unkn||مقاومت 1.8 اهم 5 وات آجری
+robo|20800|pk1|unkn||مقاومت 1.8 اهم 5 وات آجری
+robo|26300|pk1|unkn||مقاومت 1.8 اهم 5 وات آجری
+robo|26500|pk1|unkn||مقاومت 1.8 اهم 5 وات آجری
+### module:XH-M401 BUCK CONVERTER | form=module offers=6 shops=2 fromO=614000 fromC=None fromU=675800 flagged=0
+robo|614000|pk1|orig||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 8 آمپر XH-M401
+robo|629000|pk1|orig||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 8 آمپر XH-M401
+robo|649000|pk1|orig||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 8 آمپر XH-M401
+elec|675800|pk1|unkn||ماژول کاهنده ولتاژ XH-M401
+robo|745000|pk1|orig||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 8 آمپر XH-M401
+robo|962000|pk1|orig||ماژول مبدل DC به DC کاهنده 36-1.25 ولت 8 آمپر XH-M401
+### chip:LM358:SOIC | form=chip offers=19 shops=5 fromO=20306 fromC=6035 fromU=5170 flagged=0
+eca|5170|pk1|unkn||تراشه آپ امپ LM358 پکیج SO-8
+elec|6035|pk1|copy||آیسی LM358DR/SMD-copy
+robo|6640|pk1|unkn||آی سی آپ امپ SMD LM358
+robo|6650|pk1|unkn||آی سی آپ امپ SMD LM358
+robo|9400|pk1|unkn||آی سی آپ امپ SMD LM358
+icka|15730|pk1|unkn||LM358 SOIC-8
+icka|15730|pk1|unkn||LM358 SOIC-8
+robo|17400|pk1|unkn||آی سی آپ امپ SMD LM358
+skyt|20306|pk1|orig||تقویت کننده عملیاتی LM358D
+robo|22300|pk1|unkn||آی سی آپ امپ SMD LM358
+icka|22330|pk1|unkn||LM358DR
+elec|23008|pk1|unkn||آیسی LM358DR/SMD
+icka|24970|pk1|unkn||LM358DR
+robo|26100|pk1|unkn||آی سی آپ امپ SMD LM358
+robo|28800|pk1|unkn||آی سی آپ امپ SMD LM358
+icka|28820|pk1|unkn||LM358D
+robo|44700|pk1|unkn||آی سی آپ امپ SMD LM358
+skyt|49658|pk1|orig||تقویت کننده عملیاتی LM358
+icka|67870|pk1|unkn||LM358D
+### passive:capacitor 47nf 1206 | form=passive offers=3 shops=2 fromO=None fromC=None fromU=1970 flagged=0
+robo|1970|pk1|unkn||خازن 47 نانو فاراد SMD 1206
+eca|2630|pk1|unkn||خازن 47nF پکیج SMD 1206
+robo|3480|pk1|unkn||خازن 47 نانو فاراد SMD 1206
+### module:AHT20 SENSOR | form=module offers=3 shops=1 fromO=None fromC=None fromU=237000 flagged=0
+robo|237000|pk1|unkn||ماژول سنسور دما و رطوبت AHT20
+robo|371000|pk1|unkn||ماژول سنسور دما و رطوبت AHT20
+robo|736000|pk1|unkn||ماژول سنسور دما و رطوبت AHT20 قاب دار
+### board:Arduino Mega 2560 | form=board offers=21 shops=5 fromO=3400000 fromC=4418280 fromU=1980000 flagged=0
+eca|None|pk1|unkn||برد آردوینو مگا 2560 Arduino MEGA CH340
+eca|None|pk1|unkn||برد آردوینو مگا 2560 Arduino Mega R3 با میکروکنترلر ATmega2560
+icka|1980000|pk1|unkn||ARDUINO MEGA
+icka|3060090|pk1|unkn||ARDUINO MEGA2560 CH340G
+volt|3190398|pk1|unkn||برد آردوینو مگا 2560 – Arduino Mega2560 R3
+volt|3211522|pk1|unkn||آردوینو مگا 2560 – Arduino MEGA2560 CH340G
+robo|3400000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+icka|3634510|pk1|unkn||ARDUINO MEGA2560 R3
+robo|3780000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+robo|3840000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+robo|3960000|pk1|orig||برد آردوینو Arduino MEGA2560 R3
+icka|4074510|pk1|unkn||ARDUINO MEGA2560
+eca|4090000|pk1|unkn||برد آردوینو مگا 2560 Arduino MEGA CH340 دارای کانکتور USB Type-C
+skyt|4418280|pk1|copy||برد توسعه آردینو ARDUINO MEGA2560 R3 CH340
+robo|4660000|pk1|orig||برد آردوینو مگا Arduino MEGA2560 CH340G
+robo|4680000|pk1|orig||برد آردوینو مگا Arduino MEGA2560 CH340G
+skyt|5623500|pk1|orig||برد توسعه آردوینو مگا Arduino Mega2560 R3
+icka|5797880|pk1|unkn||ARDUINO MEGA 2560 (CH340)
+icka|5797880|pk1|unkn||ARDUINO MEGA 2560 R3
+icka|5846170|pk1|unkn||ARDUINO MEGA2560
+robo|18700000|pk1|orig||برد آردوینو مگا MEGA 2560
+### chip:MT2213: | form=chip offers=5 shops=2 fromO=None fromC=None fromU=4100000 flagged=0
+eca|None|pk1|unkn||موتور براشلس E-MAX MT2213/935KV نوع پاد ساعتگرد (CCW) به همراه ملخ
+eca|None|pk1|unkn||موتور براشلس E-MAX MT2213/935KV نوع ساعتگرد (CW) به همراه ملخ
+eca|None|pk1|unkn||موتور ربات پرنده براشلس EMAX MT2213/935KV نوع ساعتگرد (CW)
+eca|4100000|pk1|unkn||موتور ربات پرنده براشلس EMAX MT2213/935KV نوع پاد ساعتگرد (CCW)
+robo|10600000|pk1|unkn||موتور ربات پرنده براشلس EMAX MT2213
+### chip:RS-280: | form=chip offers=3 shops=1 fromO=None fromC=None fromU=154000 flagged=0
+eca|154000|pk1|unkn||موتور 9 ولت DC سایز RS-280 - شفت 20 میلی متر
+eca|165000|pk1|unkn||موتور 9 ولت DC سایز RS-280 - شفت گرد
+eca|177000|pk1|unkn||موتور 9 ولت DC سایز RS-280 با شفت آج دار
+### module:GP2Y0A21YK MODULE | form=module offers=6 shops=1 fromO=1280000 fromC=None fromU=None flagged=0
+robo|1280000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+robo|1420000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+robo|1510000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+robo|1740000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+robo|1810000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+robo|1860000|pk1|orig||ماژول فاصله سنج GP2Y0A21YK
+### chip:P120: | form=chip offers=5 shops=1 fromO=None fromC=None fromU=32000 flagged=0
+eca|None|pk1|unkn||ولوم 1K اهم شفت بلند ایزوله با هولدر مدل P120
+eca|32000|pk1|unkn||ولوم 20K اهم شفت بلند ایزوله با هولدر مدل P120
+eca|33600|pk1|unkn||ولوم 1K اهم شفت ایزوله با هولدر مدل P120
+eca|35600|pk5|unkn||ولوم 5 تایی هولدر دار مدل P120
+eca|55100|pk1|unkn||ولوم 1M اهم شفت ایزوله با هولدر مدل P120
+### chip:SMBJ3.3CA: | form=chip offers=4 shops=2 fromO=None fromC=None fromU=6750 flagged=0
+robo|6750|pk1|unkn||دیود TVS مدل SMBJ3.3CA
+robo|8980|pk1|unkn||دیود TVS مدل SMBJ3.3CA
+robo|10400|pk1|unkn||دیود TVS مدل SMBJ3.3CA
+icka|36080|pk1|unkn||SMBJ3.3CA
+### passive:capacitor electrolytic 10µf 400v | form=passive offers=8 shops=3 fromO=20800 fromC=None fromU=18600 flagged=0
+eca|None|pk1|unkn||خازن الکترولیتی 10uF / 400V ژاپنی مارک ELNA
+eca|None|pk1|unkn||خازن الکترولیتی 10uF / 400V تایوانی LELON
+robo|18600|pk1|unkn||خازن الکترولیت 10 میکرو فاراد 400 ولت 12*8
+robo|20800|pk1|orig||خازن الکترولیت 10 میکرو فاراد 400 ولت برند TAICON سری SD
+volt|25300|pk1|unkn||خازن الکترولیتی 10 میکروفاراد 400 ولت – 10UF/400V
+robo|25700|pk1|unkn||خازن الکترولیت 10 میکرو فاراد 400 ولت 22*13
+robo|26400|pk1|orig||خازن الکترولیت 10 میکرو فاراد 400 ولت TAICON
+eca|74000|pk1|unkn||خازن الکترولیتی 10uF / 400V تایوانی مارک TAICON با طول عمر بالا
+### chip:L6203: | form=chip offers=5 shops=3 fromO=1850000 fromC=None fromU=2496340 flagged=0
+eca|None|pk1|unkn||تراشه درایور موتور L6203
+robo|1370000|pk1|copy||درایور L6203 کپی
+robo|1850000|pk1|orig||درایور L6203
+robo|2010000|pk1|orig||درایور L6203
+icka|2496340|pk1|unkn||L6203
+### unknown:تک سوئیچ 4.5*6*6 چهار پین | form=unknown offers=3 shops=1 fromO=None fromC=None fromU=2600 flagged=0
+robo|2600|pk1|unkn||تک سوئیچ 4.5*6*6 چهار پین
+robo|3920|pk1|unkn||تک سوئیچ 4.5*6*6 چهار پین
+robo|5160|pk1|unkn||تک سوئیچ 4.5*6*6 چهار پین
+### module:XH-M543 MODULE | form=module offers=7 shops=5 fromO=None fromC=1362500 fromU=1000000 flagged=0
+giga|None|pk1|copy||ماژول آمپلی فایر استریو 2x50W تا 2x120W مدل XH-M543 کپی - بسته 1 عددی (تکی)
+giga|None|pk10|copy||ماژول آمپلی فایر استریو 2x50W تا 2x120W مدل XH-M543 کپی - بسته 10 عددی
+robo|1000000|pk1|unkn||ماژول آمپلی فایر 40 وات دو کانال مدل XH-M543 با تراشه CS8673
+eca|1180000|pk1|unkn||ماژول آمپلی فایر دو کاناله 2x120 وات با تراشه TPA3116D2 مدل XH-M543
+volt|1180454|pk1|unkn||ماژول آمپلی فایر مدل XH-M543 استریو 2X120W
+elec|1362500|pk1|copy||ماژول آمپلی فایر استریو XH-M543 / 2*120W چینی 16 پین
+elec|2289000|pk1|unkn||ماژول آمپلی فایر XH-M543 (چیپ 32 پین)
+### passive:resistor 680kω 0603 | form=passive offers=3 shops=2 fromO=None fromC=None fromU=139 flagged=0
+robo|139|pk1|unkn||مقاومت 680 کیلو اهم 1 درصد SMD 0603
+volt|270|pk1|unkn||مقاومت 680K اهم 5% 0603 SMD
+robo|323|pk1|unkn||مقاومت 680 کیلو اهم SMD 0603
+### chip:ATMEGA2560:TQFP | form=chip offers=15 shops=4 fromO=2910000 fromC=None fromU=2300000 flagged=1
+eca|None|pk1|unkn||میکروکنترلر ATMEGA2560-16AU پکیج SMD TQFP-100
+icka|666160|pk1|unkn|too_low|ATMEGA2560-16AU
+robo|2300000|pk1|refu||میکروکنترلر ATMEGA2560-16AU اصل بازسازی شده SMD
+icka|2550790|pk1|unkn||ATMEGA2560-16AU
+skyt|2727504|pk1|refu||میکروکنترلر ATMEGA2560-16AU REFERBISHED Quality assurance
+robo|2910000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+robo|3090000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+robo|3240000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+icka|3339600|pk1|unkn||ATMEGA2560-16AU
+robo|3800000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+robo|4010000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+skyt|4245975|pk1|orig||میکروکنترلر 8 بیتی سری AVR ATMEGA2560-16AU (TW / TH)
+icka|4290000|pk1|unkn||ATmega2560
+robo|4700000|pk1|orig||میکروکنترلر SMD ATMEGA2560-16AU
+icka|5261520|pk1|unkn||ATMEGA2560-16AU
+### unknown:کانکتور sma آنتن gpsm صاف | form=unknown offers=4 shops=1 fromO=None fromC=None fromU=36500 flagged=0
+robo|36500|pk1|unkn||کانکتور SMA آنتن GPSM صاف
+robo|41100|pk1|unkn||کانکتور SMA آنتن GPSM صاف
+robo|48700|pk1|unkn||کانکتور SMA آنتن GPSM صاف
+robo|69100|pk1|unkn||کانکتور SMA آنتن GPSM صاف
+### chip:74HC08:SMD | form=chip offers=4 shops=1 fromO=None fromC=None fromU=25000 flagged=0
+robo|25000|pk1|unkn||آی سی گیت AND دو ورودی SMD 74HC08
+robo|28000|pk1|unkn||آی سی گیت AND دو ورودی SMD 74HC08
+robo|33000|pk1|unkn||آی سی گیت AND دو ورودی SMD 74HC08
+robo|48600|pk1|unkn||آی سی گیت AND دو ورودی SMD 74HC08
+### passive:resistor 220ω 1/2w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1640 flagged=0
+robo|1640|pk1|unkn||مقاومت 220 اهم 1/2 وات 5 درصد
+robo|1710|pk1|unkn||مقاومت 220 اهم 1/2 وات 5 درصد
+robo|1740|pk1|unkn||مقاومت 220 اهم 1/2 وات 5 درصد
+### passive:resistor 270kω 1/2w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=860 flagged=0
+robo|860|pk1|unkn||مقاومت 270 کیلو اهم 1/2 وات 5 درصد
+robo|1740|pk1|unkn||مقاومت 270 کیلو اهم 1/2 وات 5 درصد
+robo|216000|pk1|unkn||مقاومت 270 کیلو اهم 1/2 وات 5 درصد
+### chip:LM311DR:SOIC | form=chip offers=4 shops=1 fromO=None fromC=None fromU=33200 flagged=0
+robo|33200|pk1|unkn||آی سی مقایسه کننده ولتاژ LM311DR
+robo|34900|pk1|unkn||آی سی مقایسه کننده ولتاژ LM311DR
+robo|41000|pk1|unkn||آی سی مقایسه کننده ولتاژ LM311DR
+robo|46600|pk1|unkn||آی سی مقایسه کننده ولتاژ LM311DR
+### unknown:پتانسیومتر 20 کیلو اهم خوابیده | form=unknown offers=3 shops=1 fromO=None fromC=None fromU=11200 flagged=0
+robo|11200|pk1|unkn||پتانسیومتر 20 کیلو اهم خوابیده
+robo|14800|pk1|unkn||پتانسیومتر 20 کیلو اهم خوابیده
+robo|126000|pk1|unkn||پتانسیومتر 20 کیلو اهم خوابیده
+### chip:BC847C:SMD | form=chip offers=3 shops=2 fromO=None fromC=None fromU=3490 flagged=0
+icka|2508|pk1|unkn||BC847c
+robo|3490|pk1|unkn||ترانزیستور BC847C NPN SMD
+robo|4780|pk1|unkn||ترانزیستور BC847C NPN SMD
+### unknown:تک سوئیچ 5*6*6 دو پین | form=unknown offers=5 shops=1 fromO=None fromC=None fromU=3350 flagged=0
+robo|3350|pk1|unkn||تک سوئیچ 5*6*6 دو پین
+robo|3850|pk1|unkn||تک سوئیچ 5*6*6 دو پین
+robo|4050|pk1|unkn||تک سوئیچ 5*6*6 دو پین
+robo|4330|pk1|unkn||تک سوئیچ 5*6*6 دو پین
+robo|6270|pk1|unkn||تک سوئیچ 5*6*6 دو پین
+### passive:resistor 33kω 1w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=1930 flagged=0
+robo|1930|pk1|unkn||مقاومت 33 کیلو اهم 1 وات
+robo|2730|pk1|unkn||مقاومت 33 کیلو اهم 1 وات
+robo|3610|pk1|unkn||مقاومت 33 کیلو اهم 1 وات
+### unknown:پتانسیومتر 50 کیلو اهم خوابیده | form=unknown offers=4 shops=1 fromO=None fromC=None fromU=10700 flagged=0
+robo|10700|pk1|unkn||پتانسیومتر 50 کیلو اهم خوابیده
+robo|11900|pk1|unkn||پتانسیومتر 50 کیلو اهم خوابیده
+robo|13300|pk1|unkn||پتانسیومتر 50 کیلو اهم خوابیده
+robo|14800|pk1|unkn||پتانسیومتر 50 کیلو اهم خوابیده
+### passive:resistor 220ω 2w axial | form=passive offers=3 shops=1 fromO=None fromC=None fromU=4920 flagged=0
+robo|4920|pk1|unkn||مقاومت 220 اهم 2 وات 5 درصد
+robo|6940|pk1|unkn||مقاومت 220 اهم 2 وات 5 درصد
+robo|8270|pk1|unkn||مقاومت 220 اهم 2 وات 5 درصد
+### chip:GBJ3510: | form=chip offers=3 shops=2 fromO=None fromC=None fromU=276000 flagged=0
+volt|125855|pk1|unkn||پل دیود 1000V / 35A تخت شانه ای GBJ3510
+robo|276000|pk1|unkn||پل دیود 35 آمپر 1000 ولت شانه ای GBJ3510
+robo|279000|pk1|unkn||پل دیود 35 آمپر 1000 ولت شانه ای GBJ3510
+### module:XFW-KC42-2 BUCK CONVERTER | form=module offers=4 shops=1 fromO=None fromC=None fromU=506000 flagged=0
+robo|506000|pk1|unkn||ماژول مبدل کاهنده DC به DC دو خروجی USB فست شارژ QC2.0 / QC3.0 مدل XFW-KC42-2
+robo|510000|pk1|unkn||ماژول مبدل کاهنده DC به DC دو خروجی USB فست شارژ QC2.0 / QC3.0 مدل XFW-KC42-2
+robo|568000|pk1|unkn||ماژول مبدل کاهنده DC به DC دو خروجی USB فست شارژ QC2.0 / QC3.0 مدل XFW-KC42-2
+robo|700000|pk1|unkn||ماژول مبدل کاهنده DC به DC دو خروجی USB فست شارژ QC2.0 / QC3.0 مدل XFW-KC42-2

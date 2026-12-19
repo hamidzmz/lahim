@@ -1,0 +1,22 @@
+[
+"chip:ATMEGA328P:TQFP",
+"chip:ATMEGA328P:DIP",
+"chip:ATMEGA328P-U:",
+"module:LM2596 BUCK CONVERTER",
+"board:ESP32 dev board (pin count unknown)",
+"board:ESP32 dev board 38-pin",
+"board:ESP32 dev board 30-pin",
+"chip:555:DIP",
+"chip:555:SOIC",
+"chip:555:",
+"chip:555:SMD",
+"chip:IRF3205:TO-220",
+"board:Arduino Uno",
+"module:TP4056 CHARGER",
+"chip:TP4056:SOIC",
+"chip:1N4007:THT",
+"chip:1N4007:SMD",
+"passive:resistor 10kω tht",
+"passive:resistor 10kω 1/4w tht",
+"passive:resistor 10kω 1w tht"
+]

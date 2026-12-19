@@ -1,0 +1,92 @@
+== 'ATMEGA328P' total=20
+  chip:ATMEGA328P:TQFP                                         n=12 shops=6 O=506672 C=319000 U=546000
+  chip:ATMEGA328P:DIP                                          n=8 shops=6 O=638770 C=487000 U=623000
+  chip:ATMEGA328P:QFN                                          n=2 shops=1 O=None C=None U=None
+  chip:ATMEGA328P-U:                                           n=2 shops=1 O=None C=None U=1455300
+  chip:ATMEGA328PB-U:TQFP                                      n=1 shops=1 O=None C=None U=482000
+  board:ProMega 128 (ATmega128)                                n=2 shops=2 O=None C=None U=2200000
+  board:برد آموزشی avr با تراشه atmega128a                     n=1 shops=1 O=None C=None U=8830000
+  module:ATMEGA128 MODULE                                      n=1 shops=1 O=None C=None U=3600000
+  module:ATMEGA16 MODULE                                       n=2 shops=1 O=None C=None U=None
+  board:هدر برد atmega128a-au بدون پین هدر                     n=1 shops=1 O=None C=None U=None
+  board:هدر بورد atmega128a                                    n=1 shops=1 O=None C=None U=None
+  board:هدر بورد atmega16/32                                   n=1 shops=1 O=None C=None U=None
+  board:هدر بورد atmega64                                      n=1 shops=1 O=None C=None U=None
+  module:ATMEGA328 MODULE                                      n=1 shops=1 O=None C=None U=None
+== 'LM2596' total=37
+  module:LM2596 BUCK CONVERTER                                 n=28 shops=7 O=159000 C=None U=199000
+  module:LM2596-LM2577 BUCK CONVERTER                          n=10 shops=6 O=658000 C=None U=627000
+  chip:LM2596S-ADJ:SMD                                         n=16 shops=4 O=None C=56600 U=185790
+  module:LM2596HVS BUCK CONVERTER                              n=6 shops=3 O=220000 C=None U=211750
+  chip:LM2596T-ADJ:TO-220                                      n=3 shops=3 O=None C=54483 U=41400
+  chip:LM2596S:SMD                                             n=9 shops=3 O=None C=53000 U=44900
+  chip:LM2596T:TO-220                                          n=11 shops=2 O=None C=36000 U=51200
+  chip:LM2596S-5V:                                             n=2 shops=2 O=None C=None U=46800
+  chip:LM2596S-12:                                             n=3 shops=2 O=None C=None U=192060
+  chip:LM2596T-5:                                              n=1 shops=1 O=None C=66589 U=None
+  chip:LM2596S-5.0:                                            n=6 shops=1 O=515350 C=None U=112750
+  chip:LM2596S-3.3:                                            n=2 shops=1 O=None C=None U=126500
+  chip:LM2596T-5.0:                                            n=2 shops=1 O=None C=None U=168960
+  chip:LM2596SX-5:                                             n=1 shops=1 O=None C=59325 U=None
+== 'ESP32 WROOM 32' total=66
+  board:ESP32 dev board (pin count unknown)                    n=13 shops=5 O=1400000 C=None U=800000
+  board:ESP32 dev board 38-pin                                 n=11 shops=5 O=3013020 C=None U=836000
+  board:ESP32-S3 dev board                                     n=18 shops=4 O=1950000 C=None U=1977646
+  board:ESP32-C3 dev board                                     n=11 shops=3 O=1110000 C=None U=731000
+  module:ESP-32 RELAY                                          n=2 shops=1 O=None C=None U=2540000
+  module:ESP32 DISPLAY                                         n=2 shops=1 O=None C=None U=3400000
+  board:برد توسعه lilygo esp32 ورژن 3 با نمایشگر 0.96 اینچ ole n=1 shops=1 O=None C=None U=4750000
+  board:برد توسعه t-energy ttgo دارای هسته بلوتوث و وای فای es n=1 shops=1 O=None C=None U=3160000
+  board:قاب محافظ برد esp32 چاپ سه بعدی                        n=1 shops=1 O=95000 C=None U=None
+  board:کریر برد نسل دو esp32 پرومیک                           n=1 shops=1 O=None C=None U=2250000
+  module:ESP-32 MODULE                                         n=1 shops=1 O=None C=None U=864000
+  board:ESP32 dev board with display                           n=3 shops=3 O=None C=None U=2182588
+  board:ESP32-S2 dev board                                     n=3 shops=3 O=None C=None U=2070000
+  board:برد توسعه ttgo esp32 با نمایشگر 1.14 اینچ tft          n=1 shops=1 O=None C=None U=None
+== 'NE555' total=6
+  chip:555:DIP                                                 n=30 shops=7 O=10700 C=11871 U=10100
+  chip:555:SOIC                                                n=18 shops=6 O=34902 C=None U=13400
+  module:NE555 MODULE                                          n=16 shops=5 O=149000 C=None U=103193
+  module:NE555 RELAY                                           n=5 shops=3 O=None C=None U=245000
+  chip:555:                                                    n=10 shops=3 O=None C=9930 U=38500
+  chip:555:SMD                                                 n=2 shops=2 O=None C=11500 U=8832
+== 'IRF3205' total=8
+  chip:IRF3205:TO-220                                          n=22 shops=6 O=102762 C=54200 U=52000
+  chip:IRF3205:SMD                                             n=1 shops=1 O=None C=None U=None
+  module:IRF520 MODULE                                         n=5 shops=4 O=None C=None U=196000
+  chip:IRF3205Z:SMD                                            n=3 shops=2 O=234792 C=None U=138000
+  module:IRF540 MODULE                                         n=4 shops=3 O=None C=None U=765000
+  chip:IRF3205S:                                               n=2 shops=1 O=None C=None U=None
+  module:IRF520 DRIVER                                         n=1 shops=1 O=None C=None U=165000
+  module:IRFP250M MODULE                                       n=1 shops=1 O=None C=None U=3200000
+== 'arduino uno r3' total=7
+  board:Arduino Uno                                            n=35 shops=6 O=833000 C=1135462 U=719000
+  board:Arduino Uno WiFi (ESP8266)                             n=11 shops=6 O=2449872 C=None U=1160000
+  board:Arduino Uno R4 WiFi                                    n=4 shops=4 O=10527404 C=6500000 U=4630000
+  board:Arduino Uno R4 Minima                                  n=4 shops=3 O=7152191 C=1740000 U=1560000
+  board:Arduino Uno Q                                          n=2 shops=2 O=19000000 C=None U=None
+  board:arduino uno r3 box                                     n=1 shops=1 O=None C=None U=None
+  board:برد آردوینو arduino bluno nano با پورت micro usb       n=1 shops=1 O=None C=None U=None
+== 'TP4056' total=2
+  module:TP4056 CHARGER                                        n=38 shops=6 O=39800 C=None U=34500
+  chip:TP4056:SOIC                                             n=7 shops=4 O=22712 C=14951 U=18500
+== '1N4007' total=4
+  chip:1N4007:THT                                              n=33 shops=6 O=2754 C=None U=1210
+  chip:1N4007:SMD                                              n=19 shops=5 O=6845 C=None U=785
+  chip:1N4007WS:SMD                                            n=1 shops=1 O=None C=None U=884
+  chip:1N4007-SMD-MINIMELF:SMD                                 n=1 shops=1 O=None C=None U=13860
+== 'resistor 10k' total=22
+  passive:resistor 10kω tht                                    n=21 shops=3 O=4850 C=None U=4570
+  passive:resistor 10kω 1206                                   n=13 shops=3 O=None C=None U=632
+  passive:resistor 10kω 0805                                   n=14 shops=3 O=None C=None U=370
+  passive:resistor 10kω 5w tht                                 n=2 shops=2 O=None C=None U=17200
+  passive:resistor 10kω smd                                    n=6 shops=2 O=None C=None U=1720
+  passive:resistor 10kω 0603                                   n=10 shops=3 O=None C=None U=250
+  passive:resistor 10kω 1w tht                                 n=2 shops=1 O=None C=None U=2890
+  passive:resistor 10kω 1/4w tht                               n=2 shops=2 O=None C=None U=870
+  passive:resistor 10kω 1/2w tht                               n=1 shops=1 O=None C=None U=1540
+  passive:resistor 10kω 0402                                   n=1 shops=1 O=None C=None U=100
+  passive:resistor 10kω 1/8w tht                               n=1 shops=1 O=None C=None U=330
+  passive:resistor 10kω 7w tht                                 n=1 shops=1 O=None C=None U=23500
+  passive:resistor 10kω 10w tht                                n=1 shops=1 O=35900 C=None U=None
+  passive:resistor 10kω 2w axial                               n=2 shops=1 O=None C=None U=4280

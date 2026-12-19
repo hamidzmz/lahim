@@ -1,0 +1,35 @@
+per cluster: Torob wrong / Lahim wrong (labelled offers)
+  d_0 میکروکنترلر ATMEGA328P-AU پکیج SMD TQF labelled= 32 Torob= 3 Lahim= 0
+  d_1 ماژول مبدل کاهنده مدل DC-DC LM2596     labelled=145 Torob= 6 Lahim= 5
+  d_2 ماژول ESP32 WROOM-32 دارای بلوتوث و وا labelled= 28 Torob=14 Lahim= 0
+  d_3 آی سی NE555 مدل NE555P                 labelled= 70 Torob= 0 Lahim= 0
+  d_4 ماسفت IRF3205PBF N-Channel 55 ولت 110  labelled= 89 Torob= 1 Lahim= 1
+  d_5 برد آردوینو مدل UNO R3                 labelled=123 Torob= 0 Lahim= 0
+  d_6 ماژول شارژ باتری لیتیومی تک سلول به هم labelled=100 Torob= 5 Lahim= 4
+  d_7 دیود 1N4007 یکسوساز ۱۰۰۰ ولت ۱ آمپر بس labelled= 71 Torob= 1 Lahim= 0
+  d_8 مقاومت 10 کیلو اهم 1 وات 5 درصد        labelled= 10 Torob= 0 Lahim= 0
+without d_2 (ESP32): labelled=640 Torob=16 (2.5%) Lahim=10 (1.6%)
+Lahim wrong-merged offers:
+    d_1 | gold module:LM2596 buck converter CC-CV | in group module:LM2596 BUCK CONVERTER | ماژول کاهنده LM2596 با رنج 1.5 تا 30 ولت با قابلیت
+    d_1 | gold module:LM2596 buck converter CC-CV | in group module:LM2596 BUCK CONVERTER | ماژول کاهنده ولتاژ LM2596 با قابلیت تنظیم نقطه قطع
+    d_1 | gold module:LM2596 buck converter CC-CV | in group module:LM2596 BUCK CONVERTER | ماژول مبدل DC-DC کاهنده LM2596 با امکان کنترل جریا
+    d_1 | gold module:LM2596 buck converter CC-CV | in group module:LM2596 BUCK CONVERTER | ماژول مبدل DC-DC کاهنده LM2596 با کنترل جریان ا از
+    d_1 | gold other:LM2596 guide article | in group module:LM2596 BUCK CONVERTER | ماژول LM2596: راهنمای جامع برای مهندسان و علاقه‌من
+    d_4 | gold chip:STP80NF55-08:TO-220 | in group chip:IRF3205:TO-220 | ترانزیستور ماسفت قدرت ST N - Channel Power MOSFET 
+    d_6 | gold module:TP4056 charger without protection | in group module:TP4056 CHARGER | ماژول شارژر باتری لیتیوم تک چیپ TP4056 تایپ سی
+    d_6 | gold module:TP4056 charger without protection | in group module:TP4056 CHARGER | ماژول شارژر باتری لیتیومی ۱A آمپر typeC تک چیپ TP4
+    d_6 | gold module:TP4056 charger without protection | in group module:TP4056 CHARGER | شارژر باتری لیتیوم تک چیپ یک آمپر TYPE C TP4056
+    d_6 | gold module:TP4056 charger without protection | in group module:TP4056 CHARGER | شارژر باتری لیتیوم تک چیپ یک آمپر TYPE C TP4056
+search cards: per query (labelled part cards, gold parts, Torob repeated cards, same-pack repeats, Lahim pages-1 per part)
+  q0: cards= 63 parts= 23 Torob repeats= 40 (same pack  38) Lahim extra pages=1
+  q1: cards= 69 parts= 18 Torob repeats= 51 (same pack  48) Lahim extra pages=8
+  q2: cards= 52 parts= 37 Torob repeats= 15 (same pack  15) Lahim extra pages=2
+  q3: cards= 49 parts=  8 Torob repeats= 41 (same pack  35) Lahim extra pages=2
+  q4: cards= 67 parts= 42 Torob repeats= 25 (same pack  24) Lahim extra pages=3
+  q5: cards= 47 parts= 23 Torob repeats= 24 (same pack  24) Lahim extra pages=0
+  q6: cards= 28 parts= 27 Torob repeats=  1 (same pack   1) Lahim extra pages=0
+  q7: cards= 73 parts=  6 Torob repeats= 67 (same pack  58) Lahim extra pages=3
+  q8: cards= 65 parts= 47 Torob repeats= 18 (same pack  14) Lahim extra pages=4
+TOTAL {'cards': 513, 'parts': 231, 'torob': 282, 'samepack': 257, 'lahim': 23}
+Torob cluster offers: price 0 (no price): 190 | 0<price<=1000: 2 | gold notes 'placeholder' or 'implausible': 2
+Torob unique cards 639 | title states a pack >1: 57
