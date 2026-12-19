@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from partscan.parsers.skytech import parse_page
-from partscan.spiders.skytech import SkytechSpider
+from partscan.spiders.skytech import SkytechSearchSpider, SkytechSpider
 
 FIX = Path(__file__).parent / "fixtures"
 SEARCH = "https://www.skytech.ir/SearchPart.aspx?Part_Name=X"
@@ -80,6 +80,45 @@ def test_login_page_yields_nothing():
 
 
 def test_search_url():
-    spider = SkytechSpider(parts="ATMEGA328P-PU,LM2596S-ADJ/NOPB")
+    spider = SkytechSearchSpider(parts="ATMEGA328P-PU,LM2596S-ADJ/NOPB")
     assert spider.search_url("ATMEGA328P-PU") == "https://www.skytech.ir/SearchPart.aspx?Part_Name=ATMEGA328P-PU"
     assert spider.search_url("LM2596S-ADJ/NOPB").endswith("Part_Name=LM2596S-ADJ%2FNOPB")
+
+
+def test_catalog_spider_asks_for_every_part_id_once():
+    urls = [u for u in SkytechSpider(max_id=5).part_ids()]
+    assert urls == [1, 2, 3, 4, 5]
+    pilot = SkytechSpider(start_id=380, limit=3).part_ids()
+    assert list(pilot) == [380, 381, 382]
+    assert list(SkytechSpider(start_id=31999, limit=10).part_ids()) == [31999, 32000]
+
+
+def test_catalog_spider_parses_detail_and_ignores_missing_ids():
+    import asyncio
+
+    from scrapy.http import HtmlResponse
+
+    spider = SkytechSpider(max_id=2)
+
+    async def collect():
+        return [r async for r in spider.start()]
+
+    requests = asyncio.run(collect())
+    assert [r.url for r in requests] == [
+        "https://www.skytech.ir/product_details.aspx?ID_Parts=1",
+        "https://www.skytech.ir/product_details.aspx?ID_Parts=2",
+    ]
+    url = "https://www.skytech.ir/product_details.aspx?ID_Parts=380"
+    found = list(spider.parse(HtmlResponse(url=url, body=(FIX / "sky_pd380.html").read_bytes()), part_id=380))
+    assert [(o.shop_sku, o.mpn, o.url) for o in found] == [("380", "ATMEGA328P-PU", url)]
+    missing = HtmlResponse(url="https://www.skytech.ir/404.aspx", body=(FIX / "sky_foreign.html").read_bytes())
+    assert list(spider.parse(missing, part_id=999999)) == []
+    assert spider.found == 1
+
+
+def test_catalog_spider_accepts_requests_queued_by_the_old_search_spider():
+    from scrapy.http import HtmlResponse
+
+    url = "https://www.skytech.ir/product_details.aspx?ID_Parts=380"
+    response = HtmlResponse(url=url, body=(FIX / "sky_pd380.html").read_bytes())
+    assert len(list(SkytechSpider().parse(response, part="ATMEGA328P-PU"))) == 1

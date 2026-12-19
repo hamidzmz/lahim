@@ -2,8 +2,17 @@ import json
 from html import escape
 from pathlib import Path
 
+from scrapy.http import HtmlResponse, XmlResponse
+from scrapy.utils.test import get_crawler
+
 from partscan.normalize import unit_price
-from partscan.parsers.giga import is_product_page, matches_part, parse_product, parse_search
+from partscan.parsers.giga import (
+    is_product_page,
+    matches_part,
+    parse_product,
+    parse_search,
+)
+from partscan.spiders.giga import GigaSpider
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -126,3 +135,63 @@ def test_variable_product_one_offer_per_pack_variant():
         assert offer.package == "TO-220"
         assert offer.category == "آی سی > رگولاتور"
         assert offer.image_url.endswith("transistor-04.jpg")
+
+
+# --- full-catalog spider (product sitemaps) ---------------------------------------------------
+
+_PRODUCT_SITEMAP = b"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://gigaelectronic.ir/shop/</loc></url>
+<url><loc>https://gigaelectronic.ir/?product=ysy-taymr-ne555-pkyj-dip-8</loc></url>
+<url><loc>https://gigaelectronic.ir/?product=ysy-rgvlatvr-lm7805-pkyj-to-220</loc></url>
+<url><loc>https://gigaelectronic.ir/?product_cat=ic</loc></url>
+<url><loc>https://gigaelectronic.ir/?product=kabl-usb-type-c-1m</loc></url>
+<url><loc>https://example.com/?product=elsewhere</loc></url>
+</urlset>"""
+
+
+def _giga_spider(**kwargs) -> GigaSpider:
+    return GigaSpider.from_crawler(get_crawler(GigaSpider), **kwargs)
+
+
+def _sitemap_urls(spider: GigaSpider, url: str, body: bytes) -> list[str]:
+    return [r.url for r in spider._parse_sitemap(XmlResponse(url=url, body=body))]
+
+
+def test_sitemap_index_follows_product_sitemaps_only():
+    spider = _giga_spider()
+    urls = _sitemap_urls(spider, "https://gigaelectronic.ir/sitemap_index.xml", (FIX / "giga_sm.html").read_bytes())
+    assert urls == [
+        "https://gigaelectronic.ir/product-sitemap.xml",
+        *[f"https://gigaelectronic.ir/product-sitemap{n}.xml" for n in range(2, 7)],
+    ]
+
+
+def test_product_sitemap_yields_product_pages_only():
+    spider = _giga_spider()
+    urls = _sitemap_urls(spider, "https://gigaelectronic.ir/product-sitemap.xml", _PRODUCT_SITEMAP)
+    assert urls == [
+        "https://gigaelectronic.ir/?product=ysy-taymr-ne555-pkyj-dip-8",
+        "https://gigaelectronic.ir/?product=ysy-rgvlatvr-lm7805-pkyj-to-220",
+        "https://gigaelectronic.ir/?product=kabl-usb-type-c-1m",
+    ]
+    assert spider.is_product_url("https://gigaelectronic.ir/product/lm7805/")
+    assert not spider.is_product_url("https://gigaelectronic.ir/?product=a&add-to-cart=1")
+
+
+def test_pilot_limit_and_seed_filter():
+    assert len(_sitemap_urls(_giga_spider(limit=1), "https://gigaelectronic.ir/p.xml", _PRODUCT_SITEMAP)) == 1
+    seeded = _sitemap_urls(_giga_spider(seeds_only=1), "https://gigaelectronic.ir/p.xml", _PRODUCT_SITEMAP)
+    assert seeded == [  # NE555 and LM7805 are seed parts; the USB cable is not
+        "https://gigaelectronic.ir/?product=ysy-taymr-ne555-pkyj-dip-8",
+        "https://gigaelectronic.ir/?product=ysy-rgvlatvr-lm7805-pkyj-to-220",
+    ]
+
+
+def test_sitemap_spider_parses_product_pages_and_skips_others():
+    spider = _giga_spider()
+    page = HtmlResponse(url="https://gigaelectronic.ir/?p=12217", body=PRODUCT_PAGE.encode(), encoding="utf-8")
+    offers = list(spider.parse(page))
+    assert [o.pack_qty for o in offers] == [1, 50]
+    search = HtmlResponse(url="https://gigaelectronic.ir/?s=x", body=(FIX / "giga_s_7805.html").read_bytes())
+    assert list(spider.parse(search)) == []

@@ -4,6 +4,33 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Full catalog for skytech and giga, fresh crawl runs — Implementation Plan
+
+- **Branch**: `claude/project-thread-u3ks96` (from `feat/excel-bom-import` at `5d38f95`)
+- **Intent Record**: `docs/intent/2026-12-19-full-catalog-crawl.md`
+- **Spec Reference**: `docs/SCRAPING_PLAN.md`, sections "Per-shop strategy" and "Full run"
+- **Status**: IMPLEMENTED; crawl not run (this cloud session cannot reach the shops)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "now let's improve the data and gather all the products and offers from the sources"
+
+## 1. Scope
+
+Discovery only: `partscan/spiders/giga.py`, `partscan/spiders/skytech.py`, `crawl_all.sh`, tests and docs. No parser, schema, API, UI or matching change. GET only, robots.txt obeyed, one request at a time per shop (L5, S1).
+
+- `giga` now reads the Yoast product sitemaps (robots.txt allows everything) and parses every product page; the seed search is kept as `giga_search`.
+- `skytech` now asks for every part id `product_details.aspx?ID_Parts=1..32000` (sitemap stale; category pages page by POST); the seed search is kept as `skytech_search`.
+- `CRAWL_RUN=<tag> ./crawl_all.sh ...` gives a run its own JOBDIR, HTTP cache and `data/parts-<tag>.db`, so the committed snapshot stays untouched and no stale cached page is stamped with today's date (L2, L6).
+
+## 2. Steps
+
+- [x] Spiders and offline tests on saved pages (`tests/test_giga.py`, `tests/test_skytech.py`); full suite 913 passed with the LFS snapshot.
+- [x] Independent verifier run: PASS (913 passed); findings on resume folders, one-run-all-shops and the intent record fixed.
+- [ ] Pilot on the owner's PC: `-a limit=50` for `giga` and `skytech`, then the full run of all seven shops with `CRAWL_RUN`.
+- [ ] Rebuild grouping and index from the new database, check, then decide on replacing `data/parts.db`.
+
+---
+
 # Snapshot release 2 (ESP32, 1N4007, BOM upload merged) — Implementation Plan
 
 - **Branch**: `chore/data-snapshot-showcase` (from `feat/excel-bom-import` at `9c56825`)

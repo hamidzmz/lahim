@@ -53,11 +53,11 @@ Fetch and parse are separate: the HTTP cache keeps raw pages; re-running a spide
 |---|---|---|---|---|
 | voltatech.ir | WooCommerce | Store API pages | `/wp-json/wc/store/v1/products?per_page=100&page=N` | prices in minor units; full catalog ≈ 51 requests |
 | electrohertz.ir | WooCommerce | Store API pages | same | `-copy` suffix in name/SKU; ≈ 9 requests |
-| skytech.ir | ASP.NET custom | **search only** (sitemap stale, 256 items) | `SearchPart.aspx?Part_Name=<pn>` | best data: price at 1/10/100/1000, stock count, original/copy icon, datasheet |
+| skytech.ir | ASP.NET custom | every part id: `product_details.aspx?ID_Parts=1..32000` (spider `skytech`); seed search kept as `skytech_search` | product detail page | sitemap stale (256 items) and category pages page by POST, so ids are the only GET listing; best data: price at 1/10/100/1000, stock count, original/copy, datasheet |
 | eshop.eca.ir | PrestaShop | sitemap, category filter | product page meta tags (rial) | robots disallows `/*?*` → use percent-encoded slug URLs, never `index.php?id_product=`; out of stock shows price 0 → null |
 | ickala.com | PrestaShop marketplace | sitemap, category filter | schema.org Product data | price excludes VAT (show ×1.1); per-seller min qty; schema `sku` = seller name, not part number; one seller per page |
 | roboeq.ir | custom marketplace | `shop-sitemap.xml`, category filter | schema.org data + seller price-break table (1/25/50/100/300) | no stock flag in schema; several sellers per page |
-| gigaelectronic.ir | WooCommerce (API 403) | search page | search results HTML | lowest priority; drop if it fights back |
+| gigaelectronic.ir | WooCommerce (API 403) | Yoast `product-sitemap*.xml` (spider `giga`); seed search kept as `giga_search` | product page (one Offer per pack variant) | robots.txt allows all; lowest priority; drop if it fights back |
 
 ## Scope (keep it to hours, not days)
 
@@ -66,10 +66,33 @@ Fetch and parse are separate: the HTTP cache keeps raw pages; re-running a spide
 2. **Category allowlist** for the big sitemaps (ickala 42k, roboeq 19k, eca 18k): microcontrollers,
    dev boards, modules, sensors, regulators/power, common ICs (timers, op-amps, logic), discretes
    (transistors, MOSFETs, diodes), passives, connectors. Expected ~30–40% of each catalog.
-3. skytech/giga: query each seed part number.
+3. skytech/giga: full catalog since 2026-12-19 (part ids and product sitemaps). The older seed-part
+   search spiders remain as `skytech_search` and `giga_search`.
 
-Rate: 1 request/s per host baseline, AutoThrottle on, 1 concurrent request per host. Each shop is a
-separate host, so all shops crawl in parallel. Estimated time for the scoped crawl: 2–5 hours.
+## Full run (fresh data, separate database)
+
+`CRAWL_RUN=<date> ./crawl_all.sh electrohertz voltatech skytech giga eca roboeq ickala` gives the run
+its own resume state, HTTP cache and database (`data/parts-<date>.db`), so the committed snapshot is
+untouched and every page is fetched again (a page served from an old cache would get today's date on
+a stale price). Re-run the same command to resume. Crawl all seven shops in one run: the new database
+holds only the shops crawled into it, and the grouping and index are rebuilt from that file.
+
+Without `CRAWL_RUN` the script reuses `data/jobs/<shop>` and `.scrapy/httpcache/` from earlier runs.
+For `skytech` and `giga` those belong to the old search spiders, so the new catalog spiders would skip
+pages the old ones saw and re-date cached pages; use `CRAWL_RUN` for them.
+
+Pilot first: `uv run scrapy crawl giga -a limit=50 -s PARTSCAN_DB=data/parts-pilot.db -s HTTPCACHE_ENABLED=False`
+and the same for `skytech` (`-a start_id=375 -a limit=50`). For skytech also open one id above the
+newest product on the site and one gap id in a browser, to see what a missing id returns (an error
+code would be retried) and whether `max_id=32000` covers the catalog.
+
+Rough, unmeasured times with shops in parallel: ickala ~42k pages 12-15 h, skytech 32k ids ~10-13 h
+(one request at a time), roboeq ~18.6k and eca ~17.5k pages 3-6 h each, giga up to ~6k pages
+2-3 h (one at a time), voltatech and electrohertz a few minutes. ickala, roboeq and eca use the
+sitemap base's two concurrent requests per shop.
+
+giga's URLs carry no category, so the category denylist does not apply to it: expect tools, lamps
+and other non-component products from giga in the new database.
 
 ## Verification
 
