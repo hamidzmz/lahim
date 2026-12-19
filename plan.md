@@ -4,6 +4,40 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Grouping fixes from the 2026-12-19 review: non-part keys, splits, voltage versions, thermistors, packages, pack price — Implementation Plan
+
+- **Branch**: `fix/grouping-review-defects` (to be cut from `claude/kind-ishizaka-579266` / `docs/grouping-fixes-spec` at implementation; the artifacts are drafted on `docs/grouping-fixes-spec`)
+- **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
+- **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
+- **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
+- **Status**: DRAFT
+- **Authorized-By**: pending
+- **Authorization-Date**: pending
+- **Authorization Evidence**: pending. The owner's "Yes, draft fixes" (chat of 2026-12-19) approved drafting these documents only; no matching rule may change until the owner answers the open decisions and approves the plan.
+
+## 1. Scope
+
+`partscan/normalize.py` (`_NOT_MPN`, `_PACKAGES`, `pack_qty`) and `partscan/matching/canon.py` (`_PKG_ALIASES`, `_CHIP_RULES`, `chip_identity`, `passive_identity`, `module_core`, `resolve_packages`), tests in `tests/test_matching_grouping.py`, and `docs/MATCHING.md`. No API, web, schema, price-flag or `data/eval` change; no shop contact; no committed snapshot.
+
+## 2. Steps (nothing started)
+
+- [ ] Owner answers the six open decisions in section 9 of the spec.
+- [ ] D5 unknown packages (TO-126, TO-263, SOT-223, SOT-89, TO-3P, TO-39, TO-251): table entries and tests.
+- [ ] D4 thermistors, arrays, pots, LDR, varistors, shunts out of the resistor key.
+- [ ] D6 `pack_qty` guard for "N تایی" next to position and element nouns; decide re-derivation of stored `pack_qty` and `unit_price_toman` versus waiting for the next crawl.
+- [ ] D2 splits: resistor `tht`/`axial`, generic `SMD` to the family's specific package, `LQFP`/`TQFP`, module hyphen (word-order keys deliberately not done).
+- [ ] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
+- [ ] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
+- [ ] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
+- [ ] Independent verifier run; verdict recorded below.
+- [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending. Nothing has been implemented, run or verified for this entry. Baseline to beat, measured on commit `0aab6df` against the snapshot of 2026-12-17 (SHA-256 `5bef05fb…bdcd`): evaluation dev 7 wrong merges (0.972 / 0.959), held-out 1 (0.992 / 0.989), Torob titles 10 wrong (0.971 / 0.920), 48 of 513 Torob cards merged, 23 extra pages; hand review 9 of 40 largest and 10 of 100 random groups wrong merges.
+
+---
+
 # Snapshot release 2 (ESP32, 1N4007, BOM upload merged) — Implementation Plan
 
 - **Branch**: `chore/data-snapshot-showcase` (from `feat/excel-bom-import` at `9c56825`)
