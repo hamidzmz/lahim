@@ -24,7 +24,8 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Server bootstrapped (Docker 26.1.5, Compose 2.26.1, nginx 1.26.3, 2 GB swap, ufw 22/80/443)
 - [x] Commit, then run `deploy/deploy.sh` from the committed tree. First deploy (`27e98728cd`) served the pages but `/api/search` returned 500 (`unable to open database file`): the snapshot is in WAL mode, which SQLite cannot open from a `:ro` mount. `deploy.sh` now ships a rollback-journal copy (same pages, header only). Redeployed as `3ffca1960a` (shipped database sha256 `34a03e564dda68465397a4ba4c5b5614bb7b3e6eb3366f6d27c6386aaa20a0dc`; source snapshot `5bef05fb4c8b...`); image ids are in `/opt/lahim/deploy.log` on the server.
 - [x] Smoke test from outside over plain HTTP on the bare IP: `/` 200, `/search?q=ESP32` 200, `/list` 200, `/api/search?q=ESP32` 127 results, `/api/search?q=IRF3205` 8, `/api/suggest`, `/api/stats` (51,115 offers, 7 shops). Server memory after start: web 94 MiB, api 52 MiB of 967 MiB.
-- [ ] DNS live, nginx switched to the domain (catch-all 444), TLS, CDN
+- [x] DNS live (A `lahim` to the server, seen from 8.8.8.8 and 1.1.1.1); nginx switched to the domain with a catch-all that refuses other names; Let's Encrypt certificate for `lahim.hirasatech.ir` issued with `certbot certonly --nginx` (no email, expires 2027-03-18, renewal by `certbot.timer`); nginx rendered by `deploy/render-nginx.sh` (HTTP to HTTPS redirect, HSTS one day). Deployed as `cda96700b3`. From outside: `https://lahim.hirasatech.ir/` 200 with a valid chain, `/search?q=ESP32` 200, `/api/search?q=IRF3205` 8 results, `http://` answers 301 to https.
+- [ ] Parspack CDN in front; key-only ssh; verifier run
 
 ## 3. Verification Gate (Verifier Agent)
 
