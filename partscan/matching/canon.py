@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from partscan.normalize import best_mpn, clean_text, is_spec_token
+from partscan.normalize import best_mpn, clean_text, is_spec_token, title_key_text
 from partscan.normalize import package as detect_package
 
 
@@ -88,7 +88,7 @@ def _first_part_number_at(text: str) -> int:
 
 # ickala writes resistors as "R10K 0805 5%" or "R47k-3W": the value is glued to an R, the size, tolerance or power follows.
 _SHORT_RESISTOR = re.compile(r"^R(\d+(?:\.\d+)?)([KMR]?)(\d*)(?=[\s\-_/]|$)", re.I)
-_SHORT_RESISTOR_MORE = re.compile(r"\b(?:0201|0402|0603|0805|1206|1210|2010|2512)\b|\d+(?:\.\d+)?\s*%|-\d+(?:\.\d+)?\s*W\b", re.I)
+_SHORT_RESISTOR_MORE = re.compile(r"\b(?:0201|0402|0603|0805|1206|1210|2010|2512)\b|\bmelf\b|\d+(?:\.\d+)?\s*%|-\d+(?:\.\d+)?\s*W\b", re.I)
 
 
 def short_resistor(text: str):
@@ -99,8 +99,8 @@ def short_resistor(text: str):
     value = f"{m.group(1)}.{m.group(3)}" if m.group(3) else m.group(1)
     mult = {"K": "k", "M": "M", "R": ""}.get(m.group(2).upper(), "")
     watt = re.search(r"-(\d+(?:\.\d+)?)\s*W\b", text, re.I)
-    size = re.search(r"\b(0201|0402|0603|0805|1206|1210|2010|2512)\b", text)
-    return value, mult, (watt.group(1) if watt else ""), (size.group(1) if size else "")
+    size = re.search(r"\b(0201|0402|0603|0805|1206|1210|2010|2512|melf)\b", text, re.I)
+    return value, mult, (watt.group(1) if watt else ""), (size.group(1).upper() if size else "")
 
 
 def detect_form(title: str, category: str, package: str) -> tuple[str, str]:
@@ -611,6 +611,14 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
             continue
         key, top = groups.most_common(1)[0]
         share = top / sum(groups.values())
+        # Every stated package is one specific surface-mount case or the generic "SMD": nothing says otherwise, so a
+        # package-less title takes that case (ADM485ARZ: one SOIC title and three "SMD" ones). A family that also has a
+        # DIP or TO-220 title is not guessed (74HC574).
+        stated = {k.rsplit(":", 1)[1] for k in groups}
+        only = stated - {"SMD"}
+        if "SMD" in stated and len(only) == 1 and next(iter(only)) in _SPECIFIC_SMD_CASES:
+            key = next(k for k in groups if k.endswith(":" + next(iter(only))))
+            share = 1.0
         if len(groups) == 1 or share >= dominant_share:
             ident.key = key
             ident.package = key.rsplit(":", 1)[1]
@@ -677,6 +685,11 @@ def _coil_spec(text: str) -> str:
     return ""
 
 
+def _dims_spec(text: str) -> str:
+    m = re.search(r"(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?:\s*[*x×]\s*(\d+(?:\.\d+)?))?", text, re.I)
+    return "X".join(g for g in m.groups() if g) if m else ""
+
+
 def _first(pattern: str, suffix: str):
     return lambda t: (lambda m: f"{m.group(1)}{suffix}" if m else "")(re.search(pattern, t, re.I))
 
@@ -685,8 +698,12 @@ _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|[A-Z]?\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?301$"), _temperature_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
-    (re.compile(r"^(?:HLS6-23F|G5V-1|G2RL-1-E|G5NB-1A-E|JQC-3FP|HJR-3FF-S-Z|HJR-78F-S-Z|JZC-22F|TR5V)$"), lambda t: _coil_spec(t)),
+    (re.compile(r"^(?:(?:HJR|JQC|JZC|SRD|HLS6|G2R|G2RL|G5V|G5NB|G5LE|G5Q|G5SB)-[\w-]+|NT7[0-9]|TR5V)$"),
+     lambda t: _coil_spec(t)),
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
+    (re.compile(r"^SCT013$"), _first(r"(\d+)\s*(?:a\b|آمپر)", "A")),  # current clamps of 10, 50 and 100 A
+    (re.compile(r"^ER11-A$"), _first(r"(\d+(?:\.\d+)?)\s*(?:میلی|mm)", "MM")),  # collets of 3.175, 5, 6 and 8 mm
+    (re.compile(r"^PZT4$"), _dims_spec),  # piezo plates of different size
 ]
 
 
@@ -724,7 +741,7 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         # "مبدل CH340" on a dev board is its USB-serial bridge, not a converter board ("برد توسعه WEMOS ... و مبدل CH340").
         module_text = _USB_BRIDGE_WORD.sub(" ", clean_text(title))
         if _ESP_SIDE_PRODUCT.search(module_text):  # a helper or control board for an ESP32 module is not a module
-            name = re.sub(r"\s+", " ", clean_text(title))[:60]
+            name = title_key_text(title)
             return Identity("board", f"board:{name.lower()}", name, "", "", 0.3,
                             f"{form_reason}; {reason}; product built around an ESP32, kept apart by title", attrs)
         if _MODULE.search(module_text) or re.search(r"شارژ|charger", module_text, re.I):
@@ -733,22 +750,22 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         else:
             # A board whose model is not known never falls back to its chip's group ("برد توسعه STM32F103C8"
             # is not the STM32F103C8 chip). It keeps its own title key, like an unnamed module.
-            name = re.sub(r"\s+", " ", clean_text(title))[:60]
+            name = title_key_text(title)
             return Identity("board", f"board:{name.lower()}", name, _clean_mpn(mpn) if mpn else "", "", 0.3,
                             f"{form_reason}; {reason}; kept apart by title", attrs)
     if form == "accessory":
-        name = re.sub(r"\s+", " ", clean_text(title))[:60]
+        name = title_key_text(title)
         return Identity("accessory", f"accessory:{name.lower()}", name, "", "", 0.5, form_reason, {})
     if form == "module":
         name, conf, reason = module_identity(title, mpn)
         if name:
             key = f"module:{name.upper()}"
             if not mpn:  # no chip named: never merge with other unnamed modules of the same kind
-                key += ":" + re.sub(r"\s+", " ", clean_text(title)).lower()[:60]
+                key += ":" + title_key_text(title).lower()
             return Identity("module", key, name, _clean_mpn(mpn) if mpn else "", "", conf,
                             f"{form_reason}; {reason}", {})
     if form == "passive" and _FILTER.search(clean_text(title)):
-        name = re.sub(r"\s+", " ", clean_text(title))[:60]
+        name = title_key_text(title)
         return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.3,
                         f"{form_reason}; a line/EMI filter, not a plain capacitor", {})
     if form == "passive":
@@ -774,5 +791,5 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
         attrs = {"case_word": "SS"} if re.search(r"\b(?:[TVQ]?SSOP|MSOP|QSOP)\b|(?<![A-Za-z0-9])SS(?![A-Za-z0-9])", clean_text(title)) else {}
         return Identity("chip", f"chip:{family}:{pkg_key}", name, family, pkg, conf if pkg else conf - 0.15,
                         f"{form_reason}; {reason}", attrs)
-    name = re.sub(r"\s+", " ", clean_text(title))[:60]
+    name = title_key_text(title)
     return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.1, "no part number and no rule matched", {})

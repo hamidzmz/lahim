@@ -74,6 +74,31 @@ _COUNT_NOUNS = re.compile(
 _PACK_WORD = re.compile(r"بسته|پک|pack|عمده|رول|bulk", re.I)
 
 
+# Pack and wholesale wording is a property of the listing, not of the product: giga lists every product once as a pack
+# variant ("- بسته 10 عددی", "(تکی)") and once as a wholesale page ("فروش عمده (بسته 10 عددی)"). A title key leaves it out,
+# so the pack variants of one product share a page; so does a trailing "کپی"/"copy" (authenticity is read from the offer).
+_PACK_WORDS = re.compile(
+    r"\s*[-–—]?\s*(?:فروش عمده\s*)?\(?\s*بسته\s*\d*\s*(?:عددی|تایی|عدد)?\s*\)?(?:\s*\(تکی\))?"
+    r"|\s*\(تکی\)|\s*فروش عمده|\s*\bpack of \d+\b", re.I)
+_TRAILING_COPY = re.compile(r"(?:\s+(?:کپی|copy))+\s*$", re.I)
+
+
+def title_key_text(title: str, limit: int = 60) -> str:
+    """The title as used in a part key when no part number names the product."""
+    text = _PACK_WORDS.sub(" ", clean_text(title))
+    text = _TRAILING_COPY.sub("", re.sub(r"\s+", " ", text).strip())
+    return text[:limit].strip()
+
+
+_ORIGINALITY_WORDS = re.compile(r"\b(?:copy|original|orginal|org|new|used)\b|کپی|اورجینال|اصل|بازسازی شده|استوک", re.I)
+
+
+def listing_signature(title: str) -> str:
+    """A title reduced to what identifies the product on a shop page: no pack or wholesale wording, no originality words."""
+    text = _ORIGINALITY_WORDS.sub(" ", _PACK_WORDS.sub(" ", clean_text(title).lower()))
+    return re.sub(r"\s+", " ", re.sub(r"[^\w.+*/%]+", " ", text)).strip()
+
+
 def counts_positions(text: str) -> bool:
     """True when the title names a product whose "N تایی" is a count of positions or elements (DIP switch, LED ring)."""
     return bool(_COUNT_NOUNS.search(clean_text(text)))
@@ -163,7 +188,7 @@ _NOT_MPN = re.compile(
     r"|D2PAK|IPAK|TO-?3PE"
     r"|\d+(\.\d+)?-\d+(\.\d+)?V"
     r"|\d+(\.\d+)?KG\.?CM|\d+P\d+C"
-    r"|DIP-W-\d+|\d+K?M?OHM|SMD-SO\d+|DIN\d{3,5}|GX\d{2}|RG-?\d{2,3}|CAT\d[A-Z]?|UL\d{3,5}|\d+AWG|\d+-CONTACT|SMD\d{4}|\d+-TOW"
+    r"|\d+(?:\.\d+)?[KM]?R|DIP-W-\d+|SOIC-W-\d+|PLCC-?\d+|CDIP-?\d+|\d+K?M?OHM|SMD-SO\d+|DIN\d{3,5}|GX\d{2}|RG-?\d{2,3}|CAT\d[A-Z]?|UL\d{3,5}|\d+AWG|\d+-CONTACT|SMD\d{4}|\d+-TOW"
     r"|\d+(\.\d+)?(G|GR|KG|CC|ML|LM|PPM)|DB(9|15|25|37)|RJ(11|12|45)|AWG-?\d+[A-Z]?|OD\d+MM|NEMA(8|11|14|17|23|34)"
     r"|USB\d(\.\d)?|\d+-(SEGMENT|PIN|LIGHT)"
     r"|\d+/\d+W?|R\d|\d+(\.\d+)?X\d+(\.\d+)?(X\d+(\.\d+)?)?(MM|CM|M)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",

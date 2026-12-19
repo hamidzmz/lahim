@@ -496,3 +496,87 @@ def test_unrelated_chips_that_share_a_package_word_do_not_share_a_page():
 
 def test_g2rl_relays_differ_by_coil_voltage():
     assert key("G2RL-1-E 24V") != key("G2RL-1-E 12VDC")
+
+
+# --- duplicates: pack and wholesale wording is not part of a title key -----------------------------------------------
+@pytest.mark.parametrize("a, b", [
+    ("ال ای دی 3 میلی متر قرمز - بسته 1 عددی (تکی)", "ال ای دی 3 میلی متر قرمز فروش عمده (بسته 1000 عددی)"),
+    ("چیپ لاینر - بسته 10 عددی", "چیپ لاینر"),
+    ("هویه 60 وات چینی برند گات GOOT 60W - بسته 20 عددی", "هویه 60 وات چینی برند گات GOOT 60W فروش عمده (بسته 20 عددی)"),
+    ("فیوز شیشه ای 2 آمپر 5x20 کپی", "فیوز شیشه ای 2 آمپر 5x20"),
+])
+def test_pack_and_copy_wording_do_not_split_a_title_keyed_product(a, b):
+    assert key(a) == key(b)
+
+
+def test_title_keys_of_different_products_stay_different():
+    assert key("ال ای دی 3 میلی متر قرمز - بسته 1 عددی (تکی)") != key("ال ای دی 3 میلی متر زرد - بسته 1 عددی (تکی)")
+    assert key("فیوز شیشه ای 2 آمپر 5x20") != key("فیوز شیشه ای 0.5 آمپر 5x20")
+
+
+def test_the_pack_size_is_still_read_from_the_title():
+    from partscan.normalize import pack_qty
+    assert pack_qty("چیپ لاینر - بسته 10 عددی") == 10
+
+
+def test_a_package_less_title_takes_the_one_smd_case_when_the_other_titles_only_say_smd():
+    titles = ["ADM485ARZ SOIC-8", "آی سی ADM485ARZ SMD", "آی سی ADM485ARZ SMD", "ADM485ARZ", "ADM485ARZ"]
+    idents = [identify(t, "", "SMD" if "SMD" in t else "", "") for t in titles]
+    resolve_packages(idents)
+    assert {i.key for i in idents} == {"chip:ADM485ARZ:SOIC"}
+
+
+def test_a_package_less_title_is_still_not_guessed_when_a_through_hole_package_is_stated():
+    titles = ["74HC574N DIP", "74HC574D", "آی سی 74HC574 SMD", "74HC574"]
+    idents = [identify(t, "", "SMD" if "SMD" in t else "", "") for t in titles]
+    resolve_packages(idents)
+    assert idents[3].package == ""
+
+
+# --- final hand check of the new build ---------------------------------------------------------------------------
+@pytest.mark.parametrize("a, b", [
+    ("سنسور جریان کلمپی 100A مدل SCT013", "سنسور جریان کلمپی 10A مدل SCT013"),
+    ("کولت اسپیندل 5 میلی متر مدل ER11-A", "کولت اسپیندل 8 میلی متر مدل ER11-A"),
+    ("پیزوالکتریک PZT4 PIEZO PZT4 15*6*4 MM", "پیزوالکتریک PZT4 PIEZO PZT4 35*15*5 MM"),
+    ("رله میلیون NEC NT73 5V-1C-10A", "رله میلیون NEC NT73 12V-1C-10A"),
+    ("رله بچه میلیون NEC NT78 24V-1C-20A", "رله بچه میلیون NEC NT78 5V-1C-20A"),
+])
+def test_more_series_differ_by_their_spec(a, b):
+    assert key(a) != key(b)
+
+
+def test_series_of_one_spec_stay_one_part():
+    assert key("سنسور جریان کلمپی 100A مدل SCT013") == key("SCT013 100 آمپر")
+    assert key("کولت اسپیندل 5 میلی متر مدل ER11-A") == key("ER11-A collet 5mm")
+
+
+@pytest.mark.parametrize("token", ["SOIC-W-14", "SOIC-W-16", "PLCC-44", "PLCC44", "CDIP-24"])
+def test_wide_and_ceramic_package_words_are_spec_tokens(token):
+    assert is_spec_token(token)
+
+
+def test_chips_that_share_a_wide_package_word_do_not_share_a_page():
+    assert key("SN75107A Texas Instrument SOIC-W-14") != key("SN74S00D Texas Instrument SOIC-W-14")
+
+
+def test_melf_shorthand_resistors_are_not_through_hole():
+    assert key("R100-5%-melf") != key("R100-W0.25-5%")
+    assert key("R100-5%-melf") == key("R100-1%-melf")
+
+
+@pytest.mark.parametrize("a, b", [
+    ("رله 5V-10A پایه میلون T73 مارک TIANBO کد HJR-21FF-S-Z", "رله 12V-10A پایه میلون T73 مارک TIANBO کد HJR-21FF-S-Z"),
+    ("رله 12V G2R-1-E", "رله 24V G2R-1-E"),
+    ("SRD-12VDC-SL-C رله 12V", "SRD-05VDC-SL-C رله 5V"),
+])
+def test_relay_families_differ_by_coil_voltage(a, b):
+    assert key(a) != key(b)
+
+
+@pytest.mark.parametrize("token", ["250KR", "10R", "4.7KR", "1MR"])
+def test_resistance_codes_are_spec_tokens(token):
+    assert is_spec_token(token)
+
+
+def test_a_pot_and_a_high_voltage_resistor_that_share_a_resistance_code_do_not_share_a_page():
+    assert key("ولوم 250KR - بسته 1 عددی (تکی)") != key("High Voltage Resistor 250KR 50W 12KV")
