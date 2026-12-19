@@ -29,7 +29,9 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
 - [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
 - [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
-- [ ] Independent verifier run on the fix commit (runs 1 to 4 FAIL recorded below; no run 5).
+- [x] Hand check of the final snapshot candidate (groupings and duplicates): `docs/reports/2026-12-19-final-snapshot-check.md`.
+- [ ] Independent verifier run 5 on the rules added after run 4 (commits `f26633d`, `5d0072c`): dispatched, verdict pending.
+- [ ] Snapshot release (LFS commit of `data/parts.db`, local platform, merge): only on the owner's instruction; production deploy needs a further explicit go-ahead.
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 
 ## 3. Verification Gate (Verifier Agent)

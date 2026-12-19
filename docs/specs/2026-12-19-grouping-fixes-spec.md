@@ -241,3 +241,11 @@ Recorded so the spec matches the code at the implementing commit.
 ### Changes after the new crawl (2026-12-19, provisional build; no verifier run yet)
 
 The full ickala, giga and skytech catalogs showed more defect families. Added: resistor shorthand titles ("R10K 0805 5%", "R47k-3W") become resistor keys with value, size and power; more spec tokens (`DIN\d+`, `GX\d\d`, `RG\d+`, `CAT\d`, `UL\d+`, `\d+AWG`, `\d+-CONTACT`, `SMD\d{4}`, `\d+-TOW`, `DIP-W-\d+`, `SMD-SO\d+`, `\d+K?M?OHM`); `A60KTYZ`-style motors join the speed series; more relay models join the coil-voltage series (`G2RL-1-E`, `G5NB-1A-E`, `JQC-3FP`, `HJR-3FF-S-Z`, `HJR-78F-S-Z`, `JZC-22F`, `TR5V`). Tests: `tests/test_matching_review_fixes.py`, last blocks. Details and numbers: `docs/reports/2026-12-19-new-crawl-grouping-check.md`.
+
+### Changes after the final hand check (2026-12-19, commits `f26633d` and `5d0072c`; verifier run 5 pending)
+
+- Title keys use `title_key_text` (pack, wholesale and trailing copy wording removed) and `listing_signature` identifies identical listings; `scripts/dedupe_offers.py` removes exact duplicates offline (1,404 rows, audit table `offer_duplicates`), `scripts/duplicate_check.py` reports what is left.
+- `resolve_packages`: when every stated package of a family is the generic `SMD` or one specific SMD case, a package-less title takes that case; a family that also states a through-hole package is not guessed.
+- Spec tokens: `SOIC-W-n`, `PLCC-n`, `CDIP-n`, `n[K|M]R` resistance codes. Series keyed with a spec: SCT013 (amps), ER11-A (mm), PZT4 (size), relays of the common families by coil voltage (NT73, NT78, G2R, G5V and others). MELF shorthand resistors.
+- ickala parser: title falls back to the page heading when the JSON-LD name is empty (about 1 in 600 pages, about 470 dropped offers across the crawl; they stay missing from this snapshot).
+- Results and residuals: `docs/reports/2026-12-19-final-snapshot-check.md`.
