@@ -690,3 +690,14 @@ def test_a_voltage_range_is_not_a_stated_spec():
 def test_other_pages_are_not_touched_by_the_spec_pass():
     keys = _resolved(["IRF3205 TO-220", "IRF3205 TO-220 55V", "IRF3205 TO-220 55 ولت"])
     assert len(set(keys)) == 1
+
+
+def test_crystals_of_one_frequency_but_another_body_size_are_apart():
+    assert key("کریستال 16MHz SMD 3225") != key("کریستال 16MHz SMD 5032")
+    assert key("کریستال 32.768KHz 2*6") != key("کریستال 32.768KHz 3*8")
+
+
+def test_hc49_through_hole_crystals_are_not_the_smd_hc49_ones():
+    assert key("کریستال 8MHz HC-49S") == key("کریستال 8MHz HC-49U")
+    assert key("کریستال 8MHz HC-49S") != key("کریستال 8MHz HC-49SMD")
+    assert key("کریستال 8MHz HC-49S") != key("کریستال 8MHz HC-49USM")

@@ -562,11 +562,18 @@ def passive_identity(title: str, package: str) -> tuple[str, float, str]:
             kind = "oscillator" if _OSCILLATOR.search(low) else "crystal"
             if re.search(r"\bsmd\b|اس ام دی|\busm\b|(?<!\d)(?:1610|2016|2520|3225|5032|7050|3215)(?!\d)", low) or package == "SMD":
                 mount = "SMD"
-            elif re.search(r"hc-?49(?!u?s)|\bdip\b|سوزنی|پایه دار|استوانه|\bcylinder\b", low) or package in ("DIP", "THT"):
+            elif re.search(r"hc-?49[/ ]?(?:u|s|us|u/s)?(?![a-z])|\bdip\b|سوزنی|پایه دار|استوانه|\bcylinder\b", low) or package in ("DIP", "THT"):
                 mount = "THT"
             else:
                 mount = ""
             freq = m.group(1).rstrip("0").rstrip(".") if "." in m.group(1) else m.group(1)  # 8.000 is 8
+            # The body size tells the parts apart: 3225, 5032, 7050 (also written 5x7), or a cylinder of 2x6 or 3x8 mm.
+            code = re.search(r"(?<!\d)(1610|2016|2520|3225|5032|7050|3215)(?!\d)", low)
+            dims = re.search(r"(?<![\d.])(\d(?:\.\d)?)\s*[*x×]\s*(\d(?:\.\d)?)(?![\d.])", low)
+            if code:
+                mount = f"{mount or 'SMD'} {code.group(1)}"
+            elif dims:
+                mount = f"{mount} {'x'.join(sorted((dims.group(1), dims.group(2)), key=float, reverse=True))}".strip()
             return f"{kind} {freq}{unit} {mount}".strip(), 0.75, "crystal frequency parsed"
     return "", 0.2, "passive not parsed"
 
