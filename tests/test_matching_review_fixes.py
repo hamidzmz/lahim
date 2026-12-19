@@ -736,3 +736,135 @@ def test_the_spec_pass_never_raises_on_a_key_without_a_colon():
     a = Identity("module", "module", "x", "", "", 0.5, "", {"spec": {"RPM": "1"}})
     b = Identity("module", "module", "x", "", "", 0.5, "", {"spec": {"RPM": "2"}})
     _split_by_spec([a, b])
+
+
+@pytest.mark.parametrize("a, b", [
+    ("خازن 10pF ترمیمر", "خازن 10pF SMD 0603"),
+    ("خازن feedthrough 100nF 1206", "خازن 100nF 1206 SMD"),
+    ("خازن 22pF ATC 100B RF 1206", "خازن 22pF 0603 SMD"),
+    ("خازن فیلم 100nF 63V", "خازن 100nF 63V"),
+])
+def test_special_capacitors_are_not_the_plain_part_of_the_same_value(a, b):
+    assert key(a) != key(b)
+
+
+def test_a_ferrite_bead_or_an_emi_filter_or_a_resistor_array_is_not_a_resistor_or_a_capacitor():
+    assert not key("Murata BLM18BD182SN1D مقاومت 1.8K 0603").startswith("passive:resistor")
+    assert not key("خازن NFM21 100nF").startswith("passive:capacitor")
+    assert not key("مقاومت 100K آرایه 9 پین SIP").startswith("passive:resistor")
+    assert not key("مقاومت 470 اهم Multiturn Potentiometer Preset").startswith("passive:resistor")
+
+
+def test_a_title_naming_smd_beats_a_through_hole_shop_field():
+    assert identify("آی سی MAX232 SMD", "", "DIP", "").package != "DIP"
+    assert identify("آی سی MAX232 DIP", "", "DIP", "").package == "DIP"
+    assert identify("آی سی MAX232", "", "DIP", "").package == "DIP"
+
+
+def test_variant_words_split_a_page_but_only_where_offers_disagree():
+    keys = _resolved(["کانکتور L6.2 نری", "کانکتور L6.2 مادگی", "کانکتور L6.2"])
+    assert keys[0] != keys[1]
+    keys = _resolved(["سوئیچ KCD4 لحظه ای", "سوئیچ KCD4 قفل شو"])
+    assert keys[0] != keys[1]
+    keys = _resolved(["ولوم B103 دوبل", "ولوم B103 تک", "ولوم B103 دوبل"])
+    assert keys[0] != keys[1] and keys[0] == keys[2]
+    assert len(set(_resolved(["سوئیچ KCD4 لحظه ای", "سوئیچ KCD4 لحظه ای"]))) == 1
+
+
+def test_pots_of_one_code_but_another_resistance_are_apart():
+    keys = _resolved(["ولوم RV24 10K", "ولوم RV24 100K"])
+    assert keys[0] != keys[1]
+
+
+def test_a_voltage_followed_by_contact_form_and_current_is_not_a_range():
+    keys = _resolved(["رله (طرح ایزومی سوکتی ) NEC JQX-13FF-2CA 12V-2C-10A", "رله (طرح ایزومی سوکتی ) NEC JQX-13FF-2CA 24V-2C-10A"])
+    assert keys[0] != keys[1]
+    assert len(set(_resolved(["رله NEC NT90 12V-1C-40A", "رله NEC NT90 12V-1C-40A"]))) == 1
+
+
+def test_a_relay_named_only_by_its_model_is_split_by_coil_voltage():
+    keys = _resolved(["HLS-T90(15F)-C DC12V", "HLS-T90(15F)-C DC24V"])
+    assert keys[0] != keys[1]
+
+
+def test_regulators_of_one_code_but_another_output_voltage_are_apart():
+    keys = _resolved(["رگولاتور 5+ولت LM2596T پکیج TO-220-5", "رگولاتور 3.3+ ولت LM2596T پکیج TO-220-5"])
+    assert keys[0] != keys[1]
+
+
+def test_gear_motors_of_one_model_differ_by_shaft_count():
+    keys = _resolved(["موتور گیربکس 3 ولت 120 دور تک شفت مدل 3L120", "موتور گیربکس 3 ولت 120 دور 2 شفت مدل 3L120"])
+    assert keys[0] != keys[1]
+
+
+def test_fpc_connectors_differ_by_contact_side():
+    keys = _resolved(["کانکتور FPC (10 پین) FPC CONNECTOR 0.5MM-10P-PULL UP-TOP CONTACT",
+                      "کانکتور FPC (10 پین) FPC CONNECTOR 0.5MM-10P-PULL DOWN-BOTTOM CONTACT"])
+    assert keys[0] != keys[1]
+
+
+def test_diodes_of_one_code_in_different_cases_are_apart():
+    keys = _resolved(["دیود شاتکی SS34 SMA", "دیود شاتکی SS34 SMB", "دیود شاتکی SS34 SMC"])
+    assert len(set(keys)) == 3
+
+
+def test_a_metal_can_transistor_is_not_the_plastic_one():
+    keys = _resolved(["ترانزیستور BC108 فلزی", "ترانزیستور BC108 TO-92", "ترانزیستور BC108"])
+    assert keys[0] != keys[1]
+
+
+def test_headers_of_one_code_differ_by_pitch_and_pin_matrix():
+    keys = _resolved(["پین هدر مادگی SMD 2x40 2.54mm", "پین هدر مادگی SMD 2x40 1.27mm"])
+    assert keys[0] != keys[1]
+    keys = _resolved(["پین هدر مادگی SMD 2x20", "پین هدر مادگی SMD 2x30"])
+    assert keys[0] != keys[1]
+
+
+def test_cables_of_one_code_differ_by_length():
+    keys = _resolved(["کابل فلت 64-WIRE 15 سانتی متر", "کابل فلت 64-WIRE 1 متر"])
+    assert keys[0] != keys[1]
+
+
+def test_a_display_size_written_as_lcd_then_the_number_is_a_size():
+    keys = _resolved(['ماژول نمایشگر "LCD 2.2 درایور ILI9341 ارتباط SPI', 'ماژول نمایشگر "LCD 2.8 درایور ILI9341 ارتباط SPI'])
+    assert keys[0] != keys[1]
+
+
+def test_a_channel_count_written_as_a_persian_word_counts():
+    keys = _resolved(["ماژول درایور موتور دو کانال L9110S", "ماژول درایور موتور چهار کانال L9110S"])
+    assert keys[0] != keys[1]
+    assert len(set(_resolved(["ماژول درایور موتور دو کانال L9110S", "ماژول درایور 2 کانال L9110S"]))) == 1
+
+
+def test_a_dual_port_charger_module_is_not_the_single_port_one():
+    keys = _resolved(["ماژول فست شارژ SW3518 100W با خروجی USB Type-C", "ماژول فست شارژ SW3518 100W دوبل با خروجی USB Type-C"])
+    assert keys[0] != keys[1]
+
+
+def test_amplifier_modules_of_one_chip_differ_by_power_and_channels():
+    keys = _resolved(["ماژول آمپلی فایر TPA3110 2x30W استریو", "ماژول آمپلی فایر TPA3110 30W مونو"])
+    assert keys[0] != keys[1]
+    keys = _resolved(["ماژول آمپلی فایر TDA7492P 2x25W", "ماژول آمپلی فایر TDA7492P 2x50W"])
+    assert keys[0] != keys[1]
+
+
+def test_a_noir_or_wide_camera_is_not_the_standard_one():
+    assert len(set(_resolved(["دوربین رزبری پای IMX708 Camera Module 3", "دوربین رزبری پای IMX708 Camera Module 3 NoIR",
+                              "دوربین رزبری پای IMX708 Camera Module 3 Wide"]))) == 3
+
+
+def test_a_ring_or_matrix_of_leds_is_not_the_single_led():
+    keys = _resolved(["ماژول WS2812B تک LED", "ماژول WS2812B رینگ 8 ال ای دی", "ماژول WS2812B رینگ 12 ال ای دی"])
+    assert len(set(keys)) == 3
+
+
+def test_metal_is_a_metal_can_only_for_transistors():
+    keys = _resolved(["ترانزیستور BC108 فلزی", "ترانزیستور BC108 TO-92"])
+    assert keys[0] != keys[1]
+    keys = _resolved(["پوش باتن فلزی KCD1 قرمز", "پوش باتن KCD1 قرمز"])
+    assert keys[0] == keys[1]
+    assert len(set(_resolved(["مبدل RJ45 فلزی مدل HR911105A", "مبدل RJ45 مدل HR911105A"]))) == 1
+
+
+def test_a_capacitor_size_inside_the_makers_code_counts():
+    assert key("خازن CC0603KRX7R9BB104 100nF") != key("خازن CC1206KRX7R9BB104 100nF")
