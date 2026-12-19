@@ -25,8 +25,8 @@ def make(tmp_path):
     db = tmp_path / "p.db"
     conn = sqlite3.connect(db)
     conn.execute("CREATE TABLE offers (shop TEXT, url TEXT, seller TEXT, title TEXT, price_toman INTEGER, pack_qty INTEGER, "
-                 "PRIMARY KEY (shop, url, seller))")
-    conn.executemany("INSERT INTO offers VALUES (?,?,?,?,?,?)", ROWS)
+                 "authenticity TEXT DEFAULT 'unknown', PRIMARY KEY (shop, url, seller))")
+    conn.executemany("INSERT INTO offers (shop, url, seller, title, price_toman, pack_qty) VALUES (?,?,?,?,?,?)", ROWS)
     conn.commit()
     conn.close()
     return str(db)
@@ -60,3 +60,18 @@ def test_a_second_run_removes_nothing(tmp_path):
     db = make(tmp_path)
     mod.dedupe(db, apply=True)
     assert mod.dedupe(db, apply=True) == []
+
+
+def test_an_original_and_a_copy_of_the_same_price_are_never_duplicates(tmp_path):
+    db = tmp_path / "auth.db"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE offers (shop TEXT, url TEXT, seller TEXT, title TEXT, price_toman INTEGER, pack_qty INTEGER, "
+                 "authenticity TEXT, PRIMARY KEY (shop, url, seller))")
+    conn.executemany("INSERT INTO offers VALUES (?,?,?,?,?,?,?)", [
+        ("ickala", "u1", "", "IR2233J-copy", 900900, 1, "copy"),
+        ("ickala", "u2", "", "IR2233J-original", 900900, 1, "original"),
+    ])
+    conn.commit()
+    conn.close()
+    assert mod.dedupe(str(db), apply=True) == []
+    assert sqlite3.connect(db).execute("SELECT COUNT(*) FROM offers").fetchone()[0] == 2

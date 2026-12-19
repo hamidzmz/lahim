@@ -580,3 +580,19 @@ def test_resistance_codes_are_spec_tokens(token):
 
 def test_a_pot_and_a_high_voltage_resistor_that_share_a_resistance_code_do_not_share_a_page():
     assert key("ولوم 250KR - بسته 1 عددی (تکی)") != key("High Voltage Resistor 250KR 50W 12KV")
+
+
+@pytest.mark.parametrize("a, b", [
+    ("HJR-4102-L-05V", "رله 5V-3A HJR-4102-L-05V"),
+    ("G2R-1-24VDC", "رله 24 ولت G2R-1-24VDC"),
+    ("JQC-3F-12VDC", "رله 12V-10A JQC-3F-12VDC"),
+    ("TR5V L-S-Z 05VDC", "TR5V L-S-Z 5V"),
+    ("G5V-1 05VDC", "G5V-1 5V"),
+])
+def test_a_relay_voltage_in_the_model_suffix_or_written_with_a_zero_is_the_same_coil(a, b):
+    assert key(a) == key(b)
+
+
+def test_relay_models_whose_suffix_voltage_differs_stay_apart():
+    assert key("HJR-4102-L-05V") != key("HJR-4102-L-12V")
+    assert key("G5V-1") != key("G5V-1 12V")

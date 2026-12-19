@@ -30,7 +30,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
 - [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
 - [x] Hand check of the final snapshot candidate (groupings and duplicates): `docs/reports/2026-12-19-final-snapshot-check.md`.
-- [ ] Independent verifier run 5 on the rules added after run 4 (commits `f26633d`, `5d0072c`): dispatched, verdict pending.
+- [x] Independent verifier run 5 on commit `5d0072c`: conditional FAIL (F1 relay suffix voltage, F2 dedupe blended original and copy); both fixed with tests that fail without the fix, 1,148 tests pass with the rebuilt candidate. Other findings (F3 giga pack, F4 SMD guess, F5 shorthand) recorded in `docs/reports/2026-12-19-final-snapshot-check.md`. A narrow re-check of F1 and F2 is not yet done.
 - [ ] Snapshot release (LFS commit of `data/parts.db`, local platform, merge): only on the owner's instruction; production deploy needs a further explicit go-ahead.
 - [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
 

@@ -680,8 +680,9 @@ _COIL_VOLTAGES = {"3", "5", "6", "9", "12", "18", "24", "48"}
 def _coil_spec(text: str) -> str:
     """The relay coil voltage: the first voltage that is one a coil comes in. A contact rating (250VAC, 30VDC) is not."""
     for m in re.finditer(r"(\d+)\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I):
-        if m.group(1) in _COIL_VOLTAGES:
-            return f"{m.group(1)}V"
+        volts = m.group(1).lstrip("0")  # 05VDC is 5V
+        if volts in _COIL_VOLTAGES:
+            return f"{volts}V"
     return ""
 
 
@@ -694,12 +695,16 @@ def _first(pattern: str, suffix: str):
     return lambda t: (lambda m: f"{m.group(1)}{suffix}" if m else "")(re.search(pattern, t, re.I))
 
 
+def _relay_spec(text: str) -> str:
+    return _coil_spec(text)
+
+
 _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|[A-Z]?\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?301$"), _temperature_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
     (re.compile(r"^(?:(?:HJR|JQC|JZC|SRD|HLS6|G2R|G2RL|G5V|G5NB|G5LE|G5Q|G5SB)-[\w-]+|NT7[0-9]|TR5V)$"),
-     lambda t: _coil_spec(t)),
+     _relay_spec),
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
     (re.compile(r"^SCT013$"), _first(r"(\d+)\s*(?:a\b|آمپر)", "A")),  # current clamps of 10, 50 and 100 A
     (re.compile(r"^ER11-A$"), _first(r"(\d+(?:\.\d+)?)\s*(?:میلی|mm)", "MM")),  # collets of 3.175, 5, 6 and 8 mm
@@ -711,7 +716,12 @@ def _series_spec(family: str, text: str) -> str | None:
     """The spec string for a known series ('' when the title states none), or None when the family is not a series."""
     for pattern, spec in _SERIES_SPECS:
         if pattern.match(family):
-            return spec(re.sub(re.escape(family), " ", text, flags=re.I))
+            out = spec(re.sub(re.escape(family), " ", text, flags=re.I))
+            if not out and spec is _relay_spec:
+                # The voltage may be only in the model's own suffix (HJR-4102-L-05V, G2R-1-24VDC).
+                m = re.search(r"-(\d+)V(?:DC|AC)?$", family, re.I)
+                out = _coil_spec(f"{m.group(1)}V") if m else ""
+            return out
     return None
 
 

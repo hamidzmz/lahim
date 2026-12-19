@@ -25,12 +25,13 @@ from partscan.normalize import listing_signature  # noqa: E402
 
 
 def find_duplicates(conn: sqlite3.Connection) -> list[tuple]:
-    rows = conn.execute("SELECT shop, url, seller, title, price_toman, pack_qty FROM offers WHERE price_toman IS NOT NULL").fetchall()
+    rows = conn.execute("SELECT shop, url, seller, title, price_toman, pack_qty, authenticity FROM offers WHERE price_toman IS NOT NULL").fetchall()
     groups = collections.defaultdict(list)
-    for shop, url, seller, title, price, pack in rows:
-        groups[(shop, seller, listing_signature(title), price, pack)].append((url, title))
+    for shop, url, seller, title, price, pack, auth in rows:
+        # The signature drops copy/original wording, so the stored class keeps an original and a copy apart (L2).
+        groups[(shop, seller, listing_signature(title), price, pack, auth)].append((url, title))
     removed = []
-    for (shop, seller, sig, price, pack), items in groups.items():
+    for (shop, seller, sig, price, pack, _auth), items in groups.items():
         if len(items) < 2 or not sig:
             continue
         items.sort(key=lambda x: ("فروش عمده" in x[1], x[0]))
