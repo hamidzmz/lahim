@@ -901,7 +901,7 @@ _NUM_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش
 _NUM_WORD_CHANNEL = re.compile(r"(?<![؀-ۿ])(یک|دو|سه|چهار|پنج|شش|هشت)\s*کانال(?:ه)?")
 _LCD_SIZE = re.compile(r"(lcd|tft|oled|ips)\s*[“”\"']?\s*(\d(?:\.\d{1,2})?)(?![\d.]|\s*[x*×])", re.I)
 _RATED_BY_WATTS = re.compile(r"آمپلی ?فایر|amplifier|تقویت ?کننده|\b(?:TPA|TDA|PAM|XH-M)\d+|اسپیکر|speaker", re.I)
-_RATED_BY_PIXELS = re.compile(r"ws28\d\d|ws2811|neopixel|sk6812|رینگ|\bring\b|حلقه", re.I)
+_RATED_BY_PIXELS = re.compile(r"ws28\d\d|ws2811|neopixel|sk6812|رینگ|\bring\b", re.I)
 _SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLASSES.items()}
 # Variant words: each class has two or more spellings that name different parts of one model code.
 _WORD_CLASSES = {
@@ -913,7 +913,7 @@ _WORD_CLASSES = {
     "NOIR": [("NOIR", r"\bnoir\b")],
     "WIDE": [("WIDE", r"\bwide\b|واید")],
     "IFACE": [("I2C", r"\bi2c\b|\biic\b"), ("SPI", r"\bspi\b")],
-    "SHAPE": [("RING", r"\bring\b|رینگ|حلقه|حلقوی"), ("STRIP", r"\bstrip\b|نواری|استریپ"), ("MATRIX", r"matrix|ماتریس"),
+    "SHAPE": [("RING", r"\bring\b|رینگ"), ("STRIP", r"\bstrip\b|نواری|استریپ"), ("MATRIX", r"matrix|ماتریس"),
               ("SQUARE", r"مربع|\bsquare\b")],
     "MSHAFT": [("1-SHAFT", r"تک ?شفت|single ?shaft|one ?shaft"), ("2-SHAFT", r"دو ?شفت|2 ?شفت|double ?shaft|dual ?shaft|two ?shaft")],
     "CONTACT": [("TOP", r"\bup\b|\btop\b"), ("BOTTOM", r"\bdown\b|\bbottom\b")],
