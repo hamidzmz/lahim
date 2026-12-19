@@ -701,3 +701,38 @@ def test_hc49_through_hole_crystals_are_not_the_smd_hc49_ones():
     assert key("کریستال 8MHz HC-49S") == key("کریستال 8MHz HC-49U")
     assert key("کریستال 8MHz HC-49S") != key("کریستال 8MHz HC-49SMD")
     assert key("کریستال 8MHz HC-49S") != key("کریستال 8MHz HC-49USM")
+
+
+def test_a_usb_chip_name_next_to_a_model_number_is_not_a_channel_count():
+    keys = _resolved(["برد آردوینو مگا مدل MEGA2560 CH340 - بسته 1 عددی", "برد توسعه آردینو ARDUINO MEGA2560 R3 CH340",
+                      "برد آردوینو مگا 2560 R3"])
+    assert len(set(keys)) == 1
+
+
+def test_a_current_inside_a_model_code_and_contact_ratings_do_not_split_a_relay():
+    keys = _resolved(["رله مینیاتوری OMRON G5NB-1A-E 12V DC", "رله G5NB-1A-E 12V 5 آمپر", "رله G5NB-1A-E 12V 8A"])
+    assert len(set(keys)) == 1
+
+
+def test_a_pin_count_written_with_a_plus_is_not_a_pin_count():
+    keys = _resolved(["کانکتور سیم کارت MUP-C792 6+1PIN", "سوکت سیم کارت 7 پین MUP-C792", "سوکت سیم کارت MUP-C792"])
+    assert len(set(keys)) == 1
+
+
+def test_a_round_inch_size_is_the_same_panel_as_its_decimal():
+    keys = _resolved(["نمایشگر ILI9225 2 اینچ", "نمایشگر ILI9225 2.2 اینچ"])
+    assert keys[0] == keys[1]
+    keys = _resolved(["نمایشگر ILI9341 2.4 اینچ", "نمایشگر ILI9341 2.8 اینچ"])
+    assert keys[0] != keys[1]
+
+
+def test_a_microcontroller_frequency_is_not_a_spec_but_a_radio_modules_is():
+    assert len(set(_resolved(["میکروکنترلر ATMEGA328P 16MHz", "میکروکنترلر ATMEGA328P 20MHz"]))) == 1
+    assert len(set(_resolved(["ماژول گیرنده RXB6 433MHz", "ماژول گیرنده RXB6 315MHz"]))) == 2
+
+
+def test_the_spec_pass_never_raises_on_a_key_without_a_colon():
+    from partscan.matching.canon import Identity, _split_by_spec
+    a = Identity("module", "module", "x", "", "", 0.5, "", {"spec": {"RPM": "1"}})
+    b = Identity("module", "module", "x", "", "", 0.5, "", {"spec": {"RPM": "2"}})
+    _split_by_spec([a, b])

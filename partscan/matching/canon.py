@@ -879,7 +879,7 @@ _SPEC_CLASSES = {
     "IN": r"(\d+(?:\.\d+)?)\s*(?:inch|اینچ|\")",
     "A": r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:amp|آمپر|a)(?![a-z\d])",
     "KV": r"(\d+)\s*kv(?![a-z])",
-    "CH": r"(\d+)\s*(?:channels?|کانال|ch)(?![a-z])",
+    "CH": r"(?<![A-Za-z\d.])(\d+)\s*(?:channels?|کانال|ch)(?![a-z\d])",
     "PIN": r"(\d+)\s*(?:pins?|پین|پایه)(?![a-z])",
     "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
     "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
@@ -894,14 +894,36 @@ _RATED_BY_VOLTS = re.compile(
     r"|آداپتور|adapter|adaptor|منبع تغذیه|power supply|سروو|servo|acs712|سنسور جریان|ssr", re.I)
 
 
+# A current is the spec of a sensor or a solid-state relay; for a relay or a motor it is a contact or load rating that shops
+# round differently. A frequency is the spec of a radio part or an oscillator, not of a microcontroller board.
+_RATED_BY_AMPS = re.compile(r"acs712|سنسور جریان|current sensor|\bssr\b|ماژول جریان", re.I)
+_RATED_BY_FREQ = re.compile(
+    r"گیرنده|فرستنده|ریموت|\bremote\b|receiver|transmitter|\brf\b|rfm\d|lora|sx127|cc1101|si4432|nrf|ev1527|wireless|بی ?سیم"
+    r"|اسیلاتور|oscillator", re.I)
+
+
+def _in_model_token(text: str, start: int) -> bool:
+    """True when the match sits inside a hyphenated model code that starts with a letter (G5NB-1A-E): not a spec."""
+    left = text.rfind(" ", 0, start) + 1
+    right = text.find(" ", start)
+    token = text[left: right if right >= 0 else len(text)]
+    return bool(re.match(r"[A-Za-z][A-Za-z\d]*-", token))
+
+
 def _spec_signature(text: str) -> dict:
     out = {}
     for name, pattern in _SPEC_COMPILED.items():
-        if name in ("V", "A") and not _RATED_BY_VOLTS.search(text):
+        if name == "V" and not _RATED_BY_VOLTS.search(text):
+            continue
+        if name == "A" and not _RATED_BY_AMPS.search(text):
+            continue
+        if name == "MHZ" and not _RATED_BY_FREQ.search(text):
             continue
         values = set()
         ranged = False
         for m in pattern.finditer(text):
+            if _in_model_token(text, m.start()) or text[max(0, m.start() - 1):m.start()] == "+":
+                continue
             if re.search(r"\d\s*[-~–/]\s*$", text[:m.start()]) or re.match(r"\s*[-~–]\s*\d", text[m.end():]):
                 ranged = True
             values.add(f"{float(m.group(1)):g}")
@@ -931,7 +953,12 @@ def _split_by_spec(idents: list[Identity]) -> None:
             continue
         splitting = []
         for name in _SPEC_CLASSES:
-            if len({m.attrs["spec"][name] for m in members if name in m.attrs.get("spec", {})}) >= 2:
+            values = {m.attrs["spec"][name] for m in members if name in m.attrs.get("spec", {})}
+            if name == "IN" and len(values) == 2:
+                low, high = sorted(float(v) for v in values)
+                if low == int(low) and high - low <= 0.25:  # "2 inch" is how some shops write 2.2
+                    continue
+            if len(values) >= 2:
                 splitting.append(name)
         if not splitting:
             continue
@@ -941,6 +968,8 @@ def _split_by_spec(idents: list[Identity]) -> None:
             if not suffix:
                 continue
             parts = m.key.split(":", 2)
+            if len(parts) < 2:
+                continue
             parts[1] = f"{parts[1]} {suffix}"
             m.key = ":".join(parts)
             m.name = f"{m.name} {suffix}"
