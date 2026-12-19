@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "base": "https://lahim.hirasatech.ir",
   "torob": [
     {
@@ -84,10 +84,10 @@
     },
     {
       "scene": "0:00 problem",
-      "claim": "Torob search for 1N4007: result cards that are the same part",
-      "value": "49 cards for chip:1N4007:DO-41 (of 74 cards in the saved pages)",
-      "expected": "dozens",
-      "source": "data/eval/torob_search_cards.tsv, query 7",
+      "claim": "Torob search for 1N4007 (first 3 result pages): distinct cards for the same diode",
+      "value": "48 of 73 distinct cards are chip:1N4007:DO-41; 32 of them single-piece listings",
+      "expected": "48 of 73; 32 single-piece",
+      "source": "data/eval/torob_search_cards.tsv, query 7, deduplicated by (title, price)",
       "status": "OK"
     }
   ],
@@ -278,8 +278,8 @@
     }
   ],
   "notes": [
-    "Placeholder price, inside one Torob product: cluster `d_0` «میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32», offer «میکروکنترلر ATMEGA328P-AU 8 بیتی 20MHz» at 498 toman from آدلان الکترونیک; the median of the other prices in that product is about 559,000 toman (1 offers in the 9 products carry a placeholder note). Open the saved JSON `data/torob_baseline/d_0.json` to show it.",
-    "59 of 666 saved Torob search cards show a price under 1,000 toman (per-pack or placeholder numbers shown as the price of one part).",
+    "Placeholder headline, saved product page `data/torob_baseline/d_0.json`: «میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32» shows \"از ۴۹۸ تومان\" (در ۲۸ فروشگاه); the median of its 29 priced offers is 546,000 toman.",
+    "Placeholder headline, saved product page `data/torob_baseline/d_4.json`: «ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر» shows \"از ۱۱۱ تومان\" (در ۶۶ فروشگاه); the median of its 67 priced offers is 99,700 toman.",
     "Wrong merges noted per cluster (from gold notes): d_7: 1"
   ]
 }

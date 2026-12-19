@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # partscan.normalize.pack_qty, the same pack parser the matcher uses
 EVAL = ROOT / "data" / "eval"
 FIXTURES = ROOT / "tests" / "fixtures" / "bom"
 
@@ -85,15 +86,15 @@ def torob_section() -> tuple[list[dict], list[str]]:
     for r in offers:
         if r["price_toman"]:
             by_cluster.setdefault(r["cluster"], []).append(int(r["price_toman"]))
-    placeholders = [r for r in offers if "placeholder" in r["gold_note"] and r["price_toman"]]
-    if placeholders:
-        r = placeholders[0]
-        prices = sorted(p for p in by_cluster[r["cluster"]] if p > 1000)
-        med = prices[len(prices) // 2] if prices else None
+    # A placeholder is verified only where the product's own saved header shows it: "from N toman" far below the
+    # median of the offers inside the same product (recounted from the raw JSON by verify_torob_numbers.py).
+    for cid in ("d_0", "d_4"):
+        raw_d = json.loads((ROOT / "data" / "torob_baseline" / f"{cid}.json").read_text(encoding="utf-8"))
+        prices = sorted(p for p in by_cluster.get(cid, []) if p > 0)
+        med = prices[len(prices) // 2] if prices else 0
         notes.append(
-            f"Placeholder price, inside one Torob product: cluster `{r['cluster']}` «{r['cluster_name']}», offer «{r['title']}» "
-            f"at {int(r['price_toman']):,} toman from {r['shop']}; the median of the other prices in that product is about {med:,} toman "
-            f"({len(placeholders)} offers in the 9 products carry a placeholder note). Open the saved JSON `data/torob_baseline/{r['cluster']}.json` to show it."
+            f"Placeholder headline, saved product page `data/torob_baseline/{cid}.json`: «{raw_d['name1']}» shows \"{raw_d['price_text']}\" ({raw_d.get('shop_text', '')}); "
+            f"the median of its {len(prices)} priced offers is {med:,} toman."
         )
     with (EVAL / "torob_search_cards.tsv").open(encoding="utf-8") as f:
         cards_rows = list(csv.DictReader(f, delimiter="\t"))
@@ -107,12 +108,17 @@ def torob_section() -> tuple[list[dict], list[str]]:
         if keys:
             rows.append(dict(scene="0:00 problem", claim=f"Torob {what} («{rs[0]['cluster_name'][:42]}»): offers by what they really are",
                              value="; ".join(f"{k} x{v}" for k, v in keys.most_common(6)), expected="see script", source=f"data/eval/torob_cluster_offers.tsv, cluster {cid} (saved page data/torob_baseline/{cid}.json)"))
-    q7 = Counter(c["gold_key"] for c in cards_rows if c["query"] == "7" and c["gold_key"])
+    # One card can appear on several result pages: count each (title, price) once.
+    q7_cards = {(c["card_title"], c["price_toman"]): c["gold_key"].strip() for c in cards_rows if c["query"] == "7"}
+    q7 = Counter(q7_cards.values())
     if q7:
+        from partscan.normalize import pack_qty
+
         k, n = q7.most_common(1)[0]
-        rows.append(dict(scene="0:00 problem", claim="Torob search for 1N4007: result cards that are the same part", value=f"{n} cards for {k} (of {sum(1 for c in cards_rows if c['query'] == '7')} cards in the saved pages)", expected="dozens", source="data/eval/torob_search_cards.tsv, query 7"))
-    c1 = [c for c in cards_rows if c["price_toman"] and int(c["price_toman"]) < 1000]
-    notes.append(f"{len(c1)} of {len(cards_rows)} saved Torob search cards show a price under 1,000 toman (per-pack or placeholder numbers shown as the price of one part).")
+        singles = sum(1 for (t, _), g in q7_cards.items() if g == k and pack_qty(t) == 1)
+        rows.append(dict(scene="0:00 problem", claim="Torob search for 1N4007 (first 3 result pages): distinct cards for the same diode",
+                         value=f"{n} of {len(q7_cards)} distinct cards are {k}; {singles} of them single-piece listings", expected="48 of 73; 32 single-piece",
+                         source="data/eval/torob_search_cards.tsv, query 7, deduplicated by (title, price)"))
     wm = Counter(r["cluster"] for r in offers if r["gold_key"] and r["gold_note"] and "wrong" in r["gold_note"].lower())
     if wm:
         notes.append("Wrong merges noted per cluster (from gold notes): " + ", ".join(f"{k}: {v}" for k, v in wm.most_common(5)))

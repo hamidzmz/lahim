@@ -45,14 +45,20 @@ The numbers in the script match the snapshot **after** these steps. Without them
 ### 0:00 to 0:30. The problem (screen: saved Torob pages)
 
 - **Show:** the saved Torob search for a component, one result card that merges two different parts, the same part split over many cards, and the placeholder price.
-- **Say:** "Torob lists hundreds of electronics shops, but it groups components like consumer products. One Torob product for an ESP32 board mixes 30-pin boards, 38-pin boards and bare modules. A Torob product for the ATMEGA328P-AU also holds the ATMEGA328A and the ATMEGA328PB, which are different chips. The same diode, 1N4007, fills 49 of the 74 result cards I saved, one card per seller. And a placeholder of 498 toman is the price on a card for a chip that costs about 560 thousand. For a technician at the bench that is useless."
+- **Say:** "Torob has many shops, but it groups components like consumer products. One Torob product for an ESP32 board mixes 30-pin boards, 38-pin boards and bare modules. A Torob product for the ATMEGA328P-AU also holds the ATMEGA328A and the ATMEGA328PB, which are different chips. In the first three result pages I saved for 1N4007, 48 of the 73 distinct cards are the same DO-41 diode. And the headline price of the ATMEGA328P-AU product is 498 toman, while the middle offer inside that same product is about 546 thousand. For a technician at the bench that is useless."
 - **Evidence (all from the saved Torob data; Torob is not requested again):**
   - ESP32 product (`data/torob_baseline/d_2.json`): of 59 offers the hand labels give 31 board with unknown pin count, 14 38-pin, 10 30-pin, 4 bare WROOM-32D/E/U modules.
-  - ATMEGA328P-AU product (`d_0.json`): 29 ATMEGA328P, plus ATMEGA328A, ATMEGA328PB and ATMEGA328 offers; one offer is priced 498 toman against a median of about 559,000 in the same product.
+  - ATMEGA328P-AU product (`d_0.json`): 29 ATMEGA328P, plus ATMEGA328A, ATMEGA328PB and ATMEGA328 offers; the product's own header says "from 498 toman, in 28 shops" while the median of its 29 priced offers is 546,000 (the cheapest offer is the 498 one). The IRF3205PBF product (`d_4.json`) shows the same thing: header "from 111 toman", median offer 99,700.
   - NE555P product (`d_3.json`): one BTS555 offer, a different part, sits among 92 offers.
-  - 1N4007 search: 49 of the 74 saved cards are the same DO-41 diode.
+  - 1N4007 search (`s_7_p0` to `s_7_p2`, the first three result pages of the 742 results Torob reported): 73 distinct cards, 48 of them the DO-41 diode, 32 of those sold as a single piece (the rest are packs of 10 to 5,000). This is where PRODUCT.md's "32 separate products" comes from: say "32 single-piece cards for one diode".
   - Full numbers and sources: `docs/demo/evidence/claims.md`.
 - **Check before you say it:** open each saved file or page and read the number off it before you record. The label "wrong merge" is a hand label of mine; say "I labelled", not "Torob admits".
+- **What the Torob numbers are, exactly** (recounted from the raw saved JSON by `scripts/verify_torob_numbers.py` on 2026-12-20; every stated number matched):
+  - nine product pages, 798 offers, of which 668 carry a hand label; the other 130 (for example ESP32 boards whose title gives no pin count, chargers whose title says nothing about protection) are not counted either way;
+  - wrong merge = an offer whose labelled part is not the most common labelled part of its Torob product: 30 of 668 (4.5 percent) strict, 26 (3.9 percent) if the four LM2596 constant-current boards count as the plain module; Lahim's matcher on the same titles: 10 (1.5 percent) and 6 (0.9 percent);
+  - of Torob's 26, 21 are clear-cut (a different chip, a different pin count, a bare module, a different MOSFET) and 5 depend on a labelling judgement (TP4056 with or without protection circuit, a smaller diode package);
+  - search results: the first three result pages of nine searches (595 to 920 results each); 548 labelled cards, 513 of them parts; 257 repeat a part and pack size already shown (47 percent of 548, 50 percent of the 513 part cards);
+  - Lahim's 0.9 and 1.5 percent were **not held out**: the matcher's rules were tuned while looking at these same titles. Only the 125-offer held-out split of Lahim's own data (1 wrong merge) was never used for tuning. Say "on the same titles", never "on unseen data".
 
 ### 0:30 to 1:00. Why this market (screen: Lahim home page, the line "۱۰۳٬۳۱۳ قیمت از ۷ فروشگاه")
 
@@ -149,7 +155,7 @@ Use this as the answer sheet. Only claim what the third column proves.
 | Parts list to cheapest order | none | BOM paste or Excel upload, plan across shops with shipping | the BOM scene |
 | Honesty about freshness | not shown per offer for this market | crawl date on every offer and on `/shops` | part page and `/shops` |
 | Language | Persian general | Persian, right-to-left, Persian digits | everywhere |
-| **Coverage (where Torob wins)** | about 373 component shops | 7 shops | say it yourself, it builds trust |
+| **Coverage (where Torob wins)** | at least 315 different shops appear in the nine product pages I saved (the total Torob has was not measured) | 7 shops | say it yourself, it builds trust |
 
 Do not claim: that Lahim has accounts, a cart, payments, price history, live stock, or users. It has none, and the product notes say so.
 
@@ -224,7 +230,7 @@ Each entry says what we do, the reason we wrote down when we decided, the altern
 - *Honest limit:* the 2026-12-19 review found roughly 100 to 130 offers where "N تایی" was wrongly read as a pack; the fix is in `docs/specs/2026-12-19-grouping-fixes-spec.md`.
 
 **D5. Suspicious prices are shown, flagged, and never the cheapest.**
-- *Why:* a wrong cheap price costs a buyer money and trust. The saved Torob data has a 498 toman price on a card for a chip that costs about 560 thousand. A flagged price stays visible (struck through, with a Persian reason), never feeds a "from" price, and is never chosen by the BOM optimizer. `PRODUCT.md`, principle 2; `AGENTS.md`, L2.
+- *Why:* a wrong cheap price costs a buyer money and trust. The saved Torob data has a product header "from 498 toman" for a chip whose middle offer costs about 546 thousand, and "from 111 toman" for a MOSFET whose middle offer costs about 99,700. A flagged price stays visible (struck through, with a Persian reason), never feeds a "from" price, and is never chosen by the BOM optimizer. `PRODUCT.md`, principle 2; `AGENTS.md`, L2.
 - *Not chosen:* hiding them. A hidden price looks like a missing offer; a shown, marked one is honest.
 - *My reading:* on the offer rows the button for a flagged or out-of-stock offer is the neutral «مشاهده», not the blue «خرید», so Lahim never invites a purchase it would not recommend.
 
