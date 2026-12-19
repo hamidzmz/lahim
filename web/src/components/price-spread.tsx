@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import type { Offer } from "@/lib/api";
 import { formatAgo, formatDate, formatNumber, formatTickToman, formatToman, toFaDigits } from "@/lib/format";
 import { AUTH_NAMES, BAND_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES } from "@/lib/labels";
@@ -17,15 +17,17 @@ const COLOR: Record<LaneId, string> = {
   orig: "var(--color-orig-mark)",
   copy: "var(--color-copy-mark)",
   unk: "var(--color-unk-mark)",
+  refurb: "var(--color-unk-mark)", // same slate as unknown: it has its own lane, label and statistics
   flag: "var(--color-flag)",
 };
-const HIT = 24; // px: touch and pointer target around a 12px dot
+const HIT = 44; // px: the focusable box around a 12px dot (pointer selection uses the nearest dot instead)
 const DOT = 12;
 const ROW = 14; // px between dodge rows
 const EDGE = 3; // % kept free at both ends of the axis
+const rowY = (row: number) => 14 + row * ROW; // px from the top of a lane plot to the centre of a dodge row
 
 function laneName(id: LaneId): string {
-  return id === "flag" ? "قیمت مشکوک" : BAND_NAMES[id];
+  return id === "flag" ? "قیمت مشکوک" : id === "refurb" ? "استوک" : BAND_NAMES[id];
 }
 
 export function PriceSpread({ offers }: { offers: Offer[] }) {
@@ -69,6 +71,24 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
     dots.current.get(point.key)?.focus();
   }
 
+  // Pointer selection: dots sit closer together than a finger, so a press or a hover picks the nearest dot of
+  // that lane (within reach) instead of relying on overlapping hit areas.
+  function nearest(e: ReactMouseEvent<HTMLDivElement>, lane: Lane, reach: number): SpreadPoint | null {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = r.right - e.clientX; // the axis runs right to left
+    const py = e.clientY - r.top;
+    let best: SpreadPoint | null = null;
+    let bestD = reach;
+    for (const p of lane.points) {
+      const d = Math.hypot(px - (pos(p.price) / 100) * r.width, py - rowY(rowsByKey.get(p.key) ?? 0));
+      if (d <= bestD) {
+        best = p;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const li = lanes.findIndex((l) => l.points.some((p) => p.key === startKey));
     if (li < 0) return;
@@ -103,7 +123,6 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
         {lanes.map((lane) => {
           const rows = rowCount.get(lane.id) ?? 1;
           const plotH = 28 + (rows - 1) * ROW;
-          const rowY = (r: number) => 14 + r * ROW;
           return (
             <div key={lane.id} className="mb-2">
               <div className="flex flex-wrap items-center gap-x-2 text-sm">
@@ -114,7 +133,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 font-bold text-ink">
-                    <AuthIcon band={lane.id} className="size-4" />
+                    <AuthIcon band={lane.id === "refurb" ? "unk" : lane.id} className="size-4" />
                     {laneName(lane.id)}
                   </span>
                 )}
@@ -128,8 +147,10 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                   </>
                 ) : lane.min === lane.max ? (
                   <>
-                    <span className="num font-semibold text-ink">{formatToman(lane.min)}</span> در{" "}
-                    {SHOP_NAMES[lane.points[0].offer.shop] ?? lane.points[0].offer.shop}
+                    <span className="num font-semibold text-ink">{formatToman(lane.min)}</span>
+                    {lane.points.length === 1
+                      ? <> در {SHOP_NAMES[lane.points[0].offer.shop] ?? lane.points[0].offer.shop}</>
+                      : " برای همهٔ پیشنهادها"}
                   </>
                 ) : (
                   <>
@@ -142,7 +163,22 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                   </>
                 )}
               </p>
-              <div className="relative" style={{ height: plotH }}>
+              <div
+                className="relative"
+                style={{ height: plotH }}
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  const p = nearest(e, lane, 16);
+                  if (p) setActive(p);
+                }}
+                onClick={(e) => {
+                  const p = nearest(e, lane, 28);
+                  if (p) {
+                    setActive(p);
+                    setFocusKey(p.key);
+                  }
+                }}
+              >
                 {ticks.map((t) => (
                   <div key={t} className="absolute inset-y-0 w-px bg-line" style={{ right: `${pos(t)}%` }} aria-hidden />
                 ))}
@@ -171,14 +207,26 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                       tabIndex={p.key === startKey ? 0 : -1}
                       aria-label={`${SHOP_NAMES[p.offer.shop] ?? p.offer.shop}، ${formatToman(p.price)} تومان، ${flagged ? "قیمت مشکوک" : AUTH_NAMES[p.offer.authenticity]}`}
                       aria-pressed={isActive}
-                      className="absolute grid place-items-center rounded-full outline-none focus-visible:[&>span]:outline focus-visible:[&>span]:outline-2 focus-visible:[&>span]:outline-offset-2 focus-visible:[&>span]:outline-brand"
-                      style={{ width: HIT, height: HIT, right: `calc(${pos(p.price)}% - ${HIT / 2}px)`, top: rowY(rowsByKey.get(p.key) ?? 0) - HIT / 2 }}
-                      onMouseEnter={() => setActive(p)}
+                      className="pointer-events-none absolute grid place-items-center rounded-full outline-none focus-visible:[&>span]:outline focus-visible:[&>span]:outline-2 focus-visible:[&>span]:outline-offset-2 focus-visible:[&>span]:outline-brand"
+                      style={{
+                        // Centred on the dot whatever size the global touch-target rule gives the button.
+                        width: HIT,
+                        height: HIT,
+                        minWidth: HIT,
+                        minHeight: HIT,
+                        right: `${pos(p.price)}%`,
+                        top: rowY(rowsByKey.get(p.key) ?? 0),
+                        transform: "translate(50%, -50%)",
+                      }}
                       onFocus={() => {
                         setFocusKey(p.key);
                         setActive(p);
                       }}
-                      onClick={() => setActive(p)}
+                      onClick={(e) => {
+                        // Enter or Space on a focused dot; pointer presses are handled by the lane.
+                        e.stopPropagation();
+                        setActive(p);
+                      }}
                     >
                       <span
                         className="block rounded-full"
@@ -193,7 +241,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                               ? "0 0 0 2px var(--color-ink)"
                               : flagged
                                 ? "none"
-                                : "0 0 0 1px rgb(17 24 39 / 0.2)",
+                                : "0 0 0 1px var(--color-line-strong)",
                         }}
                       />
                     </button>
@@ -217,7 +265,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
         {active ? <Readout point={active} /> : <span className="text-ink-3">روی یک نقطه بزنید یا با کلیدهای جهت‌دار بروید تا فروشگاه و قیمت را ببینید.</span>}
       </div>
       <p className="mt-2 text-xs text-ink-3">
-        حلقهٔ تیره: ارزان‌ترین هر ردیف؛ خط عمودی تیره: میانه؛ نوار خاکستری: بازهٔ قیمت‌های معتبر.
+        حلقهٔ تیره: ارزان‌ترین؛ خط تیره: میانه؛ نوار: بازهٔ قیمت‌های معتبر.
       </p>
     </section>
   );

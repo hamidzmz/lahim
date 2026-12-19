@@ -230,7 +230,7 @@ pending (waits for verifier run 2 and the owner)
 - **Branch**: `feat/price-spread-chart` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-price-spread-chart.md`
 - **Spec Reference**: `docs/specs/2026-12-18-price-spread-chart-spec.md`
-- **Status**: IN_PROGRESS (implemented on branch `claude/deploy-nginx-docker-74b5c4`, uncommitted; verifier not run)
+- **Status**: DEPLOYED (`e2bf071477`, 2026-12-19) and VERIFIED by verifier run on `e2bf071` (PASS with findings F1 to F8); fixes for F1, F2, F5, F6 follow in the next commit (see section 4)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-19
 - **Authorization Evidence**: chat of 2026-12-19: "Build it", answering "Build the approved lane-based price chart now?" after the assistant recommended option B (hand-built, no Recharts) for the 1 GB server. The spec's Q1 had chosen Recharts through shadcn with option B as the fallback; the owner's "Build it" followed that stated deviation.
@@ -256,7 +256,7 @@ Reuses the part endpoint and `Offer` type, the offers table, the authenticity to
 
 ## 4. Verification Gate (Verifier Agent)
 
-pending. Local evidence so far, not a verdict: `npx tsc --noEmit` ok, `npx eslint src` clean, `npx vitest run` 17 passed, `npm run build` ok; browser check of `/part/board:Arduino Uno` at 1280 and 390 wide (28 dots in four lanes, arrow keys move focus, readout updates, no overflow inside the chart, no hydration error on a fresh load). Known unrelated finding: a fixed-position hidden text input from the offers sort select sits at left -29px and gives the page 29px of horizontal scroll at 390 wide.
+Verifier agent, commit `e2bf071`, 2026-12-19: **PASS**, no blocking failure. `npx tsc --noEmit` 0, `npx eslint src` 0, `npx vitest run` 17 passed, `npm run build` 0, `node --check scripts/ui-ux-audit.mjs` 0; scripted Chrome run at 1280x800 and 390x844, 0 console errors; mark contrast on white 3.53 to 3.74 (flag 6.23). Findings: F1 refurbished blended into the unknown lane (PRODUCT_FAILURE); F2 overlapping hit areas on phones, and the global 44px button rule shifted dots about 10px (PRODUCT_FAILURE); F3 class marks differ by hue only (accepted: lane, label and icon carry the class); F4 more than 4 rows or identical prices overlap exactly (accepted); F5 a hard-coded colour; F6 all-flagged part drew a chart, equal-price lane named one shop, duplicate ticks on a tiny range; F7 one layout shift after mount (accepted); F8 plan text stale. Taxonomy: 2 PRODUCT_FAILURE, 1 INFRA_FAILURE (browser MCP servers timed out, worked around with a CDP script), 1 TOOLING_ARTIFACT. Fixes after the run (next commit): refurbished gets its own lane; dots are selected by nearest point and centred exactly; token for the ring; all-flagged returns no chart; equal-price wording; tick dedupe; 20 unit tests pass. Re-verification of these fixes is pending. Earlier local evidence, not a verdict: `npx tsc --noEmit` ok, `npx eslint src` clean, `npx vitest run` 17 passed, `npm run build` ok; browser check of `/part/board:Arduino Uno` at 1280 and 390 wide (28 dots in four lanes, arrow keys move focus, readout updates, no overflow inside the chart, no hydration error on a fresh load). Known unrelated finding: a fixed-position hidden text input from the offers sort select sits at left -29px and gives the page 29px of horizontal scroll at 390 wide.
 
 ## 5. Review and Merge Readiness
 

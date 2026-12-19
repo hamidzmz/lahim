@@ -42,6 +42,20 @@ describe("buildSpread", () => {
     expect(m.lo).toBe(5); // the axis still covers the flagged dot
   });
 
+  it("gives refurbished offers their own lane instead of blending them into unknown", () => {
+    const m = buildSpread([offer(100, "unknown"), offer(200, "unknown"), offer(50, "refurbished"), offer(80, "refurbished")])!;
+    expect(m.lanes.map((l) => l.id)).toEqual(["unk", "refurb"]);
+    const unk = m.lanes.find((l) => l.id === "unk")!;
+    const refurb = m.lanes.find((l) => l.id === "refurb")!;
+    expect([unk.min, unk.max]).toEqual([100, 200]);
+    expect([refurb.min, refurb.max, refurb.cheapest?.price]).toEqual([50, 80, 50]);
+  });
+
+  it("draws nothing when every price is flagged", () => {
+    const flagged = { price_flag: "too_low" as const };
+    expect(buildSpread([offer(10, "original", flagged), offer(50, "original", flagged), offer(900, "original", flagged)])).toBeNull();
+  });
+
   it("uses a logarithmic axis from a 5x spread and a linear one below", () => {
     expect(buildSpread([offer(100), offer(300), offer(500)])!.log).toBe(true);
     expect(buildSpread([offer(100), offer(200), offer(300)])!.log).toBe(false);
@@ -87,6 +101,11 @@ describe("niceTicks", () => {
 
   it("gives round steps on a linear axis", () => {
     expect(niceTicks(100, 480, false, 5)).toEqual([100, 200, 300, 400]);
+  });
+
+  it("never repeats a tick on a tiny linear range", () => {
+    const ticks = niceTicks(1, 2, false, 6);
+    expect(new Set(ticks).size).toBe(ticks.length);
   });
 
   it("returns nothing for an empty range", () => {

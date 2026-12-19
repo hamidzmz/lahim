@@ -7,7 +7,7 @@ import { authBand, type AuthBand } from "@/lib/labels";
  * Original, copy and unknown never share a lane or a statistic (L2); flagged offers get their own lane and
  * never enter a range, a median or a "cheapest".
  */
-export type LaneId = AuthBand | "flag";
+export type LaneId = AuthBand | "refurb" | "flag";
 
 export interface SpreadPoint {
   offer: Offer;
@@ -33,7 +33,7 @@ export interface SpreadModel {
   lastSeen: string | undefined;
 }
 
-const LANE_ORDER: LaneId[] = ["orig", "copy", "unk", "flag"];
+const LANE_ORDER: LaneId[] = ["orig", "copy", "unk", "refurb", "flag"];
 
 /** The offers that are on the chart: in stock with a per-piece price. */
 export function chartPoints(offers: Offer[]): Offer[] {
@@ -57,7 +57,8 @@ export function buildSpread(offers: Offer[]): SpreadModel | null {
 
   const byLane = new Map<LaneId, SpreadPoint[]>();
   usable.forEach((offer, i) => {
-    const lane: LaneId = offer.price_flag ? "flag" : authBand(offer.authenticity);
+    // Refurbished (استوک) is its own wording in the product, so it gets its own lane and statistics (L2).
+    const lane: LaneId = offer.price_flag ? "flag" : offer.authenticity === "refurbished" ? "refurb" : authBand(offer.authenticity);
     const list = byLane.get(lane) ?? [];
     list.push({ offer, price: offer.unit_price_toman!, lane, key: `${lane}-${i}` });
     byLane.set(lane, list);
@@ -78,6 +79,9 @@ export function buildSpread(offers: Offer[]): SpreadModel | null {
       cheapest: id === "flag" ? null : points[0],
     });
   }
+
+  // Only flagged prices: there is no trusted range to show.
+  if (!lanes.some((l) => l.id !== "flag")) return null;
 
   // The axis covers every drawn dot, flagged ones included, so a log scale also keeps the trusted prices
   // readable when a placeholder price sits far away. Prices spanning 5x or more use a logarithmic axis.
@@ -116,7 +120,7 @@ export function niceTicks(lo: number, hi: number, log: boolean, max: number): nu
   const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
   const out: number[] = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(Math.round(v));
-  return out;
+  return [...new Set(out)];
 }
 
 /**
