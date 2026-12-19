@@ -51,7 +51,7 @@ docker save "lahim-api:$TAG" "lahim-web:$TAG" | gzip -1 | "${SSH[@]}" 'gunzip | 
 
 echo "==> config files"
 "${SCP[@]}" deploy/docker-compose.prod.yml "$LAHIM_SERVER:$APP_DIR/docker-compose.yml"
-"${SCP[@]}" deploy/nginx/lahim.conf.template "$LAHIM_SERVER:$APP_DIR/nginx/lahim.conf.template"
+"${SCP[@]}" deploy/nginx/lahim.conf.template deploy/nginx/lahim-app.conf deploy/render-nginx.sh "$LAHIM_SERVER:$APP_DIR/nginx/"
 # .env holds no secrets: image tag, domain, CORS origin.
 if [ "$DOMAIN" = "_" ]; then CORS="*"; else CORS="https://$DOMAIN"; fi
 "${SSH[@]}" "printf 'LAHIM_TAG=%s\nDOMAIN=%s\nPARTSCAN_CORS=%s\n' '$TAG' '$DOMAIN' '$CORS' > $APP_DIR/.env"
@@ -71,23 +71,14 @@ echo "==> start stack"
 "${SSH[@]}" "cd $APP_DIR && docker compose up -d --remove-orphans"
 if [ "$DB_CHANGED" = 1 ]; then "${SSH[@]}" "cd $APP_DIR && docker compose restart api"; fi
 
-echo "==> nginx"
-# Without a domain the app answers on the bare IP (default_server); with one, a catch-all returns 444 for other names.
-if [ "$DOMAIN" = "_" ]; then
-  RENDER="sed -e '/CATCHALL-BEGIN/,/CATCHALL-END/d' -e 's/listen \\(\\[::\\]:\\)\\?80;/listen \\180 default_server;/' -e 's/__DOMAIN__/_/g'"
-  HOSTHDR="localhost"
-else
-  RENDER="sed 's/__DOMAIN__/$DOMAIN/g'"
-  HOSTHDR="$DOMAIN"
-fi
-"${SSH[@]}" "$RENDER $APP_DIR/nginx/lahim.conf.template > /etc/nginx/sites-available/lahim.conf \
-  && ln -sf /etc/nginx/sites-available/lahim.conf /etc/nginx/sites-enabled/lahim.conf \
-  && nginx -t && systemctl reload nginx"
+echo "==> nginx (HTTP only, or HTTPS when a certificate exists for the domain; see render-nginx.sh)"
+"${SSH[@]}" "bash $APP_DIR/nginx/render-nginx.sh '$DOMAIN'"
+if [ "$DOMAIN" = "_" ]; then HOSTHDR="localhost"; else HOSTHDR="$DOMAIN"; fi
 
 echo "==> wait for health"
-"${SSH[@]}" "for i in \$(seq 1 30); do curl -fsS -H 'Host: $HOSTHDR' http://127.0.0.1/api/health >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1" \
+"${SSH[@]}" "for i in \$(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1" \
   || { echo "Health check failed. Look at: ssh in, cd $APP_DIR, docker compose logs --tail 50" >&2; exit 1; }
-"${SSH[@]}" "curl -fsS -H 'Host: $HOSTHDR' -o /dev/null -w 'home page: HTTP %{http_code}\n' http://127.0.0.1/"
+"${SSH[@]}" "curl -s -o /dev/null -w 'web direct: HTTP %{http_code}\n' http://127.0.0.1:3000/; curl -s -o /dev/null -w 'nginx (Host: $HOSTHDR): HTTP %{http_code} (301 means redirect to HTTPS)\n' -H 'Host: $HOSTHDR' http://127.0.0.1/"
 
 echo "==> record what runs (S4)"
 "${SSH[@]}" "{ date -u +%FT%TZ; docker image inspect --format '{{.RepoTags}} {{.Id}}' lahim-api:$TAG lahim-web:$TAG; echo \"db sha256 $DB_SHA\"; } >> $APP_DIR/deploy.log; tail -4 $APP_DIR/deploy.log"
