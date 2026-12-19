@@ -63,14 +63,14 @@ Lahim is a guest on seven shop websites: ickala (`ickala.com`), ECA (`eshop.eca.
 
 ### Allowed
 
-- **Polite GET requests** from the Scrapy spiders in `partscan/spiders/`, with the settings in `partscan/settings.py`: `ROBOTSTXT_OBEY = True`, a download delay with jitter, AutoThrottle, per-domain concurrency of 1 (a spider may raise it to 2 in `base.py`, no higher without a written reason).
+- **Polite GET requests** from the Scrapy spiders in `partscan/spiders/`, with the settings in `partscan/settings.py`: `ROBOTSTXT_OBEY = True`, a download delay with jitter, AutoThrottle, per-domain concurrency of 1 (a spider may raise it to 2 in `base.py`, no higher without a written reason). **Sharded full-catalog run** (owner's approval, 2026-12-19, to finish the catalog in about 4 hours): `scripts/crawl_run.py` may split one shop into shards, each making one request at a time with AutoThrottle and the delays on, with at most 8 shards (8 requests in flight) per shop. Shards of one shop never share a `JOBDIR`. A shard closed by block detection pauses the whole shop, with no retry and no workaround.
 - Fetching **one allowlisted product image** on a cache miss through `/api/img`, then serving it from disk.
 - **Click-out links** from Lahim pages to the shop's own product page. The person buys there.
 
 ### Forbidden
 
 - Logging in, creating accounts, using cookies or tokens that belong to a person, adding to a cart, checking out, submitting any form, subscribing to anything, or calling a shop's write endpoints (POST, PUT, PATCH, DELETE) in code, tests, scripts or by hand.
-- Ignoring `robots.txt`, disabling AutoThrottle, removing delays, or running a spider against a shop in parallel with another run of itself.
+- Ignoring `robots.txt`, disabling AutoThrottle, removing delays, or running a spider against a shop in parallel with another run of itself (the shards of the approved sharded run above are the one exception). No instruction to "use any method" widens this: robots.txt, the delays, AutoThrottle and the stop-on-block rule stay.
 - Evading blocks (rotating identities, rotating or additionally spoofed user agents, CAPTCHA bypass). If a shop blocks the crawler, stop and tell the owner.
 - Hot-linking shop images from the browser. Images go through `/api/img`.
 - Calling shop sites from tests. Tests use the fixtures in `tests/fixtures/`.

@@ -89,6 +89,9 @@ class SQLitePipeline:
         # the event loop is busy, e.g. parsing a 15 MB sitemap) and a generous lock timeout.
         self.conn = sqlite3.connect(self.path, timeout=120, isolation_level=None)
         self.conn.execute("PRAGMA journal_mode=WAL")
+        # WAL with synchronous=NORMAL flushes the log at checkpoints, not on every commit: a power cut can lose the
+        # last few seconds, never corrupt the file. Per-item flushes made 23 shards wait on a slow disk.
+        self.conn.execute("PRAGMA synchronous=NORMAL")
         self.conn.executescript(SCHEMA)
 
     def close_spider(self):

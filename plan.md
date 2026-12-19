@@ -4,6 +4,31 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Sharded full crawl under a supervisor — Implementation Plan
+
+- **Branch**: `crawl/full-2026-12-19` (stacked on `claude/project-thread-u3ks96`, PR #7)
+- **Intent Record**: `docs/intent/2026-12-19-sharded-crawl.md`
+- **Status**: IMPLEMENTED and RUN on 2026-12-19; independent verifier NOT run
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "let's have multiple crawlers for them and also do it in a way that i can close the claude", then "i want the crawling to finish up to 4 hours. if possible or even lower so carry on based on this I authroize any possible mthod and way". Read as approval of up to 8 requests in flight per shop; not as approval to relax robots.txt, the delays, AutoThrottle or the stop-on-block rule (the rule file says so).
+
+## 1. What was built
+
+`partscan/spiders/base.py` (`-a shards=N -a shard=I`, stable `crc32` of the product URL), `scripts/crawl_run.py` (supervisor: one process per shard, restart with backoff, a blocked shop is paused and never retried, STOP file, `status.json`, asks Windows not to idle-sleep), `scripts/crawl_eta.py` (speed over a window), `scripts/merge_crawl_dbs.py` (shard databases into one file, idempotent), `partscan/pipelines.py` (`synchronous=NORMAL`), the amended shop-boundaries rule, 45 tests (`tests/test_sharding.py`, `tests/test_crawl_run.py`, `tests/test_merge_crawl_dbs.py` plus the giga and skytech tests).
+
+## 2. What the run showed
+
+- First sharded run (one shared SQLite file and a per-page cache on the project drive): about 28 pages a minute for skytech with 8 shards. Cause measured, not guessed: the drive holding the project was saturated (disk time over 500 percent, 70 to 215 ms per write) and the shards' event loops stalled 10 to 33 seconds at a time.
+- Fix: shard databases and resume state on the local fast drive, page cache off, `synchronous=NORMAL`. Same 7 minute window afterwards: roboeq 33 to 191 pages a minute, eca 42 to 134, ickala 59 to 237, giga 15 to 38, skytech 28 to 74. No event-loop stalls, no block signals.
+- Skytech's own server limits it (about 9 pages a minute per shard at 8 shards). The run was stopped by a STOP file at 18:58 with skytech about 60 percent done; the other shops finished. The merged snapshot (103,313 offers) is what went to production.
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending. Local evidence only, not a verdict: `uv run pytest tests/test_crawl_run.py tests/test_merge_crawl_dbs.py tests/test_sharding.py tests/test_giga.py tests/test_skytech.py` gave 45 passed.
+
+---
+
 # Full catalog for skytech and giga, fresh crawl runs — Implementation Plan
 
 - **Branch**: `claude/project-thread-u3ks96` (from `feat/excel-bom-import` at `5d38f95`)

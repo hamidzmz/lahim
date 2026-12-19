@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import zlib
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -38,6 +39,11 @@ def first_path_segment(url: str) -> str:
     return path.split("/", 1)[0].lower() if path else ""
 
 
+def shard_of(url: str, shards: int) -> int:
+    """Stable shard (0 .. shards-1) of a URL: the same URL always lands in the same shard, on every machine."""
+    return zlib.crc32(url.encode("utf-8")) % shards
+
+
 def seed_parts() -> list[str]:
     lines = SEEDS.read_text(encoding="utf-8").splitlines()
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
@@ -70,6 +76,8 @@ class ShopSitemapSpider(SitemapSpider):
     Pass `-a limit=N` to stop after N product pages (pilot runs), and `-a seeds_only=1` to fetch only
     product URLs whose slug contains a seed part number (data/seeds/parts.txt): a few hundred pages
     instead of a whole catalog.
+    `-a shards=N -a shard=I` crawls only the I-th of N disjoint slices of the catalog (by a stable hash of
+    the product URL), so several processes can share one shop: run shards 0..N-1, each with its own JOBDIR.
     """
 
     # Large catalogs (10k-40k pages): ~2 requests/s per shop. AutoThrottle still backs off when the
@@ -80,8 +88,12 @@ class ShopSitemapSpider(SitemapSpider):
         "AUTOTHROTTLE_TARGET_CONCURRENCY": 2.0,
     }
 
-    def __init__(self, *args, limit: str | int = 0, seeds_only: str | int = 0, **kwargs):
+    def __init__(self, *args, limit: str | int = 0, seeds_only: str | int = 0, shard: str | int = 0, shards: str | int = 1, **kwargs):
         super().__init__(*args, **kwargs)
+        self.shards = max(1, int(shards or 1))
+        self.shard = int(shard or 0)
+        if not 0 <= self.shard < self.shards:
+            raise ValueError(f"shard {self.shard} is outside 0..{self.shards - 1}")
         self.limit = int(limit or 0)
         self.scheduled = 0
         self.seed_keys = seed_keys() if str(seeds_only) not in ("", "0", "false") else []
@@ -104,6 +116,8 @@ class ShopSitemapSpider(SitemapSpider):
                 slug = alnum_key(unquote(loc))
                 if not any(key in slug for key in self.seed_keys):
                     continue
+            if self.shards > 1 and shard_of(loc, self.shards) != self.shard:
+                continue
             if self.limit and self.scheduled >= self.limit:
                 continue
             self.scheduled += 1
