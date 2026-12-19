@@ -1,20 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownWideNarrow, ExternalLink, FileText, TriangleAlert } from "lucide-react";
+import { ArrowDownWideNarrow, FileText, TriangleAlert } from "lucide-react";
 
 import { AppSelect } from "@/components/app-select";
 import type { Offer } from "@/lib/api";
 import { formatAgo, formatToman, toFaDigits } from "@/lib/format";
 import { PRICE_FLAG_TEXT, SHOP_NAMES, authBand, type AuthBand } from "@/lib/labels";
 import { AuthBadge } from "./auth-badge";
+import { OfferLink } from "./offer-link";
 import { PartImage } from "./part-image";
 
 type Filter = "all" | AuthBand;
 type Sort = "price" | "stock" | "shop";
 
 /** Every offer for one part. Rows on phones, a table from the sm breakpoint; same data, same order. */
-export function OffersTable({ offers }: { offers: Offer[] }) {
+export function OffersTable({ offers, partDatasheet }: { offers: Offer[]; partDatasheet?: string }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("price");
   const [showOut, setShowOut] = useState(false);
@@ -109,7 +110,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
             </thead>
             <tbody>
               {rows.map((o, i) => (
-                <OfferRow key={`${o.shop}-${o.seller}-${o.url}`} offer={o} best={i === 0 && sort === "price" && !o.price_flag && !!o.in_stock} />
+                <OfferRow key={`${o.shop}-${o.seller}-${o.url}`} offer={o} partDatasheet={partDatasheet} best={i === 0 && sort === "price" && !o.price_flag && !!o.in_stock} />
               ))}
             </tbody>
           </table>
@@ -119,7 +120,7 @@ export function OffersTable({ offers }: { offers: Offer[] }) {
   );
 }
 
-function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
+function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boolean; partDatasheet?: string }) {
   const shop = SHOP_NAMES[o.shop] ?? o.shop;
   const breaks = o.price_breaks.filter((b) => b.min_qty > 1);
   return (
@@ -173,27 +174,18 @@ function OfferRow({ offer: o, best }: { offer: Offer; best: boolean }) {
         {o.in_stock ? (o.stock_qty != null ? `${toFaDigits(o.stock_qty)} عدد` : "موجود") : "ناموجود"}
         <div className="text-xs text-ink-3">{formatAgo(o.fetched_at)}</div>
       </td>
-      <td className="col-span-2 flex items-center gap-2 sm:table-cell sm:px-4 sm:py-3 sm:text-end">
-        {o.datasheet_url && (
-          <a
-            href={o.datasheet_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-quiet !px-2.5 !text-xs"
-          >
-            <FileText className="size-4" aria-hidden />
-            دیتاشیت
-          </a>
-        )}
-        <a
-          href={o.url}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="ms-auto inline-flex min-h-11 sm:min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-brand px-3 text-sm font-bold text-brand transition-colors duration-150 hover:bg-brand hover:text-white sm:ms-0"
-        >
-          خرید در {shop}
-          <ExternalLink className="size-3.5" aria-hidden />
-        </a>
+      <td className="col-span-2 sm:px-4 sm:py-3">
+        {/* The layout lives in this wrapper, not on the cell: a table cell ignores flex and gap. In RTL,
+            justify-end puts the buy button on the left edge of every row, so the column lines up. */}
+        <div className="flex items-center justify-end gap-2">
+          {o.datasheet_url && o.datasheet_url !== partDatasheet && (
+            <a href={o.datasheet_url} target="_blank" rel="noopener noreferrer" className="btn-quiet shrink-0">
+              <FileText className="size-4" aria-hidden />
+              دیتاشیت
+            </a>
+          )}
+          <OfferLink offer={o} className="max-sm:flex-1" />
+        </div>
       </td>
     </tr>
   );

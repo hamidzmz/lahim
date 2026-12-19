@@ -9,6 +9,7 @@ import { SHOP_NAMES } from "@/lib/labels";
 import { AuthBadge } from "./auth-badge";
 import { quotes } from "@/lib/quote";
 import { AddToList } from "./add-to-list";
+import { OfferLink } from "./offer-link";
 
 const PRESETS = [1, 10, 50, 100];
 
@@ -95,6 +96,7 @@ export function QuantityCalculator({
                     هر عدد <span className="num">{formatToman(q.unitPrice)}</span>
                   </span>
                 </span>
+                <OfferLink offer={q.offer} />
               </li>
             );
           })}

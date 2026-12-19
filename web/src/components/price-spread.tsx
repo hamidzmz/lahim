@@ -6,6 +6,7 @@ import { formatAgo, formatDate, formatNumber, formatTickToman, formatToman, toFa
 import { AUTH_NAMES, BAND_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES } from "@/lib/labels";
 import { buildSpread, dodgeRows, fraction, niceTicks, type Lane, type LaneId, type SpreadPoint } from "@/lib/spread-layout";
 import { AuthBadge, AuthIcon } from "./auth-badge";
+import { OfferLink } from "./offer-link";
 
 /**
  * Price spread: one lane per authenticity class (original, copy, unknown) plus a lane for flagged prices, every
@@ -37,6 +38,10 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
   const dots = useRef(new Map<string, HTMLButtonElement>());
   const [width, setWidth] = useState(640);
   const [active, setActive] = useState<SpreadPoint | null>(null);
+  // A click or Enter pins the readout so the pointer can travel to its shop link without the selection
+  // changing on the way; hover only previews while nothing is pinned. Escape, a click on empty plot space,
+  // or moving with the keyboard unpins.
+  const [pinned, setPinned] = useState(false);
   const [focusKey, setFocusKey] = useState<string | null>(null);
 
   useEffect(() => {
@@ -67,6 +72,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
 
   function go(lane: Lane, point: SpreadPoint) {
     setFocusKey(point.key);
+    setPinned(false);
     setActive(point);
     dots.current.get(point.key)?.focus();
   }
@@ -104,7 +110,10 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
       if (!next) return;
       const here = lane.points[pi].price;
       go(next, next.points.reduce((a, b) => (Math.abs(b.price - here) < Math.abs(a.price - here) ? b : a)));
-    } else if (e.key === "Escape") setActive(null);
+    } else if (e.key === "Escape") {
+      setActive(null);
+      setPinned(false);
+    }
     else return;
     e.preventDefault();
   }
@@ -167,7 +176,7 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                 className="relative"
                 style={{ height: plotH }}
                 onPointerMove={(e) => {
-                  if (e.pointerType !== "mouse") return;
+                  if (e.pointerType !== "mouse" || pinned) return;
                   const p = nearest(e, lane, 16);
                   if (p) setActive(p);
                 }}
@@ -176,7 +185,8 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                   if (p) {
                     setActive(p);
                     setFocusKey(p.key);
-                  }
+                    setPinned(true);
+                  } else setPinned(false);
                 }}
               >
                 {ticks.map((t) => (
@@ -220,12 +230,14 @@ export function PriceSpread({ offers }: { offers: Offer[] }) {
                       }}
                       onFocus={() => {
                         setFocusKey(p.key);
+                        setPinned(false);
                         setActive(p);
                       }}
                       onClick={(e) => {
                         // Enter or Space on a focused dot; pointer presses are handled by the lane.
                         e.stopPropagation();
                         setActive(p);
+                        setPinned(true);
                       }}
                     >
                       <span
@@ -289,6 +301,7 @@ function Readout({ point }: { point: SpreadPoint }) {
       </span>
       {point.lane !== "flag" && <AuthBadge authenticity={o.authenticity} />}
       <span className="text-xs text-ink-3">{facts.join(" · ")}</span>
+      <OfferLink offer={o} />
       {o.price_flag && <span className="w-full text-xs text-flag">{PRICE_FLAG_TEXT[o.price_flag]}</span>}
     </div>
   );
