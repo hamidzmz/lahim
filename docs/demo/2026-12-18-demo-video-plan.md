@@ -10,7 +10,7 @@ Narration is in English with the Persian words you point at on screen. If you wa
 
 The numbers in the script match the snapshot **after** these steps. Without them some scenes show different results.
 
-1. **Data state.** Everything below was checked on 2026-12-19 against the live site and the snapshot of 2026-12-17 (51,115 offers). The branches are merged and the site is live at `https://lahim.hirasatech.ir`; record from that address. A fresh full crawl is running (see `docs/SCRAPING_PLAN.md`, "Full run"). When its snapshot goes live, prices, counts and some group names on screen change: re-run `python -X utf8 scripts/demo_evidence.py` and `node scripts/demo-screenshots.mjs`, read every row marked CHANGED in `docs/demo/evidence/claims.md`, and update the numbers in the "Say" lines. Record either entirely before or entirely after the switch, never across it.
+1. **Data state.** Everything below was checked on 2026-12-19 against the live site and the snapshot of 2026-12-19 (103,313 offers from the new full crawl; skytech is partial). The site is live at `https://lahim.hirasatech.ir`; record from that address. The previous snapshot (2026-12-17, 51,115 offers) is replaced. After any later snapshot goes live, prices, counts and some group names on screen change: re-run `python -X utf8 scripts/demo_evidence.py` and `node scripts/demo-screenshots.mjs`, read every row marked CHANGED in `docs/demo/evidence/claims.md`, and update the numbers in the "Say" lines. Record either entirely before or entirely after the switch, never across it.
 2. Evidence folder: `docs/demo/evidence/claims.md` (every number, its source, and OK / CHANGED) and `artifacts/demo-evidence/<date>/INDEX.md` (25 screenshots, one per scene, with the caption for each). The screenshots are not committed; the script retakes them in about two minutes.
 3. Browser: Chrome, 1440x900, zoom 100%, bookmarks bar hidden, one window. Right-to-left is the product, so do not translate the page.
 4. Files to have ready in one folder (all are in the repo; all five were imported on the live site on 2026-12-19):
@@ -54,7 +54,7 @@ The numbers in the script match the snapshot **after** these steps. Without them
   - Full numbers and sources: `docs/demo/evidence/claims.md`.
 - **Check before you say it:** open each saved file or page and read the number off it before you record. The label "wrong merge" is a hand label of mine; say "I labelled", not "Torob admits".
 
-### 0:30 to 1:00. Why this market (screen: Lahim home page, the line "۵۱٬۱۱۵ قیمت از ۷ فروشگاه")
+### 0:30 to 1:00. Why this market (screen: Lahim home page, the line "۱۰۳٬۳۱۳ قیمت از ۷ فروشگاه")
 
 - **Show:** the home page, then the category bar.
 - **Say:** "I chose electronic parts for three reasons. First, there is an objective answer to 'is this the same product': the part number and the package. Second, the buyer is concrete: a repair technician who has a part number in hand and needs to know who has it, whether it is original or a copy, and what one piece really costs. Third, they rarely buy one part. They buy a list. So I built Lahim: seven Iranian shops, fifty-one thousand prices, one page per real part."
@@ -64,12 +64,12 @@ The numbers in the script match the snapshot **after** these steps. Without them
 
 1. Type `IRF3205` in the search box, show the suggestions, press Enter. One result group: **IRF3205, TO-220**.
 2. Open it. Point at, in this order:
-   - the **three separate price lines**: original, copy, unknown. "These are never blended into one 'from' price. A copy at 54 thousand next to an original at 103 thousand is two different decisions."
+   - the **three separate price lines**: original, copy, unknown. "These are never blended into one 'from' price. A copy at 54 thousand next to an original at 104 thousand is two different decisions."
    - **price per piece**, and a pack offer whose price was divided by its pack size.
    - the **offers table**: shop, seller, stock, minimum order, price tiers, the crawl date on each row.
-   - a **flagged price**: the IRF3205 page has none, so open `NE555` / `555 · DIP` (7 flagged offers, for example giga at 8,030 toman while the median trusted price in stock is 46,590): the price is struck through, marked "قیمت مشکوک", it is never the cheapest, and its button is the neutral «مشاهده» instead of the blue «خرید». "Marked, never chosen as the cheapest."
+   - a **flagged price**: the IRF3205 page has none, so open `NE555` / `555 · DIP` (5 flagged offers, for example giga at 8,030 toman while the median trusted price in stock is 46,590): the price is struck through, marked "قیمت مشکوک", it is never the cheapest, and its button is the neutral «مشاهده» instead of the blue «خرید». "Marked, never chosen as the cheapest."
    - the **quantity calculator**, the datasheet link, and the buy button on every offer row (the same short button in the calculator rows): "buying happens on the shop's own site; Lahim never touches the cart."
-   - the **price spread chart**, best shown on `Arduino Uno` (28 offers): one row per class (original 14, copy 1, unknown 12) and a flagged row; click a dot to see the shop, price and its buy button. Say: "every offer is a dot, classes are never mixed, the suspicious price sits in its own row." (About 15 seconds.)
+   - the **price spread chart**, best shown on `Arduino Uno` (37 offers): one row per class (original, copy, unknown) and a flagged row; click a dot to see the shop, price and its buy button. Say: "every offer is a dot, classes are never mixed, the suspicious price sits in its own row." (About 15 seconds.)
 3. Add the part to **لیست من** (my list). "A list I can turn into an order later."
 
 Say: "One part, one page. Original, copy and unknown are separate. Every price is per piece and carries the date it was read. A suspicious price is shown but never offered as the cheapest."
@@ -78,7 +78,7 @@ Say: "One part, one page. Original, copy and unknown are separate. Every price i
 
 Show only the result list each time, 6 to 7 seconds each:
 
-- `ESP32` (127 results): "30-pin and 38-pin boards are different parts, so they are different pages; the ESP32-S3 and the ESP32-C3 are different silicon." The first result is the board with an unlisted pin count (13 offers), then the 38-pin board (11), the S3 (18) and the C3 (11); scroll once to show the 30-pin page, which exists.
+- `ESP32` (152 results): "30-pin and 38-pin boards are different parts, so they are different pages; the ESP32-S3 and the ESP32-C3 are different silicon." The first result is the board with an unlisted pin count (16 offers), then the S3 (23), the 38-pin board (10) and the C3 (11); scroll to show the 30-pin page, which exists.
 - `ATMEGA328P`: "The DIP and the TQFP are different packages. They do not fit the same socket, so they are two pages."
 - `LM2596`: "The module, the chip, and the high-voltage LM2596HV are three different things."
 - `1N4007`: "Through-hole and surface-mount: two pages, instead of dozens."
@@ -88,8 +88,8 @@ Say: "The rule is simple and written down: manufacturer prefixes and suffixes do
 ### 2:30 to 3:50. The parts list (screen: **لیست قطعات و ارزان‌ترین خرید**, `/list`) (this is the scene to rehearse most)
 
 1. **Paste.** Click an example chip ("نمونه: تعمیر منبع تغذیه"). Show the three authenticity choices: any, no copies, originals only. Press **محاسبهٔ ارزان‌ترین خرید**.
-2. **Result.** Say: "For this power-supply list of nine lines, buying every item at its cheapest shop costs 731,700 toman across three shops, because each shop adds shipping. The plan Lahim picks costs 522,900 toman, all from one shop. It adds the shipping per shop, shows it as an assumption, and says why each line was chosen." Point at the shipping line, the free-shipping threshold note, and the unavailable lines.
-3. **Switch to originals only.** "Same list, originals only: 654,768 toman across two shops, and it tells you which two lines no shop has as an original. The policy is a visible choice, not a hidden default."
+2. **Result.** Say: "For this power-supply list of nine lines, buying every item at its cheapest shop costs 725,400 toman across three shops, because each shop adds shipping. The plan Lahim picks costs 516,600 toman, all from one shop. It adds the shipping per shop, shows it as an assumption, and says why each line was chosen." Point at the shipping line, the free-shipping threshold note, and the unavailable lines.
+3. **Switch to originals only.** "Same list, originals only: 661,884 toman across two shops, and it tells you which line no shop has as an original. The policy is a visible choice, not a hidden default."
 4. **Upload.** Open the **بارگذاری فایل** tab. Drag in `01_fa_invoice.xlsx`.
    - Show **step 2, the columns**: header found on row 3 below a merged title; "ردیف / شرح کالا / تعداد" detected; the total row skipped; quantities written in Persian digits read correctly.
    - Say: "Real files are messy. The importer finds the header row, the part column and the quantity column by looking at the headers and at what is in the cells. You can correct any column before calculating."
@@ -170,7 +170,7 @@ Do not claim: that Lahim has accounts, a cart, payments, price history, live sto
 ## 5. If something goes wrong while recording
 
 - A search is slow or a page is empty: reload once. The API caches nothing, but the snapshot is local, so it should answer in under a second.
-- The plan shows different totals from the script: read the numbers off the screen, not from this file. The figures here (731,700 and 522,900 for the first example with "any"; 654,768 with originals only) come from the snapshot of 17 December 2026 and change if the snapshot changes.
+- The plan shows different totals from the script: read the numbers off the screen, not from this file. The figures here (725,400 and 516,600 for the first example with "any"; 661,884 with originals only) come from the snapshot of 19 December 2026 and change if the snapshot changes.
 - Shop photos missing: the image proxy needs a direct connection to the Iranian shop hosts. Record on this PC, not on a server abroad.
 - A Torob page you saved looks different from your notes: say less, not more.
 
