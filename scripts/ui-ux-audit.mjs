@@ -539,6 +539,19 @@ async function main() {
       check("Quantity preset toggles aria-pressed", (await c.ev(`document.querySelectorAll('section button[aria-pressed=true]').length`)) >= 1);
     }
 
+    // Price spread chart: lanes per class, one tab stop, 24px targets, arrow keys, readout, Escape.
+    const chart = await c.ev(`(()=>{const s=document.getElementById('spread-h')?.closest('section');if(!s)return null;const b=[...s.querySelectorAll('button')];return {dots:b.length,stops:b.filter(x=>x.tabIndex===0).length,small:b.filter(x=>{const r=x.getBoundingClientRect();return r.width<24||r.height<24}).length,lanes:s.querySelectorAll('[role=group] > div.mb-2').length,noLabel:b.filter(x=>!x.getAttribute('aria-label')).length}})()`);
+    if (chart) {
+      check("Spread chart: dots are buttons with an accessible name, 24px targets, one tab stop", chart.dots >= 3 && chart.noLabel === 0 && chart.small === 0 && chart.stops === 1, chart);
+      await c.ev(`document.getElementById('spread-h').closest('section').querySelector('button').focus()`);
+      const idle = await c.ev(`document.getElementById('spread-h').closest('section').querySelector('[aria-live]').textContent`);
+      await press("ArrowLeft");
+      const moved = await c.ev(`(()=>{const s=document.getElementById('spread-h').closest('section');return {label:document.activeElement.getAttribute('aria-label'),readout:s.querySelector('[aria-live]').textContent,pressed:document.activeElement.getAttribute('aria-pressed')}})()`);
+      check("Spread chart: arrow key moves focus and the readout names the shop and price", !!moved.label && moved.pressed === "true" && moved.readout !== idle && /تومان/.test(moved.readout), moved);
+      await press("Escape");
+      check("Spread chart: Escape clears the readout", (await c.ev(`document.getElementById('spread-h').closest('section').querySelector('[aria-live]').textContent`)) === idle);
+    } else record("interactive", "Price spread chart", "warn", "part has fewer than three prices or a spread under 5%");
+
     // Offers table: filters, sort dropdown, out-of-stock checkbox.
     const rowsAll = await c.ev(`document.querySelectorAll('#offers-h ~ div table tbody tr, #offers-h ~ * tbody tr').length||document.querySelectorAll('table tbody tr').length`);
     await click(`[...document.querySelectorAll('[role=group][aria-label="اصالت"] button')].find(b=>b.textContent.includes('اصل'))`);

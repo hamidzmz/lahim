@@ -230,10 +230,10 @@ pending (waits for verifier run 2 and the owner)
 - **Branch**: `feat/price-spread-chart` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-price-spread-chart.md`
 - **Spec Reference**: `docs/specs/2026-12-18-price-spread-chart-spec.md`
-- **Status**: DESIGN VALIDATED on 2026-12-18 (owner chose the recommended option for Q1 to Q5; recorded in the spec, section 10). Implementation waits for the owner's explicit go-ahead.
-- **Authorized-By**: pending
-- **Authorization-Date**: pending
-- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a researched plan and spec first, to validate before implementation.
+- **Status**: IN_PROGRESS (implemented on branch `claude/deploy-nginx-docker-74b5c4`, uncommitted; verifier not run)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "Build it", answering "Build the approved lane-based price chart now?" after the assistant recommended option B (hand-built, no Recharts) for the 1 GB server. The spec's Q1 had chosen Recharts through shadcn with option B as the fallback; the owner's "Build it" followed that stated deviation.
 
 ## 1. Business Intent and Scope
 
@@ -246,17 +246,17 @@ Reuses the part endpoint and `Offer` type, the offers table, the authenticity to
 ## 3. Implementation Steps
 
 - [x] Owner validated the spec and chose the recommended option for Q1 to Q5 (2026-12-18).
-- [ ] Prototype: Recharts scatter with the shadcn wrapper; confirm keyboard behavior and measure the bundle against the budget (fall back to option B if it fails).
-- [ ] `layoutSpread` pure function and tests (per-lane median and range, flagged excluded, dodge, 1-2-5 ticks, log or linear rule).
-- [ ] Chart component, tooltip, legend, summary lines, caption with crawl date, empty and small states.
-- [ ] Offers-table linking (anchors, highlight, filter sync).
-- [ ] Palette validation with the dataviz script; record the result.
-- [ ] Extend `scripts/ui-ux-audit.mjs` with the chart checks.
+- [x] Option B chosen instead of a Recharts prototype (hand-built, no new runtime dependency; `/part/[key]` is 9.85 kB, 177 kB first load in `next build`).
+- [x] `web/src/lib/spread-layout.ts` (`buildSpread`, `niceTicks`, `dodgeRows`, `fraction`, `median`) and `formatTickToman`; `vitest@3` added as a dev dependency (vitest 5 needs `@types/node` 22+); 17 unit tests pass (`npx vitest run`). The log-axis rule uses the span of all drawn dots, flagged included, not only trusted ones, so a placeholder price far away cannot crush the trusted dots.
+- [x] `web/src/components/price-spread.tsx`: lanes per class plus flagged lane, trusted range bar, median tick, ring on the cheapest, per-lane summary text, crawl-date caption, one tab stop with arrow keys (right arrow = cheaper, in RTL), Home/End, Escape, 24px hit targets, a readout panel instead of a floating tooltip. Simplifications against the spec: lane labels sit above each lane on every width; the cheapest is named in the lane's summary line instead of a label beside the dot; no floating tooltip (the readout is the touch-friendly equivalent).
+- [ ] Offers-table linking (anchors, highlight, filter sync). NOT DONE; a follow-up change.
+- [ ] Palette validation with the dataviz script; record the result. NOT DONE (the dots reuse the existing authenticity mark tokens).
+- [x] `scripts/ui-ux-audit.mjs` has four chart checks in phase 2 (syntax checked with `node --check`; the full audit has NOT been run).
 - [ ] Independent verifier run; `REVIEW.md` entry; merge only on the owner's instruction.
 
 ## 4. Verification Gate (Verifier Agent)
 
-pending (nothing implemented)
+pending. Local evidence so far, not a verdict: `npx tsc --noEmit` ok, `npx eslint src` clean, `npx vitest run` 17 passed, `npm run build` ok; browser check of `/part/board:Arduino Uno` at 1280 and 390 wide (28 dots in four lanes, arrow keys move focus, readout updates, no overflow inside the chart, no hydration error on a fresh load). Known unrelated finding: a fixed-position hidden text input from the offers sort select sits at left -29px and gives the page 29px of horizontal scroll at 390 wide.
 
 ## 5. Review and Merge Readiness
 

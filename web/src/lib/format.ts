@@ -52,6 +52,13 @@ export function formatTomanShort(value: number): string {
   return formatToman(value);
 }
 
+/** Chart axis tick: ۵۰ هزار, ۲ میلیون; under a thousand the plain figure. */
+export function formatTickToman(value: number): string {
+  if (value >= 1_000_000) return `${formatDecimal(value / 1_000_000)} میلیون`;
+  if (value >= 1_000) return `${formatNumber(Math.round(value / 1_000))} هزار`;
+  return formatToman(value);
+}
+
 const relative = new Intl.RelativeTimeFormat("fa-IR", { numeric: "auto" });
 
 export function formatAgo(iso: string | null | undefined, now: Date = new Date()): string {

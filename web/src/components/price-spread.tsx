@@ -1,95 +1,247 @@
+"use client";
+
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Offer } from "@/lib/api";
-import { formatDecimal, formatToman } from "@/lib/format";
-import { SHOP_NAMES, authBand } from "@/lib/labels";
+import { formatAgo, formatDate, formatNumber, formatTickToman, formatToman, toFaDigits } from "@/lib/format";
+import { AUTH_NAMES, BAND_NAMES, PRICE_FLAG_TEXT, SHOP_NAMES } from "@/lib/labels";
+import { buildSpread, dodgeRows, fraction, niceTicks, type Lane, type LaneId, type SpreadPoint } from "@/lib/spread-layout";
+import { AuthBadge, AuthIcon } from "./auth-badge";
 
 /**
- * Every in-stock offer as one tick on a shared price scale, coloured by authenticity. Flagged prices are
- * drawn hollow and outside the trusted range, so the "cheapest" a shop advertises can be seen for what it is.
- * Log scale: copy and original prices often differ by 5-20x.
+ * Price spread: one lane per authenticity class (original, copy, unknown) plus a lane for flagged prices, every
+ * in-stock offer as a dot on a shared per-piece price axis. A class never shares a lane, a range or a median
+ * with another (L2). Layout rules and the research behind them: docs/specs/2026-12-18-price-spread-chart-spec.md.
+ * Hand-built (no chart library): the page must stay light on a 1 GB server and on phones.
  */
-const COLOR = { orig: "var(--color-orig-mark)", copy: "var(--color-copy-mark)", unk: "var(--color-unk-mark)" } as const;
+const COLOR: Record<LaneId, string> = {
+  orig: "var(--color-orig-mark)",
+  copy: "var(--color-copy-mark)",
+  unk: "var(--color-unk-mark)",
+  flag: "var(--color-flag)",
+};
+const HIT = 24; // px: touch and pointer target around a 12px dot
+const DOT = 12;
+const ROW = 14; // px between dodge rows
+const EDGE = 3; // % kept free at both ends of the axis
+
+function laneName(id: LaneId): string {
+  return id === "flag" ? "قیمت مشکوک" : BAND_NAMES[id];
+}
 
 export function PriceSpread({ offers }: { offers: Offer[] }) {
-  const points = offers.filter((o) => o.in_stock && o.unit_price_toman && o.unit_price_toman > 0);
-  if (points.length < 3) return null;
-  const prices = points.map((o) => o.unit_price_toman!);
-  const lo = Math.min(...prices);
-  const hi = Math.max(...prices);
-  if (hi / lo < 1.05) return null;
-  const trusted = points.filter((o) => !o.price_flag).map((o) => o.unit_price_toman!).sort((a, b) => a - b);
-  const median = trusted.length ? trusted[Math.floor(trusted.length / 2)] : null;
-  const x = (p: number) => 2 + (96 * Math.log(p / lo)) / Math.log(hi / lo); // percent, RTL handled by flipping
-  const ratio = trusted.length ? trusted[trusted.length - 1] / trusted[0] : 1;
+  const model = buildSpread(offers);
+  const drawn = model !== null; // the measured box only exists while the chart is drawn
+  const box = useRef<HTMLDivElement>(null);
+  const dots = useRef(new Map<string, HTMLButtonElement>());
+  const [width, setWidth] = useState(640);
+  const [active, setActive] = useState<SpreadPoint | null>(null);
+  const [focusKey, setFocusKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const read = () => setWidth(el.clientWidth || 640);
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [drawn]);
+
+  if (!model) return null;
+  const { lanes, lo, hi, log, lastSeen } = model;
+  // % from the right edge, rounded so the server and the browser print the same string (hydration)
+  const pos = (price: number) => Math.round((EDGE + (100 - 2 * EDGE) * fraction(price, lo, hi, log)) * 100) / 100;
+  const ticks = niceTicks(lo, hi, log, width < 520 ? 4 : 6);
+  const startKey = focusKey ?? lanes[0].points[0].key;
+
+  // Per-lane dodge rows in pixels.
+  const rowsByKey = new Map<string, number>();
+  const rowCount = new Map<LaneId, number>();
+  for (const lane of lanes) {
+    const rows = dodgeRows(lane.points.map((p) => (pos(p.price) / 100) * width), DOT + 2, 4);
+    lane.points.forEach((p, i) => rowsByKey.set(p.key, rows[i]));
+    rowCount.set(lane.id, Math.max(...rows) + 1);
+  }
+
+  function go(lane: Lane, point: SpreadPoint) {
+    setFocusKey(point.key);
+    setActive(point);
+    dots.current.get(point.key)?.focus();
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    const li = lanes.findIndex((l) => l.points.some((p) => p.key === startKey));
+    if (li < 0) return;
+    const lane = lanes[li];
+    const pi = lane.points.findIndex((p) => p.key === startKey);
+    // The axis runs right to left: the right arrow goes to a cheaper dot, the left arrow to a dearer one.
+    if (e.key === "ArrowRight") go(lane, lane.points[Math.max(0, pi - 1)]);
+    else if (e.key === "ArrowLeft") go(lane, lane.points[Math.min(lane.points.length - 1, pi + 1)]);
+    else if (e.key === "Home") go(lane, lane.points[0]);
+    else if (e.key === "End") go(lane, lane.points[lane.points.length - 1]);
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const next = lanes[li + (e.key === "ArrowDown" ? 1 : -1)];
+      if (!next) return;
+      const here = lane.points[pi].price;
+      go(next, next.points.reduce((a, b) => (Math.abs(b.price - here) < Math.abs(a.price - here) ? b : a)));
+    } else if (e.key === "Escape") setActive(null);
+    else return;
+    e.preventDefault();
+  }
 
   return (
     <section aria-labelledby="spread-h" className="rounded-[var(--radius-label)] border border-line bg-label p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="spread-h" className="font-extrabold text-ink">
-          بازهٔ قیمت هر عدد
-        </h2>
-        {ratio >= 1.5 && (
-          <p className="text-sm text-ink-2">
-            گران‌ترین قیمت معتبر{" "}
-            <b className="num text-ink">{formatDecimal(ratio)}</b> برابر
-            ارزان‌ترین است
-          </p>
-        )}
-      </div>
-      {/* The axis runs right-to-left like the page: cheapest on the right. */}
-      <div className="relative mt-5 h-14" role="img" aria-label={`قیمت‌ها از ${formatToman(lo)} تا ${formatToman(hi)} تومان`}>
-        <div className="absolute inset-x-0 top-7 h-px bg-line-strong" />
-        {median != null && (
-          <>
-            <div className="absolute top-2 h-10 w-px bg-ink" style={{ right: `${x(median)}%` }} aria-hidden />
-            <span className="absolute top-1.5 whitespace-nowrap text-[0.8125rem] font-bold text-ink" style={{ right: `calc(${x(median)}% + 6px)` }}>
-              میانه
-            </span>
-          </>
-        )}
-        {points.map((o, i) => {
-          const band = authBand(o.authenticity);
-          const flagged = !!o.price_flag;
+      <h2 id="spread-h" className="font-extrabold text-ink">
+        بازهٔ قیمت هر عدد
+      </h2>
+      <p className="mt-0.5 text-xs text-ink-3">
+        قیمت هر عدد به تومان، فقط پیشنهادهای موجود، در زمان بررسی {formatDate(lastSeen)}
+        {log && "؛ مقیاس لگاریتمی"}
+      </p>
+
+      <div ref={box} role="group" aria-label="نمودار قیمت هر عدد؛ با کلیدهای جهت‌دار بین نقطه‌ها بروید" onKeyDown={onKeyDown} className="mt-3">
+        {lanes.map((lane) => {
+          const rows = rowCount.get(lane.id) ?? 1;
+          const plotH = 28 + (rows - 1) * ROW;
+          const rowY = (r: number) => 14 + r * ROW;
           return (
-            <span
-              key={`${o.url}-${o.seller}-${i}`}
-              title={`${SHOP_NAMES[o.shop] ?? o.shop}${o.seller ? ` · ${o.seller}` : ""}: ${formatToman(o.unit_price_toman)} تومان`}
-              className="absolute top-[22px] size-3 -translate-y-px rounded-full"
-              style={{
-                right: `calc(${x(o.unit_price_toman!)}% - 6px)`,
-                background: flagged ? "var(--color-label)" : COLOR[band],
-                border: `2px solid ${flagged ? "var(--color-flag)" : "var(--color-label)"}`,
-                boxShadow: flagged ? "none" : "0 0 0 1px rgb(17 24 39 / 0.15)",
-              }}
-            />
+            <div key={lane.id} className="mb-2">
+              <div className="flex flex-wrap items-center gap-x-2 text-sm">
+                {lane.id === "flag" ? (
+                  <span className="inline-flex items-center gap-1.5 font-bold text-flag">
+                    <span className="size-3 rounded-full border-2 border-flag bg-label" aria-hidden />
+                    {laneName(lane.id)}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+                    <AuthIcon band={lane.id} className="size-4" />
+                    {laneName(lane.id)}
+                  </span>
+                )}
+                <span className="text-xs text-ink-3">{toFaDigits(lane.points.length)} پیشنهاد</span>
+              </div>
+              <p className="text-xs leading-5 text-ink-2">
+                {lane.id === "flag" ? (
+                  <>
+                    در محاسبهٔ ارزان‌ترین و میانه نیامد؛{" "}
+                    {lane.min === lane.max ? formatToman(lane.min) : `از ${formatToman(lane.min)} تا ${formatToman(lane.max)}`}
+                  </>
+                ) : lane.min === lane.max ? (
+                  <>
+                    <span className="num font-semibold text-ink">{formatToman(lane.min)}</span> در{" "}
+                    {SHOP_NAMES[lane.points[0].offer.shop] ?? lane.points[0].offer.shop}
+                  </>
+                ) : (
+                  <>
+                    از <span className="num font-semibold text-ink">{formatToman(lane.min)}</span> تا{" "}
+                    <span className="num font-semibold text-ink">{formatToman(lane.max)}</span>
+                    {lane.points.length > 1 && (
+                      <>، میانه <span className="num font-semibold text-ink">{formatToman(lane.median)}</span></>
+                    )}
+                    {lane.cheapest && <>؛ ارزان‌ترین در {SHOP_NAMES[lane.cheapest.offer.shop] ?? lane.cheapest.offer.shop}</>}
+                  </>
+                )}
+              </p>
+              <div className="relative" style={{ height: plotH }}>
+                {ticks.map((t) => (
+                  <div key={t} className="absolute inset-y-0 w-px bg-line" style={{ right: `${pos(t)}%` }} aria-hidden />
+                ))}
+                {lane.id !== "flag" && lane.points.length > 1 && (
+                  <>
+                    <div
+                      className="absolute h-1 rounded-full bg-line-strong"
+                      style={{ top: rowY(0) - 2, right: `${pos(lane.min)}%`, left: `${100 - pos(lane.max)}%` }}
+                      aria-hidden
+                    />
+                    <div className="absolute inset-y-0 w-px bg-ink" style={{ right: `${pos(lane.median!)}%` }} aria-hidden />
+                  </>
+                )}
+                {lane.points.map((p) => {
+                  const isCheapest = lane.cheapest?.key === p.key;
+                  const isActive = active?.key === p.key;
+                  const flagged = lane.id === "flag";
+                  return (
+                    <button
+                      key={p.key}
+                      type="button"
+                      ref={(el) => {
+                        if (el) dots.current.set(p.key, el);
+                        else dots.current.delete(p.key);
+                      }}
+                      tabIndex={p.key === startKey ? 0 : -1}
+                      aria-label={`${SHOP_NAMES[p.offer.shop] ?? p.offer.shop}، ${formatToman(p.price)} تومان، ${flagged ? "قیمت مشکوک" : AUTH_NAMES[p.offer.authenticity]}`}
+                      aria-pressed={isActive}
+                      className="absolute grid place-items-center rounded-full outline-none focus-visible:[&>span]:outline focus-visible:[&>span]:outline-2 focus-visible:[&>span]:outline-offset-2 focus-visible:[&>span]:outline-brand"
+                      style={{ width: HIT, height: HIT, right: `calc(${pos(p.price)}% - ${HIT / 2}px)`, top: rowY(rowsByKey.get(p.key) ?? 0) - HIT / 2 }}
+                      onMouseEnter={() => setActive(p)}
+                      onFocus={() => {
+                        setFocusKey(p.key);
+                        setActive(p);
+                      }}
+                      onClick={() => setActive(p)}
+                    >
+                      <span
+                        className="block rounded-full"
+                        style={{
+                          width: DOT,
+                          height: DOT,
+                          background: flagged ? "var(--color-label)" : COLOR[lane.id],
+                          border: `2px solid ${flagged ? "var(--color-flag)" : "var(--color-label)"}`,
+                          boxShadow: isActive
+                            ? "0 0 0 2px var(--color-brand)"
+                            : isCheapest
+                              ? "0 0 0 2px var(--color-ink)"
+                              : flagged
+                                ? "none"
+                                : "0 0 0 1px rgb(17 24 39 / 0.2)",
+                        }}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           );
         })}
+        <div className="relative h-5 border-t border-line-strong text-xs text-ink-3" aria-hidden>
+          {ticks.map((t) => (
+            <span key={t} className="num absolute top-1 whitespace-nowrap" style={{ right: `${pos(t)}%`, transform: "translateX(50%)" }}>
+              {formatTickToman(t)}
+            </span>
+          ))}
+        </div>
       </div>
-      <div className="flex justify-between text-xs text-ink-3">
-        <span>
-          <span className="num font-semibold text-ink-2">{formatToman(lo)}</span> تومان
-        </span>
-        <span>
-          <span className="num font-semibold text-ink-2">{formatToman(hi)}</span> تومان
-        </span>
+
+      {/* The readout is the touch-friendly text equivalent of hovering a dot. */}
+      <div aria-live="polite" className="mt-3 min-h-[3.25rem] rounded-[var(--radius-control)] bg-ground px-3 py-2 text-sm">
+        {active ? <Readout point={active} /> : <span className="text-ink-3">روی یک نقطه بزنید یا با کلیدهای جهت‌دار بروید تا فروشگاه و قیمت را ببینید.</span>}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
-        <Legend color={COLOR.orig} label="اصل" />
-        <Legend color={COLOR.copy} label="کپی" />
-        <Legend color={COLOR.unk} label="نامشخص" />
-        <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full border-2 border-flag bg-white" aria-hidden />
-          قیمت مشکوک
-        </li>
-      </ul>
+      <p className="mt-2 text-xs text-ink-3">
+        حلقهٔ تیره: ارزان‌ترین هر ردیف؛ خط عمودی تیره: میانه؛ نوار خاکستری: بازهٔ قیمت‌های معتبر.
+      </p>
     </section>
   );
 }
 
-function Legend({ color, label }: { color: string; label: string }) {
+function Readout({ point }: { point: SpreadPoint }) {
+  const o = point.offer;
+  const facts: string[] = [];
+  if (o.pack_qty > 1) facts.push(`بستهٔ ${toFaDigits(o.pack_qty)} تایی`);
+  if (o.min_qty > 1) facts.push(`حداقل سفارش ${toFaDigits(o.min_qty)}`);
+  if (o.stock_qty != null) facts.push(`موجودی ${formatNumber(o.stock_qty)}`);
+  facts.push(`بررسی ${formatAgo(o.fetched_at)}`);
   return (
-    <li className="flex items-center gap-1.5">
-      <span className="size-2.5 rounded-full" style={{ background: color }} aria-hidden />
-      {label}
-    </li>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="num text-base font-extrabold text-ink">
+        {formatToman(point.price)} <span className="text-xs font-semibold text-ink-3">تومان</span>
+      </span>
+      <span className="font-semibold text-ink-2">
+        {SHOP_NAMES[o.shop] ?? o.shop}
+        {o.seller && <> · <span dir="auto" className="[unicode-bidi:isolate]">{o.seller}</span></>}
+      </span>
+      {point.lane !== "flag" && <AuthBadge authenticity={o.authenticity} />}
+      <span className="text-xs text-ink-3">{facts.join(" · ")}</span>
+      {o.price_flag && <span className="w-full text-xs text-flag">{PRICE_FLAG_TEXT[o.price_flag]}</span>}
+    </div>
   );
 }
