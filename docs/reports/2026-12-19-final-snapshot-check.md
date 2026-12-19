@@ -77,3 +77,33 @@ characters in the files, so a few "key cut off" remarks on title-keyed pages are
   "1A" inside the model code G5NB-1A-E, "6+1PIN" read as 1 pin, and contact ratings, rounded inch sizes and MCU clock
   speeds treated as specs. Of 40 split pages the verifier sampled, 37 were correct, 2 false, 1 ambiguous (5% false). A narrow
   re-check of the fixes is recorded in `plan.md`.
+
+## Second round of fixes from the full review (same day)
+
+The owner asked for the remaining wrong merges to be fixed before release. Of the 654 flagged wrong-merge pages that can be
+traced, **389 are now changed (split or re-keyed) and 265 are untouched** (the first round changed 254). The final candidate has
+103,313 offers and 72,664 parts, 13,154 pages with 2 or more offers (was 13,337, since splitting moves single offers out).
+
+- **New rules (tests first):** capacitors of a special kind (feedthrough, trimmer, ATC high-Q RF, film) and ferrite beads, NFM
+  filters, resistor arrays and presets are no longer keyed as the plain part of the same value; a title that names SMD beats a
+  through-hole shop field (roboeq "MAX232 SMD" filed under DIP); a capacitor size is read from the maker code (CC0603); and the
+  generic split gained variant words and specs: male/female, straight/right-angle, momentary/latching, touch, pot dual/single and
+  resistance, gear-motor 1 or 2 shafts, FPC contact top/bottom, diode case SMA/SMB/SMC/DO-15/DO-201, transistor metal can,
+  camera NoIR/Wide, I2C/SPI, LED ring/strip/matrix and pixel count, header pitch and pin matrix, cable length, relay coil voltage
+  for relay model families that carry no relay word, regulator output voltage for chips, display size written "LCD 2.4",
+  channel counts written as Persian words.
+- **Control-character bug found and fixed:** an earlier edit had left backspace characters instead of word boundaries in the
+  actuator regex, so English words such as "relay" and "motor" never triggered the voltage split.
+- **Dropped after review (false splits, deliberate trade):** reviewers read the 107 pages changed by a first version and found 26
+  false splits, caused by amplifier wattage, mono/stereo, NPN/PNP, metal/plastic body and the Persian "دوبل" and "حلقه" read as
+  dual-port and ring. Those classes were removed, and the test that pinned amplifier wattage was removed with them. The
+  consequence is that amplifier modules of one chip with different power (for example TDA7492P 2x25W and 2x50W) share a page again.
+- **Evaluation:** unchanged against the first round (titles dev 4 wrong, recall 0.97; held-out 0; Torob titles 10 wrong, recall
+  0.923). One version of the voltage rule had cost 6 points of recall there and was narrowed.
+- **Independent verification:** the verifier found false splits in two rounds (CH340 read as a channel count; a "1A" inside a
+  model code; "6+1PIN"; "دو حالته" read as latching; two-pin resistors) and each was fixed with its own titles as tests.
+- **Still wrong (265 flagged pages, plus about 2,900 pages that no reviewer flagged as wrong but were only read by a model):**
+  bare-model-code chip pages whose variants are named only in words the titles do not repeat consistently (KSD thermoswitch
+  trip temperatures, HLS relay contact forms, rocker size and current, selector-switch positions and poles), capacitors whose
+  titles state no package or kind, generic-keyed accessories (cables, steel covers, adapters under a chip name), and board
+  families (owner decision 2). A rule would have to guess; none was added.
