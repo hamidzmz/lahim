@@ -56,6 +56,8 @@ Owner decision (chat of 2026-12-19, answering "Accept the last verifier verdict 
 
 After run 4 and the owner's acceptance, the owner asked for the new crawl (run 2026-12-19) to be added to the product and the grouping hand-checked. A provisional build on a scratch copy found and fixed defects specific to the new data (ickala shorthand resistors, standards and cable types read as chips, `A60KTYZ` motors, more relay models); see `docs/reports/2026-12-19-new-crawl-grouping-check.md`. **Those changes have had no independent verifier run.** Skytech is still crawling, so no snapshot was committed, pushed or deployed.
 
+Owner instructions after run 4 (chat of 2026-12-19): wait for skytech to finish before publishing; then hand-check everything for grouping and duplicates (wrong merges, wrong splits, the same product in several groups or offered twice) on the final build before any release. Crawl status at 18:35: ickala, giga, eca and roboeq finished cleanly; skytech about 2 hours from done for seven shards, `skytech-s7` possibly much longer (see `docs/reports/2026-12-19-new-crawl-grouping-check.md`).
+
 Owner waivers wanted (not separately answered): spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
 
 Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
