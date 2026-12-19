@@ -30,7 +30,8 @@ class Identity:
 # Strong accessory words: the product IS the accessory ("Uno proto shield", "case for Uno").
 _ACCESSORY = re.compile(
     r"شیلد|shield|کیس|\bcase\b|جعبه|تستر|tester|هیت ?سینک|heatsink|heat sink"
-    r"|پروگرامر|programmer|کیت آموزشی|مجموعه آموزشی|starter kit|کتاب|holder|براکت",
+    r"|پروگرامر|programmer|کیت آموزشی|مجموعه آموزشی|starter kit|کتاب|holder|براکت"
+    r"|استنسیل|stencil|فیکسچر|fixture|\bjig\b",
     re.I,
 )
 # A kit ("کیت آمپلی فایر TDA7297") is sold as a bag of parts or a kit board, never as the chip it uses.
@@ -488,6 +489,7 @@ _CAP_KINDS = [
     (re.compile(r"پلی ?پروپیلن|polypropylene|\bmkp\b"), "polypropylene"),
     (re.compile(r"سرامیک|عدسی|ceramic|mlcc|مولتی"), "ceramic"),
 ]
+_OSCILLATOR = re.compile(r"اسیلاتور|oscillator|\bosc\b|tcxo|vcxo|ocxo|اسکیلاتور", re.I)
 _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
 
 
@@ -496,6 +498,11 @@ _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(
 _NOT_A_RESISTOR = re.compile(
     r"حرارتی|\bntc\b|\bptc\b|ترمیستور|thermistor|متغیر|پتانسیومتر|ولوم|trim|(?<![\u0600-\u06FF])اری(?![\u0600-\u06FF])|\barray\b|شبکه|\bldr\b|نوری|فتو"
     r"|varistor|وریستور|ورایستور|شانت|shunt", re.I)
+
+
+_SLASH_DECIMAL = re.compile(r"(?<![\d/.])(\d)/(\d{1,2})\s*([kmr])(?![a-z])", re.I)
+# A chip size can be glued to the maker's series letters (RC0805, RT0805BRD07330K, WR12X is not one).
+_SMD_SIZE = re.compile(r"(?<!\d)(0201|0402|0603|0805|1206|1210|1812|2010|2512)(?!\d)")
 
 
 def passive_identity(title: str, package: str) -> tuple[str, float, str]:
@@ -510,15 +517,16 @@ def passive_identity(title: str, package: str) -> tuple[str, float, str]:
         return (f"resistor {value}{mult}Ω {watt + 'W' if watt else ''} {size or pkg}".replace("  ", " "),
                 0.8 if watt or size else 0.65, "shorthand resistor value parsed")
     if re.search(r"مقاومت|resistor", low) and not _NOT_A_RESISTOR.search(low):
+        low = _SLASH_DECIMAL.sub(r"\1.\2\3", low)
         m = re.search(r"(\d+(?:\.\d+)?)\s*(k|m|r|کیلو|مگا)?\s*(?:اهم|ohm|Ω)", low) or re.search(
             r"\b(\d+(?:\.\d+)?)(k|m|r)\b", low)
         watt = re.search(r"(\d+/\d+|\d+(?:\.\d+)?)\s*(?:w|وات)", low)
         if m:
             mult = {"k": "k", "کیلو": "k", "m": "M", "مگا": "M", "r": "", None: ""}[m.group(2)]
-            pkg = package or ("SMD" if re.search(r"smd|0805|0603|1206|0402", low) else "THT")
+            pkg = package or ("SMD" if re.search(r"smd", low) or _SMD_SIZE.search(low) else "THT")
             if pkg.upper() == "AXIAL":  # roboeq's own word for the through-hole resistor every other shop leaves unnamed
                 pkg = "THT"
-            size = re.search(r"\b(0402|0603|0805|1206|2512|2010)\b", low)
+            size = _SMD_SIZE.search(low)
             return (f"resistor {m.group(1)}{mult}Ω {watt.group(1) + 'W' if watt else ''} {size.group(1) if size else pkg}".replace("  ", " "),
                     0.8 if watt or size else 0.65, "resistor value parsed")
     if re.search(r"خازن|capacitor", low):
@@ -533,15 +541,33 @@ def passive_identity(title: str, package: str) -> tuple[str, float, str]:
         # A stated SMD size or the word SMD is part of the identity; a missing one is not guessed.
         size = re.search(r"\b(0201|0402|0603|0805|1206|1210|1812)\b", low)
         mount = size.group(1) if size else ("SMD" if re.search(r"\bsmd\b|اس ام دی", low) else "")
+        case = re.search(r"(?:\bcase|سایز|پکیج|size)\s*[:\-]?\s*([a-e])\b", low)
+        if kind == "tantalum" and case:
+            mount = f"{mount} case {case.group(1).upper()}".strip()
+        if kind == "electrolytic":
+            if re.search(r"بدون پلاریته|non-?polar|\bnp\b|بی ?پلار", low):
+                mount = f"{mount} non-polar".strip()
+            if re.search(r"آکسیال|axial", low):
+                mount = f"{mount} axial".strip()
+        if kind in ("polyester", "polypropylene") and re.search(r"\bx2\b|کلاس ?x2", low):
+            mount = f"{mount} X2".strip()
         if m:
             unit = {"uf": "µF", "میکرو": "µF", "nf": "nF", "نانو": "nF", "pf": "pF", "پیکو": "pF"}[m.group(2)]
             name = re.sub(r"\s+", " ", f"capacitor {kind} {m.group(1)}{unit} {rating} {mount}").strip()
             return name, 0.8 if kind and rating else 0.6, "capacitor value parsed"
     if re.search(r"کریستال|crystal", low):
         m = re.search(r"(\d+(?:\.\d+)?)\s*(mhz|مگا ?هرتز|khz|کیلو ?هرتز)", low)
-        if m:
+        if m and float(m.group(1)) > 0:
             unit = "MHz" if m.group(2).startswith(("m", "م")) else "kHz"
-            return f"crystal {m.group(1)}{unit}", 0.75, "crystal frequency parsed"
+            kind = "oscillator" if _OSCILLATOR.search(low) else "crystal"
+            if re.search(r"\bsmd\b|اس ام دی|\busm\b|(?<!\d)(?:1610|2016|2520|3225|5032|7050|3215)(?!\d)", low) or package == "SMD":
+                mount = "SMD"
+            elif re.search(r"hc-?49(?!u?s)|\bdip\b|سوزنی|پایه دار|استوانه|\bcylinder\b", low) or package in ("DIP", "THT"):
+                mount = "THT"
+            else:
+                mount = ""
+            freq = m.group(1).rstrip("0").rstrip(".") if "." in m.group(1) else m.group(1)  # 8.000 is 8
+            return f"{kind} {freq}{unit} {mount}".strip(), 0.75, "crystal frequency parsed"
     return "", 0.2, "passive not parsed"
 
 
@@ -642,6 +668,7 @@ def resolve_packages(idents: list[Identity], dominant_share: float = 0.85) -> No
                 ident.key, ident.package = f"chip:{ident.family}:{top}", top
                 ident.name = f"{ident.family} · {top}"
                 ident.reason += f"; generic SMD read as {top} (dominant SMD package of {ident.family})"
+    _split_by_spec(idents)
 
 
 # --- series whose spec decides the part ------------------------------------------------------------------
@@ -672,6 +699,25 @@ def _motor_spec(text: str) -> str:
     rpm = re.search(r"(\d+(?:\.\d+)?)\s*(?:rpm|دور)", text, re.I)
     volt = re.search(r"(\d+(?:\.\d+)?)\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I)
     return " ".join(x for x in ((f"{volt.group(1)}V" if volt else ""), (f"{rpm.group(1)}RPM" if rpm else "")) if x)
+
+
+def _servo_spec(text: str) -> str:
+    """A servo's rotation and gear material decide the part: 180 and 360 degree, plastic and metal gears."""
+    turn = "360" if re.search(r"360|continuous|چرخش کامل|مداوم|پیوسته", text, re.I) else ""
+    gear = "METAL" if re.search(r"متال|فلزی|metal", text, re.I) else ""
+    return " ".join(x for x in (turn, gear) if x)
+
+
+_INDUCTOR_VALUE = re.compile(r"(\d+(?:\.\d+)?)\s*(uh|µh|nh|mh|میکرو ?هانری|نانو ?هانری)", re.I)
+
+
+def _inductor_spec(text: str) -> str:
+    """The inductance and case size of an SMD inductor series (CD54, CDRH74R, IN10UH): the series name alone fits many."""
+    value = _INDUCTOR_VALUE.search(text)
+    unit = {"uh": "UH", "µh": "UH", "میکرو هانری": "UH", "nh": "NH", "نانو هانری": "NH", "mh": "MH"}
+    size = re.search(r"(?<!\d)(0603|0805|1008|1206|1210|1812)(?!\d)", text)
+    return " ".join(x for x in ((f"{value.group(1)}{unit.get(value.group(2).lower().replace(' ', ''), value.group(2).upper())}" if value else ""),
+                                (size.group(1) if size else "")) if x)
 
 
 _COIL_VOLTAGES = {"3", "5", "6", "9", "12", "18", "24", "48"}
@@ -708,8 +754,14 @@ _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:HD44780|ST7789V|ST7920)$"), _size_spec),
     (re.compile(r"^SCT013$"), _first(r"(\d+)\s*(?:a\b|آمپر)", "A")),  # current clamps of 10, 50 and 100 A
     (re.compile(r"^ER11-A$"), _first(r"(\d+(?:\.\d+)?)\s*(?:میلی|mm)", "MM")),  # collets of 3.175, 5, 6 and 8 mm
+    (re.compile(r"^(?:SG90|MG90S?|MG9[0-9]{2}R?|MG995)$"), _servo_spec),
+    (re.compile(r"^(?:CD(?:43|54|75|104R?|105)|CDRH(?:74R?|104R?)|IN\d+(?:UH|NH))$"), _inductor_spec),
     (re.compile(r"^PZT4$"), _dims_spec),  # piezo plates of different size
 ]
+
+
+_RELAY_WORD = re.compile(r"(?<![\u0600-\u06FF])رله(?![\u0600-\u06FF])|\brelay\b", re.I)
+_RELAY_NOT = re.compile(r"سوکت|socket|پایه رله|\bbase\b|ماژول|module|ریلی ?برد|\bkit\b", re.I)
 
 
 def _series_spec(family: str, text: str) -> str | None:
@@ -734,7 +786,7 @@ _SMD_DIODE = re.compile(
     r"|اس ام دی", re.I)
 
 
-def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
+def _identify_base(title: str, mpn: str, package: str, category: str = "") -> Identity:
     mpn = _pick_mpn(title, mpn)
     title_pkg = package or detect_package(title, mpn)
     if package == "SMD":
@@ -786,6 +838,9 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
     if mpn:
         family, pkg, conf, reason = chip_identity(mpn, title_pkg, title)
         series = _series_spec(family, clean_text(title))
+        if series is None and _RELAY_WORD.search(title) and not _RELAY_NOT.search(title):
+            coil = _coil_spec(re.sub(re.escape(family), " ", clean_text(title), flags=re.I))
+            series = coil or None
         if series is not None:
             # A series whose spec decides the part (gear motor speed, thermoswitch temperature, terminal pin count):
             # the spec joins the family, and a package word ("قابلمه" = pot can) is not a semiconductor package.
@@ -803,3 +858,85 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
                         f"{form_reason}; {reason}", attrs)
     name = title_key_text(title)
     return Identity("unknown", f"unknown:{name.lower()}", name, "", title_pkg, 0.1, "no part number and no rule matched", {})
+
+
+# --- a spec the title states and the key does not hold ------------------------------------------------------------
+# Model codes (a relay "HF7520", a thermostat "XH-W3002", a gear motor "3L20", a receiver "RXB6") are shared by variants
+# that differ in coil or supply voltage, speed, frequency, display size, current, channels or pin count. When the offers
+# of one page state different single values of the same spec, the page is split by that spec; an offer that states
+# none stays on the bare page (nothing is guessed). A range ("3-32V") or two values in one title count as not stated.
+_SPEC_CLASSES = {
+    "V": r"(\d+(?:\.\d+)?)\s*(?:vdc|vac|v|ولت)(?![a-z])",
+    "RPM": r"(\d+(?:\.\d+)?)\s*(?:rpm|دور)",
+    "MHZ": r"(\d+(?:\.\d+)?)\s*(?:mhz|مگا ?هرتز)",
+    "IN": r"(\d+(?:\.\d+)?)\s*(?:inch|اینچ|\")",
+    "A": r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:amp|آمپر|a)(?![a-z\d])",
+    "KV": r"(\d+)\s*kv(?![a-z])",
+    "CH": r"(\d+)\s*(?:channels?|کانال|ch)(?![a-z])",
+    "PIN": r"(\d+)\s*(?:pins?|پین|پایه)(?![a-z])",
+    "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
+    "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
+}
+_SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLASSES.items()}
+
+
+# A voltage or current is the defining spec of an actuator or appliance (relay coil, motor, thermostat supply), but for
+# a diode, a regulator module or a charger it is a rating or a range of the same part.
+_RATED_BY_VOLTS = re.compile(
+    r"رله|relay|موتور|motor|ترموستات|thermostat|پمپ|pump|(?<![؀-ۿ])فن(?![؀-ۿ])|fan"
+    r"|آداپتور|adapter|adaptor|منبع تغذیه|power supply|سروو|servo|acs712|سنسور جریان|ssr", re.I)
+
+
+def _spec_signature(text: str) -> dict:
+    out = {}
+    for name, pattern in _SPEC_COMPILED.items():
+        if name in ("V", "A") and not _RATED_BY_VOLTS.search(text):
+            continue
+        values = set()
+        ranged = False
+        for m in pattern.finditer(text):
+            if re.search(r"\d\s*[-~–/]\s*$", text[:m.start()]) or re.match(r"\s*[-~–]\s*\d", text[m.end():]):
+                ranged = True
+            values.add(f"{float(m.group(1)):g}")
+        if len(values) == 1 and not ranged:
+            out[name] = next(iter(values))
+    return out
+
+
+def identify(title: str, mpn: str, package: str, category: str = "") -> Identity:
+    ident = _identify_base(title, mpn, package, category)
+    if ident.form in ("chip", "module", "board"):
+        spec = _spec_signature(clean_text(title))
+        if spec:
+            ident.attrs = {**ident.attrs, "spec": spec}
+    return ident
+
+
+def _split_by_spec(idents: list[Identity]) -> None:
+    import collections
+
+    by_key: dict[str, list[Identity]] = collections.defaultdict(list)
+    for ident in idents:
+        if ident.form in ("chip", "module", "board"):
+            by_key[ident.key].append(ident)
+    for key, members in by_key.items():
+        if len(members) < 2:
+            continue
+        splitting = []
+        for name in _SPEC_CLASSES:
+            if len({m.attrs["spec"][name] for m in members if name in m.attrs.get("spec", {})}) >= 2:
+                splitting.append(name)
+        if not splitting:
+            continue
+        for m in members:
+            spec = m.attrs.get("spec", {})
+            suffix = " ".join(f"{spec[name]}{name}" for name in splitting if name in spec)
+            if not suffix:
+                continue
+            parts = m.key.split(":", 2)
+            parts[1] = f"{parts[1]} {suffix}"
+            m.key = ":".join(parts)
+            m.name = f"{m.name} {suffix}"
+            if m.family:
+                m.family = f"{m.family} {suffix}"
+            m.reason += f"; title states {suffix} while other offers of the page state another value"

@@ -596,3 +596,97 @@ def test_a_relay_voltage_in_the_model_suffix_or_written_with_a_zero_is_the_same_
 def test_relay_models_whose_suffix_voltage_differs_stay_apart():
     assert key("HJR-4102-L-05V") != key("HJR-4102-L-12V")
     assert key("G5V-1") != key("G5V-1 12V")
+
+
+# --- full hand check of every multi-offer group (2026-12-19) -----------------------------------------------------
+@pytest.mark.parametrize("a, b", [
+    ("مقاومت RES 3/9K 1206 SMD فروش عمده (بسته 5000 عددی)", "مقاومت RES 4/7K 1206 SMD فروش عمده (بسته 5000 عددی)"),
+    ("مقاومت 1/5K 1/4W", "مقاومت 1/2K 1/4W"),
+    ("مقاومت 1/8R 1/4W", "مقاومت 2/7R 1/4W"),
+])
+def test_giga_slash_decimals_keep_the_whole_value(a, b):
+    assert key(a) != key(b)
+
+
+def test_slash_decimal_is_the_decimal_value_and_a_power_fraction_is_untouched():
+    assert key("مقاومت RES 2/4K 1206 SMD") == key("مقاومت 2.4K 1206 SMD")
+    assert key("مقاومت 1/5K 1/4W") == key("مقاومت 1.5K 1/4W")
+
+
+def test_a_chip_size_inside_the_makers_code_counts():
+    assert key("Resistor RC0805 10K SMD") == key("مقاومت 10K 0805 SMD")
+    assert key("Resistor RC0805 10K SMD") != key("مقاومت 10K 1206 SMD")
+
+
+def test_crystals_oscillators_and_mounts_are_apart():
+    assert key("کریستال 8MHz HC-49 دیپ") != key("کریستال 8MHz SMD 3225")
+    assert key("کریستال 8MHz SMD 3225") != key("اسیلاتور 8MHz SMD 3225")
+    assert key("کریستال 8MHz HC-49 دیپ") == key("کریستال 8.000MHz HC-49 دیپ")
+
+
+def test_tantalum_case_letters_and_electrolytic_polarity_split_pages():
+    assert key("خازن تانتال 10uF 16V SMD سایز A") != key("خازن تانتال 10uF 16V SMD سایز B")
+    assert key("خازن الکترولیتی 100uF 25V") != key("خازن الکترولیتی بدون پلاریته 100uF 25V")
+    assert key("خازن الکترولیتی 100uF 25V") != key("خازن الکترولیتی آکسیال 100uF 25V")
+
+
+@pytest.mark.parametrize("a, b", [
+    ("رله JQX-13FF-2CA 12VDC", "رله JQX-13FF-2CA 24VDC"),
+    ("رله HLS-T91 5V", "رله HLS-T91 12V"),
+    ("رله G6RN-1 12VDC", "رله G6RN-1 24VDC"),
+])
+def test_any_relay_model_is_keyed_with_its_coil_voltage(a, b):
+    assert key(a) != key(b)
+
+
+def test_a_relay_socket_is_not_keyed_with_a_coil_voltage():
+    assert key("سوکت رله HLS-T91 12V") == key("سوکت رله HLS-T91 24V")
+
+
+def test_a_stencil_or_fixture_is_not_the_chip_it_is_made_for():
+    assert key("استنسیل تکی 75میلیمتر STENCIL T1388A/T1388B 75MM").startswith("accessory:")
+    assert key("فیکسچر بیس XC7Z010 BGA") .startswith("accessory:")
+    assert key("XC7Z010-1CLG400C").startswith("chip:")
+
+
+@pytest.mark.parametrize("a, b", [
+    ("سروو موتور MG996R 180 درجه", "سروو موتور MG996R 360 درجه چرخش کامل"),
+    ("سروو موتور MG90S دنده پلاستیکی", "سروو موتور MG90S دنده فلزی"),
+])
+def test_servos_differ_by_rotation_and_gear(a, b):
+    assert key(a) != key(b)
+
+
+@pytest.mark.parametrize("a, b", [
+    ("سلف SMD CD54 10uH", "سلف SMD CD54 100uH"),
+    ("سلف IN10UH 1206", "سلف IN10UH 1812"),
+])
+def test_inductor_series_differ_by_value_and_case(a, b):
+    assert key(a) != key(b)
+
+
+def _resolved(titles):
+    idents = [identify(t, "", "", "") for t in titles]
+    resolve_packages(idents)
+    return [i.key for i in idents]
+
+
+def test_a_page_whose_offers_state_different_single_specs_is_split_by_that_spec():
+    keys = _resolved(["ماژول گیرنده RXB6 433MHz", "ماژول گیرنده RXB6 315MHz", "گیرنده RXB6"])
+    assert keys[0] != keys[1]
+    assert "433" in keys[0] and "315" in keys[1] and "433" not in keys[2] and "315" not in keys[2]
+
+
+def test_offers_that_state_the_same_spec_or_one_that_states_none_stay_together():
+    assert len(set(_resolved(["ترموستات XH-W3002 12V", "ترموستات XH-W3002 12 ولت", "ترموستات XH-W3002 دیجیتال"]))) == 1
+
+
+def test_a_voltage_range_is_not_a_stated_spec():
+    keys = _resolved(["تقویت کننده LM358 3-32V", "تقویت کننده LM358 5V", "تقویت کننده LM358 5V"])
+    assert keys[0] == keys[1] or keys[1] == keys[2]
+    assert not any(" 32V" in k for k in keys)
+
+
+def test_other_pages_are_not_touched_by_the_spec_pass():
+    keys = _resolved(["IRF3205 TO-220", "IRF3205 TO-220 55V", "IRF3205 TO-220 55 ولت"])
+    assert len(set(keys)) == 1
