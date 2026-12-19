@@ -7,9 +7,9 @@ separate prices for original and copy, per-piece prices across pack sizes, and s
 
 ```bash
 uv sync
-./crawl_all.sh electrohertz voltatech skytech giga eca roboeq ickala   # crawl (resumable)
+CRAWL_RUN=2026-12-19 ./crawl_all.sh electrohertz voltatech skytech giga eca roboeq ickala   # fresh full crawl into data/parts-2026-12-19.db (re-run to resume)
 uv run scrapy crawl ickala -a seeds_only=1 -s JOBDIR=data/jobs/ickala_seeds   # targeted ickala crawl
-uv run python -m partscan.matching.build      # offers -> canonical parts
+uv run python -m partscan.matching.build      # offers -> canonical parts (--db for another database)
 uv run python -m partscan.search.index        # stats, price flags, full-text index
 uv run python -m partscan.matching.evaluate   # grouping quality vs. Torob (data/eval/report.json)
 uv run uvicorn partscan.api.app:app --reload  # API on http://localhost:8000

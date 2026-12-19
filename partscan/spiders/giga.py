@@ -1,20 +1,36 @@
-"""gigaelectronic.ir: public product search per seed part, product pages for variable products.
+"""gigaelectronic.ir (WooCommerce, Store API answers 403).
 
-The Store API answers 403 and robots.txt allows everything, so the classic search page
-(`/?s=<part>&post_type=product`) is the discovery route. Never logs in, adds to cart or POSTs.
+Two spiders:
+- `giga`: the whole catalog from the Yoast product sitemaps (`product-sitemap.xml`,
+  `product-sitemap2.xml`, ...; about 6 files of up to 1,000 products when last saved). Every product
+  page is parsed with `parse_product`, which yields one Offer per pack-size variant.
+- `giga_search`: the older route, one public search (`/?s=<part>&post_type=product`) per seed part.
+
+robots.txt allows everything and names `/?sitemap=1` as the sitemap. Never logs in, adds to cart or
+POSTs. One request at a time, like every other shop.
 """
 
 from __future__ import annotations
 
+import re
 from urllib.parse import quote_plus
 
 import scrapy
 
 from partscan.items import Offer
-from partscan.parsers.giga import is_product_page, matches_part, parse_product, parse_search
-from partscan.spiders.base import ShopSearchSpider
+from partscan.parsers.giga import (
+    is_product_page,
+    matches_part,
+    parse_product,
+    parse_search,
+)
+from partscan.spiders.base import ShopSearchSpider, ShopSitemapSpider
 
 MAX_PAGES = 3  # results pages per part; later pages are mostly description-only hits
+
+# Product permalinks: plain (`/?product=<slug>`) as the shop serves them today, or pretty
+# (`/product/<slug>/`) in case the permalink setting changes.
+PRODUCT_URL = re.compile(r"^https://gigaelectronic\.ir/(?:\?product=[^&#/]+|product/[^/?#]+/?)$")
 
 
 def prefer_part(offer: Offer, part: str) -> Offer:
@@ -25,8 +41,38 @@ def prefer_part(offer: Offer, part: str) -> Offer:
     return offer
 
 
-class GigaSpider(ShopSearchSpider):
+class GigaSpider(ShopSitemapSpider):
+    """Full catalog. `-a limit=N` for a pilot, `-a seeds_only=1` for seed-part slugs only."""
+
     name = "giga"
+    allowed_domains = ["gigaelectronic.ir"]
+    # sitemap_index.xml is Yoast's standard index; robots.txt names the same index as /?sitemap=1.
+    sitemap_urls = ["https://gigaelectronic.ir/robots.txt", "https://gigaelectronic.ir/sitemap_index.xml"]
+    sitemap_follow = [r"/product-sitemap\d*\.xml$", r"/sitemap_index\.xml$", r"/\?sitemap=1$"]
+    # A small WooCommerce shop: keep to the project default of one request at a time.
+    custom_settings = {
+        "DOWNLOAD_DELAY": 1.0,
+        "CONCURRENT_REQUESTS_PER_DOMAIN": 1,
+        "AUTOTHROTTLE_TARGET_CONCURRENCY": 1.0,
+    }
+
+    def is_product_url(self, url: str) -> bool:
+        return bool(PRODUCT_URL.match(url))
+
+    def category_of(self, url: str) -> str:
+        return ""  # giga URLs carry no category; the page's own category is kept on the Offer
+
+    def parse_product(self, response):
+        if not is_product_page(response.body):
+            self.logger.warning("giga: not a product page: %s", response.url)
+            return
+        yield from parse_product(response.url, response.body)
+
+
+class GigaSearchSpider(ShopSearchSpider):
+    """Seed-part search only (the route used before the sitemap crawl)."""
+
+    name = "giga_search"
     allowed_domains = ["gigaelectronic.ir"]
 
     def search_url(self, part: str) -> str:
