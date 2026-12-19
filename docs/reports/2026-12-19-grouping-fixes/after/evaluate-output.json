@@ -1,0 +1,315 @@
+﻿{
+ "torob_clusters": {
+  "offers": 798,
+  "note": "Torob recall is not reported: these offers were sampled from inside Torob's groups, so it cannot split them here. Torob splits are measured on search cards instead.",
+  "torob": {
+   "wrong_merges": 30,
+   "labelled": 668,
+   "rate": 0.045,
+   "bcubed_precision": 0.928,
+   "lenient_wrong_merges": 26,
+   "lenient_rate": 0.039
+  },
+  "ours_on_torob_titles": {
+   "wrong_merges": 10,
+   "labelled": 668,
+   "rate": 0.015,
+   "bcubed_precision": 0.971,
+   "bcubed_recall": 0.923,
+   "lenient_wrong_merges": 6,
+   "lenient_rate": 0.009
+  },
+  "per_cluster": {
+   "d_0": {
+    "name": "\u0645\u06cc\u06a9\u0631\u0648\u06a9\u0646\u062a\u0631\u0644\u0631 ATMEGA328P-AU \u067e\u06a9\u06cc\u062c SMD TQFP-32",
+    "offers": 34,
+    "wrong_merges": 3,
+    "labelled": 32,
+    "min_price": 0
+   },
+   "d_1": {
+    "name": "\u0645\u0627\u0698\u0648\u0644 \u0645\u0628\u062f\u0644 \u06a9\u0627\u0647\u0646\u062f\u0647 \u0645\u062f\u0644 DC-DC LM2596",
+    "offers": 147,
+    "wrong_merges": 6,
+    "labelled": 145,
+    "min_price": 0
+   },
+   "d_2": {
+    "name": "\u0645\u0627\u0698\u0648\u0644 ESP32 WROOM-32 \u062f\u0627\u0631\u0627\u06cc \u0628\u0644\u0648\u062a\u0648\u062b \u0648 \u0648\u0627\u06cc \u0641\u0627\u06cc \u0628\u0627 \u0645\u0628\u062f\u0644 CP2102",
+    "offers": 59,
+    "wrong_merges": 14,
+    "labelled": 28,
+    "min_price": 0
+   },
+   "d_3": {
+    "name": "\u0622\u06cc \u0633\u06cc NE555 \u0645\u062f\u0644 NE555P",
+    "offers": 92,
+    "wrong_merges": 0,
+    "labelled": 70,
+    "min_price": 0
+   },
+   "d_4": {
+    "name": "\u0645\u0627\u0633\u0641\u062a IRF3205PBF N-Channel 55 \u0648\u0644\u062a 110 \u0622\u0645\u067e\u0631",
+    "offers": 89,
+    "wrong_merges": 1,
+    "labelled": 89,
+    "min_price": 0
+   },
+   "d_5": {
+    "name": "\u0628\u0631\u062f \u0622\u0631\u062f\u0648\u06cc\u0646\u0648 \u0645\u062f\u0644 UNO R3",
+    "offers": 123,
+    "wrong_merges": 0,
+    "labelled": 123,
+    "min_price": 0
+   },
+   "d_6": {
+    "name": "\u0645\u0627\u0698\u0648\u0644 \u0634\u0627\u0631\u0698 \u0628\u0627\u062a\u0631\u06cc \u0644\u06cc\u062a\u06cc\u0648\u0645\u06cc \u062a\u06a9 \u0633\u0644\u0648\u0644 \u0628\u0647 \u0647\u0645\u0631\u0627\u0647 \u0645\u062d\u0627\u0641\u0638 \u0634\u0627\u0631\u0698 \u0648 \u062f\u0634\u0627\u0631\u0698",
+    "offers": 173,
+    "wrong_merges": 5,
+    "labelled": 100,
+    "min_price": 0
+   },
+   "d_7": {
+    "name": "\u062f\u06cc\u0648\u062f 1N4007 \u06cc\u06a9\u0633\u0648\u0633\u0627\u0632 \u06f1\u06f0\u06f0\u06f0 \u0648\u0644\u062a \u06f1 \u0622\u0645\u067e\u0631 \u0628\u0633\u062a\u0647 \u06f1\u06f0 \u0639\u062f\u062f\u06cc",
+    "offers": 71,
+    "wrong_merges": 1,
+    "labelled": 71,
+    "min_price": 0
+   },
+   "d_8": {
+    "name": "\u0645\u0642\u0627\u0648\u0645\u062a 10 \u06a9\u06cc\u0644\u0648 \u0627\u0647\u0645 1 \u0648\u0627\u062a 5 \u062f\u0631\u0635\u062f",
+    "offers": 10,
+    "wrong_merges": 0,
+    "labelled": 10,
+    "min_price": 0
+   }
+  }
+ },
+ "torob_search_splits": {
+  "0": {
+   "cards": 66,
+   "duplicate_cards": 40,
+   "duplicate_cards_same_pack": 38,
+   "worst_same_pack": [
+    [
+     "chip:ATMEGA328P:DIP",
+     1,
+     19
+    ],
+    [
+     "chip:ATMEGA328P:TQFP",
+     1,
+     8
+    ],
+    [
+     "chip:ATMEGA328P:DIP",
+     2,
+     3
+    ]
+   ]
+  },
+  "1": {
+   "cards": 71,
+   "duplicate_cards": 51,
+   "duplicate_cards_same_pack": 48,
+   "worst_same_pack": [
+    [
+     "module:LM2596 buck converter",
+     1,
+     16
+    ],
+    [
+     "module:LM2596 buck converter with display",
+     1,
+     8
+    ],
+    [
+     "module:LM2596+LM2577 buck-boost converter",
+     1,
+     8
+    ]
+   ]
+  },
+  "2": {
+   "cards": 55,
+   "duplicate_cards": 15,
+   "duplicate_cards_same_pack": 15,
+   "worst_same_pack": [
+    [
+     "board:ESP32 dev board 38-pin",
+     1,
+     7
+    ],
+    [
+     "board:ESP32 dev board 30-pin",
+     1,
+     4
+    ],
+    [
+     "board:NodeMCU ESP8266",
+     1,
+     3
+    ]
+   ]
+  },
+  "3": {
+   "cards": 52,
+   "duplicate_cards": 41,
+   "duplicate_cards_same_pack": 35,
+   "worst_same_pack": [
+    [
+     "module:NE555 pulse generator",
+     1,
+     15
+    ],
+    [
+     "chip:555:DIP",
+     1,
+     15
+    ],
+    [
+     "chip:555:SOIC",
+     1,
+     7
+    ]
+   ]
+  },
+  "4": {
+   "cards": 67,
+   "duplicate_cards": 25,
+   "duplicate_cards_same_pack": 24,
+   "worst_same_pack": [
+    [
+     "chip:IRF540N:TO-220",
+     1,
+     16
+    ],
+    [
+     "chip:IRF540:TO-220",
+     1,
+     5
+    ],
+    [
+     "chip:IRF840:TO-220",
+     1,
+     3
+    ]
+   ]
+  },
+  "5": {
+   "cards": 69,
+   "duplicate_cards": 24,
+   "duplicate_cards_same_pack": 24,
+   "worst_same_pack": [
+    [
+     "board:Arduino Nano V3",
+     1,
+     13
+    ],
+    [
+     "board:Arduino Uno R3",
+     1,
+     7
+    ],
+    [
+     "board:Arduino Mega 2560 R3",
+     1,
+     3
+    ]
+   ]
+  },
+  "6": {
+   "cards": 30,
+   "duplicate_cards": 1,
+   "duplicate_cards_same_pack": 1,
+   "worst_same_pack": [
+    [
+     "module:SW3518 fast charger 100W Type-C",
+     1,
+     2
+    ]
+   ]
+  },
+  "7": {
+   "cards": 73,
+   "duplicate_cards": 67,
+   "duplicate_cards_same_pack": 58,
+   "worst_same_pack": [
+    [
+     "chip:1N4007:DO-41",
+     1,
+     32
+    ],
+    [
+     "chip:1N4007:SMA",
+     1,
+     15
+    ],
+    [
+     "chip:1N4007:DO-41",
+     10,
+     6
+    ]
+   ]
+  },
+  "8": {
+   "cards": 65,
+   "duplicate_cards": 18,
+   "duplicate_cards_same_pack": 14,
+   "worst_same_pack": [
+    [
+     "passive:resistor 10k SMD 1206",
+     1,
+     6
+    ],
+    [
+     "passive:resistor 10k 1/4W THT",
+     1,
+     5
+    ],
+    [
+     "passive:resistor 10k SMD 0603",
+     1,
+     3
+    ]
+   ]
+  },
+  "total": {
+   "cards": 548,
+   "duplicate_cards": 282,
+   "duplicate_cards_same_pack": 257
+  }
+ },
+ "our_data": {
+  "dev": {
+   "offers": 343,
+   "labelled": 314,
+   "wrong_merges": 5,
+   "bcubed_precision": 0.977,
+   "bcubed_recall": 0.97
+  },
+  "heldout": {
+   "offers": 144,
+   "labelled": 125,
+   "wrong_merges": 1,
+   "bcubed_precision": 0.992,
+   "bcubed_recall": 0.989
+  }
+ },
+ "our_data_from_titles": {
+  "dev": {
+   "offers": 343,
+   "labelled": 314,
+   "wrong_merges": 5,
+   "bcubed_precision": 0.977,
+   "bcubed_recall": 0.97
+  },
+  "heldout": {
+   "offers": 144,
+   "labelled": 125,
+   "wrong_merges": 1,
+   "bcubed_precision": 0.992,
+   "bcubed_recall": 0.989
+  }
+ }
+}

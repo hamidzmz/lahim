@@ -64,13 +64,35 @@ _PACK = re.compile(
 )
 
 
+# "N تایی" next to these nouns counts positions or elements of one product (a 10-position DIP switch, an
+# 8-LED ring, a 12-way breaker panel), not N pieces in a pack; the price is for one piece.
+_COUNT_NOUNS = re.compile(
+    r"دیپ ?سو[ئی]?یچ|پیانویی|(?:ماژول|module).{0,40}(?:\bled\b|ال ای دی)|(?:\bled\b|ال ای دی).{0,40}(?:حلقه|مربعی|خطی|نواری|ماژول)"
+    r"|تابلو|ریسه",
+    re.I,
+)
+_PACK_WORD = re.compile(r"بسته|پک|pack|عمده|رول|bulk", re.I)
+
+
+def counts_positions(text: str) -> bool:
+    """True when the title names a product whose "N تایی" is a count of positions or elements (DIP switch, LED ring)."""
+    return bool(_COUNT_NOUNS.search(clean_text(text)))
+
+
 def pack_qty(*texts: str) -> int:
     for text in texts:
-        match = _PACK.search(clean_text(text))
-        if match:
+        text = clean_text(text)
+        bare = None
+        for match in _PACK.finditer(text):
             qty = int(next(g for g in match.groups() if g))
-            if 1 < qty <= 10000:
-                return qty
+            if not 1 < qty <= 10000:
+                continue
+            if match.group(2):  # the bare "N تایی" form: only a pack when the title does not count positions
+                bare = bare or qty
+                continue
+            return qty
+        if bare and (not _COUNT_NOUNS.search(text) or _PACK_WORD.search(text)):
+            return bare
     return 1
 
 
@@ -84,6 +106,13 @@ _PACKAGES: list[tuple[str, re.Pattern[str]]] = [
     ("TO-92", re.compile(r"\bTO-?92", re.I)),
     ("TO-247", re.compile(r"\bTO-?247", re.I)),
     ("TO-252", re.compile(r"\bTO-?252|\bDPAK", re.I)),
+    ("TO-126", re.compile(r"\bTO-?126", re.I)),
+    ("TO-263", re.compile(r"\bTO-?263|\bD2PAK", re.I)),
+    ("SOT-223", re.compile(r"\bSOT-?223", re.I)),
+    ("SOT-89", re.compile(r"\bSOT-?89", re.I)),
+    ("TO-3P", re.compile(r"\bTO-?3PE?\b", re.I)),
+    ("TO-39", re.compile(r"\bTO-?39\b", re.I)),
+    ("TO-251", re.compile(r"\bTO-?251|\bIPAK", re.I)),
     # TO-3 metal can ("قابلمه"): a different footprint from TO-220, never the same part. TO-3P is plastic.
     ("TO-3", re.compile(r"\bTO-?3\b|قابلمه", re.I)),
     ("DIP", re.compile(r"\bP?DIP|دیپ", re.I)),
@@ -131,6 +160,9 @@ _NOT_MPN = re.compile(
     r"|WIFI|BLUETOOTH|HIGH|POWER|DC-DC|AC-DC|BUCK|BOOST|CONVERTER|DEVKIT|VERSION|SERIES|CODE|MODEL|NEW|PACK"
     r"|HTTPS?|WWW|HTML|PHP|ASPX|PNG|JPG|PDF|IR|COM"
     r"|P?DIP-?\d+|SOIC-?\d+|SOP-?\d+|SO-?\d+|T?QFP-?\d+|LQFP-?\d+|QFN-?\d+|TO-?\d+\w?|SOT-?\d+\w*|DPAK"
+    r"|D2PAK|IPAK|TO-?3PE"
+    r"|\d+(\.\d+)?(G|GR|KG|CC|ML|LM|PPM)|DB(9|15|25|37)|RJ(11|12|45)|AWG-?\d+[A-Z]?|OD\d+MM|NEMA(8|11|14|17|23|34)"
+    r"|USB\d(\.\d)?|\d+-(SEGMENT|PIN|LIGHT)"
     r"|\d+/\d+W?|R\d|\d+(\.\d+)?X\d+(\.\d+)?(X\d+(\.\d+)?)?(MM|CM|M)?|\d+(\.\d+)?(INCH|IN)|HC-?49\w*)$",
     re.I,
 )
