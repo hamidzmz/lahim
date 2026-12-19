@@ -6,6 +6,8 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 # Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
 
+- **Deploy of 2026-12-19 (snapshot with the full hand check):** deployed by the owner's instruction ("push and deploy if everything is sound") at tag 7c29a5b250; images lahim-api sha256:c31acf6ef1ca, lahim-web sha256:4b44e7fcb603; database sha256 14ae93b2ded34ccd (103,313 offers, 72,664 parts). Live checks: /api/health ok, /api/stats 103,313 offers, home and part page render without console errors; demo evidence regenerated against the live site, 34 claims, 0 CHANGED (commit bda35e0).
+
 - **Branch**: `claude/deploy-nginx-docker-74b5c4` (from `feat/excel-bom-import` at `5d38f95`)
 - **Intent Record**: `docs/intent/2026-12-19-production-deploy.md`
 - **Status**: IN_PROGRESS
