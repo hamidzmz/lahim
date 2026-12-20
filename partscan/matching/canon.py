@@ -755,7 +755,9 @@ def _coil_spec(text: str) -> str:
 
 
 def _dims_spec(text: str) -> str:
-    m = re.search(r"(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?:\s*[*x×]\s*(\d+(?:\.\d+)?))?", text, re.I)
+    # Units may sit between the numbers (50mm*17mm*6.5mm) and a pack count ("10*20") must not hide the three sides.
+    num = r"(\d+(?:\.\d+)?)\s*(?:mm)?"
+    m = re.search(rf"{num}\s*[*x×]\s*{num}\s*[*x×]\s*{num}", text, re.I) or re.search(rf"{num}\s*[*x×]\s*{num}", text, re.I)
     # Shops write the same plate both ways round (6.5*17*50 and 50*17*6.5): longest side first.
     return "X".join(f"{float(g):g}" for g in sorted((g for g in m.groups() if g), key=float, reverse=True)) if m else ""
 
@@ -782,10 +784,11 @@ def _shaft_spec(text: str) -> str:
 def _selector_spec(text: str) -> str:
     """RS16 and RS26 selector switches: positions (digits or Persian number words) and poles."""
     pos = re.search(r"(\d+)\s*حالته|(?<![؀-ۿ])(دوازده|یازده|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\s*حالته", text)
-    pole = re.search(r"(\d+)\s*پل", text)
+    pole = re.search(r"(\d+)\s*پل(?![؀-ۿ])|(?<![؀-ۿ])(تک|یک|دو|سه|چهار)\s*پل(?![؀-ۿ])", text)
     n = (pos.group(1) or str(_FA_COUNT_WORDS[pos.group(2)])) if pos else ""
+    poles = (pole.group(1) or str({"تک": 1, **_FA_COUNT_WORDS}[pole.group(2)])) if pole else ""
     # Both or nothing: a title that gives only the positions would split from siblings that also give the poles.
-    return f"{n}POS {pole.group(1)}POLE" if n and pole else ""
+    return f"{n}POS {poles}POLE" if n and poles else ""
 
 
 def _fuse_spec(text: str) -> str:
@@ -947,7 +950,8 @@ _SPEC_CLASSES = {
     "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
     "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
     "PX": r"(?<![\w.])(\d+)\s*(?:pixels?|پیکسل|led|ال ?ای ?دی)(?![a-z])",
-    "MM": r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:mm|میلی ?متر|میلیمتر)(?![a-z])",  # wire diameter, only on solder wire
+    # wire diameter, only on solder wire; giga writes 0.8 as 0/8, others as 0,8 or 0٫8
+    "MM": r"(?<![\w.])(0/\d+|\d+(?:[.,٫]\d+)?)\s*(?:mm|میلی ?متر|میلیمتر)(?![a-z])",
 }
 _ROCKER = re.compile(r"راکر|rocker", re.I)
 _SOLDER_WIRE = re.compile(r"سیم لحیم|solder wire|solder-wire", re.I)
@@ -1034,6 +1038,8 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
                     r"\s*[-~–]\s*\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت|a|mhz|inch|اینچ)(?![a-z])", text[m.end():], re.I):
                 ranged = True
             number = re.sub(r"\s+", "", m.group(1)).lower()
+            if name == "MM":
+                number = number.replace(",", ".").replace("٫", ".").replace("/", ".")
             try:
                 number = f"{float(number):g}"
             except ValueError:  # 2x25 (a stereo pair)

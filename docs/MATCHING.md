@@ -259,7 +259,7 @@ Spec: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`; evidence: `docs/repo
 family by a fact that its titles state; a title that states nothing stays on the bare page.
 
 - GT2 pulleys by shaft bore and smooth idler; `RS-365` motors by shaft length; `RS16` and `RS26` selector switches by positions and poles;
-  `TRF` and `61TS` fuses by current (and voltage); `KSD-9700`, `KSD-302` and `KSD-01F` by trip temperature; `PZT4` and `PZT8` plates by size.
+  `TRF` and `61TS` fuses by current (the voltage is not keyed); `KSD-9700`, `KSD-302` and `KSD-01F` by trip temperature; `PZT4` and `PZT8` plates by size.
 - Servos of 90, 120 or 270 degrees are not the plain 180 degree part. Solder wire is keyed by its diameter.
 - Rocker switches (words `راکر`, `rocker`): round diameter, size and current split a page only when the page states two different values.
 - Capacitors that say solid or polymer are their own kind (after electrolytic and tantalum). A complete male-and-female set is not a single gender.

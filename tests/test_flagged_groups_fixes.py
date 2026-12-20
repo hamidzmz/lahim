@@ -263,3 +263,26 @@ def test_known_limit_a_rocker_title_that_quotes_a_voltage_is_not_split_by_its_cu
     # ignored whenever a voltage is quoted. KCD4 titles in the snapshot state the current without a voltage.
     k = keys(["کلید راکر KCD4 16A 250V", "کلید راکر KCD4 30A 250V"], mpn="KCD4")
     assert k[0] == k[1]
+
+
+# --- verifier run 3 (commit aa0950f) -----------------------------------------------------------------------------
+def test_a_solder_wire_diameter_written_with_a_comma_or_a_slash_is_the_same_wire():
+    k = keys(["سیم لحیم 0.8mm مدل TY-V866", "سیم لحیم 0,8 mm مدل TY-V866", "سیم لحیم 0/8 میلیمتر مدل TY-V866",
+              "سیم لحیم 1.0mm مدل TY-V866"])
+    assert k[0] == k[1] == k[2]
+    assert k[0] != k[3]
+
+
+def test_selector_poles_written_in_words_are_read_and_plastic_is_not_a_pole_count():
+    k = keys(["کلید سلکتور پلاستیکی 4 حالته 2 پل RS16", "کلید سلکتور RS16 چهار حالته دو پل",
+              "کلید سلکتور RS16 4 حالته تک پل", "کلید سلکتور RS16 4 حالته 1 پل"])
+    assert k[0] == k[1]
+    assert k[2] == k[3]
+    assert k[0] != k[2]
+    assert keys(["کلید سلکتور 12 پلاستیکی RS16"]) == ["chip:RS16:"]
+
+
+def test_a_piezo_plate_size_with_units_or_a_pack_count_in_front_is_the_same_plate():
+    k = keys(["پیزوالکتریک PZT8 PIEZO PZT8 50*17*6.5MM", "پیزوالکتریک PZT8 50mm*17mm*6.5mm",
+              "پیزوالکتریک PZT8 بسته 10*20 عددی 50*17*6.5"])
+    assert k[0] == k[1] == k[2]
