@@ -36,7 +36,7 @@ and a price spread of 5 or more.
 Of the 87 SPLIT pages the reader judged that the titles state the distinguishing fact in every offer for 45, in most for 7, and in
 only some for 35. The pages of the first group are the ones where a rule does not have to guess.
 
-## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 36 tests)
+## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 39 tests)
 
 | Family | Pages in the list | Rule |
 |---|---|---|
@@ -99,7 +99,7 @@ Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 
 (`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards; the 28 tests of commit e1b9bf1, the verifier reproduced it). Six more tests came with the verifier fixes (section 7); each failed on the code of e1b9bf1 before the fix.
 
 - Full suite with the rebuilt copy placed as
-  `data/parts.db`: **1,238 passed, 0 failed** in 93 s (commit 8c8cbab) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
+  `data/parts.db`: **1,241 passed, 0 failed** in 86 s (commit 2cbd6ae) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
   pointer (sha256 `4febb113d214...`); it was backed up, replaced by the candidate for the run, and restored (same sha256). The
   real snapshot in the main checkout was only read (`sha256sum` at the end of the work: `14ae93b2ded34ccd56f27622037356b59e8c240702dda92f04b1e819c4494266`, the same as at the start).
 - Evaluation (`partscan.matching.evaluate`) on the old-code rebuild and on the new-code rebuild: **every metric identical**
@@ -150,6 +150,22 @@ unchanged, 1,236 passed, the six new tests failing on e1b9bf1). It found two lat
 
 One existing test of this branch was edited, not loosened in silence: the 61TS test asserted a voltage split and now asserts that the voltage is ignored
 (rule change, V3). No test of `bc79282` was changed.
+
+### Run 3 (commit aa0950f, the whole branch): CONDITIONAL, then fixed in 2cbd6ae
+
+Reproduced from the commit: 72,664 and 72,761 parts, 884 and 881 flagged offers, evaluation 185 metrics 0 differ, 187 moved offers (all read: 0 clear wrong splits,
+4 ambiguous: KCD1 `10.4*15`, KCD3 `30x13.5`, `KCD4-102N 10A`/`30A` against two silent offers, and three `KCD4 16A` offers against `KCD4 4PIN 16A`, the last
+already present on the old code), 1,238 passed, the new tests against `bc79282` (21 of 36 fail) and `e1b9bf1` (9 of 36 fail). Against `data/eval/report.json`
+(older than the snapshot) one metric is worse, Torob-title recall 0.928 to 0.923; the old-code rebuild of the same snapshot already shows 0.923, so it does not
+come from this branch. Three more latent false splits on constructed titles (0 snapshot offers), fixed with a failing test first:
+
+| Finding | Fix |
+|---|---|
+| F1 solder-wire diameter written `0,8`, `0٫8` or giga's `0/8` | separators read |
+| F2 selector poles in words (`دو پل`, `تک پل`) not read; `12 پلاستیکی` read as 12 poles | pole words read; a pole count may not run into a letter |
+| F3 PZT8 sizes with units (`50mm*17mm*6.5mm`) or a pack count in front (`10*20`) | three sides preferred, units allowed |
+
+`docs/MATCHING.md` now says the fuse voltage is not keyed. A fourth verifier run on `2cbd6ae` was not made.
 
 ## 6. Not done
 
