@@ -252,3 +252,15 @@ Measured on a scratch copy of the committed snapshot (51,115 offers, crawl 2026-
 Offers whose part key changed: 3,701, in 1,327 old keys (1,271 old keys no longer exist, 1,533 new keys): D2a resistor `axial` to `tht` 1,693 offers (698 keys, a rename for consistency; 307 pairs merged), D1A non-part tokens 458 (110 keys into 385 title keys), D5 435 (200), D1B 277 (45 into 198), D4 235 (103 into 190 title keys), D3 201 (39 into 74), D2b 141 (63 into 63), D2e 39 (14), other 222. The full list of old keys with their destinations is `docs/reports/2026-12-19-grouping-fixes/moved-groups.tsv`; saved links to those keys stop resolving after the next offline build, as after the 2026-12-18 fixes.
 
 Of the 20 groups the review marked as wrong merges, 15 are coherent after the rules (the 7-segment, solder, flux, DB15, LM2576T, KSD-301, ZGA12, KF terminals, resistor 10k thermistors and others); 5 are not addressed by any rule here: `module:WS2812 MODULE` (rings, strips and single LEDs together), `module:ST7789V DRIVER` (displays of different size), `chip:P120` (potentiometers of different resistance), `module:XH-M543 MODULE` (two different amplifier chips) and `passive:crystal 25.000mhz` (crystals with oscillators). Known remaining gaps: roboeq's own package field (TO-220 for some BD140 copies) still wins over the part's true case; relays, motors and power supplies still carry the form label `chip`; D1B covers only the models listed (`25GA-370`, `KSD-9700`, `HLS6-4100H` and similar siblings are not in the series table); `ATMEGA328P-U` (2 offers) stays package-less; word-order variants of `unknown:` keys are not merged (263 groups, 464 offers).
+
+## Rules added 2026-12-20 (hand check of the still-mixed pages)
+
+Spec: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`; evidence: `docs/reports/2026-12-20-flagged-mixed-groups.md`. Each rule keys a
+family by a fact that its titles state; a title that states nothing stays on the bare page.
+
+- GT2 pulleys by shaft bore and smooth idler; `RS-365` motors by shaft length; `RS16` and `RS26` selector switches by positions and poles;
+  `TRF` and `61TS` fuses by current (the voltage is not keyed); `KSD-9700`, `KSD-302` and `KSD-01F` by trip temperature; `PZT4` and `PZT8` plates by size.
+- Servos of 90, 120 or 270 degrees are not the plain 180 degree part. Solder wire is keyed by its diameter.
+- Rocker switches (words `راکر`, `rocker`): round diameter, size and current split a page only when the page states two different values.
+- Capacitors that say solid or polymer are their own kind (after electrolytic and tantalum). A complete male-and-female set is not a single gender.
+- Tried and removed: the SMD can size of electrolytic capacitors (shops write it both ways round and only one shop states it).

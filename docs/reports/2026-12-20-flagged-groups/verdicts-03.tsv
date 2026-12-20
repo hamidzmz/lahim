@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+passive:capacitor electrolytic 4.7µf 50v smd	SPLIT	can size 4x5.4 vs 5x5.4	some	only eca titles give سایز 4x5.4 / 5x5.4; robo silent
+passive:capacitor tantalum 100nf 35v smd case a	OK			same value, case A, price spread only
+passive:capacitor tantalum 100µf 16v smd case c	OK			same value and case C
+passive:capacitor tantalum 10µf 16v	OK			eca says DIP, robo silent; same value
+passive:capacitor tantalum 10µf 25v smd case b	OK			same value and case B
+passive:capacitor tantalum 2.2µf 16v smd case a	OK			same value and case A; one low flag
+passive:capacitor tantalum 22µf 16v smd case b	OK			same value and case B
+passive:capacitor tantalum 47µf 16v smd case c	OK			same value and case C
+passive:resistor 120kω 2w tht	OK			same value and power
+chip:BS813A-1:SOIC	OK			all touch sensor BS813A-1
+chip:HJR-21FF-S-Z 12V:	OK			same relay code, 12V; 10A vs 12A is wording
+chip:LM317:TO-3	OK			LM317K metal can; huge price spread only
+module:LM386 MODULE	SPLIT	with vs without volume pot	some	بدون ولوم vs با ولوم / ولوم دار
+passive:capacitor ceramic 220nf 50v	OK			same value, multilayer ceramic
+chip:5B18C:	SPLIT	panel LED length 592/728mm, cool vs warm white	all	طول 592mm / 728mm, مهتابی / آفتابی
+chip:GT2-36:	SPLIT	pulley shaft bore 5/6/8mm	all	شفت 5 / 6 / 8 میلی متر
+chip:GT2-40:	SPLIT	pulley shaft bore 5/6.35/8mm	all	شفت 5 / 6.35 / 8 میلی متر
+chip:HX-T100:	SPLIT	solder wire diameter 0.3/0.5/0.6mm	all	سیم لحیم 0.5mm / 0.6mm / 0.3mm
+chip:SBR12UU:	UNSURE			one title says قطر 16, others 12; same code, unclear
+chip:SVL1.25-6S:	OK			same cable lug code
+module:JZ-801 RELAY	OK			same timer relay module JZ-801
+passive:capacitor 1000µf 35v	SPLIT	solid polymer vs electrolytic	some	only volt says جامد-پلیمری; others silent
+passive:capacitor 47µf 160v	OK			same value, 10x20mm electrolytic
+passive:capacitor electrolytic 1000µf 16v smd	OK			same value, SMD electrolytic
+passive:capacitor electrolytic 10µf 16v smd	OK			same value, SMD electrolytic
+passive:capacitor electrolytic 2.2µf 50v smd	OK			same value, SMD electrolytic
+passive:capacitor electrolytic 220µf 25v smd	OK			same value, SMD electrolytic
+passive:capacitor tantalum 100µf 10v smd case c	OK			same value and case C
+passive:capacitor tantalum 100µf 16v smd case d	OK			same value and case D
+passive:capacitor tantalum 4.7µf 16v smd case a	OK			same value and case A
+passive:capacitor tantalum 47µf 10v smd case b	OK			same value and case B
+passive:capacitor tantalum 47µf 16v	OK			same value; eca military DIP wording only
+passive:capacitor tantalum 47µf 6.3v smd case a	OK			same value and case A
+passive:resistor 100kω 5w tht	OK			same value and power
+passive:resistor 2.2kω 3w tht	OK			same value and power
+passive:resistor 3.9kω 1w tht	OK			same value and power
+chip:4050:DIP	OK			CD4050 / HEF4050 same hex buffer function
+chip:900M-T-I:SMD	MINOR			soldering tip colour and brand variants only (طلایی/مشکی)
+chip:900M-T-IS:SMD	MINOR			bent tip 900M-T-IS; brand and colour variants only
+chip:B-30-1000:	MINOR			wire-wrap wire colour variants only (رنگ names)
+chip:DS-316:	MINOR			push button colour variants only (قرمز/آبی/سبز)
+chip:KS-40R:	OK			same Goot iron; US plug variant only
+chip:LM2576HVT-ADJ:TO-220	OK			same regulator, original and copy
+chip:LM350:TO-3	OK			same LM350K, original and copy
+chip:PBS-12B:	MINOR			square push button colour and pack variants only
+module:CH340G MODULE	SPLIT	USB-TTL module vs USB-RS485 converter vs ESP32 board	some	سریال TTL vs RS485 vs ماژول ESP32

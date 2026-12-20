@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+chip:KCD4 4PIN:	SPLIT	momentary vs latching; 16A vs 30A	some	"لحظه ای" on one; "16 آمپری" vs "30 آمپری"; price 80k-436k
+module:TP4056 CHARGER	SPLIT	plain 1A charger vs 2A charge-discharge boost vs 6-channel vs with battery holder	most	"دشارژ 2 آمپر", "6 کاناله", "جاباتری", "روپنلی"; USB type varies too
+chip:DB-25:	SPLIT	plastic cover vs male connector	all	"cover" vs "Male Connector"
+module:XL4016 BUCK CONVERTER	UNSURE		none	8A vs 9A and one "نمایشگر ولتاژ" variant; titles do not prove different boards
+chip:TB6600:	SPLIT	rated current 4/4.5/5A, with or without case	all	"4A" "4.5A" "5A"; "قابدار" vs "بدون قاب"; metal body one
+module:RS232 MODULE	SPLIT	USB cable vs RS232-TTL module vs RS232-RS485 vs 433/915MHz radio	most	"کابل مبدل USB", "RS485", "فرکانس 915 مگاهرتز"
+passive:capacitor 1000µf 16v	SPLIT	electrolytic vs solid polymer	some	"جامد-پلیمری", "SOLID STATE" vs plain "خازن"; others silent
+passive:capacitor ceramic 220pf	OK		none	disc vs multilayer wording only; same 220pF ceramic
+chip:XS12K4P:	SPLIT	female cable connector vs male+female complete set; body material	all	"مادگی" vs "Complete Set (نرو ماده)"; "آلومینیومی"/"استیل"
+module:MINI-360 BUCK CONVERTER	OK		none	1.8A vs 2A wording of same MINI-360 module
+chip:KCD4-102N:	SPLIT	current 10A vs 30A	some	"30 آمپر" on one, "10A" on one, others silent
+chip:FGG-0B-307:	SPLIT	male cable plug vs complete male+female panel set	all	"(نری) سر کابلی" vs "Complete Set (نرو ماده) رو پنلی"
+chip:HR911105A:	OK		none	same RJ45 magjack, original/copy
+chip:KSD9700:	SPLIT	trip temperature 45/85C; locks are accessories	some	"85 درجه", "45 درجه"; "قفل یک طرفه" "قفل دو طرفه" are locks
+chip:NT90TNCE24CB 24V:	UNSURE		none	30A vs 40A under same code; "4 پین" on one; titles do not settle
+chip:RF433:DIP	SPLIT	unrelated products: smart remote vs touch switch vs 330uF capacitor	all	"ریموت کنترل", "کلید سه پل لمسی", "330UF 16V"
+chip:ZN-DC-P1-V1.4:	SPLIT	10A vs 50A shunt meter	all	"10A-100V" vs "50A-100V شنت دار"
+passive:capacitor 1000µf 25v	SPLIT	electrolytic vs solid polymer	some	"جامد-پلیمری" on one; price 107k vs 18k; others silent
+chip:DC-005:	SPLIT	pin size 2.5mm vs 2.1mm	some	"2.5 میلی متر" vs "2.1MM"; IRON vs COPPER also
+passive:capacitor ceramic 33pf	OK		none	disc vs multilayer wording only
+passive:capacitor ceramic 470pf	OK		none	disc vs multilayer wording only
+passive:capacitor electrolytic 2200µf 16v	OK		none	only brand/series differences, one 6000Hrs low impedance
+passive:capacitor electrolytic 2200µf 35v	OK		none	only brand differences
+chip:G5NB-1A-E 12V:	OK		none	same OMRON relay, different wording
+chip:JZC-22F 12V:	OK		none	brand differences; 15A vs 16A wording
+passive:capacitor feedthrough 10nf	SPLIT	thread/length 3mm vs 4mm vs short-4mm	most	"3mm", "4mm", "short-4mm"; one title silent
+passive:capacitor 100nf	SPLIT	SMD ceramic vs film/non-inductive capacitor	some	"غیرالقایی" on one; others only part numbers B32023 CL31B104
+chip:TS4-3TW:	MINOR		none	colour variants only (طوسی آبی سبز)
+passive:capacitor ceramic 560pf	OK		none	disc vs multilayer wording only
+chip:968D:	SPLIT	heater station vs spare hot-air handle	all	"دسته باد گرم یدکی", "دسته کامل" vs "هیتر دو کاره"
+chip:TRF250:	SPLIT	hold current 0.1/0.5/1/2A	all	"0.1 آمپر" "0.5 آمپر" "1 آمپر" "2 آمپر"
+passive:capacitor ceramic 100pf	OK		none	disc vs multilayer wording only
+passive:capacitor ceramic 10pf	OK		none	disc vs multilayer wording only
+passive:capacitor ceramic 3.3nf	OK		none	disc vs multilayer wording only
+module:AMS1117 MODULE	SPLIT	output 3.3V vs 5V; one with USB and jack	most	"3.3 ولت" vs "5 ولت"; "مینی USB و جک"
+chip:G2R-2-24VDC-OMRON 24V:	UNSURE		none	OMRON 8A vs glass-cased 5A; titles do not prove different parts
+chip:KW11:	SPLIT	lever length 40mm vs 1.5cm vs roller lever	most	"اهرم دار 40mm", "1.5 سانت", "غلطک دار"
+chip:MAD-S-112-C 12V:	SPLIT	contact rating 7A vs 10A	all	"7 آمپر" vs "10 آمپر"
+chip:NT90TNCE12CB 12V 5PIN:	UNSURE		none	30A vs 40A; HKF vs NHG; code title says 30A-40A
+passive:capacitor ceramic 18pf	OK		none	disc vs multilayer wording; one pack of 200
+passive:resistor 1kω 5w tht	OK		none	all 1k 5W wirewound brick
+chip:AT050TN33:	SPLIT	with vs without touch screen	some	"به همراه تاچ" vs "(بدون تاچ)"; skyt silent
+passive:capacitor ceramic 12pf	OK		none	disc vs multilayer wording only
+chip:MG995:	SPLIT	rotation angle 90 vs 180 degrees	all	"90 درجه" vs "180 درجه"/"180D"
+passive:capacitor ceramic 2.7nf	OK		none	disc vs multilayer wording; one pack of 1000
+passive:capacitor ceramic 27pf	OK		none	disc vs multilayer wording only

@@ -1,0 +1,7 @@
+offers in both builds: 103313 | only in old: 0 | only in new: 0
+offers whose key changed: 187 | old keys touched: 92 | new keys receiving: 157
+cause                                                       offers  old keys  new keys
+other                                                           69        61        61
+D1B series keyed with its spec                                  65        18        46
+D3 voltage version                                              53        13        50
+old keys that no longer exist: 59 | new keys that did not exist: 156

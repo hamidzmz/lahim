@@ -1,0 +1,367 @@
+rank	part_key	offers	score	tags
+1	chip:KCD4 4PIN:	6	16.5	W:SWITCH=MOMENTARY; U:RATING-A=16/30; U:A=16/30; CAT-NONSEMI=100%; PRICE-SPREAD=x5.4
+2	module:TP4056 CHARGER	37	16.0	W:MALE=FEMALE; U:RATING-A=1/2; U:A=1/2; PRICE-SPREAD=x6.2
+3	chip:DB-25:	2	14.0	W:MALE=MALE; W:ANGLE=STRAIGHT; ACC-MIX=1/2; CAT-NONSEMI=100%
+4	module:XL4016 BUCK CONVERTER	21	14.0	U:RATING-A=8/9; U:A=8/9; ACC-MIX=13/21
+5	chip:TB6600:	9	12.2	U:RATING-A=4/4.5/5; U:A=4/4.5/5; ACC-MIX=7/9
+6	module:RS232 MODULE	19	12.0	U:MHZ=433/915; ACC-MIX=12/19; PRICE-SPREAD=x10.3
+7	passive:capacitor 1000µf 16v	14	12.0	U:CAP=1000uf/1000میکروفاراد; CAP-KIND=tht; PRICE-SPREAD=x5.9
+8	passive:capacitor ceramic 220pf	13	12.0	U:CAP=220pf/220پیکوفاراد; CAP-KIND=ceramic; PRICE-SPREAD=x5.3
+9	chip:XS12K4P:	3	11.2	W:MALE=FEMALE/MALE; ACC-MIX=2/3; CAT-NONSEMI=100%
+10	module:MINI-360 BUCK CONVERTER	7	11.1	U:RATING-A=1.8/2; U:A=1.8/2; ACC-MIX=4/7
+11	chip:KCD4-102N:	4	10.7	U:RATING-A=10/30; U:A=10/30; CAT-NONSEMI=100%; PRICE-SPREAD=x6.7
+12	chip:FGG-0B-307:	2	10.5	W:MALE=FEMALE/MALE; ACC-MIX=1/2; CAT-NONSEMI=100%
+13	chip:HR911105A:	9	10.5	W:MALE=FEMALE; CAT-NONSEMI=89%
+14	chip:KSD9700:	6	10.5	U:TEMP=45/85; U:RATING-A=10/5; U:A=10/5; PRICE-SPREAD=x5.7
+15	chip:NT90TNCE24CB 24V:	6	10.5	U:RATING-A=30/40; U:A=30/40; CAT-NONSEMI=83%
+16	chip:RF433:DIP	6	10.5	W:TOUCH=TOUCH; ACC-MIX=1/6; PRICE-SPREAD=x56.5
+17	chip:ZN-DC-P1-V1.4:	2	10.5	U:RATING-A=10/50; U:A=10/50; ACC-ALL=2/2; CAT-NONSEMI=100%
+18	passive:capacitor 1000µf 25v	9	10.5	U:CAP=1000uf/1000میکروفاراد; CAP-KIND=tht; PRICE-SPREAD=x6.7
+19	chip:DC-005:	3	10.0	W:MALE=FEMALE; U:MM=2.1/2.5; ACC-MIX=1/3
+20	passive:capacitor ceramic 33pf	14	10.0	U:CAP=33pf/33پیکوفاراد; CAP-KIND=ceramic
+21	passive:capacitor ceramic 470pf	12	10.0	U:CAP=470pf/470پیکوفاراد; CAP-KIND=ceramic
+22	passive:capacitor electrolytic 2200µf 16v	14	10.0	U:CAP=2200uf/2200میکروفاراد; CAP-KIND=electrolytic/tht
+23	passive:capacitor electrolytic 2200µf 35v	12	10.0	U:CAP=2200uf/2200میکروفاراد; CAP-KIND=electrolytic/tht
+24	chip:G5NB-1A-E 12V:	5	9.9	U:RATING-A=1/5; U:A=1/5; CAT-NONSEMI=80%
+25	chip:JZC-22F 12V:	5	9.9	U:RATING-A=15/16; U:A=15/16; CAT-NONSEMI=100%
+26	passive:capacitor feedthrough 10nf	5	9.9	U:MM=3/4; U:CAP=10nf/10نانوفاراد; CAP-KIND=tht
+27	passive:capacitor 100nf	11	9.6	U:CAP=100nf/100نانوفاراد; CAP-KIND=smd
+28	chip:TS4-3TW:	7	9.5	W:SWITCH=MOMENTARY; CAT-NONSEMI=100%
+29	passive:capacitor ceramic 560pf	7	9.5	U:CAP=560pf/560پیکوفاراد; CAP-KIND=ceramic; PRICE-SPREAD=x5.5
+30	chip:968D:	4	9.3	ACC-MIX=1/4; CAT-NONSEMI=100%; PRICE-SPREAD=x10.8
+31	chip:TRF250:	4	9.3	U:RATING-A=0.1/0.5/1/2; U:A=0.1/0.5/1/2; ACC-ALL=4/4; PRICE-SPREAD=x5.5
+32	passive:capacitor ceramic 100pf	10	9.2	U:CAP=100pf/100پیکوفاراد; CAP-KIND=ceramic
+33	passive:capacitor ceramic 10pf	10	9.2	U:CAP=10pf/10پیکوفاراد; CAP-KIND=ceramic
+34	passive:capacitor ceramic 3.3nf	10	9.2	U:CAP=3.3nf/3.3نانوفاراد; CAP-KIND=ceramic
+35	module:AMS1117 MODULE	6	9.0	U:V=3.3/5; ACC-MIX=1/6; PRICE-SPREAD=x6.9
+36	chip:G2R-2-24VDC-OMRON 24V:	3	8.8	U:RATING-A=5/8; U:A=5/8; CAT-NONSEMI=100%
+37	chip:KW11:	3	8.8	U:RATING-A=4/5; U:A=4/5; CAT-NONSEMI=100%
+38	chip:MAD-S-112-C 12V:	3	8.8	U:RATING-A=10/7; U:A=10/7; CAT-NONSEMI=100%
+39	chip:NT90TNCE12CB 12V 5PIN:	3	8.8	U:RATING-A=30/40; U:A=30/40; CAT-NONSEMI=100%
+40	passive:capacitor ceramic 18pf	9	8.8	U:CAP=18pf/18پیکوفاراد; CAP-KIND=ceramic
+41	passive:resistor 1kω 5w tht	9	8.8	W:ANGLE=STRAIGHT; U:OHM=1k/1کیلو
+42	chip:AT050TN33:	5	8.5	W:TOUCH=NO-TOUCH; CAT-NONSEMI=80%
+43	passive:capacitor ceramic 12pf	5	8.5	U:CAP=12pf/12پیکوفاراد; CAP-KIND=ceramic; PRICE-SPREAD=x7.7
+44	chip:MG995:	8	8.3	U:TEMP=180/90; CAT-NONSEMI=100%
+45	passive:capacitor ceramic 2.7nf	8	8.3	U:CAP=2.7nf/2.7نانوفاراد; CAP-KIND=ceramic
+46	passive:capacitor ceramic 27pf	8	8.3	U:CAP=27pf/27پیکوفاراد; CAP-KIND=ceramic
+47	passive:resistor 10kω 5w tht	8	8.3	W:ANGLE=STRAIGHT; U:OHM=10k/10کیلو
+48	chip:024-ZST 24V:	2	8.2	U:RATING-A=10/5; U:A=10/5; CAT-NONSEMI=100%
+49	chip:AT070TN94:	2	8.2	W:TOUCH=NO-TOUCH; CAT-NONSEMI=100%; PRICE-SPREAD=x6.0
+50	chip:HJR-3FF-S-Z 5V:	2	8.2	U:RATING-A=10/7; U:A=10/7; CAT-NONSEMI=100%
+51	chip:SL-936D:	2	8.2	ACC-MIX=1/2; CAT-NONSEMI=100%; PRICE-SPREAD=x5.3
+52	chip:T78-12VDC-1Z 12V:	2	8.2	U:RATING-A=10/20; U:A=10/20; CAT-NONSEMI=100%
+53	chip:V1.3:	2	8.2	U:RATING-A=1604/2004; U:A=1604/2004; CAT-NONSEMI=100%
+54	chip:4040:DIP	12	8.0	W:MALE=MALE; PRICE-SPREAD=x6.3
+55	chip:DS18B20:TO-92	37	8.0	ACC-MIX=2/37; PRICE-SPREAD=x7.6
+56	chip:FT232RL:SOIC	14	8.0	ACC-MIX=1/14; PRICE-SPREAD=x8.6
+57	chip:LM2576HVS-ADJ:TO-263	14	8.0	ACC-MIX=5/14; PRICE-SPREAD=x6.9
+58	chip:LM2576T-ADJ:TO-220	14	8.0	ACC-MIX=1/14; PRICE-SPREAD=x15.5
+59	chip:LM2596S-ADJ:TO-263	16	8.0	ACC-MIX=7/16; PRICE-SPREAD=x10.5
+60	chip:MJ2955:TO-3	13	8.0	ACC-MIX=5/13; PRICE-SPREAD=x6.3
+61	chip:RS232:	4	8.0	W:MALE=FEMALE/MALE; ACC-MIX=1/4
+62	module:ESP-12F MODULE	17	8.0	ACC-MIX=1/17; PRICE-SPREAD=x5.1
+63	module:FT232RL MODULE	21	8.0	ACC-MIX=19/21; PRICE-SPREAD=x7.9
+64	module:LM2596 BUCK CONVERTER	27	8.0	ACC-MIX=15/27; PRICE-SPREAD=x8.1
+65	module:XL4015 BUCK CONVERTER	27	8.0	ACC-MIX=20/27; PRICE-SPREAD=x8.6
+66	module:XL6009 BOOST CONVERTER	21	8.0	ACC-MIX=16/21; PRICE-SPREAD=x5.3
+67	passive:capacitor 220µf 16v	14	8.0	U:CAP=220uf/220میکروفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x12.6
+68	passive:capacitor ceramic 10nf	16	8.0	U:CAP=10nf/10نانوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x5.5
+69	passive:capacitor ceramic 2.2nf	12	8.0	U:CAP=2.2nf/2.2نانوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x6.7
+70	passive:resistor 0.1ω 5w tht	12	8.0	W:ANGLE=STRAIGHT; PRICE-SPREAD=x7.0
+71	chip:RS16:	7	7.9	U:POSITION=4/6/7; CAT-NONSEMI=100%
+72	chip:TY-V866:	7	7.9	U:MM=0.2/0.3/0.4/0.5; CAT-NONSEMI=86%
+73	passive:capacitor ceramic 680pf	7	7.9	U:CAP=680pf/680پیکوفاراد; CAP-KIND=ceramic
+74	passive:capacitor electrolytic 100µf 16v smd	7	7.9	U:CAP=100uf/100میکروفاراد; CAP-KIND=electrolytic/smd
+75	passive:capacitor electrolytic 100µf 25v smd	7	7.9	U:CAP=100uf/100میکروفاراد; CAP-KIND=electrolytic/smd
+76	passive:capacitor electrolytic 1µf 50v smd	7	7.9	U:CAP=1uf/1میکروفاراد; CAP-KIND=electrolytic/smd
+77	passive:resistor 1.2kω 5w tht	7	7.9	W:ANGLE=STRAIGHT; U:OHM=1.2k/1.2کیلو
+78	passive:resistor 33kω 5w tht	7	7.9	W:ANGLE=STRAIGHT; U:OHM=33k/33کیلو
+79	chip:TNY268PN:DIP	11	7.7	ACC-MIX=6/11; PRICE-SPREAD=x5.1
+80	module:TTP223 SENSOR	11	7.7	W:TOUCH=TOUCH; PRICE-SPREAD=x6.7
+81	passive:capacitor ceramic 22pf	11	7.7	U:CAP=22pf/22پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x7.7
+82	passive:capacitor ceramic 4.7nf	11	7.7	U:CAP=4.7nf/4.7نانوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x7.7
+83	passive:capacitor polyester 330nf 250v	11	7.7	U:MM=10/21/8; U:CAP=330nf/330نانوفاراد
+84	chip:HJR-4102E-L-05V 5V:	6	7.5	U:V=05/5; CAT-NONSEMI=100%
+85	chip:RT-509:	3	7.5	W:MALE=MALE; CAT-NONSEMI=100%
+86	module:XKT-412 CHARGER	3	7.5	U:CONTACT-FORM=1a/2a; U:RATING-A=1/2; U:A=1/2
+87	passive:capacitor 1500µf 25v	3	7.5	U:CAP=1500uf/1500میکروفاراد; CAP-KIND=tht; PRICE-SPREAD=x7.7
+88	passive:capacitor electrolytic 1000µf 6.3v smd	6	7.5	U:CAP=1000uf/1000میکروفاراد; CAP-KIND=electrolytic/smd
+89	passive:capacitor electrolytic 100µf 50v smd	6	7.5	U:CAP=100uf/100میکروفاراد; CAP-KIND=electrolytic/smd
+90	passive:capacitor electrolytic 10µf 50v smd	6	7.5	U:CAP=10uf/10میکروفاراد; CAP-KIND=electrolytic/smd
+91	passive:capacitor electrolytic 330µf 25v smd	6	7.5	U:CAP=330uf/330میکروفاراد; CAP-KIND=electrolytic/smd
+92	passive:capacitor electrolytic 470µf 16v smd	6	7.5	U:CAP=470uf/470میکروفاراد; CAP-KIND=electrolytic/smd
+93	passive:capacitor electrolytic 470µf 25v smd	6	7.5	U:CAP=470uf/470میکروفاراد; CAP-KIND=electrolytic/smd
+94	passive:capacitor electrolytic 47µf 16v smd	6	7.5	U:CAP=47uf/47میکروفاراد; CAP-KIND=electrolytic/smd
+95	passive:capacitor tantalum 10µf 25v smd case c	3	7.5	U:CAP=10uf/10میکروفاراد; CAP-KIND=smd/tantalum; PRICE-SPREAD=x5.1
+96	passive:resistor 2.2kω 5w tht	6	7.5	W:ANGLE=STRAIGHT; U:OHM=2.2k/2.2کیلو
+97	passive:resistor 5.6kω 5w tht	6	7.5	W:ANGLE=STRAIGHT; U:OHM=5.6k/5.6کیلو
+98	chip:BUX48A:TO-3	10	7.3	ACC-MIX=1/10; PRICE-SPREAD=x7.3
+99	chip:GT2-20:	5	7.1	U:MM=3/5/6.35/8; CAT-NONSEMI=100%
+100	chip:JT-180A:	5	7.1	U:V=12/4.5; CAT-NONSEMI=100%
+101	chip:S904:	5	7.1	U:MM=8.5/86; ACC-MIX=1/5
+102	passive:capacitor ceramic 1.5nf	5	7.1	U:CAP=1.5nf/1.5نانوفاراد; CAP-KIND=ceramic
+103	passive:capacitor ceramic 820pf	5	7.1	U:CAP=820pf/820پیکوفاراد; CAP-KIND=ceramic
+104	passive:capacitor ceramic 82pf	5	7.1	U:CAP=82pf/82پیکوفاراد; CAP-KIND=ceramic
+105	passive:capacitor electrolytic 220µf 16v smd	5	7.1	U:CAP=220uf/220میکروفاراد; CAP-KIND=electrolytic/smd
+106	passive:capacitor electrolytic 22µf 16v smd	5	7.1	U:CAP=22uf/22میکروفاراد; CAP-KIND=electrolytic/smd
+107	passive:capacitor feedthrough 1nf	5	7.1	U:CAP=1nf/1نانوفاراد; CAP-KIND=tht
+108	passive:capacitor tantalum 10µf 16v smd case a	5	7.1	U:CAP=10uf/10میکروفاراد; CAP-KIND=smd/tantalum
+109	passive:capacitor tantalum 10µf 16v smd case b	5	7.1	U:CAP=10uf/10میکروفاراد; CAP-KIND=smd/tantalum
+110	passive:resistor 2.7kω 5w tht	5	7.1	W:ANGLE=STRAIGHT; U:OHM=2.7k/2.7کیلو
+111	chip:10SL-4S:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+112	chip:A2212:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+113	chip:AT090TN10:	2	7.0	W:TOUCH=NO-TOUCH; CAT-NONSEMI=100%
+114	chip:CLAG070NQ01:	2	7.0	W:TOUCH=NO-TOUCH; CAT-NONSEMI=100%
+115	chip:FRD1.25-156:	2	7.0	W:MALE=FEMALE; CAT-NONSEMI=100%
+116	chip:GT911 10.1IN:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+117	chip:HDE-20:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+118	chip:HLS-4120-S-CE:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+119	chip:LED3MM:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+120	chip:LM723CN:DIP	9	7.0	ACC-MIX=4/9; PRICE-SPREAD=x7.7
+121	chip:NX8048T070:	2	7.0	W:TOUCH=TOUCH; CAT-NONSEMI=100%
+122	chip:R385:	9	7.0	CAT-NONSEMI=100%; PRICE-SPREAD=x5.3
+123	chip:SL-908:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+124	chip:SUCOFORM141:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+125	chip:TNY276PN:DIP	9	7.0	ACC-MIX=4/9; PRICE-SPREAD=x5.9
+126	chip:XT90:	2	7.0	W:MALE=FEMALE/MALE; CAT-NONSEMI=100%
+127	chip:YX-1B:	2	7.0	ACC-MIX=1/2; CAT-NONSEMI=100%
+128	passive:capacitor 820µf 25v	2	7.0	U:CAP=820uf/820میکروفاراد; CAP-KIND=tht; PRICE-SPREAD=x6.9
+129	passive:capacitor ceramic 1nf	9	7.0	U:CAP=1nf/1نانوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x8.8
+130	passive:capacitor ceramic 33nf	9	7.0	U:CAP=33nf/33نانوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x5.4
+131	passive:capacitor electrolytic 1µf 450v	2	7.0	U:CAP=1uf/1میکروفاراد; CAP-KIND=electrolytic/film; PRICE-SPREAD=x6.0
+132	chip:GT2-16:	4	6.7	U:MM=3/5; CAT-NONSEMI=100%
+133	chip:RS-365:	4	6.7	U:MM=13/17/8; CAT-NONSEMI=100%
+134	chip:RS26:	4	6.7	U:POSITION=12/4; CAT-NONSEMI=100%
+135	chip:UP5135:	8	6.7	U:RATING-A=10/5; U:A=10/5
+136	passive:capacitor ceramic 1nf 1kv	4	6.7	U:CAP=1nf/1نانوفاراد; CAP-KIND=ceramic
+137	passive:capacitor electrolytic 10µf 25v smd	4	6.7	U:CAP=10uf/10میکروفاراد; CAP-KIND=electrolytic/smd
+138	passive:capacitor electrolytic 220µf 50v smd	4	6.7	U:CAP=220uf/220میکروفاراد; CAP-KIND=electrolytic/smd
+139	passive:capacitor electrolytic 4.7µf 50v smd	4	6.7	U:CAP=4.7uf/4.7میکروفاراد; CAP-KIND=electrolytic/smd
+140	passive:capacitor tantalum 100nf 35v smd case a	4	6.7	U:CAP=100nf/100نانوفاراد; CAP-KIND=smd/tantalum
+141	passive:capacitor tantalum 100µf 16v smd case c	4	6.7	U:CAP=100uf/100میکروفاراد; CAP-KIND=smd/tantalum
+142	passive:capacitor tantalum 10µf 16v	4	6.7	U:CAP=10uf/10میکروفاراد; CAP-KIND=tantalum/tht
+143	passive:capacitor tantalum 10µf 25v smd case b	4	6.7	U:CAP=10uf/10میکروفاراد; CAP-KIND=smd/tantalum
+144	passive:capacitor tantalum 2.2µf 16v smd case a	4	6.7	U:CAP=2.2uf/2.2میکروفاراد; CAP-KIND=smd/tantalum
+145	passive:capacitor tantalum 22µf 16v smd case b	4	6.7	U:CAP=22uf/22میکروفاراد; CAP-KIND=smd/tantalum
+146	passive:capacitor tantalum 47µf 16v smd case c	4	6.7	U:CAP=47uf/47میکروفاراد; CAP-KIND=smd/tantalum
+147	passive:resistor 120kω 2w tht	4	6.7	W:ANGLE=STRAIGHT; U:OHM=120k/120کیلو
+148	chip:BS813A-1:SOIC	7	6.3	W:TOUCH=TOUCH; PRICE-SPREAD=x7.1
+149	chip:HJR-21FF-S-Z 12V:	7	6.3	U:RATING-A=10/12; U:A=10/12
+150	chip:LM317:TO-3	7	6.3	ACC-MIX=3/7; PRICE-SPREAD=x15.5
+151	module:LM386 MODULE	7	6.3	ACC-MIX=3/7; PRICE-SPREAD=x5.2
+152	passive:capacitor ceramic 220nf 50v	7	6.3	CAP-KIND=ceramic; PRICE-SPREAD=x9.9
+153	chip:5B18C:	3	6.2	U:MM=592/728; CAT-NONSEMI=100%
+154	chip:GT2-36:	3	6.2	U:MM=5/6/8; CAT-NONSEMI=100%
+155	chip:GT2-40:	3	6.2	U:MM=5/6.35/8; CAT-NONSEMI=100%
+156	chip:HX-T100:	3	6.2	U:MM=0.3/0.5/0.6; CAT-NONSEMI=100%
+157	chip:SBR12UU:	3	6.2	U:MM=12/16; CAT-NONSEMI=100%
+158	chip:SVL1.25-6S:	3	6.2	ACC-ALL=3/3; CAT-NONSEMI=100%
+159	module:JZ-801 RELAY	3	6.2	U:V=30/6; ACC-MIX=2/3
+160	passive:capacitor 1000µf 35v	3	6.2	U:CAP=1000uf/1000میکروفاراد; CAP-KIND=tht
+161	passive:capacitor 47µf 160v	3	6.2	U:CAP=47uf/47میکروفاراد; CAP-KIND=tht
+162	passive:capacitor electrolytic 1000µf 16v smd	3	6.2	U:CAP=1000uf/1000میکروفاراد; CAP-KIND=electrolytic/smd
+163	passive:capacitor electrolytic 10µf 16v smd	3	6.2	U:CAP=10uf/10میکروفاراد; CAP-KIND=electrolytic/smd
+164	passive:capacitor electrolytic 2.2µf 50v smd	3	6.2	U:CAP=2.2uf/2.2میکروفاراد; CAP-KIND=electrolytic/smd
+165	passive:capacitor electrolytic 220µf 25v smd	3	6.2	U:CAP=220uf/220میکروفاراد; CAP-KIND=electrolytic/smd
+166	passive:capacitor tantalum 100µf 10v smd case c	3	6.2	U:CAP=100uf/100میکروفاراد; CAP-KIND=smd/tantalum
+167	passive:capacitor tantalum 100µf 16v smd case d	3	6.2	U:CAP=100uf/100میکروفاراد; CAP-KIND=smd/tantalum
+168	passive:capacitor tantalum 4.7µf 16v smd case a	3	6.2	U:CAP=4.7uf/4.7میکروفاراد; CAP-KIND=smd/tantalum
+169	passive:capacitor tantalum 47µf 10v smd case b	3	6.2	U:CAP=47uf/47میکروفاراد; CAP-KIND=smd/tantalum
+170	passive:capacitor tantalum 47µf 16v	3	6.2	U:CAP=47uf/47میکروفاراد; CAP-KIND=tantalum/tht
+171	passive:capacitor tantalum 47µf 6.3v smd case a	3	6.2	U:CAP=47uf/47میکروفاراد; CAP-KIND=smd/tantalum
+172	passive:resistor 100kω 5w tht	3	6.2	W:ANGLE=STRAIGHT; U:OHM=100k/100کیلو
+173	passive:resistor 2.2kω 3w tht	3	6.2	W:ANGLE=STRAIGHT; U:OHM=2.2k/2.2کیلو
+174	passive:resistor 3.9kω 1w tht	3	6.2	W:ANGLE=STRAIGHT; U:OHM=3.9k/3.9کیلو
+175	chip:4050:DIP	6	6.0	ACC-MIX=1/6; PRICE-SPREAD=x9.6
+176	chip:900M-T-I:SMD	13	6.0	CAT-NONSEMI=100%
+177	chip:900M-T-IS:SMD	12	6.0	CAT-NONSEMI=100%
+178	chip:B-30-1000:	14	6.0	CAT-NONSEMI=100%
+179	chip:DS-316:	17	6.0	CAT-NONSEMI=100%
+180	chip:KS-40R:	6	6.0	CAT-NONSEMI=83%; PRICE-SPREAD=x5.5
+181	chip:LM2576HVT-ADJ:TO-220	12	6.0	ACC-MIX=3/12
+182	chip:LM350:TO-3	6	6.0	ACC-MIX=2/6; PRICE-SPREAD=x11.3
+183	chip:PBS-12B:	15	6.0	CAT-NONSEMI=100%
+184	module:CH340G MODULE	21	6.0	ACC-ALL=21/21; PRICE-SPREAD=x12.2
+185	module:CP2102 MODULE	21	6.0	ACC-MIX=18/21
+186	module:MT3608 BOOST CONVERTER	20	6.0	ACC-MIX=10/20
+187	module:QC3.0 CHARGER	23	6.0	W:TOUCH=TOUCH
+188	module:RC522 MODULE	17	6.0	ACC-MIX=5/17
+189	module:SIM800L MODULE	18	6.0	ACC-MIX=1/18
+190	module:TB6600 DRIVER	6	6.0	U:RATING-A=3/4; U:A=3/4
+191	passive:capacitor ceramic 100nf	18	6.0	U:CAP=100nf/100نانوفاراد; CAP-NOKIND=none stated
+192	passive:capacitor ceramic 270pf	6	6.0	U:CAP=270pf/270پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x8.1
+193	passive:capacitor ceramic 56pf	6	6.0	U:CAP=56pf/56پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x5.9
+194	passive:capacitor electrolytic 1000µf 16v	26	6.0	U:CAP=1000uf/1000میکروفاراد; PRICE-SPREAD=x5.5
+195	passive:capacitor electrolytic 220µf 16v	19	6.0	U:CAP=220uf/220میکروفاراد; PRICE-SPREAD=x8.7
+196	passive:capacitor electrolytic 3300µf 10v	12	6.0	U:CAP=3300uf/3300میکروفاراد; PRICE-SPREAD=x5.7
+197	passive:capacitor electrolytic 470µf 16v	12	6.0	U:CAP=470uf/470میکروفاراد; PRICE-SPREAD=x6.3
+198	passive:capacitor electrolytic 47µf 25v	13	6.0	U:CAP=47uf/47میکروفاراد; PRICE-SPREAD=x12.8
+199	passive:capacitor polyester 100nf 100v	20	6.0	U:CAP=100nf/100نانوفاراد; PRICE-SPREAD=x10.2
+200	passive:capacitor polyester 10nf 100v	12	6.0	U:CAP=10nf/10نانوفاراد; PRICE-SPREAD=x11.3
+201	passive:capacitor polyester 220nf 100v	15	6.0	U:CAP=220nf/220نانوفاراد; PRICE-SPREAD=x6.3
+202	passive:crystal 12mhz	14	6.0	U:MHZ=12/12.000; PRICE-SPREAD=x5.6
+203	passive:crystal 4mhz	12	6.0	U:MHZ=4/4.000/4.0000; PRICE-SPREAD=x5.0
+204	passive:crystal 8mhz	19	6.0	U:MHZ=8/8.000/8.000000; PRICE-SPREAD=x9.4
+205	passive:resistor 1.5kω 1206	13	6.0	U:OHM=1.5k/1.5کیلو/5k; PRICE-SPREAD=x5.5
+206	passive:resistor 100kω 0805	18	6.0	U:OHM=100k/100کیلو; PRICE-SPREAD=x5.7
+207	passive:resistor 10kω 0805	19	6.0	U:OHM=10k/10کیلو; PRICE-SPREAD=x6.2
+208	passive:resistor 10kω 1/4w tht	16	6.0	U:OHM=10k/10کیلو; PRICE-SPREAD=x6.0
+209	passive:resistor 1mω 0805	13	6.0	U:OHM=1m/1مگا; PRICE-SPREAD=x5.7
+210	passive:resistor 1mω 1/4w tht	15	6.0	U:OHM=1m/1مگا; PRICE-SPREAD=x7.9
+211	passive:resistor 1mω 1206	14	6.0	U:OHM=1m/1مگا; PRICE-SPREAD=x7.2
+212	passive:resistor 2.7kω 1/4w tht	12	6.0	U:OHM=2.7k/2.7کیلو; PRICE-SPREAD=x7.2
+213	passive:resistor 27kω 1/4w tht	14	6.0	U:OHM=27k/27کیلو; PRICE-SPREAD=x9.9
+214	passive:resistor 3.3kω 1/4w tht	16	6.0	U:OHM=3.3k/3.3کیلو; PRICE-SPREAD=x5.4
+215	passive:resistor 33kω 1/4w tht	12	6.0	U:OHM=33k/33کیلو; PRICE-SPREAD=x5.1
+216	passive:resistor 5.6kω 1/4w tht	12	6.0	U:OHM=5.6k/5.6کیلو; PRICE-SPREAD=x6.7
+217	passive:resistor 560kω 1/4w tht	12	6.0	U:OHM=560k/560کیلو; PRICE-SPREAD=x8.4
+218	chip:0.7CU:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+219	chip:1.25-4S:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+220	chip:1.25-6L:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+221	chip:501B:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+222	chip:901-9880-RFX:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+223	chip:AC-013A MALE:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+224	chip:DB25-COVER-METAL:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+225	chip:DC-022M:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+226	chip:GT2-30:	2	5.8	U:MM=5/8; CAT-NONSEMI=100%
+227	chip:GT2-60:	2	5.8	U:MM=5/8; CAT-NONSEMI=100%
+228	chip:KCD1-2:	2	5.8	U:MM=16/23; CAT-NONSEMI=100%
+229	chip:LMR200:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+230	chip:MG996R:	2	5.8	U:TEMP=120/180; CAT-NONSEMI=100%
+231	chip:SR04:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+232	chip:YG300:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+233	chip:ZD-20E:	2	5.8	ACC-ALL=2/2; CAT-NONSEMI=100%
+234	module:CH341A MODULE	2	5.8	W:IFACE=I2C/SPI; ACC-ALL=2/2
+235	passive:capacitor electrolytic 22µf 35v smd	2	5.8	U:CAP=22uf/22میکروفاراد; CAP-KIND=electrolytic/smd
+236	passive:capacitor electrolytic 3.3µf 50v smd	2	5.8	U:CAP=3.3uf/3.3میکروفاراد; CAP-KIND=electrolytic/smd
+237	passive:capacitor electrolytic 330µf 16v smd	2	5.8	U:CAP=330uf/330میکروفاراد; CAP-KIND=electrolytic/smd
+238	passive:capacitor electrolytic 330µf 6.3v smd	2	5.8	U:CAP=330uf/330میکروفاراد; CAP-KIND=electrolytic/smd
+239	passive:capacitor electrolytic 33µf 25v smd	2	5.8	U:CAP=33uf/33میکروفاراد; CAP-KIND=electrolytic/smd
+240	passive:capacitor electrolytic 470µf 35v smd	2	5.8	U:CAP=470uf/470میکروفاراد; CAP-KIND=electrolytic/smd
+241	passive:capacitor feedthrough 3.3nf	2	5.8	U:CAP=3.3nf/3.3نانوفاراد; CAP-KIND=tht
+242	passive:capacitor tantalum 100µf 6.3v smd case b	2	5.8	U:CAP=100uf/100میکروفاراد; CAP-KIND=smd/tantalum
+243	passive:capacitor tantalum 1µf 35v	2	5.8	U:CAP=1uf/1میکروفاراد; CAP-KIND=tantalum/tht
+244	passive:capacitor tantalum 22µf 16v	2	5.8	U:CAP=22uf/22میکروفاراد; CAP-KIND=tantalum/tht
+245	passive:capacitor tantalum 22µf 25v smd case c	2	5.8	U:CAP=22uf/22میکروفاراد; CAP-KIND=smd/tantalum
+246	passive:capacitor tantalum 33µf 35v	2	5.8	U:CAP=33uf/33میکروفاراد; CAP-KIND=tantalum/tht
+247	unknown:مبدل usb نری به مادگی یونیورسال مدل xfw-usb	2	5.8	W:MALE=FEMALE/MALE; ACC-ALL=2/2
+248	chip:MG90S:	11	5.8	CAT-NONSEMI=100%
+249	chip:SHT20:QFN	11	5.8	ACC-MIX=1/11
+250	module:PL2303 MODULE	11	5.8	ACC-MIX=10/11
+251	module:TTP223 MODULE	11	5.8	W:TOUCH=TOUCH
+252	passive:capacitor 100µf 50v	11	5.8	U:CAP=100uf/100میکروفاراد; CAP-NOKIND=none stated
+253	passive:capacitor electrolytic 470µf 50v	11	5.8	U:CAP=470uf/470میکروفاراد; PRICE-SPREAD=x7.5
+254	passive:capacitor electrolytic 47µf 16v	11	5.8	U:CAP=47uf/47میکروفاراد; PRICE-SPREAD=x5.0
+255	passive:capacitor polyester 10nf 630v	11	5.8	U:CAP=10nf/10نانوفاراد; PRICE-SPREAD=x7.8
+256	passive:capacitor polyester 470nf 100v	11	5.8	U:CAP=470nf/470نانوفاراد; PRICE-SPREAD=x9.5
+257	passive:resistor 270kω 1/4w tht	11	5.8	U:OHM=270k/270کیلو; PRICE-SPREAD=x5.9
+258	passive:resistor 3.9kω 1/4w tht	11	5.8	U:OHM=3.9k/3.9کیلو; PRICE-SPREAD=x6.8
+259	passive:resistor 4.7mω 1/4w tht	11	5.8	U:OHM=4.7m/4.7مگا; PRICE-SPREAD=x5.9
+260	chip:61TS:	5	5.7	U:RATING-A=15/8/9; U:A=15/8/9
+261	chip:KCD3 3PIN:	5	5.7	CAT-NONSEMI=100%; PRICE-SPREAD=x5.5
+262	chip:SM140:	5	5.7	CAT-NONSEMI=80%; PRICE-SPREAD=x7.2
+263	chip:SS26:SMD	5	5.7	U:RATING-A=2/3; U:A=2/3
+264	module:BTS7960 DRIVER	5	5.7	U:RATING-A=43/60; U:A=43/60
+265	passive:capacitor ceramic 180pf	5	5.7	U:CAP=180pf/180پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x5.5
+266	chip:AMS1117-ADJ:SOT-223	10	5.5	ACC-MIX=5/10
+267	chip:DK124:DIP	10	5.5	ACC-MIX=6/10
+268	chip:KF128 3PIN:	10	5.5	CAT-NONSEMI=90%
+269	chip:MP4462DN:SOIC	10	5.5	ACC-MIX=5/10
+270	chip:PBS-12A:	10	5.5	CAT-NONSEMI=100%
+271	chip:SG90:	10	5.5	CAT-NONSEMI=100%
+272	chip:ST7920 64X128:	10	5.5	CAT-NONSEMI=100%
+273	module:ISD1820 MODULE	10	5.5	ACC-MIX=1/10
+274	module:LM2596-LM2577 BUCK CONVERTER	10	5.5	ACC-MIX=7/10
+275	module:OV7670 MODULE	10	5.5	ACC-MIX=1/10
+276	passive:capacitor 1000µf 10v	10	5.5	U:CAP=1000uf/1000میکروفاراد; CAP-NOKIND=none stated
+277	passive:capacitor 100µf 16v	10	5.5	U:CAP=100uf/100میکروفاراد; CAP-NOKIND=none stated
+278	passive:capacitor ceramic 22nf	10	5.5	U:CAP=22nf/22نانوفاراد; CAP-NOKIND=none stated
+279	passive:capacitor ceramic 47pf	10	5.5	U:CAP=47pf/47پیکوفاراد; CAP-NOKIND=none stated
+280	passive:capacitor electrolytic 10µf 16v	10	5.5	U:CAP=10uf/10میکروفاراد; PRICE-SPREAD=x6.8
+281	passive:capacitor electrolytic 4.7µf 50v	10	5.5	U:CAP=4.7uf/4.7میکروفاراد; PRICE-SPREAD=x8.6
+282	passive:capacitor electrolytic 47µf 100v	10	5.5	U:CAP=47uf/47میکروفاراد; PRICE-SPREAD=x5.3
+283	passive:capacitor polyester 1nf 100v	10	5.5	U:CAP=1nf/1نانوفاراد; PRICE-SPREAD=x12.1
+284	passive:capacitor polyester 2.2µf 250v	10	5.5	U:CAP=2.2uf/2.2میکروفاراد; PRICE-SPREAD=x10.8
+285	passive:capacitor polyester 22nf 100v	10	5.5	U:CAP=22nf/22نانوفاراد; PRICE-SPREAD=x11.2
+286	passive:crystal 25mhz smd	10	5.5	U:MHZ=25/25.000; PRICE-SPREAD=x11.0
+287	passive:resistor 100kω 0603	10	5.5	U:OHM=100k/100کیلو; PRICE-SPREAD=x21.5
+288	passive:resistor 12kω 1/4w tht	10	5.5	U:OHM=12k/12کیلو; PRICE-SPREAD=x7.9
+289	passive:resistor 1kω 1w tht	10	5.5	U:OHM=1k/1کیلو; PRICE-SPREAD=x5.5
+290	passive:resistor 33kω 0805	10	5.5	U:OHM=33k/33کیلو; PRICE-SPREAD=x5.3
+291	passive:resistor 470kω 1/4w tht	10	5.5	U:OHM=470k/470کیلو; PRICE-SPREAD=x6.3
+292	passive:resistor 56kω 1/4w tht	10	5.5	U:OHM=56k/56کیلو; PRICE-SPREAD=x5.0
+293	passive:resistor 820kω 1/4w tht	10	5.5	U:OHM=820k/820کیلو; PRICE-SPREAD=x5.5
+294	chip:7806:TO-3	4	5.3	ACC-MIX=2/4; PRICE-SPREAD=x11.2
+295	chip:ADC0809CCN:DIP	4	5.3	ACC-MIX=1/4; PRICE-SPREAD=x10.9
+296	chip:MPQ2-S-112D-C 12V:	4	5.3	U:RATING-A=30/40; U:A=30/40
+297	module:TB6560 DRIVER	4	5.3	U:RATING-A=3/4; U:A=3/4
+298	passive:capacitor ceramic 5pf	4	5.3	U:CAP=5pf/5پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x5.1
+299	passive:resistor 1kω 7w tht	4	5.3	W:ANGLE=STRAIGHT; PRICE-SPREAD=x16.6
+300	chip:DS-431:	9	5.2	CAT-NONSEMI=100%
+301	chip:PZT8:	9	5.2	U:MM=3/6/6.5; PRICE-SPREAD=x5.2
+302	chip:TNY274PN:DIP	9	5.2	ACC-MIX=5/9
+303	module:CH376S MODULE	9	5.2	ACC-MIX=2/9
+304	module:RS485 MODULE	9	5.2	ACC-ALL=9/9; PRICE-SPREAD=x7.5
+305	module:UGN3144 SENSOR	9	5.2	ACC-MIX=1/9
+306	module:XH-M401 BUCK CONVERTER	9	5.2	ACC-MIX=5/9
+307	passive:capacitor 330µf 25v	9	5.2	U:CAP=330uf/330میکروفاراد; CAP-NOKIND=none stated
+308	passive:capacitor ceramic 330pf	9	5.2	U:CAP=330pf/330پیکوفاراد; CAP-NOKIND=none stated
+309	passive:capacitor ceramic 6.8nf	9	5.2	U:CAP=6.8nf/6.8نانوفاراد; CAP-NOKIND=none stated
+310	passive:capacitor electrolytic 2.2µf 50v	9	5.2	U:CAP=2.2uf/2.2میکروفاراد; PRICE-SPREAD=x7.6
+311	passive:capacitor electrolytic 3.3µf 50v	9	5.2	U:CAP=3.3uf/3.3میکروفاراد; PRICE-SPREAD=x9.4
+312	passive:capacitor polyester 330nf 400v	9	5.2	U:CAP=330nf/330نانوفاراد; PRICE-SPREAD=x5.3
+313	passive:crystal 20mhz	9	5.2	U:MHZ=20/20.000/20.000000; PRICE-SPREAD=x10.8
+314	passive:crystal 25mhz	9	5.2	U:MHZ=25/25.000/25.000000; PRICE-SPREAD=x8.3
+315	passive:resistor 1.8kω 0805	9	5.2	U:OHM=1.8k/1.8کیلو/8k; PRICE-SPREAD=x14.0
+316	passive:resistor 18kω 1206	9	5.2	U:OHM=18k/18کیلو; PRICE-SPREAD=x7.2
+317	passive:resistor 390kω 1/4w tht	9	5.2	U:OHM=390k/390کیلو; PRICE-SPREAD=x5.5
+318	passive:resistor 39kω 1/4w tht	9	5.2	U:OHM=39k/39کیلو; PRICE-SPREAD=x5.7
+319	passive:resistor 6.8kω 0805	9	5.2	U:OHM=6.8k/6.8کیلو; PRICE-SPREAD=x8.9
+320	passive:resistor 8.2kω 1/4w tht	9	5.2	U:OHM=8.2k/8.2کیلو; PRICE-SPREAD=x7.4
+321	chip:4PS-6-6-5:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x6.2
+322	chip:CP2114-B02-GM:QFN	3	5.0	ACC-MIX=1/3; PRICE-SPREAD=x10.7
+323	chip:DT-100:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x20.3
+324	chip:E1508:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x15.8
+325	chip:E7508:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x13.8
+326	chip:G6RN-1 12V:	3	5.0	U:RATING-A=10/8; U:A=10/8
+327	chip:HRS4H-S-DC5V:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x6.8
+328	chip:KF301 2PIN:	8	5.0	CAT-NONSEMI=100%
+329	chip:KS-840117:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x28.0
+330	chip:LCD2X16-GREEN:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x24.7
+331	chip:LM2576HV-ADJ:TO-220	3	5.0	ACC-MIX=1/3; PRICE-SPREAD=x11.8
+332	chip:MJ15025:TO-3	3	5.0	ACC-MIX=1/3; PRICE-SPREAD=x10.3
+333	chip:MTS-203:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x7.6
+334	chip:P800:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x9.7
+335	chip:PC19TB:	3	5.0	W:MALE=MALE; PRICE-SPREAD=x31.6
+336	chip:SM801:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x12.9
+337	chip:SM802:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x17.2
+338	chip:SOCKET-16P-COM:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x8.1
+339	chip:SOCKET-28P-NARROW-COM:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x21.5
+340	chip:STM32:TQFP	3	5.0	ACC-MIX=1/3; PRICE-SPREAD=x10.9
+341	chip:TE6089:	3	5.0	CAT-NONSEMI=100%; PRICE-SPREAD=x24.1
+342	chip:TNY266PN:DIP	8	5.0	ACC-MIX=4/8
+343	chip:TNY280PN:DIP	8	5.0	ACC-MIX=2/8
+344	chip:TOP222PN:DIP	3	5.0	ACC-MIX=2/3; PRICE-SPREAD=x6.4
+345	chip:XR4151CP:	3	5.0	ACC-MIX=2/3; PRICE-SPREAD=x12.2
+346	chip:YC8-6P:	3	5.0	W:MALE=FEMALE/MALE; PRICE-SPREAD=x12.8
+347	module:AD620 MODULE	8	5.0	ACC-MIX=7/8
+348	module:HX711 MODULE	8	5.0	ACC-MIX=4/8
+349	passive:capacitor 100µf 25v	8	5.0	U:CAP=100uf/100میکروفاراد; CAP-NOKIND=none stated
+350	passive:capacitor 1µf 100v	3	5.0	U:CAP=1uf/1میکروفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x16.1
+351	passive:capacitor 330nf	3	5.0	CAP-KIND=film; PRICE-SPREAD=x89.3
+352	passive:capacitor 330µf 16v	8	5.0	U:CAP=330uf/330میکروفاراد; CAP-NOKIND=none stated
+353	passive:capacitor 470µf 35v	8	5.0	U:CAP=470uf/470میکروفاراد; CAP-NOKIND=none stated
+354	passive:capacitor ceramic 15pf	8	5.0	U:CAP=15pf/15پیکوفاراد; CAP-NOKIND=none stated
+355	passive:capacitor ceramic 30pf	3	5.0	U:CAP=30pf/30پیکوفاراد; CAP-NOKIND=none stated; PRICE-SPREAD=x6.0
+356	passive:capacitor ceramic 47nf	8	5.0	U:CAP=47nf/47نانوفاراد; CAP-NOKIND=none stated
+357	passive:capacitor electrolytic 100µf 200v	8	5.0	U:CAP=100uf/100میکروفاراد; PRICE-SPREAD=x5.1
+358	passive:capacitor electrolytic 220µf 50v	8	5.0	U:CAP=220uf/220میکروفاراد; PRICE-SPREAD=x7.9
+359	passive:capacitor electrolytic 47µf 50v	8	5.0	U:CAP=47uf/47میکروفاراد; PRICE-SPREAD=x9.9
+360	passive:capacitor polyester 2.2µf 400v	8	5.0	U:CAP=2.2uf/2.2میکروفاراد; PRICE-SPREAD=x10.6
+361	passive:capacitor tantalum 100µf 10v smd case d	3	5.0	CAP-KIND=smd/tantalum; PRICE-SPREAD=x5.0
+362	passive:crystal 16mhz smd	8	5.0	U:MHZ=16/16.000; PRICE-SPREAD=x7.6
+363	passive:resistor 1.5kω 0603	8	5.0	U:OHM=1.5k/1.5کیلو/5k; PRICE-SPREAD=x6.1
+364	passive:resistor 20kω 0805	8	5.0	U:OHM=20k/20کیلو; PRICE-SPREAD=x5.3
+365	passive:resistor 270kω 1206	8	5.0	U:OHM=270k/270کیلو; PRICE-SPREAD=x7.6
+366	unknown:ماژول یکسو کننده ac به dc (رکتیفایر) و فیلتر منبع تغذیه 50v-	3	5.0	U:RATING-A=10/15/25; U:A=10/15/25

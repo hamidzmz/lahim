@@ -492,6 +492,8 @@ _CAP_KINDS = [
     (re.compile(r"پلی ?پروپیلن|polypropylene|\bmkp\b"), "polypropylene"),
     (re.compile(r"سرامیک|عدسی|ceramic|mlcc|مولتی"), "ceramic"),
     (re.compile(r"film|فیلم|\becw-|\bmmk\b|\bc4aq"), "film"),
+    # Last: a ceramic, film or electrolytic title that also says "solid" or "polymer" keeps the kind it names.
+    (re.compile(r"جامد|پلیمر|polymer|solid|سالید"), "polymer"),
 ]
 _OSCILLATOR = re.compile(r"اسیلاتور|oscillator|\bosc\b|tcxo|vcxo|ocxo|اسکیلاتور", re.I)
 _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
@@ -701,7 +703,7 @@ def _pin_spec(text: str) -> str:
 
 
 def _temperature_spec(text: str) -> str:
-    deg = re.search(r"(\d+)\s*(?:درجه|°)", text)
+    deg = re.search(r"(?<![\d.])(\d+)\s*(?:درجه|°|c(?![a-z]))", text, re.I)
     contact = re.search(r"\b(NC|NO)\b", text)
     return " ".join(x for x in ((f"{deg.group(1)}C" if deg else ""), (contact.group(1) if contact else "")) if x)
 
@@ -716,7 +718,16 @@ def _servo_spec(text: str) -> str:
     """A servo's rotation and gear material decide the part: 180 and 360 degree, plastic and metal gears."""
     turn = "360" if re.search(r"360|continuous|چرخش کامل|مداوم|پیوسته", text, re.I) else ""
     gear = "METAL" if re.search(r"متال|فلزی|metal", text, re.I) else ""
-    return " ".join(x for x in (turn, gear) if x)
+    # 180 degrees is what a servo is when its title says nothing, so only the other angles name a different part.
+    angle = None
+    for m in re.finditer(r"(?<![\d.])(90|120|270)\s*(?:°|درجه|deg|d(?![a-z]))", text, re.I):
+        # A temperature ("90 درجه سانتیگراد", "90°C", "تا 90 درجه") or a speed ("90 درجه در ثانیه") is not the rotation.
+        if re.match(r"\s*(?:سانتی|c(?![a-z])|celsius|در ثانیه|/\s*s\b|per )", text[m.end():], re.I) or re.search(
+                r"(?:تا|to|\d\s*[-~–])\s*$", text[:m.start()], re.I):  # "0-90", not the title dash of "13 کیلو - 90"
+            continue
+        angle = m
+        break
+    return " ".join(x for x in (turn, f"{angle.group(1)}D" if angle and not turn else "", gear) if x)
 
 
 _INDUCTOR_VALUE = re.compile(r"(\d+(?:\.\d+)?)\s*(uh|µh|nh|mh|میکرو ?هانری|نانو ?هانری)", re.I)
@@ -744,8 +755,53 @@ def _coil_spec(text: str) -> str:
 
 
 def _dims_spec(text: str) -> str:
-    m = re.search(r"(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?:\s*[*x×]\s*(\d+(?:\.\d+)?))?", text, re.I)
-    return "X".join(g for g in m.groups() if g) if m else ""
+    # Units may sit between the numbers (50mm*17mm*6.5mm) and a pack count ("10*20") must not hide the three sides.
+    num = r"(\d+(?:\.\d+)?)\s*(?:mm)?"
+    m = re.search(rf"{num}\s*[*x×]\s*{num}\s*[*x×]\s*{num}", text, re.I) or re.search(rf"{num}\s*[*x×]\s*{num}", text, re.I)
+    # Shops write the same plate both ways round (6.5*17*50 and 50*17*6.5): longest side first.
+    return "X".join(f"{float(g):g}" for g in sorted((g for g in m.groups() if g), key=float, reverse=True)) if m else ""
+
+
+_FA_COUNT_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "یازده": 11,
+                   "دوازده": 12}
+
+
+def _decimals(text: str) -> str:
+    """6,35 and 6٫35 are 6.35, and giga's 0/5 is 0.5 (a lone fraction like 1/4 is left alone)."""
+    return re.sub(r"(?<![\d./])0/(?=\d)", "0.", re.sub(r"(?<=\d)[,٫](?=\d)", ".", text))
+
+
+def _pulley_spec(text: str) -> str:
+    """GT2 pulleys: the shaft bore and a smooth idler (no teeth) are different parts of one model code."""
+    text = _decimals(text)
+    bore = re.search(r"شفت\s*(\d+(?:\.\d+)?)", text)
+    smooth = re.search(r"فاقد دندانه|بدون دندانه|smooth", text, re.I)
+    idler = re.search(r"هرز ?گرد|idler", text, re.I)
+    kind = "SMOOTH" if smooth else ("IDLER" if idler else "")
+    return " ".join(x for x in ((f"{float(bore.group(1)):g}MM" if bore else ""), kind) if x)
+
+
+def _shaft_spec(text: str) -> str:
+    length = re.search(r"شفت\s*(\d+(?:\.\d+)?)\s*(?:mm|میلی)", text, re.I)
+    coupling = re.search(r"کوپلینگ", text)
+    return " ".join(x for x in ((f"{float(length.group(1)):g}MM" if length else ""), ("COUPLING" if coupling else "")) if x)
+
+
+def _selector_spec(text: str) -> str:
+    """RS16 and RS26 selector switches: positions (digits or Persian number words) and poles."""
+    pos = re.search(r"(\d+)\s*حالته|(?<![؀-ۿ])(دوازده|یازده|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\s*حالته", text)
+    pole = re.search(r"(\d+)\s*پل(?![؀-ۿ])|(?<![؀-ۿ])(تک|یک|دو|سه|چهار)\s*پل(?![؀-ۿ])", text)
+    n = (pos.group(1) or str(_FA_COUNT_WORDS[pos.group(2)])) if pos else ""
+    poles = (pole.group(1) or str({"تک": 1, **_FA_COUNT_WORDS}[pole.group(2)])) if pole else ""
+    # Both or nothing: a title that gives only the positions would split from siblings that also give the poles.
+    return f"{n}POS {poles}POLE" if n and poles else ""
+
+
+def _fuse_spec(text: str) -> str:
+    """PTC and glass fuses: the current decides the part. The voltage rating is left out on purpose: shops that omit it
+    would otherwise be split from the ones that state it (an 8 A 125 V and an 8 A 250 V fuse share a page)."""
+    amp = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", _decimals(text), re.I)
+    return f"{float(amp.group(1)):g}A" if amp else ""
 
 
 def _first(pattern: str, suffix: str):
@@ -758,7 +814,11 @@ def _relay_spec(text: str) -> str:
 
 _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|[A-Z]?\d+KTYZ)$"), _motor_spec),
-    (re.compile(r"^KSD-?301$"), _temperature_spec),
+    (re.compile(r"^KSD-?(?:301|302|9700|01F)$"), _temperature_spec),
+    (re.compile(r"^GT2-(?:1\d|[2-9]\d)$"), _pulley_spec),
+    (re.compile(r"^RS-365$"), _shaft_spec),
+    (re.compile(r"^RS(?:16|26)$"), _selector_spec),
+    (re.compile(r"^(?:TRF\d+|61TS)$"), _fuse_spec),
     (re.compile(r"^KF\d{3}R?$"), _pin_spec),
     (re.compile(r"^(?:(?:HJR|JQC|JZC|SRD|HLS6|G2R|G2RL|G5V|G5NB|G5LE|G5Q|G5SB)-[\w-]+|NT7[0-9]|TR5V)$"),
      _relay_spec),
@@ -767,7 +827,7 @@ _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^ER11-A$"), _first(r"(\d+(?:\.\d+)?)\s*(?:میلی|mm)", "MM")),  # collets of 3.175, 5, 6 and 8 mm
     (re.compile(r"^(?:SG90|MG90S?|MG9[0-9]{2}R?|MG995)$"), _servo_spec),
     (re.compile(r"^(?:CD(?:43|54|75|104R?|105)|CDRH(?:74R?|104R?)|IN\d+(?:UH|NH))$"), _inductor_spec),
-    (re.compile(r"^PZT4$"), _dims_spec),  # piezo plates of different size
+    (re.compile(r"^PZT[48]$"), _dims_spec),  # piezo plates of different size
 ]
 
 
@@ -896,7 +956,11 @@ _SPEC_CLASSES = {
     "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
     "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
     "PX": r"(?<![\w.])(\d+)\s*(?:pixels?|پیکسل|led|ال ?ای ?دی)(?![a-z])",
+    # wire diameter, only on solder wire; giga writes 0.8 as 0/8, others as 0,8 or 0٫8
+    "MM": r"(?<![\w.])(0/\d+|\d+(?:[.,٫]\d+)?)\s*(?:mm|میلی ?متر|میلیمتر)(?![a-z])",
 }
+_ROCKER = re.compile(r"راکر|rocker", re.I)
+_SOLDER_WIRE = re.compile(r"سیم لحیم|solder wire|solder-wire", re.I)
 _NUM_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هشت": 8}
 _NUM_WORD_CHANNEL = re.compile(r"(?<![؀-ۿ])(یک|دو|سه|چهار|پنج|شش|هشت)\s*کانال(?:ه)?")
 _LCD_SIZE = re.compile(r"(lcd|tft|oled|ips)\s*[“”\"']?\s*(\d(?:\.\d{1,2})?)(?![\d.]|\s*[x*×])", re.I)
@@ -904,7 +968,8 @@ _RATED_BY_PIXELS = re.compile(r"ws28\d\d|ws2811|neopixel|sk6812|رینگ|\bring\
 _SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLASSES.items()}
 # Variant words: each class has two or more spellings that name different parts of one model code.
 _WORD_CLASSES = {
-    "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری|نرو"), ("FEMALE", r"female|مادگی|\bماده\b")],
+    "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری|نرو"), ("FEMALE", r"female|مادگی|\bماده\b"),
+             ("SET", r"complete ?set|compelete ?set|ست کامل")],  # a male-and-female pair is neither single gender
     "ANGLE": [("RIGHT-ANGLE", r"right[- ]?angle|خوابیده|زاویه ?دار|\bra\b"), ("STRAIGHT", r"straight|ایستاده|عمودی")],
     "SWITCH": [("MOMENTARY", r"momentary|لحظه ?ای|بدون قفل"), ("LATCHING", r"latching|self-?lock|قفل ?شو|قفل دار")],
     "TOUCH": [("TOUCH", r"(?<!non-)(?<!non )\btouch\b|لمسی"), ("NO-TOUCH", r"non-?touch|بدون ?تاچ|بدون لمسی")],
@@ -961,6 +1026,8 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
     for name, pattern in _SPEC_COMPILED.items():
         if name == "PX" and not _RATED_BY_PIXELS.search(text):
             continue
+        if name == "MM" and not _SOLDER_WIRE.search(text):
+            continue
         if name == "V" and not (_RATED_BY_VOLTS.search(text) or (form == "chip" and _RATED_BY_VOLTS_CHIP.search(text))):
             continue
         if name == "A" and not _RATED_BY_AMPS.search(text):
@@ -977,6 +1044,8 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
                     r"\s*[-~–]\s*\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت|a|mhz|inch|اینچ)(?![a-z])", text[m.end():], re.I):
                 ranged = True
             number = re.sub(r"\s+", "", m.group(1)).lower()
+            if name == "MM":
+                number = number.replace(",", ".").replace("٫", ".").replace("/", ".")
             try:
                 number = f"{float(number):g}"
             except ValueError:  # 2x25 (a stereo pair)
@@ -992,6 +1061,19 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
         matrix = {f"{m.group(1)}X{m.group(2)}" for m in re.finditer(r"(?<![\d.])([12])\s*[x*×]\s*(\d{1,2})(?![\d.])", text, re.I)}
         if len(matrix) == 1:
             out["MATRIX"] = next(iter(matrix))
+    if _ROCKER.search(text):
+        rtext = _decimals(text)  # local: the rest of the signature reads the title as written
+        # Rocker switches (KCD series): round diameter, body size (written either way round) and current.
+        found = {"RDIA": {f"D{float(m.group(1)):g}" for m in re.finditer(r"قطر\s*(\d+(?:\.\d+)?)", rtext)},
+                 "RSIZE": {"X".join(f"{n:g}" for n in sorted((float(m.group(1)), float(m.group(2)))))
+                           for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?![\d.])", rtext, re.I)},
+                 # A title that quotes a voltage gives a dual rating (6A 250V, 10A 125V), not the switch's one current.
+                 "RAMP": {f"{float(m.group(1)):g}A"
+                          for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", rtext, re.I)}
+                 if not re.search(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت)(?![a-z])", rtext, re.I) else set()}
+        for name, values in found.items():
+            if len(values) == 1:
+                out[name] = next(iter(values))
     if _CABLE_WORDS.search(text):
         lengths = set()
         for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(cm|سانتی ?متر|m|متر)(?![a-z])", text, re.I):
@@ -1003,6 +1085,8 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
         if cls == "SHAFT" and not _RATED_BY_OHMS.search(text):  # single and dual are spec words for pots only
             continue
         hits = [value for value, pattern in options if pattern.search(text)]
+        if "SET" in hits:  # "Complete Set (نرو ماده)" names both genders because it is the pair
+            hits = ["SET"]
         if len(hits) == 1:
             out[cls] = hits[0]
     if _RATED_BY_OHMS.search(text):
@@ -1026,7 +1110,7 @@ def identify(title: str, mpn: str, package: str, category: str = "") -> Identity
 
 
 _DEVIATIONS = {"DUAL", "2-SHAFT", "METAL-CAN", "RIGHT-ANGLE", "LATCHING", "DUAL-PORT", "NOIR", "WIDE", "RING", "MATRIX"}
-_SPEC_WORD_KEYS = set(_WORD_CLASSES) | {"PITCH", "MATRIX", "LEN"}
+_SPEC_WORD_KEYS = set(_WORD_CLASSES) | {"PITCH", "MATRIX", "LEN", "RDIA", "RSIZE", "RAMP"}
 
 
 def _split_by_spec(idents: list[Identity]) -> None:
@@ -1040,7 +1124,7 @@ def _split_by_spec(idents: list[Identity]) -> None:
         if len(members) < 2:
             continue
         splitting = []
-        for name in list(_SPEC_CLASSES) + list(_WORD_CLASSES) + ["OHM", "PITCH", "MATRIX", "LEN"]:
+        for name in list(_SPEC_CLASSES) + list(_WORD_CLASSES) + ["OHM", "PITCH", "MATRIX", "LEN", "RDIA", "RSIZE", "RAMP"]:
             values = {m.attrs["spec"][name] for m in members if name in m.attrs.get("spec", {})}
             if values & _DEVIATIONS and any(name not in m.attrs.get("spec", {}) for m in members):
                 # Only some offers say METAL, DUAL, 2-SHAFT or TO-18: the others are the plain part.

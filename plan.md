@@ -4,6 +4,46 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Hand check of the still-mixed part pages and rules for the stated families — Implementation Plan
+
+- **Branch**: `fix/flagged-mixed-groups` (cut from `feat/excel-bom-import` at `bc79282`)
+- **Intent Record**: `docs/intent/2026-12-20-flagged-mixed-groups.md`
+- **Spec**: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`
+- **Report**: `docs/reports/2026-12-20-flagged-mixed-groups.md` (evidence in `docs/reports/2026-12-20-flagged-groups/`)
+- **Status**: IN_PROGRESS
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-20
+- **Authorization Evidence**: second-hand: the brief of the parent session says the owner asked in chat on 2026-12-20 to hand-check the remaining flagged groups and fix them. I did not read the owner's own message.
+
+## 1. Scope
+
+`scripts/flagged_groups.py` (read-only ranking and dump), verdict files, rules in `partscan/matching/canon.py`, tests in `tests/test_flagged_groups_fixes.py`. No API, web, schema or data change. No push, PR, merge or deploy; the owner decides on a new snapshot.
+
+## 2. Steps
+
+- [x] Intent, spec
+- [x] Worklist script; 366 pages (score 5 or more of 13,154 multi-offer pages) read by eight reader agents (model readings, not ground truth): 224 OK, 87 SPLIT, 25 MINOR, 30 UNSURE
+- [x] Tests first (18 of 28 fail against the unchanged code, the other 10 are guards), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
+- [x] Verifier run 1 on `e1b9bf1`: CONDITIONAL (7 latent false splits, 0 clear false splits in the snapshot); fixed in `409031b`, 6 new tests (each failed first)
+- [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,761 parts; evaluation identical to a rebuild with the old code; key-move audit, all 187 moved offers read, 0 clear wrong splits, 4 ambiguous
+- [x] Full suite with the candidate as `data/parts.db`: 1,242 passed (commit `4458ae2`); the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
+- [ ] Independent verifier run
+- [ ] `REVIEW.md` walk-through, owner decision on a rebuilt snapshot
+
+## 3. Verification Gate (Verifier Agent)
+
+- **Run 1**, commit `e1b9bf1`, tree clean at start and end: full suite on a rebuilt copy 1,230 passed (`python -m pytest -q`, 87 s); new tests on the old code 18 failed, 10 passed; rebuild 72,664 to 72,762 parts; evaluation 185 metrics, 0 differ; key moves 189 offers (all read); OK and MINOR verdict pages unchanged 249 of 249; no data file, `.env` or price code in the diff; no test removed or skipped. Failure taxonomy: 7 PRODUCT_FAILURE (latent, found with constructed titles, 0 offers in the snapshot), 1 HARNESS_FAILURE (the LFS pointer fails DB-backed tests, handled by a rebuilt copy). Verdict: **CONDITIONAL**. Conditions: V1 to V7 fixed or pinned, report corrections, authorization evidence and the verifier verdict recorded here.
+- **Fixes** in `409031b`; implementer's own run: 1,236 passed, evaluation unchanged, 72,761 parts, 187 offers moved (all read).
+- **Run 2**, commit `5e1d21f`, tree clean at start and end: V1 to V7 closed; rebuild 72,761 parts, 187 moved offers, evaluation 185 metrics 0 differ, OK and MINOR pages 249 of 249 unchanged, flagged offers 884 to 881, full suite 1,236 passed (85 s), the six new tests fail on `e1b9bf1` (7 failed there including the edited 61TS test). Verdict: **CONDITIONAL**: N1 servo dash read as a range (latent, 0 snapshot offers), N2 rocker current ignored when a voltage is quoted (latent, limit), N3 report wording on `FRD1.25-156`. Taxonomy: 2 PRODUCT_FAILURE (latent), 1 HARNESS_FAILURE (LFS pointer).
+- **Fixes** in `8c8cbab`: N1 fixed with a failing test first; N2 pinned as a known limit with a test; N3 wording corrected. Implementer's run: 1,238 passed, evaluation unchanged, 72,761 parts, 187 offers moved. 
+- **Run 3**, tip `aa0950f` (whole branch; code `8c8cbab`), tree clean at start and end: rebuild 72,664 and 72,761 parts, flagged 884 and 881; evaluation old vs new 185 metrics 0 differ (against the older `data/eval/report.json` Torob-title recall 0.928 to 0.923, already 0.923 on the old-code rebuild); key moves 187 offers, 92 old keys, 157 new keys, all 187 read, 0 clear wrong splits, 4 ambiguous; full suite 1,238 passed (92 s); new tests on `bc79282` 21 failed of 36, on `e1b9bf1` 9 failed of 36; no `data/`, `.env` or test deletion in the diff (tests: 265 insertions, 0 deletions). Verdict: **CONDITIONAL**: F1 solder-wire decimal separators, F2 selector pole words, F3 PZT8 partial sizes (all latent, 0 snapshot offers), `docs/MATCHING.md` fuse wording, verdict not yet in `plan.md`. Taxonomy: 3 PRODUCT_FAILURE (latent), 1 HARNESS_FAILURE (LFS pointer).
+- **Fixes** in `2cbd6ae`: F1 to F3 fixed with failing tests first, `docs/MATCHING.md` corrected. Implementer's run: 1,241 passed, evaluation unchanged (0 differ), 72,761 parts, 187 offers moved. 
+- **Run 4**, tip `438d3cc` (code `2cbd6ae`), tree clean at start and end: rebuild 72,664 and 72,761 parts, flagged 884 and 881; evaluation old vs new 185 metrics 0 differ (against the older `data/eval/report.json` only Torob-title recall 0.928 to 0.923 is worse, same on the old code; against `docs/MATCHING.md` dev from titles 4 wrong and Torob titles 10 wrong match, held-out from titles 0 against 1 is better); key moves 187 offers, 92 old keys, 157 new keys, all read, 0 clear wrong splits, 4 ambiguous; full suite 1,241 passed (84 s); the 39 tests on `bc79282` 23 failed, on `e1b9bf1` 12 failed, on `aa0950f` 3 failed (the last three); OK and MINOR pages 249 of 249 unchanged; diff has no `data/`, `.env` or test deletion (tests: 288 insertions, 0 deletions). Verdict: **CONDITIONAL**: G1 decimal separators in the bore, fuse and rocker regexes (latent), two doc numbers ("2 ambiguous" should be 4). G2 and G3 may stay as documented limits. Taxonomy: 3 PRODUCT_FAILURE (latent), 1 HARNESS_FAILURE (LFS pointer).
+- **Fixes** in `4458ae2`: G1 fixed with a failing test first; doc numbers corrected; G2 and G3 recorded as known limits. Implementer's run: 1,242 passed, evaluation unchanged (0 differ), 72,761 parts, 187 offers moved. **Run 5 on `4458ae2` / `a13d251`: started, then stopped before it produced a result and discarded.** The last verifier verdict stays **CONDITIONAL after four runs; no run has returned PASS.** The owner declined a fifth run; this is recorded second-hand from the message of the parent session (local_5acc3add), which said: "Owner says: do not run the fifth verifier." Known limits not covered by any verifier run: commit `4458ae2` (decimal separators in pulley bore, fuse current and rocker size) and the docs commits after it; G2 and G3 (bore as `1/4 اینچ` or in words, `500mA`, pole words above four, PZT8 with two sides or a `2x` prefix).
+- Authorization evidence stays second-hand (the brief of the parent session); the owner's own message was not read by this session.
+
+---
+
 # Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
 
 - **Deploy of 2026-12-19 (snapshot with the full hand check):** deployed by the owner's instruction ("push and deploy if everything is sound") at tag 7c29a5b250; images lahim-api sha256:c31acf6ef1ca, lahim-web sha256:4b44e7fcb603; database sha256 14ae93b2ded34ccd (103,313 offers, 72,664 parts). Live checks: /api/health ok, /api/stats 103,313 offers, home and part page render without console errors; demo evidence regenerated against the live site, 34 claims, 0 CHANGED (commit bda35e0).

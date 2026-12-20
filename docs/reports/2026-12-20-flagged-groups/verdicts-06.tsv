@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+passive:capacitor 100µf 16v	UNSURE			only eca says جامد سالید (solid); others plain خازن; one اکسیال ELNA
+passive:capacitor ceramic 22nf	OK			عدسی vs مولتی لایر wording, same 22nF value
+passive:capacitor ceramic 47pf	OK			عدسی vs مولتی لایر wording, same 47pF value
+passive:capacitor electrolytic 10µf 16v	OK			same 10uF/16V; brand/series and pk100 differences only
+passive:capacitor electrolytic 4.7µf 50v	OK			same 4.7uF/50V; brand and low-impedance series differences only
+passive:capacitor electrolytic 47µf 100v	MINOR			one title has بدنه فلزی پایه تخت and 12*13 case; otherwise same
+passive:capacitor polyester 1nf 100v	OK			پلی استر and MKT are same film type
+passive:capacitor polyester 2.2µf 250v	UNSURE			one robo title says اکسیال (axial) MKT; others silent on lead style
+passive:capacitor polyester 22nf 100v	OK			پلی استر and MKT same film type
+passive:crystal 25mhz smd	OK			all 25MHz crystals; SMD stated in most titles
+passive:resistor 100kω 0603	OK			5% vs 1% tolerance only
+passive:resistor 12kω 1/4w tht	OK			same 12K 1/4W; pack sizes only
+passive:resistor 1kω 1w tht	OK			same 1K 1W; pack sizes only
+passive:resistor 33kω 0805	OK			same 33K 0805; pack sizes and tolerance
+passive:resistor 470kω 1/4w tht	OK			same 470K 1/4W; 1% vs 5% and pack sizes
+passive:resistor 56kω 1/4w tht	OK			same 56K 1/4W; 1% vs 5% and pack sizes
+passive:resistor 820kω 1/4w tht	OK			same 820K 1/4W; 1% vs 5% and pack sizes
+chip:7806:TO-3	OK			7806K metal can and L7806CT TO3; copy vs original
+chip:ADC0809CCN:DIP	OK			all ADC0809CCN; skyt title mislabels as میکروپرسسور
+chip:MPQ2-S-112D-C 12V:	UNSURE			volt says 40 آمپر, robo says تک کنتاکت 30 آمپر
+module:TB6560 DRIVER	SPLIT	3A vs 4A driver board	all	آمپر 3 vs 4 in title; eca also 1/16 vs 1/32 استپ
+passive:capacitor ceramic 5pf	OK			same 5pF; pack sizes only
+passive:resistor 1kω 7w tht	OK			same 1K 7W wirewound; copy vs unknown
+chip:DS-431:	MINOR			colour variants زرد سفید سبز آبی; icka calls them ریستی
+chip:PZT8:	SPLIT	piezo plate dimensions differ	most	ابعاد 35*15*5, 30*13*3, 50*20*6, 60*30*10 MM; icka title silent
+chip:TNY274PN:DIP	OK			all TNY274PN DIP
+module:CH376S MODULE	OK			all CH376S USB host module; pack sizes only
+module:RS485 MODULE	SPLIT	TTL-to-RS485 vs USB-to-RS485	all	TTL به RS485 vs USB به RS485 / سریال
+module:UGN3144 SENSOR	UNSURE			one title adds با قابلیت تنظیم حساسیت (adjustable sensitivity); others silent
+module:XH-M401 BUCK CONVERTER	OK			all XH-M401 buck module; pack sizes only
+passive:capacitor 330µf 25v	UNSURE			eca says جامد سالید (solid); others plain 330uF 25V
+passive:capacitor ceramic 330pf	OK			عدسی vs مولتی لایر wording, same 330pF
+passive:capacitor ceramic 6.8nf	OK			عدسی vs مولتی لایر wording, same 6.8nF
+passive:capacitor electrolytic 2.2µf 50v	OK			same 2.2uF/50V; brand/series differences only
+passive:capacitor electrolytic 3.3µf 50v	OK			same 3.3uF/50V; brand and pack sizes only
+passive:capacitor polyester 330nf 400v	OK			same 330nF/400V polyester or MKT
+passive:crystal 20mhz	OK			all 20MHz crystals; icka some say small; package not stated
+passive:crystal 25mhz	OK			all 25MHz crystals; package not stated
+passive:resistor 1.8kω 0805	OK			same 1.8K 0805; tolerance 0.1/1/5% and pack sizes
+passive:resistor 18kω 1206	OK			same 18K 1206; tolerance and pack sizes
+passive:resistor 390kω 1/4w tht	OK			same 390K 1/4W; 1% vs 5% and pack sizes
+passive:resistor 39kω 1/4w tht	OK			same 39K 1/4W; 1% vs 5% and pack sizes
+passive:resistor 6.8kω 0805	OK			same 6.8K 0805; tolerance only
+passive:resistor 8.2kω 1/4w tht	OK			same 8.2K 1/4W; 1% vs 5% and pack sizes
+chip:4PS-6-6-5:	MINOR			one title adds (سیلیکونی) silicone cap variant of tactile switch
+chip:CP2114-B02-GM:QFN	OK			all CP2114-B02-GM; wide price spread only

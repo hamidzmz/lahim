@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+chip:SR04:	OK			both offers same ultrasonic sensor holder stand
+chip:YG300:	MINOR			yellow vs black colour only: زرد / مشکی
+chip:ZD-20E:	OK			pack 5 vs pack 1 of same soldering iron
+module:CH341A MODULE	UNSURE			USB-Serial vs multi-function I2C/SPI/UART adapter; titles do not settle it
+passive:capacitor electrolytic 22µf 35v smd	OK			same value and voltage
+passive:capacitor electrolytic 3.3µf 50v smd	OK			same value and voltage
+passive:capacitor electrolytic 330µf 16v smd	OK			same value and voltage
+passive:capacitor electrolytic 330µf 6.3v smd	OK			same value and voltage; brand ELNA only
+passive:capacitor electrolytic 33µf 25v smd	OK			same value and voltage
+passive:capacitor electrolytic 470µf 35v smd	OK			same value and voltage
+passive:capacitor feedthrough 3.3nf	OK			both feedthrough 3.3nF
+passive:capacitor tantalum 100µf 6.3v smd case b	OK			same value, case B
+passive:capacitor tantalum 1µf 35v	OK			same value and voltage
+passive:capacitor tantalum 22µf 16v	OK			same value and voltage
+passive:capacitor tantalum 22µf 25v smd case c	OK			same value, case C
+passive:capacitor tantalum 33µf 35v	OK			same value; one is military Vishay ERO brand
+unknown:مبدل usb نری به مادگی یونیورسال مدل xfw-usb	OK			same model XFW-USB
+chip:MG90S:	OK			same servo, packs and shops differ
+chip:SHT20:QFN	UNSURE			one title says قابدار (with housing); others plain sensor
+module:PL2303 MODULE	SPLIT	USB-TTL module vs RS485 converter vs cable	some	RS485 in two titles; کابل in one; others TTL ماژول
+module:TTP223 MODULE	OK			same 1-key touch module
+passive:capacitor 100µf 50v	OK			same value and voltage, brands differ
+passive:capacitor electrolytic 470µf 50v	OK			same value; audio-grade brands only
+passive:capacitor electrolytic 47µf 16v	OK			same value and voltage; brands differ
+passive:capacitor polyester 10nf 630v	OK			same value; tolerance 5%/10% wording only
+passive:capacitor polyester 470nf 100v	OK			same value; polyester/MKT, tolerance and size wording
+passive:resistor 270kω 1/4w tht	OK			same value; tolerance 1%/5% wording
+passive:resistor 3.9kω 1/4w tht	OK			same value; tolerance 1/2/5% wording
+passive:resistor 4.7mω 1/4w tht	OK			same value; tolerance wording
+chip:61TS:	SPLIT	fuse current/voltage 7A/8A/9A/15A, 125V/250V	all	آمپر 7A-125V 8A-250V 15A-125V 9A-125V in every title
+chip:KCD3 3PIN:	SPLIT	rocker size 13.5x30 vs 13.5x16	most	13.5*30 vs 13.5*16; last title silent on size
+chip:SM140:	SPLIT	heating element vs complete soldering iron	all	المنت هویه vs هویه قلمی
+chip:SS26:SMD	UNSURE			one title says 100V 3A vs SS26 2A-60V; may be mislabel
+module:BTS7960 DRIVER	SPLIT	43A single module vs 60A dual-channel BTN BTS7960 V3	some	43A in two titles; دو کانال 60 آمپر in one
+passive:capacitor ceramic 180pf	OK			same value, lens ceramic
+chip:AMS1117-ADJ:SOT-223	OK			same ADJ regulator; copy vs original only
+chip:DK124:DIP	OK			same switching IC DK124
+chip:KF128 3PIN:	OK			same 3-pin screw terminal; one blue
+chip:MP4462DN:SOIC	OK			same regulator IC
+chip:PBS-12A:	MINOR			colour variants; some titles say ON/OFF شستی
+chip:SG90:	OK			same servo, pack sizes differ
+chip:ST7920 64X128:	MINOR			blue/green backlight, driver board versions V1/V2.2/V3.3
+module:ISD1820 MODULE	MINOR			with speaker vs بدون بلندگو variants
+module:LM2596-LM2577 BUCK CONVERTER	OK			same buck-boost module, voltage range wording only
+module:OV7670 MODULE	UNSURE			one title adds AL422 FIFO; others plain camera module
+passive:capacitor 1000µf 10v	UNSURE			one title says جامد سالید; others type unstated
