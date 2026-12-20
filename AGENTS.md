@@ -108,7 +108,7 @@ Changing a token, the shell, or the phone contract is a "stop for approval" even
 ## 6. Git Procedure (Locked)
 
 - One Git repository at the project root.
-- The repository's current default branch is `master`; pull requests target `main`. Treat both as protected: never commit directly to either.
+- The repository's default branch is `main`, and pull requests target `main`. Treat `main` (and a legacy `master`, if one reappears) as protected: never commit directly to either.
 - Work on a short-lived feature branch (`feat/*`, `fix/*`, `chore/*`, `docs/*`). Create the branch before the first commit.
 - Conventional Commits: `type(scope): description`.
 - Commit lockfiles with dependency changes. Never commit secrets (`.env.example` only), `data/parts.db`, `graft/` or `graphify-out/`.
