@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+passive:resistor 10kω 5w tht	OK			all 10K 5W brick resistor; axial/standing only layout wording
+chip:024-ZST 24V:	SPLIT	contact current 10A vs 5A, pin count	all	رله 24 ولت: 10 آمپر vs 5 آمپر 5 پین
+chip:AT070TN94:	OK			same 7 inch TFT LCD AT070TN94; shop price gap only
+chip:HJR-3FF-S-Z 5V:	UNSURE			titles say 7A vs 10A; one title lacks model code
+chip:SL-936D:	OK			same Sunshine SL-936D soldering iron; price gap only
+chip:T78-12VDC-1Z 12V:	SPLIT	contact current 10A vs 20A, pin count	all	رله 12 ولت: 10 آمپر vs 20 آمپر 5 پین HKP
+chip:V1.3:	SPLIT	character LCD 4x20 vs 4x16, colour	all	نمایشگر کاراکتری 4*20 2004A vs 4*16 1604A
+chip:4040:DIP	OK			CD4040 and HEF4040 same 4040 counter; maker prefix only
+chip:DS18B20:TO-92	SPLIT	steel cover accessory and waterproof probe vs bare sensor	some	کاور استیل / ضد آب / سیمدار among plain DS18B20
+chip:FT232RL:SOIC	OK			all FT232RL chip; copy/original and price spread only
+chip:LM2576HVS-ADJ:TO-263	OK			all LM2576HVS-ADJ SMD; copy/original only
+chip:LM2576T-ADJ:TO-220	OK			all LM2576T-ADJ TO-220; copy/original only
+chip:LM2596S-ADJ:TO-263	OK			all LM2596S-ADJ SMD; copy/original only
+chip:MJ2955:TO-3	OK			all MJ2955 PNP; brand mentions only
+chip:RS232:	SPLIT	cable vs gender adapter vs converter	all	کابل سریال / برل افزایش / تبدیل به فیش / MOXA converter
+module:ESP-12F MODULE	SPLIT	bare ESP-12F module vs WiFi switch board	some	ماژول کنترل و سوئیچ هوشمند XY-WFMS / IOT مبتنی بر ESP-12F
+module:FT232RL MODULE	SPLIT	USB-TTL module vs isolated USB-RS485 converter	some	مبدل صنعتی USB به RS485/422 Isolated vs ماژول مبدل USB به سریال
+module:LM2596 BUCK CONVERTER	SPLIT	buck-only vs buck-boost LM2596+LM2577, display	some	افزاینده و کاهنده LM2577 / نمایشگر سون سگمنت vs کاهنده ساده
+module:XL4015 BUCK CONVERTER	SPLIT	with display vs without display	some	همراه با نمایشگر vs بدون نمایشگر
+module:XL6009 BOOST CONVERTER	SPLIT	boost vs buck-boost, with display	some	افزاینده vs کاهنده - افزاینده 1.25-35 ولت / با نمایشگر
+passive:capacitor 220µf 16v	SPLIT	solid polymer vs electrolytic	some	خازن جامد - سالید 220uF/16V among plain electrolytic
+passive:capacitor ceramic 10nf	UNSURE			عدسی vs مولتی لایر فاصله پایه 2mm; pk1000 multilayer maybe SMD
+passive:capacitor ceramic 2.2nf	UNSURE			عدسی vs مولتی لایر; package not stated
+passive:resistor 0.1ω 5w tht	OK			all 0.1 ohm 5W brick; radial/standing layout wording only
+chip:RS16:	SPLIT	selector positions 2/4/6/7 and poles 1 vs 2	all	حالته / پل: 4 حالته 1 پل, 4 حالته 2 پل, 7 حالته
+chip:TY-V866:	SPLIT	solder wire diameter 0.2/0.3/0.4/0.5/0.6mm	all	سیم لحیم 0.3mm / 0.5mm / 0.6mm / 0.4 میلی متر
+passive:capacitor ceramic 680pf	UNSURE			عدسی vs مولتی لایر / سرامیکی مقاومتی; package not stated
+passive:capacitor electrolytic 100µf 16v smd	OK			all 100uF 16V SMD electrolytic; 6.3x5.4/5.8 height trivial
+passive:capacitor electrolytic 100µf 25v smd	MINOR			SMD 100uF 25V; height 6.3x5.4 vs 6.3x7.7 only
+passive:capacitor electrolytic 1µf 50v smd	OK			all 1uF 50V SMD electrolytic; 4x5.4 size wording
+passive:resistor 1.2kω 5w tht	MINOR			1.2K 5W; متال اکسید vs آجری construction only
+passive:resistor 33kω 5w tht	OK			all 33K 5W brick resistor
+chip:TNY268PN:DIP	OK			all TNY268PN DIP-7; copy/original only
+module:TTP223 SENSOR	OK			all TTP223 touch module; pack sizes 1/50/100 only
+passive:capacitor ceramic 22pf	UNSURE			عدسی vs مولتی لایر; package not stated
+passive:capacitor ceramic 4.7nf	UNSURE			عدسی vs مولتی لایر; package not stated
+passive:capacitor polyester 330nf 250v	UNSURE			پلی استر 330nF/250V; 8mm/10mm/21mm size, 5% vs 10% unclear
+chip:HJR-4102E-L-05V 5V:	OK			all 5V 3A TIANBO relay HJR-4102E-L-05V
+chip:RT-509:	OK			same RDEER RT-509 pliers; pack 1 vs 10 only
+module:XKT-412 CHARGER	SPLIT	output current 5V/1A vs 5V/2A	all	ماژول شارژر وایرلس 5V/1A vs 5V/2A
+passive:capacitor 1500µf 25v	SPLIT	solid polymer vs electrolytic	some	خازن جامد-پلیمری 1500uF/25V مدل DIP vs plain 1500 میکرو
+passive:capacitor electrolytic 1000µf 6.3v smd	OK			all 1000uF 6.3V SMD; 8x10 vs 8x10.5 height only
+passive:capacitor electrolytic 100µf 50v smd	OK			all 100uF 50V SMD electrolytic
+passive:capacitor electrolytic 10µf 50v smd	OK			all 10uF 50V SMD electrolytic
+passive:capacitor electrolytic 330µf 25v smd	OK			all 330uF 25V SMD electrolytic; 8x10 / 10*8 same
+passive:capacitor electrolytic 470µf 16v smd	OK			all 470uF 16V SMD electrolytic

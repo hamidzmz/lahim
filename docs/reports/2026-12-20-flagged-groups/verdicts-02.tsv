@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+passive:capacitor electrolytic 470µf 25v smd	OK			size 10x10 vs 10x10.5 only, same value
+passive:capacitor electrolytic 47µf 16v smd	SPLIT	can size 5x5.4 vs 6.3x5.4	some	only eca states سایز 6.3x5.4 / 5x5.4, others silent
+passive:capacitor tantalum 10µf 25v smd case c	OK			all case C
+passive:resistor 2.2kω 5w tht	OK			all 2.2K 5W brick resistor
+passive:resistor 5.6kω 5w tht	OK			all 5.6K 5W brick resistor
+chip:BUX48A:TO-3	OK			same transistor; copy/original/used wording only
+chip:GT2-20:	SPLIT	shaft bore 3/5/6.35/8mm; toothed vs idler	all	شفت 5 میلیمتری, شفت 8, هرز گرد بدون دندانه
+chip:JT-180A:	OK			same water pump, voltage wording differs
+chip:S904:	SPLIT	brass terminal vs glass panel (thickness 3/4, colour)	all	ترمینال برنجی vs شیشه خام; accessories of S904 switch
+passive:capacitor ceramic 1.5nf	MINOR			عدسی vs مولتی لایر wording, same 1.5nF value
+passive:capacitor ceramic 820pf	MINOR			عدسی vs مولتی لایر wording, same 820pF value
+passive:capacitor ceramic 82pf	OK			عدسی vs سرامیکی مقاومتی wording, same 82pF
+passive:capacitor electrolytic 220µf 16v smd	OK			same 220uF 16V SMD, size 6.3x7.7
+passive:capacitor electrolytic 22µf 16v smd	OK			same 22uF 16V SMD
+passive:capacitor feedthrough 1nf	OK			all feedthrough 1nF, 3mm
+passive:capacitor tantalum 10µf 16v smd case a	OK			all case A
+passive:capacitor tantalum 10µf 16v smd case b	OK			all case B
+passive:resistor 2.7kω 5w tht	OK			all 2.7K 5W brick resistor
+chip:10SL-4S:	SPLIT	cable+connector vs connector only	all	کابل و کانکتور vs کانکتور نظامی
+chip:A2212:	MINOR			holder+coupling vs coupling only; both accessories, no motor
+chip:AT090TN10:	OK			same 9 inch LCD, no touch
+chip:CLAG070NQ01:	OK			same 7 inch LCD, no touch
+chip:FRD1.25-156:	SPLIT	female terminal only vs male+female pair	some	مادگی بسته100 vs جفتی MPD1.25-156
+chip:GT911 10.1IN:	UNSURE			6 pin touch vs 16:9 with I2C,USB driver; price 1.7M vs 4.5M
+chip:HDE-20:	SPLIT	socket vs plug	all	SOCKET vs Plug in titles
+chip:HLS-4120-S-CE:	UNSURE			one says بدون کاور (no cover), other silent; price 343k vs 905k
+chip:LED3MM:	SPLIT	LED holder vs LED	all	قاب LED3mm vs LED3mm دورنگ
+chip:LM723CN:DIP	OK			same regulator, orig/unknown only
+chip:NX8048T070:	OK			same 7 inch Nextion HMI display
+chip:R385:	SPLIT	hairdryer motor vs diaphragm pump motor	some	موتور سشواری vs موتور پمپ هوا و آب; giga 291k vs 1.2M
+chip:SL-908:	OK			same 60W soldering iron
+chip:SUCOFORM141:	SPLIT	cable vs SMA connector	all	کابل Sucoform141 vs Sma right Amphenol
+chip:TNY276PN:DIP	OK			same IC
+chip:XT90:	OK			both male+female XT90 connector pair
+chip:YX-1B:	OK			pack of 10 vs single pack, same opener tool
+passive:capacitor 820µf 25v	UNSURE			one says جامد – پلیمری solid polymer, TAICON HK title silent
+passive:capacitor ceramic 1nf	MINOR			عدسی vs مولتی لایر wording, same 1nF value
+passive:capacitor ceramic 33nf	MINOR			عدسی vs مولتی لایر wording; pk1000 pack priced per piece
+passive:capacitor electrolytic 1µf 450v	UNSURE			TAICON AQ electrolytic vs title electrolytic but MKP (film), price 6.6k vs 39k
+chip:GT2-16:	SPLIT	toothed pulley vs smooth idler; bore 3/5mm	all	هرز گرد فاقد دندانه vs 16 دندانه, شفت 3/5 میلی
+chip:RS-365:	SPLIT	shaft length 8/13/17mm or with coupling	all	شفت 8mm, شفت 13mm, شفت 17mm, کوپلینگ
+chip:RS26:	SPLIT	selector switch positions/poles 6x2, 12x1, 4x3, 3x4	all	شش حالته 2 پل, 12 حالته 1 پل
+chip:UP5135:	SPLIT	voltmeter vs ammeter, range 20V-1000V DC/AC, 5A/10A	all	ولتمتر 300V AC, آمپرمتر 5A AC, 20V DC
+passive:capacitor ceramic 1nf 1kv	OK			same 1nF 1kV; pk1000 pack priced per piece
+passive:capacitor electrolytic 10µf 25v smd	OK			same 10uF 25V SMD
+passive:capacitor electrolytic 220µf 50v smd	OK			same 220uF 50V SMD

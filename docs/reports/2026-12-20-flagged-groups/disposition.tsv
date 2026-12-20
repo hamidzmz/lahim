@@ -1,0 +1,367 @@
+part_key	verdict	fact	stated	note	after_rules	left_because
+chip:KCD4 4PIN:	SPLIT	momentary vs latching; 16A vs 30A	some	"لحظه ای on one; ""16 آمپری"" vs ""30 آمپری""; price 80k-436k"	SPLIT_INTO_3	
+module:TP4056 CHARGER	SPLIT	plain 1A charger vs 2A charge-discharge boost vs 6-channel vs with battery holder	most	"دشارژ 2 آمپر, ""6 کاناله"", ""جاباتری"", ""روپنلی""; USB type varies too"	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:DB-25:	SPLIT	plastic cover vs male connector	all	"cover vs ""Male Connector"""	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:XL4016 BUCK CONVERTER	UNSURE		none	"8A vs 9A and one ""نمایشگر ولتاژ"" variant; titles do not prove different boards"	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:TB6600:	SPLIT	rated current 4/4.5/5A, with or without case	all	"4A ""4.5A"" ""5A""; ""قابدار"" vs ""بدون قاب""; metal body one"	UNCHANGED	rated current 4, 4.5 and 5 A: shops round the same board differently, so a split could cut one part in two
+module:RS232 MODULE	SPLIT	USB cable vs RS232-TTL module vs RS232-RS485 vs 433/915MHz radio	most	"کابل مبدل USB, ""RS485"", ""فرکانس 915 مگاهرتز"""	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+passive:capacitor 1000µf 16v	SPLIT	electrolytic vs solid polymer	some	"جامد-پلیمری, ""SOLID STATE"" vs plain ""خازن""; others silent"	SPLIT_INTO_2	
+passive:capacitor ceramic 220pf	OK		none	disc vs multilayer wording only; same 220pF ceramic	UNCHANGED	
+chip:XS12K4P:	SPLIT	female cable connector vs male+female complete set; body material	all	"مادگی vs ""Complete Set (نرو ماده)""; ""آلومینیومی""/""استیل"""	SPLIT_INTO_2	
+module:MINI-360 BUCK CONVERTER	OK		none	1.8A vs 2A wording of same MINI-360 module	UNCHANGED	
+chip:KCD4-102N:	SPLIT	current 10A vs 30A	some	"30 آمپر on one, ""10A"" on one, others silent"	SPLIT_INTO_3	
+chip:FGG-0B-307:	SPLIT	male cable plug vs complete male+female panel set	all	"(نری) سر کابلی vs ""Complete Set (نرو ماده) رو پنلی"""	SPLIT_INTO_2	
+chip:HR911105A:	OK		none	same RJ45 magjack, original/copy	UNCHANGED	
+chip:KSD9700:	SPLIT	trip temperature 45/85C; locks are accessories	some	"85 درجه, ""45 درجه""; ""قفل یک طرفه"" ""قفل دو طرفه"" are locks"	SPLIT_INTO_3	
+chip:NT90TNCE24CB 24V:	UNSURE		none	"30A vs 40A under same code; ""4 پین"" on one; titles do not settle"	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:RF433:DIP	SPLIT	unrelated products: smart remote vs touch switch vs 330uF capacitor	all	"ریموت کنترل, ""کلید سه پل لمسی"", ""330UF 16V"""	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:ZN-DC-P1-V1.4:	SPLIT	10A vs 50A shunt meter	all	"10A-100V vs ""50A-100V شنت دار"""	UNCHANGED	"one page; the rating is written ""10A-100V"" (current-voltage pair), which the range guard reads as a range"
+passive:capacitor 1000µf 25v	SPLIT	electrolytic vs solid polymer	some	جامد-پلیمری on one; price 107k vs 18k; others silent	SPLIT_INTO_2	
+chip:DC-005:	SPLIT	pin size 2.5mm vs 2.1mm	some	"2.5 میلی متر vs ""2.1MM""; IRON vs COPPER also"	UNCHANGED	only some titles state the pin size (2.1 or 2.5 mm); the rest are silent
+passive:capacitor ceramic 33pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+passive:capacitor ceramic 470pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+passive:capacitor electrolytic 2200µf 16v	OK		none	only brand/series differences, one 6000Hrs low impedance	UNCHANGED	
+passive:capacitor electrolytic 2200µf 35v	OK		none	only brand differences	UNCHANGED	
+chip:G5NB-1A-E 12V:	OK		none	same OMRON relay, different wording	UNCHANGED	
+chip:JZC-22F 12V:	OK		none	brand differences; 15A vs 16A wording	UNCHANGED	
+passive:capacitor feedthrough 10nf	SPLIT	thread/length 3mm vs 4mm vs short-4mm	most	"3mm, ""4mm"", ""short-4mm""; one title silent"	UNCHANGED	"thread length 3, 4 and ""short 4"" mm: one title silent, wording differs"
+passive:capacitor 100nf	SPLIT	SMD ceramic vs film/non-inductive capacitor	some	غیرالقایی on one; others only part numbers B32023 CL31B104	UNCHANGED	film against ceramic stated by one title; the rest give only part numbers
+chip:TS4-3TW:	MINOR		none	colour variants only (طوسی آبی سبز)	UNCHANGED	
+passive:capacitor ceramic 560pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+chip:968D:	SPLIT	heater station vs spare hot-air handle	all	"دسته باد گرم یدکی, ""دسته کامل"" vs ""هیتر دو کاره"""	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:TRF250:	SPLIT	hold current 0.1/0.5/1/2A	all	"0.1 آمپر ""0.5 آمپر"" ""1 آمپر"" ""2 آمپر"""	SPLIT_INTO_4	
+passive:capacitor ceramic 100pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+passive:capacitor ceramic 10pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+passive:capacitor ceramic 3.3nf	OK		none	disc vs multilayer wording only	UNCHANGED	
+module:AMS1117 MODULE	SPLIT	output 3.3V vs 5V; one with USB and jack	most	"3.3 ولت vs ""5 ولت""; ""مینی USB و جک"""	UNCHANGED	regulator modules quote input and output ranges; the output voltage is stated by most, not all, and the module rule excludes it (earlier false-split finding)
+chip:G2R-2-24VDC-OMRON 24V:	UNSURE		none	OMRON 8A vs glass-cased 5A; titles do not prove different parts	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:KW11:	SPLIT	lever length 40mm vs 1.5cm vs roller lever	most	"اهرم دار 40mm, ""1.5 سانت"", ""غلطک دار"""	UNCHANGED	"one page; lever length written in mm and in cm (""40mm"", ""1.5 سانت"") plus a roller variant"
+chip:MAD-S-112-C 12V:	SPLIT	contact rating 7A vs 10A	all	"7 آمپر vs ""10 آمپر"""	UNCHANGED	contact current 7 or 10 A on a relay: shops round contact ratings (earlier decision, relays are keyed by coil voltage)
+chip:NT90TNCE12CB 12V 5PIN:	UNSURE		none	30A vs 40A; HKF vs NHG; code title says 30A-40A	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor ceramic 18pf	OK		none	disc vs multilayer wording; one pack of 200	UNCHANGED	
+passive:resistor 1kω 5w tht	OK		none	all 1k 5W wirewound brick	UNCHANGED	
+chip:AT050TN33:	SPLIT	with vs without touch screen	some	"به همراه تاچ vs ""(بدون تاچ)""; skyt silent"	UNCHANGED	touch screen stated by one shop only; the other is silent
+passive:capacitor ceramic 12pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+chip:MG995:	SPLIT	rotation angle 90 vs 180 degrees	all	"90 درجه vs ""180 درجه""/""180D"""	SPLIT_INTO_2	
+passive:capacitor ceramic 2.7nf	OK		none	disc vs multilayer wording; one pack of 1000	UNCHANGED	
+passive:capacitor ceramic 27pf	OK		none	disc vs multilayer wording only	UNCHANGED	
+passive:resistor 10kω 5w tht	OK			all 10K 5W brick resistor; axial/standing only layout wording	UNCHANGED	
+chip:024-ZST 24V:	SPLIT	contact current 10A vs 5A, pin count	all	رله 24 ولت: 10 آمپر vs 5 آمپر 5 پین	UNCHANGED	relay contact current 5 or 10 A: contact ratings are not keyed (earlier decision)
+chip:AT070TN94:	OK			same 7 inch TFT LCD AT070TN94; shop price gap only	UNCHANGED	
+chip:HJR-3FF-S-Z 5V:	UNSURE			titles say 7A vs 10A; one title lacks model code	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:SL-936D:	OK			same Sunshine SL-936D soldering iron; price gap only	UNCHANGED	
+chip:T78-12VDC-1Z 12V:	SPLIT	contact current 10A vs 20A, pin count	all	رله 12 ولت: 10 آمپر vs 20 آمپر 5 پین HKP	UNCHANGED	relay contact current 10 or 20 A: contact ratings are not keyed (earlier decision)
+chip:V1.3:	SPLIT	character LCD 4x20 vs 4x16, colour	all	نمایشگر کاراکتری 4*20 2004A vs 4*16 1604A	UNCHANGED	the key is a board version string, not a model; the real fix is the part-number extraction, not a spec rule
+chip:4040:DIP	OK			CD4040 and HEF4040 same 4040 counter; maker prefix only	UNCHANGED	
+chip:DS18B20:TO-92	SPLIT	steel cover accessory and waterproof probe vs bare sensor	some	کاور استیل / ضد آب / سیمدار among plain DS18B20	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:FT232RL:SOIC	OK			all FT232RL chip; copy/original and price spread only	UNCHANGED	
+chip:LM2576HVS-ADJ:TO-263	OK			all LM2576HVS-ADJ SMD; copy/original only	UNCHANGED	
+chip:LM2576T-ADJ:TO-220	OK			all LM2576T-ADJ TO-220; copy/original only	UNCHANGED	
+chip:LM2596S-ADJ:TO-263	OK			all LM2596S-ADJ SMD; copy/original only	UNCHANGED	
+chip:MJ2955:TO-3	OK			all MJ2955 PNP; brand mentions only	UNCHANGED	
+chip:RS232:	SPLIT	cable vs gender adapter vs converter	all	کابل سریال / برل افزایش / تبدیل به فیش / MOXA converter	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:ESP-12F MODULE	SPLIT	bare ESP-12F module vs WiFi switch board	some	ماژول کنترل و سوئیچ هوشمند XY-WFMS / IOT مبتنی بر ESP-12F	UNCHANGED	stated by some titles only; silent offers cannot be placed
+module:FT232RL MODULE	SPLIT	USB-TTL module vs isolated USB-RS485 converter	some	مبدل صنعتی USB به RS485/422 Isolated vs ماژول مبدل USB به سریال	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:LM2596 BUCK CONVERTER	SPLIT	buck-only vs buck-boost LM2596+LM2577, display	some	افزاینده و کاهنده LM2577 / نمایشگر سون سگمنت vs کاهنده ساده	UNCHANGED	owner decision 1: display and current-limit versions stay on one page
+module:XL4015 BUCK CONVERTER	SPLIT	with display vs without display	some	همراه با نمایشگر vs بدون نمایشگر	UNCHANGED	display against no display: stated by some titles only; same owner decision as LM2596
+module:XL6009 BOOST CONVERTER	SPLIT	boost vs buck-boost, with display	some	افزاینده vs کاهنده - افزاینده 1.25-35 ولت / با نمایشگر	UNCHANGED	boost against buck-boost and display: stated by some titles only
+passive:capacitor 220µf 16v	SPLIT	solid polymer vs electrolytic	some	خازن جامد - سالید 220uF/16V among plain electrolytic	SPLIT_INTO_2	
+passive:capacitor ceramic 10nf	UNSURE			عدسی vs مولتی لایر فاصله پایه 2mm; pk1000 multilayer maybe SMD	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor ceramic 2.2nf	UNSURE			عدسی vs مولتی لایر; package not stated	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:resistor 0.1ω 5w tht	OK			all 0.1 ohm 5W brick; radial/standing layout wording only	UNCHANGED	
+chip:RS16:	SPLIT	selector positions 2/4/6/7 and poles 1 vs 2	all	حالته / پل: 4 حالته 1 پل, 4 حالته 2 پل, 7 حالته	SPLIT_INTO_5	
+chip:TY-V866:	SPLIT	solder wire diameter 0.2/0.3/0.4/0.5/0.6mm	all	سیم لحیم 0.3mm / 0.5mm / 0.6mm / 0.4 میلی متر	SPLIT_INTO_5	
+passive:capacitor ceramic 680pf	UNSURE			عدسی vs مولتی لایر / سرامیکی مقاومتی; package not stated	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor electrolytic 100µf 16v smd	OK			all 100uF 16V SMD electrolytic; 6.3x5.4/5.8 height trivial	UNCHANGED	
+passive:capacitor electrolytic 100µf 25v smd	MINOR			SMD 100uF 25V; height 6.3x5.4 vs 6.3x7.7 only	UNCHANGED	
+passive:capacitor electrolytic 1µf 50v smd	OK			all 1uF 50V SMD electrolytic; 4x5.4 size wording	UNCHANGED	
+passive:resistor 1.2kω 5w tht	MINOR			1.2K 5W; متال اکسید vs آجری construction only	UNCHANGED	
+passive:resistor 33kω 5w tht	OK			all 33K 5W brick resistor	UNCHANGED	
+chip:TNY268PN:DIP	OK			all TNY268PN DIP-7; copy/original only	UNCHANGED	
+module:TTP223 SENSOR	OK			all TTP223 touch module; pack sizes 1/50/100 only	UNCHANGED	
+passive:capacitor ceramic 22pf	UNSURE			عدسی vs مولتی لایر; package not stated	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor ceramic 4.7nf	UNSURE			عدسی vs مولتی لایر; package not stated	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor polyester 330nf 250v	UNSURE			پلی استر 330nF/250V; 8mm/10mm/21mm size, 5% vs 10% unclear	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:HJR-4102E-L-05V 5V:	OK			all 5V 3A TIANBO relay HJR-4102E-L-05V	UNCHANGED	
+chip:RT-509:	OK			same RDEER RT-509 pliers; pack 1 vs 10 only	UNCHANGED	
+module:XKT-412 CHARGER	SPLIT	output current 5V/1A vs 5V/2A	all	ماژول شارژر وایرلس 5V/1A vs 5V/2A	UNCHANGED	"one page; output written ""5V/1A"" and ""5V/2A""; a one-off rule"
+passive:capacitor 1500µf 25v	SPLIT	solid polymer vs electrolytic	some	خازن جامد-پلیمری 1500uF/25V مدل DIP vs plain 1500 میکرو	SPLIT_INTO_2	
+passive:capacitor electrolytic 1000µf 6.3v smd	OK			all 1000uF 6.3V SMD; 8x10 vs 8x10.5 height only	UNCHANGED	
+passive:capacitor electrolytic 100µf 50v smd	OK			all 100uF 50V SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 10µf 50v smd	OK			all 10uF 50V SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 330µf 25v smd	OK			all 330uF 25V SMD electrolytic; 8x10 / 10*8 same	UNCHANGED	
+passive:capacitor electrolytic 470µf 16v smd	OK			all 470uF 16V SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 470µf 25v smd	OK			size 10x10 vs 10x10.5 only, same value	UNCHANGED	
+passive:capacitor electrolytic 47µf 16v smd	SPLIT	can size 5x5.4 vs 6.3x5.4	some	only eca states سایز 6.3x5.4 / 5x5.4, others silent	UNCHANGED	SMD can size stated by one shop only; tried and dropped (sizes written both ways round, 5x5 against 5x5.4)
+passive:capacitor tantalum 10µf 25v smd case c	OK			all case C	UNCHANGED	
+passive:resistor 2.2kω 5w tht	OK			all 2.2K 5W brick resistor	UNCHANGED	
+passive:resistor 5.6kω 5w tht	OK			all 5.6K 5W brick resistor	UNCHANGED	
+chip:BUX48A:TO-3	OK			same transistor; copy/original/used wording only	UNCHANGED	
+chip:GT2-20:	SPLIT	shaft bore 3/5/6.35/8mm; toothed vs idler	all	شفت 5 میلیمتری, شفت 8, هرز گرد بدون دندانه	SPLIT_INTO_5	
+chip:JT-180A:	OK			same water pump, voltage wording differs	UNCHANGED	
+chip:S904:	SPLIT	brass terminal vs glass panel (thickness 3/4, colour)	all	ترمینال برنجی vs شیشه خام; accessories of S904 switch	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+passive:capacitor ceramic 1.5nf	MINOR			عدسی vs مولتی لایر wording, same 1.5nF value	UNCHANGED	
+passive:capacitor ceramic 820pf	MINOR			عدسی vs مولتی لایر wording, same 820pF value	UNCHANGED	
+passive:capacitor ceramic 82pf	OK			عدسی vs سرامیکی مقاومتی wording, same 82pF	UNCHANGED	
+passive:capacitor electrolytic 220µf 16v smd	OK			same 220uF 16V SMD, size 6.3x7.7	UNCHANGED	
+passive:capacitor electrolytic 22µf 16v smd	OK			same 22uF 16V SMD	UNCHANGED	
+passive:capacitor feedthrough 1nf	OK			all feedthrough 1nF, 3mm	UNCHANGED	
+passive:capacitor tantalum 10µf 16v smd case a	OK			all case A	UNCHANGED	
+passive:capacitor tantalum 10µf 16v smd case b	OK			all case B	UNCHANGED	
+passive:resistor 2.7kω 5w tht	OK			all 2.7K 5W brick resistor	UNCHANGED	
+chip:10SL-4S:	SPLIT	cable+connector vs connector only	all	کابل و کانکتور vs کانکتور نظامی	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:A2212:	MINOR			holder+coupling vs coupling only; both accessories, no motor	UNCHANGED	
+chip:AT090TN10:	OK			same 9 inch LCD, no touch	UNCHANGED	
+chip:CLAG070NQ01:	OK			same 7 inch LCD, no touch	UNCHANGED	
+chip:FRD1.25-156:	SPLIT	female terminal only vs male+female pair	some	مادگی بسته100 vs جفتی MPD1.25-156	SPLIT_INTO_2	
+chip:GT911 10.1IN:	UNSURE			6 pin touch vs 16:9 with I2C,USB driver; price 1.7M vs 4.5M	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:HDE-20:	SPLIT	socket vs plug	all	SOCKET vs Plug in titles	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:HLS-4120-S-CE:	UNSURE			one says بدون کاور (no cover), other silent; price 343k vs 905k	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:LED3MM:	SPLIT	LED holder vs LED	all	قاب LED3mm vs LED3mm دورنگ	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:LM723CN:DIP	OK			same regulator, orig/unknown only	UNCHANGED	
+chip:NX8048T070:	OK			same 7 inch Nextion HMI display	UNCHANGED	
+chip:R385:	SPLIT	hairdryer motor vs diaphragm pump motor	some	موتور سشواری vs موتور پمپ هوا و آب; giga 291k vs 1.2M	UNCHANGED	hairdryer motor against pump motor stated by one title only
+chip:SL-908:	OK			same 60W soldering iron	UNCHANGED	
+chip:SUCOFORM141:	SPLIT	cable vs SMA connector	all	کابل Sucoform141 vs Sma right Amphenol	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:TNY276PN:DIP	OK			same IC	UNCHANGED	
+chip:XT90:	OK			both male+female XT90 connector pair	UNCHANGED	
+chip:YX-1B:	OK			pack of 10 vs single pack, same opener tool	UNCHANGED	
+passive:capacitor 820µf 25v	UNSURE			one says جامد – پلیمری solid polymer, TAICON HK title silent	SPLIT_INTO_2	
+passive:capacitor ceramic 1nf	MINOR			عدسی vs مولتی لایر wording, same 1nF value	UNCHANGED	
+passive:capacitor ceramic 33nf	MINOR			عدسی vs مولتی لایر wording; pk1000 pack priced per piece	UNCHANGED	
+passive:capacitor electrolytic 1µf 450v	UNSURE			TAICON AQ electrolytic vs title electrolytic but MKP (film), price 6.6k vs 39k	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:GT2-16:	SPLIT	toothed pulley vs smooth idler; bore 3/5mm	all	هرز گرد فاقد دندانه vs 16 دندانه, شفت 3/5 میلی	SPLIT_INTO_3	
+chip:RS-365:	SPLIT	shaft length 8/13/17mm or with coupling	all	شفت 8mm, شفت 13mm, شفت 17mm, کوپلینگ	SPLIT_INTO_4	
+chip:RS26:	SPLIT	selector switch positions/poles 6x2, 12x1, 4x3, 3x4	all	شش حالته 2 پل, 12 حالته 1 پل	SPLIT_INTO_4	
+chip:UP5135:	SPLIT	voltmeter vs ammeter, range 20V-1000V DC/AC, 5A/10A	all	ولتمتر 300V AC, آمپرمتر 5A AC, 20V DC	UNCHANGED	one page; voltmeter against ammeter with their own ranges; a one-off rule
+passive:capacitor ceramic 1nf 1kv	OK			same 1nF 1kV; pk1000 pack priced per piece	UNCHANGED	
+passive:capacitor electrolytic 10µf 25v smd	OK			same 10uF 25V SMD	UNCHANGED	
+passive:capacitor electrolytic 220µf 50v smd	OK			same 220uF 50V SMD	UNCHANGED	
+passive:capacitor electrolytic 4.7µf 50v smd	SPLIT	can size 4x5.4 vs 5x5.4	some	only eca titles give سایز 4x5.4 / 5x5.4; robo silent	UNCHANGED	SMD can size stated by one shop only; tried and dropped (see 47uF 16V)
+passive:capacitor tantalum 100nf 35v smd case a	OK			same value, case A, price spread only	UNCHANGED	
+passive:capacitor tantalum 100µf 16v smd case c	OK			same value and case C	UNCHANGED	
+passive:capacitor tantalum 10µf 16v	OK			eca says DIP, robo silent; same value	UNCHANGED	
+passive:capacitor tantalum 10µf 25v smd case b	OK			same value and case B	UNCHANGED	
+passive:capacitor tantalum 2.2µf 16v smd case a	OK			same value and case A; one low flag	UNCHANGED	
+passive:capacitor tantalum 22µf 16v smd case b	OK			same value and case B	UNCHANGED	
+passive:capacitor tantalum 47µf 16v smd case c	OK			same value and case C	UNCHANGED	
+passive:resistor 120kω 2w tht	OK			same value and power	UNCHANGED	
+chip:BS813A-1:SOIC	OK			all touch sensor BS813A-1	UNCHANGED	
+chip:HJR-21FF-S-Z 12V:	OK			same relay code, 12V; 10A vs 12A is wording	UNCHANGED	
+chip:LM317:TO-3	OK			LM317K metal can; huge price spread only	UNCHANGED	
+module:LM386 MODULE	SPLIT	with vs without volume pot	some	بدون ولوم vs با ولوم / ولوم دار	UNCHANGED	"volume pot stated by some titles only (""ولوم دار"")"
+passive:capacitor ceramic 220nf 50v	OK			same value, multilayer ceramic	UNCHANGED	
+chip:5B18C:	SPLIT	panel LED length 592/728mm, cool vs warm white	all	طول 592mm / 728mm, مهتابی / آفتابی	UNCHANGED	one page (panel length 592/728 mm and white tone); a one-off rule
+chip:GT2-36:	SPLIT	pulley shaft bore 5/6/8mm	all	شفت 5 / 6 / 8 میلی متر	SPLIT_INTO_3	
+chip:GT2-40:	SPLIT	pulley shaft bore 5/6.35/8mm	all	شفت 5 / 6.35 / 8 میلی متر	SPLIT_INTO_3	
+chip:HX-T100:	SPLIT	solder wire diameter 0.3/0.5/0.6mm	all	سیم لحیم 0.5mm / 0.6mm / 0.3mm	SPLIT_INTO_3	
+chip:SBR12UU:	UNSURE			one title says قطر 16, others 12; same code, unclear	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:SVL1.25-6S:	OK			same cable lug code	UNCHANGED	
+module:JZ-801 RELAY	OK			same timer relay module JZ-801	UNCHANGED	
+passive:capacitor 1000µf 35v	SPLIT	solid polymer vs electrolytic	some	only volt says جامد-پلیمری; others silent	SPLIT_INTO_2	
+passive:capacitor 47µf 160v	OK			same value, 10x20mm electrolytic	UNCHANGED	
+passive:capacitor electrolytic 1000µf 16v smd	OK			same value, SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 10µf 16v smd	OK			same value, SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 2.2µf 50v smd	OK			same value, SMD electrolytic	UNCHANGED	
+passive:capacitor electrolytic 220µf 25v smd	OK			same value, SMD electrolytic	UNCHANGED	
+passive:capacitor tantalum 100µf 10v smd case c	OK			same value and case C	UNCHANGED	
+passive:capacitor tantalum 100µf 16v smd case d	OK			same value and case D	UNCHANGED	
+passive:capacitor tantalum 4.7µf 16v smd case a	OK			same value and case A	UNCHANGED	
+passive:capacitor tantalum 47µf 10v smd case b	OK			same value and case B	UNCHANGED	
+passive:capacitor tantalum 47µf 16v	OK			same value; eca military DIP wording only	UNCHANGED	
+passive:capacitor tantalum 47µf 6.3v smd case a	OK			same value and case A	UNCHANGED	
+passive:resistor 100kω 5w tht	OK			same value and power	UNCHANGED	
+passive:resistor 2.2kω 3w tht	OK			same value and power	UNCHANGED	
+passive:resistor 3.9kω 1w tht	OK			same value and power	UNCHANGED	
+chip:4050:DIP	OK			CD4050 / HEF4050 same hex buffer function	UNCHANGED	
+chip:900M-T-I:SMD	MINOR			soldering tip colour and brand variants only (طلایی/مشکی)	UNCHANGED	
+chip:900M-T-IS:SMD	MINOR			bent tip 900M-T-IS; brand and colour variants only	UNCHANGED	
+chip:B-30-1000:	MINOR			wire-wrap wire colour variants only (رنگ names)	UNCHANGED	
+chip:DS-316:	MINOR			push button colour variants only (قرمز/آبی/سبز)	UNCHANGED	
+chip:KS-40R:	OK			same Goot iron; US plug variant only	UNCHANGED	
+chip:LM2576HVT-ADJ:TO-220	OK			same regulator, original and copy	UNCHANGED	
+chip:LM350:TO-3	OK			same LM350K, original and copy	UNCHANGED	
+chip:PBS-12B:	MINOR			square push button colour and pack variants only	UNCHANGED	
+module:CH340G MODULE	SPLIT	USB-TTL module vs USB-RS485 converter vs ESP32 board	some	سریال TTL vs RS485 vs ماژول ESP32	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:CP2102 MODULE	SPLIT	cable vs module; plain TTL vs RS232/RS485 multi-module	some	کابل مبدل vs ماژول مبدل; RS232 / RS485 only on some titles	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:MT3608 BOOST CONVERTER	SPLIT	input connector microUSB vs Type-C vs none	some	ورودی میکرو USB / TYPE-C / USB-C; other titles silent	UNCHANGED	stated by some titles only; silent offers cannot be placed
+module:QC3.0 CHARGER	SPLIT	small QC3.0 module vs panel-mount car charger (dual/lighter/Type-C)	some	ماژول فست شارژ vs شارژر USB خودرویی روپنلی; دوبل فندکی	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:RC522 MODULE	MINOR			with/without tag; one MINI: به همراه تگ و کارت, بدون تگ, MINI	UNCHANGED	
+module:SIM800L MODULE	MINOR			refurbished/copy/original wording plus one EVB board: بازسازی شده, EVB	UNCHANGED	
+module:TB6600 DRIVER	OK			4A vs 3 آمپر wording only	UNCHANGED	
+passive:capacitor ceramic 100nf	SPLIT	disc vs multilayer; lead pitch 5.08 vs 2.54	some	سایز 5.08 / سایز 2.54; عدسی vs مولتی لایر	UNCHANGED	disc against multilayer written in words that mean the same ceramic; lead pitch stated by some only
+passive:capacitor ceramic 270pf	MINOR			عدسی vs مولتی لایر wording, one pk1000 bag	UNCHANGED	
+passive:capacitor ceramic 56pf	OK			all عدسی 56pF	UNCHANGED	
+passive:capacitor electrolytic 1000µf 16v	OK			brands and can sizes differ only	UNCHANGED	
+passive:capacitor electrolytic 220µf 16v	OK			brands differ; one pk500	UNCHANGED	
+passive:capacitor electrolytic 3300µf 10v	OK			brand/series/short-lead wording only	UNCHANGED	
+passive:capacitor electrolytic 470µf 16v	OK			brands/series only	UNCHANGED	
+passive:capacitor electrolytic 47µf 25v	OK			brands, 5*11.5 size only	UNCHANGED	
+passive:capacitor polyester 100nf 100v	OK			پلی استر/MKT same film type; tolerance 5/10% only	UNCHANGED	
+passive:capacitor polyester 10nf 100v	OK			پلی استر/MKT same type	UNCHANGED	
+passive:capacitor polyester 220nf 100v	OK			پلی استر/MKT same type	UNCHANGED	
+passive:crystal 12mhz	SPLIT	package large vs small vs SMD part numbers	some	LARGE / SMALL, X322512MSB4SI, ATS12A-E; others silent	UNCHANGED	HC-49 large and small written in English words by some titles; silent ones unknown
+passive:crystal 4mhz	OK			only some titles say small; no conflict shown	UNCHANGED	
+passive:crystal 8mhz	SPLIT	package large vs small vs SMD part numbers	some	small / Large, کریستال کوتاه, X32258MSB4SI; others silent	UNCHANGED	HC-49 large and small written in English words by some titles; silent ones unknown
+passive:resistor 1.5kω 1206	OK			1% vs 5% tolerance only; giga title RES 1/5K	UNCHANGED	
+passive:resistor 100kω 0805	OK			same value and size	UNCHANGED	
+passive:resistor 10kω 0805	OK			same value and size	UNCHANGED	
+passive:resistor 10kω 1/4w tht	OK			same value and 1/4W; tolerance only	UNCHANGED	
+passive:resistor 1mω 0805	OK			same value and size	UNCHANGED	
+passive:resistor 1mω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+passive:resistor 1mω 1206	OK			same value and size	UNCHANGED	
+passive:resistor 2.7kω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+passive:resistor 27kω 1/4w tht	OK			same value; خم bent-lead packs only	UNCHANGED	
+passive:resistor 3.3kω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+passive:resistor 33kω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+passive:resistor 5.6kω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+passive:resistor 560kω 1/4w tht	OK			same value and 1/4W	UNCHANGED	
+chip:0.7CU:	OK			same RG59 coax cable title	UNCHANGED	
+chip:1.25-4S:	OK			same SV 1.25-4S lug title	UNCHANGED	
+chip:1.25-6L:	OK			same 1.25-6L lug title	UNCHANGED	
+chip:501B:	OK			same coax stripper 501B	UNCHANGED	
+chip:901-9880-RFX:	MINOR			plain vs امفنول گلد gold plated SMA, price nearly double	UNCHANGED	
+chip:AC-013A MALE:	OK			both نری AC-013A	UNCHANGED	
+chip:DB25-COVER-METAL:	OK			same DB25 metal cover title	UNCHANGED	
+chip:DC-022M:	OK			same jack, pk100 vs pk1	UNCHANGED	
+chip:GT2-30:	SPLIT	pulley bore 8mm vs 5mm	all	شفت 8 / شفت 5 میلی متری	SPLIT_INTO_2	
+chip:GT2-60:	SPLIT	pulley bore 8mm vs 5mm	all	شفت 5 / شفت 8 میلی متر	SPLIT_INTO_2	
+chip:KCD1-2:	SPLIT	round rocker diameter 23mm vs 16mm	all	قطر 23 / قطر 16 میلی متر	SPLIT_INTO_2	
+chip:LMR200:	UNSURE			یک متری vs unspecified length LMR200 Cable TIMES	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:MG996R:	SPLIT	servo rotation 180 vs 120 degrees	all	180 درجه / 120 درجه	SPLIT_INTO_2	
+chip:SR04:	OK			both offers same ultrasonic sensor holder stand	UNCHANGED	
+chip:YG300:	MINOR			yellow vs black colour only: زرد / مشکی	UNCHANGED	
+chip:ZD-20E:	OK			pack 5 vs pack 1 of same soldering iron	UNCHANGED	
+module:CH341A MODULE	UNSURE			USB-Serial vs multi-function I2C/SPI/UART adapter; titles do not settle it	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor electrolytic 22µf 35v smd	OK			same value and voltage	UNCHANGED	
+passive:capacitor electrolytic 3.3µf 50v smd	OK			same value and voltage	UNCHANGED	
+passive:capacitor electrolytic 330µf 16v smd	OK			same value and voltage	UNCHANGED	
+passive:capacitor electrolytic 330µf 6.3v smd	OK			same value and voltage; brand ELNA only	UNCHANGED	
+passive:capacitor electrolytic 33µf 25v smd	OK			same value and voltage	UNCHANGED	
+passive:capacitor electrolytic 470µf 35v smd	OK			same value and voltage	UNCHANGED	
+passive:capacitor feedthrough 3.3nf	OK			both feedthrough 3.3nF	UNCHANGED	
+passive:capacitor tantalum 100µf 6.3v smd case b	OK			same value, case B	UNCHANGED	
+passive:capacitor tantalum 1µf 35v	OK			same value and voltage	UNCHANGED	
+passive:capacitor tantalum 22µf 16v	OK			same value and voltage	UNCHANGED	
+passive:capacitor tantalum 22µf 25v smd case c	OK			same value, case C	UNCHANGED	
+passive:capacitor tantalum 33µf 35v	OK			same value; one is military Vishay ERO brand	UNCHANGED	
+unknown:مبدل usb نری به مادگی یونیورسال مدل xfw-usb	OK			same model XFW-USB	UNCHANGED	
+chip:MG90S:	OK			same servo, packs and shops differ	UNCHANGED	
+chip:SHT20:QFN	UNSURE			one title says قابدار (with housing); others plain sensor	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+module:PL2303 MODULE	SPLIT	USB-TTL module vs RS485 converter vs cable	some	RS485 in two titles; کابل in one; others TTL ماژول	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+module:TTP223 MODULE	OK			same 1-key touch module	UNCHANGED	
+passive:capacitor 100µf 50v	OK			same value and voltage, brands differ	UNCHANGED	
+passive:capacitor electrolytic 470µf 50v	OK			same value; audio-grade brands only	UNCHANGED	
+passive:capacitor electrolytic 47µf 16v	OK			same value and voltage; brands differ	UNCHANGED	
+passive:capacitor polyester 10nf 630v	OK			same value; tolerance 5%/10% wording only	UNCHANGED	
+passive:capacitor polyester 470nf 100v	OK			same value; polyester/MKT, tolerance and size wording	UNCHANGED	
+passive:resistor 270kω 1/4w tht	OK			same value; tolerance 1%/5% wording	UNCHANGED	
+passive:resistor 3.9kω 1/4w tht	OK			same value; tolerance 1/2/5% wording	UNCHANGED	
+passive:resistor 4.7mω 1/4w tht	OK			same value; tolerance wording	UNCHANGED	
+chip:61TS:	SPLIT	fuse current/voltage 7A/8A/9A/15A, 125V/250V	all	آمپر 7A-125V 8A-250V 15A-125V 9A-125V in every title	SPLIT_INTO_5	
+chip:KCD3 3PIN:	SPLIT	rocker size 13.5x30 vs 13.5x16	most	13.5*30 vs 13.5*16; last title silent on size	SPLIT_INTO_3	
+chip:SM140:	SPLIT	heating element vs complete soldering iron	all	المنت هویه vs هویه قلمی	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:SS26:SMD	UNSURE			one title says 100V 3A vs SS26 2A-60V; may be mislabel	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+module:BTS7960 DRIVER	SPLIT	43A single module vs 60A dual-channel BTN BTS7960 V3	some	43A in two titles; دو کانال 60 آمپر in one	UNCHANGED	43 A single module against 60 A dual board: stated by some titles only
+passive:capacitor ceramic 180pf	OK			same value, lens ceramic	UNCHANGED	
+chip:AMS1117-ADJ:SOT-223	OK			same ADJ regulator; copy vs original only	UNCHANGED	
+chip:DK124:DIP	OK			same switching IC DK124	UNCHANGED	
+chip:KF128 3PIN:	OK			same 3-pin screw terminal; one blue	UNCHANGED	
+chip:MP4462DN:SOIC	OK			same regulator IC	UNCHANGED	
+chip:PBS-12A:	MINOR			colour variants; some titles say ON/OFF شستی	UNCHANGED	
+chip:SG90:	OK			same servo, pack sizes differ	UNCHANGED	
+chip:ST7920 64X128:	MINOR			blue/green backlight, driver board versions V1/V2.2/V3.3	UNCHANGED	
+module:ISD1820 MODULE	MINOR			with speaker vs بدون بلندگو variants	UNCHANGED	
+module:LM2596-LM2577 BUCK CONVERTER	OK			same buck-boost module, voltage range wording only	UNCHANGED	
+module:OV7670 MODULE	UNSURE			one title adds AL422 FIFO; others plain camera module	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor 1000µf 10v	UNSURE			one title says جامد سالید; others type unstated	SPLIT_INTO_2	
+passive:capacitor 100µf 16v	UNSURE			only eca says جامد سالید (solid); others plain خازن; one اکسیال ELNA	SPLIT_INTO_2	
+passive:capacitor ceramic 22nf	OK			عدسی vs مولتی لایر wording, same 22nF value	UNCHANGED	
+passive:capacitor ceramic 47pf	OK			عدسی vs مولتی لایر wording, same 47pF value	UNCHANGED	
+passive:capacitor electrolytic 10µf 16v	OK			same 10uF/16V; brand/series and pk100 differences only	UNCHANGED	
+passive:capacitor electrolytic 4.7µf 50v	OK			same 4.7uF/50V; brand and low-impedance series differences only	UNCHANGED	
+passive:capacitor electrolytic 47µf 100v	MINOR			one title has بدنه فلزی پایه تخت and 12*13 case; otherwise same	UNCHANGED	
+passive:capacitor polyester 1nf 100v	OK			پلی استر and MKT are same film type	UNCHANGED	
+passive:capacitor polyester 2.2µf 250v	UNSURE			one robo title says اکسیال (axial) MKT; others silent on lead style	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:capacitor polyester 22nf 100v	OK			پلی استر and MKT same film type	UNCHANGED	
+passive:crystal 25mhz smd	OK			all 25MHz crystals; SMD stated in most titles	UNCHANGED	
+passive:resistor 100kω 0603	OK			5% vs 1% tolerance only	UNCHANGED	
+passive:resistor 12kω 1/4w tht	OK			same 12K 1/4W; pack sizes only	UNCHANGED	
+passive:resistor 1kω 1w tht	OK			same 1K 1W; pack sizes only	UNCHANGED	
+passive:resistor 33kω 0805	OK			same 33K 0805; pack sizes and tolerance	UNCHANGED	
+passive:resistor 470kω 1/4w tht	OK			same 470K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+passive:resistor 56kω 1/4w tht	OK			same 56K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+passive:resistor 820kω 1/4w tht	OK			same 820K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+chip:7806:TO-3	OK			7806K metal can and L7806CT TO3; copy vs original	UNCHANGED	
+chip:ADC0809CCN:DIP	OK			all ADC0809CCN; skyt title mislabels as میکروپرسسور	UNCHANGED	
+chip:MPQ2-S-112D-C 12V:	UNSURE			volt says 40 آمپر, robo says تک کنتاکت 30 آمپر	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+module:TB6560 DRIVER	SPLIT	3A vs 4A driver board	all	آمپر 3 vs 4 in title; eca also 1/16 vs 1/32 استپ	UNCHANGED	"one page; current written as ""آمپر 3"" (number after the word); a one-off rule"
+passive:capacitor ceramic 5pf	OK			same 5pF; pack sizes only	UNCHANGED	
+passive:resistor 1kω 7w tht	OK			same 1K 7W wirewound; copy vs unknown	UNCHANGED	
+chip:DS-431:	MINOR			colour variants زرد سفید سبز آبی; icka calls them ریستی	UNCHANGED	
+chip:PZT8:	SPLIT	piezo plate dimensions differ	most	ابعاد 35*15*5, 30*13*3, 50*20*6, 60*30*10 MM; icka title silent	SPLIT_INTO_7	
+chip:TNY274PN:DIP	OK			all TNY274PN DIP	UNCHANGED	
+module:CH376S MODULE	OK			all CH376S USB host module; pack sizes only	UNCHANGED	
+module:RS485 MODULE	SPLIT	TTL-to-RS485 vs USB-to-RS485	all	TTL به RS485 vs USB به RS485 / سریال	UNCHANGED	"wording ""TTL به"" and ""USB به"" is the only cue and also names plain adapters; a rule would guess"
+module:UGN3144 SENSOR	UNSURE			one title adds با قابلیت تنظیم حساسیت (adjustable sensitivity); others silent	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+module:XH-M401 BUCK CONVERTER	OK			all XH-M401 buck module; pack sizes only	UNCHANGED	
+passive:capacitor 330µf 25v	UNSURE			eca says جامد سالید (solid); others plain 330uF 25V	SPLIT_INTO_2	
+passive:capacitor ceramic 330pf	OK			عدسی vs مولتی لایر wording, same 330pF	UNCHANGED	
+passive:capacitor ceramic 6.8nf	OK			عدسی vs مولتی لایر wording, same 6.8nF	UNCHANGED	
+passive:capacitor electrolytic 2.2µf 50v	OK			same 2.2uF/50V; brand/series differences only	UNCHANGED	
+passive:capacitor electrolytic 3.3µf 50v	OK			same 3.3uF/50V; brand and pack sizes only	UNCHANGED	
+passive:capacitor polyester 330nf 400v	OK			same 330nF/400V polyester or MKT	UNCHANGED	
+passive:crystal 20mhz	OK			all 20MHz crystals; icka some say small; package not stated	UNCHANGED	
+passive:crystal 25mhz	OK			all 25MHz crystals; package not stated	UNCHANGED	
+passive:resistor 1.8kω 0805	OK			same 1.8K 0805; tolerance 0.1/1/5% and pack sizes	UNCHANGED	
+passive:resistor 18kω 1206	OK			same 18K 1206; tolerance and pack sizes	UNCHANGED	
+passive:resistor 390kω 1/4w tht	OK			same 390K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+passive:resistor 39kω 1/4w tht	OK			same 39K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+passive:resistor 6.8kω 0805	OK			same 6.8K 0805; tolerance only	UNCHANGED	
+passive:resistor 8.2kω 1/4w tht	OK			same 8.2K 1/4W; 1% vs 5% and pack sizes	UNCHANGED	
+chip:4PS-6-6-5:	MINOR			one title adds (سیلیکونی) silicone cap variant of tactile switch	UNCHANGED	
+chip:CP2114-B02-GM:QFN	OK			all CP2114-B02-GM; wide price spread only	UNCHANGED	
+chip:DT-100:	SPLIT	silicone paste vs gas soldering iron	all	خمیر سیلیکون سرنگی vs هویه گازی	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:E1508:	OK			same wire ferrule size 1.5; pack 100 only	UNCHANGED	
+chip:E7508:	OK			same wire ferrule size 0.75; pack 100 only	UNCHANGED	
+chip:G6RN-1 12V:	OK			same Omron relay 12V; wording differs	UNCHANGED	
+chip:HRS4H-S-DC5V:	OK			identical titles	UNCHANGED	
+chip:KF301 2PIN:	OK			same 2-pin terminal; pack sizes only	UNCHANGED	
+chip:KS-840117:	OK			same 51-piece screwdriver set; pack sizes only	UNCHANGED	
+chip:LCD2X16-GREEN:	OK			identical titles	UNCHANGED	
+chip:LM2576HV-ADJ:TO-220	OK			same chip; original vs copy	UNCHANGED	
+chip:MJ15025:TO-3	OK			same transistor; copy vs original	UNCHANGED	
+chip:MTS-203:	OK			same 3-position 6-pin switch	UNCHANGED	
+chip:P800:	SPLIT	cleaner 1L vs flux 20L	all	شوینده 1 لیتری vs فلاکس 20 لیتری	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:PC19TB:	UNSURE			only one title says male flange; others silent	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:SM801:	OK			same 24-piece set; pack sizes only	UNCHANGED	
+chip:SM802:	OK			same 32-piece set; pack sizes only	UNCHANGED	
+chip:SOCKET-16P-COM:	UNSURE			one title adds (RIGHT); meaning unclear	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+chip:SOCKET-28P-NARROW-COM:	OK			same socket, case differences only	UNCHANGED	
+chip:STM32:TQFP	SPLIT	dev board vs programmer vs TQFP64 adapter	all	PURPLE PILL / پروگرمر / سوکت TQFP64	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
+chip:TE6089:	OK			same 42-piece set; pack sizes only	UNCHANGED	
+chip:TNY266PN:DIP	OK			same IC TNY266PN	UNCHANGED	
+chip:TNY280PN:DIP	OK			same IC TNY280PN; copy/original	UNCHANGED	
+chip:TOP222PN:DIP	OK			same IC TOP222PN	UNCHANGED	
+chip:XR4151CP:	OK			same IC XR4151CP; copy/original	UNCHANGED	
+chip:YC8-6P:	SPLIT	female socket only vs complete male+female set	all	(FEMALE) vs COMPLETE SET / نرو ماده	SPLIT_INTO_2	
+module:AD620 MODULE	OK			same adjustable amplifier module	UNCHANGED	
+module:HX711 MODULE	MINOR			board colour green/red; one SMD wording may be chip	UNCHANGED	
+passive:capacitor 100µf 25v	SPLIT	solid polymer vs electrolytic	some	خازن جامد - سالید; others unspecified	SPLIT_INTO_2	
+passive:capacitor 1µf 100v	SPLIT	polypropylene film axial vs generic	some	پروپیلن ... آکسیال; others generic	UNCHANGED	axial polypropylene stated by some titles only
+passive:capacitor 330nf	SPLIT	different part numbers, polymer vs film types	all	UWP1HR33 / MKP2F0333 / R76QN333 distinct codes	UNCHANGED	the kinds differ only in maker part numbers (UWP, MKP, R76); no kind word in the titles
+passive:capacitor 330µf 16v	SPLIT	solid polymer vs electrolytic	some	جامد پلیمری / جامد - سالید	SPLIT_INTO_2	
+passive:capacitor 470µf 35v	OK			same value, brand JWCO variants	UNCHANGED	
+passive:capacitor ceramic 15pf	OK			disc and multilayer ceramic 15pF	UNCHANGED	
+passive:capacitor ceramic 30pf	OK			disc and multilayer ceramic 30pF	UNCHANGED	
+passive:capacitor ceramic 47nf	OK			disc and multilayer ceramic 47nF	UNCHANGED	
+passive:capacitor electrolytic 100µf 200v	OK			brand differences only	UNCHANGED	
+passive:capacitor electrolytic 220µf 50v	OK			brand differences only	UNCHANGED	
+passive:capacitor electrolytic 47µf 50v	OK			brand and pack differences only	UNCHANGED	
+passive:capacitor polyester 2.2µf 400v	SPLIT	axial MKT vs radial polyester	some	اکسیال MKT vs فاصله پایه 20	UNCHANGED	axial MKT stated by some titles only
+passive:capacitor tantalum 100µf 10v smd case d	OK			same tantalum SMD case D	UNCHANGED	
+passive:crystal 16mhz smd	UNSURE			HC-49USM vs ECS-160-12-33Q; packages not stated for most	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
+passive:resistor 1.5kω 0603	OK			same value and size; tolerance 1%/5% only	UNCHANGED	
+passive:resistor 20kω 0805	OK			same value and size	UNCHANGED	
+passive:resistor 270kω 1206	OK			same value and size	UNCHANGED	
+unknown:ماژول یکسو کننده ac به dc (رکتیفایر) و فیلتر منبع تغذیه 50v-	SPLIT	current rating 10A/15A/25A	all	50V-10A / 50V-15A / 50V-25A	UNCHANGED	unknown-form page keyed by its own title; the current is inside the key text

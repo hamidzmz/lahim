@@ -1,0 +1,47 @@
+part_key	verdict	fact	stated	note
+module:CP2102 MODULE	SPLIT	cable vs module; plain TTL vs RS232/RS485 multi-module	some	کابل مبدل vs ماژول مبدل; RS232 / RS485 only on some titles
+module:MT3608 BOOST CONVERTER	SPLIT	input connector microUSB vs Type-C vs none	some	ورودی میکرو USB / TYPE-C / USB-C; other titles silent
+module:QC3.0 CHARGER	SPLIT	small QC3.0 module vs panel-mount car charger (dual/lighter/Type-C)	some	ماژول فست شارژ vs شارژر USB خودرویی روپنلی; دوبل فندکی
+module:RC522 MODULE	MINOR		 	with/without tag; one MINI: به همراه تگ و کارت, بدون تگ, MINI
+module:SIM800L MODULE	MINOR		 	refurbished/copy/original wording plus one EVB board: بازسازی شده, EVB
+module:TB6600 DRIVER	OK			4A vs 3 آمپر wording only
+passive:capacitor ceramic 100nf	SPLIT	disc vs multilayer; lead pitch 5.08 vs 2.54	some	سایز 5.08 / سایز 2.54; عدسی vs مولتی لایر
+passive:capacitor ceramic 270pf	MINOR			عدسی vs مولتی لایر wording, one pk1000 bag
+passive:capacitor ceramic 56pf	OK			all عدسی 56pF
+passive:capacitor electrolytic 1000µf 16v	OK			brands and can sizes differ only
+passive:capacitor electrolytic 220µf 16v	OK			brands differ; one pk500
+passive:capacitor electrolytic 3300µf 10v	OK			brand/series/short-lead wording only
+passive:capacitor electrolytic 470µf 16v	OK			brands/series only
+passive:capacitor electrolytic 47µf 25v	OK			brands, 5*11.5 size only
+passive:capacitor polyester 100nf 100v	OK			پلی استر/MKT same film type; tolerance 5/10% only
+passive:capacitor polyester 10nf 100v	OK			پلی استر/MKT same type
+passive:capacitor polyester 220nf 100v	OK			پلی استر/MKT same type
+passive:crystal 12mhz	SPLIT	package large vs small vs SMD part numbers	some	LARGE / SMALL, X322512MSB4SI, ATS12A-E; others silent
+passive:crystal 4mhz	OK			only some titles say small; no conflict shown
+passive:crystal 8mhz	SPLIT	package large vs small vs SMD part numbers	some	small / Large, کریستال کوتاه, X32258MSB4SI; others silent
+passive:resistor 1.5kω 1206	OK			1% vs 5% tolerance only; giga title RES 1/5K
+passive:resistor 100kω 0805	OK			same value and size
+passive:resistor 10kω 0805	OK			same value and size
+passive:resistor 10kω 1/4w tht	OK			same value and 1/4W; tolerance only
+passive:resistor 1mω 0805	OK			same value and size
+passive:resistor 1mω 1/4w tht	OK			same value and 1/4W
+passive:resistor 1mω 1206	OK			same value and size
+passive:resistor 2.7kω 1/4w tht	OK			same value and 1/4W
+passive:resistor 27kω 1/4w tht	OK			same value; خم bent-lead packs only
+passive:resistor 3.3kω 1/4w tht	OK			same value and 1/4W
+passive:resistor 33kω 1/4w tht	OK			same value and 1/4W
+passive:resistor 5.6kω 1/4w tht	OK			same value and 1/4W
+passive:resistor 560kω 1/4w tht	OK			same value and 1/4W
+chip:0.7CU:	OK			same RG59 coax cable title
+chip:1.25-4S:	OK			same SV 1.25-4S lug title
+chip:1.25-6L:	OK			same 1.25-6L lug title
+chip:501B:	OK			same coax stripper 501B
+chip:901-9880-RFX:	MINOR			plain vs امفنول گلد gold plated SMA, price nearly double
+chip:AC-013A MALE:	OK			both نری AC-013A
+chip:DB25-COVER-METAL:	OK			same DB25 metal cover title
+chip:DC-022M:	OK			same jack, pk100 vs pk1
+chip:GT2-30:	SPLIT	pulley bore 8mm vs 5mm	all	شفت 8 / شفت 5 میلی متری
+chip:GT2-60:	SPLIT	pulley bore 8mm vs 5mm	all	شفت 5 / شفت 8 میلی متر
+chip:KCD1-2:	SPLIT	round rocker diameter 23mm vs 16mm	all	قطر 23 / قطر 16 میلی متر
+chip:LMR200:	UNSURE			یک متری vs unspecified length LMR200 Cable TIMES
+chip:MG996R:	SPLIT	servo rotation 180 vs 120 degrees	all	180 درجه / 120 درجه

@@ -4,6 +4,37 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Hand check of the still-mixed part pages and rules for the stated families — Implementation Plan
+
+- **Branch**: `fix/flagged-mixed-groups` (cut from `feat/excel-bom-import` at `bc79282`)
+- **Intent Record**: `docs/intent/2026-12-20-flagged-mixed-groups.md`
+- **Spec**: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`
+- **Report**: `docs/reports/2026-12-20-flagged-mixed-groups.md` (evidence in `docs/reports/2026-12-20-flagged-groups/`)
+- **Status**: IN_PROGRESS
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-20
+- **Authorization Evidence**: second-hand: the brief of the parent session says the owner asked in chat on 2026-12-20 to hand-check the remaining flagged groups and fix them. I did not read the owner's own message.
+
+## 1. Scope
+
+`scripts/flagged_groups.py` (read-only ranking and dump), verdict files, rules in `partscan/matching/canon.py`, tests in `tests/test_flagged_groups_fixes.py`. No API, web, schema or data change. No push, PR, merge or deploy; the owner decides on a new snapshot.
+
+## 2. Steps
+
+- [x] Intent, spec
+- [x] Worklist script; 366 pages (score 5 or more of 13,154 multi-offer pages) read by eight reader agents (model readings, not ground truth): 224 OK, 87 SPLIT, 25 MINOR, 30 UNSURE
+- [x] Tests first (17 of the first 25 failed before the rules), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
+- [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,762 parts; evaluation identical to a rebuild with the old code; key-move audit, all 189 moved offers read, 0 clear wrong splits, 2 ambiguous
+- [x] Full suite with the candidate as `data/parts.db`: 1,230 passed; the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
+- [ ] Independent verifier run
+- [ ] `REVIEW.md` walk-through, owner decision on a rebuilt snapshot
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending. No verdict recorded yet.
+
+---
+
 # Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
 
 - **Deploy of 2026-12-19 (snapshot with the full hand check):** deployed by the owner's instruction ("push and deploy if everything is sound") at tag 7c29a5b250; images lahim-api sha256:c31acf6ef1ca, lahim-web sha256:4b44e7fcb603; database sha256 14ae93b2ded34ccd (103,313 offers, 72,664 parts). Live checks: /api/health ok, /api/stats 103,313 offers, home and part page render without console errors; demo evidence regenerated against the live site, 34 claims, 0 CHANGED (commit bda35e0).

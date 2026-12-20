@@ -1,0 +1,160 @@
+old_key	old_offers	offers_moved	new_key	offers_to_this_key	new_key_offers_now	cause
+chip:KSD-9700:	18	18	chip:KSD-9700 60C NC:	2	2	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 40C NC:	2	2	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 75C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 75C NO:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 50C NO:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 95C NO:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 100C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 95C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 40C NO:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 20C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 70C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 80C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 140C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 120C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 90C NC:	1	1	D3 voltage version
+chip:KSD-9700:	18	18	chip:KSD-9700 50C NC:	1	1	D3 voltage version
+chip:PZT8:	9	8	chip:PZT8 50X17X6.5:	3	3	D1B series keyed with its spec
+chip:PZT8:	9	8	chip:PZT8 35X15X5:	1	1	D1B series keyed with its spec
+chip:PZT8:	9	8	chip:PZT8 60X30X10:	1	1	D1B series keyed with its spec
+chip:PZT8:	9	8	chip:PZT8 50X20X6:	1	1	D1B series keyed with its spec
+chip:PZT8:	9	8	chip:PZT8 25X12X3:	1	1	D1B series keyed with its spec
+chip:PZT8:	9	8	chip:PZT8 30X13X3:	1	1	D1B series keyed with its spec
+chip:RS16:	7	7	chip:RS16 7POS 1POLE:	2	2	D1B series keyed with its spec
+chip:RS16:	7	7	chip:RS16 6POS 1POLE:	2	2	D1B series keyed with its spec
+chip:RS16:	7	7	chip:RS16 4POS 2POLE:	1	1	D1B series keyed with its spec
+chip:RS16:	7	7	chip:RS16 4POS 1POLE:	1	1	D1B series keyed with its spec
+chip:RS16:	7	7	chip:RS16 2POS 2POLE:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.4WMM:	3	3	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.6WMM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.2WMM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.5WMM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.3WMM:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 7A 125V:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 8A 250V:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 15A 125V:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 8A 125V:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 9A 125V:	1	1	D1B series keyed with its spec
+chip:KCD4 4PIN:	6	5	chip:KCD4 4PIN 16A:	3	3	D1B series keyed with its spec
+chip:KCD4 4PIN:	6	5	chip:KCD4 4PIN 30A:	2	2	D1B series keyed with its spec
+chip:GT2-20:	5	5	chip:GT2-20 5MM:	1	1	D3 voltage version
+chip:GT2-20:	5	5	chip:GT2-20 3MM IDLER:	1	1	D3 voltage version
+chip:GT2-20:	5	5	chip:GT2-20 6.35MM:	1	1	D3 voltage version
+chip:GT2-20:	5	5	chip:GT2-20 5MM IDLER:	1	1	D3 voltage version
+chip:GT2-20:	5	5	chip:GT2-20 8MM:	1	1	D3 voltage version
+chip:RS26:	4	4	chip:RS26 6POS 2POLE:	1	1	D1B series keyed with its spec
+chip:RS26:	4	4	chip:RS26 3POS 4POLE:	1	1	D1B series keyed with its spec
+chip:RS26:	4	4	chip:RS26 4POS 3POLE:	1	1	D1B series keyed with its spec
+chip:RS26:	4	4	chip:RS26 12POS 1POLE:	1	1	D1B series keyed with its spec
+chip:RS-365:	4	4	chip:RS-365 COUPLING:	1	1	D3 voltage version
+chip:RS-365:	4	4	chip:RS-365 8MM:	1	1	D3 voltage version
+chip:RS-365:	4	4	chip:RS-365 17MM:	1	1	D3 voltage version
+chip:RS-365:	4	4	chip:RS-365 13MM:	1	1	D3 voltage version
+chip:TRF250:	4	4	chip:TRF250 1A 250V:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 0.5A 250V:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 2A 250V:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 0.1A 250V:	1	1	D1B series keyed with its spec
+chip:KCD3 3PIN:	5	4	chip:KCD3 3PIN 13.5X30:	3	3	D1B series keyed with its spec
+chip:KCD3 3PIN:	5	4	chip:KCD3 3PIN 13.5X16:	1	1	D1B series keyed with its spec
+chip:GT2-16:	4	4	chip:GT2-16 3MM IDLER:	2	2	D3 voltage version
+chip:GT2-16:	4	4	chip:GT2-16 3MM:	1	1	D3 voltage version
+chip:GT2-16:	4	4	chip:GT2-16 5MM:	1	1	D3 voltage version
+chip:KCD1 2PIN:	4	4	chip:KCD1 2PIN 10.5X15:	4	4	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.5WMM:	1	1	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.6WMM:	1	1	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.3WMM:	1	1	D1B series keyed with its spec
+chip:XS12K4P:	3	3	chip:XS12K4P FEMALE:	2	2	D1B series keyed with its spec
+chip:XS12K4P:	3	3	chip:XS12K4P SET:	1	1	D1B series keyed with its spec
+chip:YC8-6P:	3	3	chip:YC8-6P SET:	2	2	D3 voltage version
+chip:YC8-6P:	3	3	chip:YC8-6P FEMALE:	1	1	D3 voltage version
+chip:GT2-40:	3	3	chip:GT2-40 5MM:	1	1	D3 voltage version
+chip:GT2-40:	3	3	chip:GT2-40 6.35MM:	1	1	D3 voltage version
+chip:GT2-40:	3	3	chip:GT2-40 8MM:	1	1	D3 voltage version
+chip:GT2-36:	3	3	chip:GT2-36 6MM:	1	1	D3 voltage version
+chip:GT2-36:	3	3	chip:GT2-36 8MM:	1	1	D3 voltage version
+chip:GT2-36:	3	3	chip:GT2-36 5MM:	1	1	D3 voltage version
+chip:KCD4:	4	3	chip:KCD4 16A:	3	3	D1B series keyed with its spec
+chip:KSD-01F:TO-220	3	3	chip:KSD-01F 70C:	1	1	D3 voltage version
+chip:KSD-01F:TO-220	3	3	chip:KSD-01F 35C:	1	1	D3 voltage version
+chip:KSD-01F:TO-220	3	3	chip:KSD-01F 55C:	1	1	D3 voltage version
+chip:KSD9700:	6	3	chip:KSD9700 45C:	2	2	D1B series keyed with its spec
+chip:KSD9700:	6	3	chip:KSD9700 85C:	1	1	D1B series keyed with its spec
+chip:KCD4-102N:	4	2	chip:KCD4-102N 30A:	1	1	D3 voltage version
+chip:KCD4-102N:	4	2	chip:KCD4-102N 10A:	1	1	D3 voltage version
+passive:capacitor 1000µf 16v smd	2	2	passive:capacitor polymer 1000µf 16v smd	2	2	other
+passive:capacitor 1000µf 16v	14	2	passive:capacitor polymer 1000µf 16v	2	2	other
+passive:capacitor 560µf 6.3v	2	2	passive:capacitor polymer 560µf 6.3v	2	2	other
+passive:capacitor 270µf 16v	2	2	passive:capacitor polymer 270µf 16v	2	2	other
+passive:capacitor 220µf 6.3v	2	2	passive:capacitor polymer 220µf 6.3v	2	2	other
+passive:capacitor 330µf 16v	8	2	passive:capacitor polymer 330µf 16v	2	2	other
+chip:FRD1.25-156:	2	2	chip:FRD1.25-156 FEMALE:	1	1	D3 voltage version
+chip:FRD1.25-156:	2	2	chip:FRD1.25-156 SET:	1	1	D3 voltage version
+passive:capacitor 68µf 25v	2	2	passive:capacitor polymer 68µf 25v	2	2	other
+passive:capacitor 47µf 6.3v	2	2	passive:capacitor polymer 47µf 6.3v	2	2	other
+chip:FGG-0B-307:	2	2	chip:FGG-0B-307 SET:	1	1	D3 voltage version
+chip:FGG-0B-307:	2	2	chip:FGG-0B-307 MALE:	1	1	D3 voltage version
+chip:KCD1-2:	2	2	chip:KCD1-2 D16:	1	1	D3 voltage version
+chip:KCD1-2:	2	2	chip:KCD1-2 D23:	1	1	D3 voltage version
+chip:GT2-60:	2	2	chip:GT2-60 5MM:	1	1	D3 voltage version
+chip:GT2-60:	2	2	chip:GT2-60 8MM:	1	1	D3 voltage version
+chip:GT2-30:	2	2	chip:GT2-30 8MM:	1	1	D3 voltage version
+chip:GT2-30:	2	2	chip:GT2-30 5MM:	1	1	D3 voltage version
+passive:capacitor 330µf 25v smd	1	1	passive:capacitor polymer 330µf 25v smd	1	1	other
+chip:MG995:	8	1	chip:MG995 90D:	1	1	D1B series keyed with its spec
+passive:capacitor 330µf 6.3v smd	1	1	passive:capacitor polymer 330µf 6.3v smd	1	1	other
+passive:capacitor 330µf 16v smd	1	1	passive:capacitor polymer 330µf 16v smd	1	1	other
+passive:capacitor 1000µf 10v smd	1	1	passive:capacitor polymer 1000µf 10v smd	1	1	other
+passive:capacitor 100µf 35v smd	1	1	passive:capacitor polymer 100µf 35v smd	1	1	other
+passive:capacitor 22µf 35v smd	1	1	passive:capacitor polymer 22µf 35v smd	1	1	other
+passive:capacitor 10µf 35v smd	1	1	passive:capacitor polymer 10µf 35v smd	1	1	other
+passive:capacitor 4.7µf 50v smd	1	1	passive:capacitor polymer 4.7µf 50v smd	1	1	other
+passive:capacitor 470µf 35v smd	1	1	passive:capacitor polymer 470µf 35v smd	1	1	other
+passive:capacitor 100µf 16v smd	1	1	passive:capacitor polymer 100µf 16v smd	1	1	other
+passive:capacitor 1500µf 25v	3	1	passive:capacitor polymer 1500µf 25v	1	1	other
+passive:capacitor 1000µf 25v	9	1	passive:capacitor polymer 1000µf 25v	1	1	other
+passive:capacitor 1000µf 35v	3	1	passive:capacitor polymer 1000µf 35v	1	1	other
+passive:capacitor 820µf 35v	1	1	passive:capacitor polymer 820µf 35v	1	1	other
+passive:capacitor 820µf 25v	2	1	passive:capacitor polymer 820µf 25v	1	1	other
+passive:capacitor 1000µf 10v	10	1	passive:capacitor polymer 1000µf 10v	1	1	other
+passive:capacitor 1200µf 6.3v	1	1	passive:capacitor polymer 1200µf 6.3v	1	1	other
+passive:capacitor 330µf 2v smd	1	1	passive:capacitor polymer 330µf 2v smd	1	1	other
+passive:capacitor 82µf 16v	1	1	passive:capacitor polymer 82µf 16v	1	1	other
+passive:capacitor 680µf 6.3v	1	1	passive:capacitor polymer 680µf 6.3v	1	1	other
+passive:capacitor 330µf 6.3v	1	1	passive:capacitor polymer 330µf 6.3v	1	1	other
+passive:capacitor 150µf 16v	2	1	passive:capacitor polymer 150µf 16v	1	1	other
+passive:capacitor 1800µf 16v	1	1	passive:capacitor polymer 1800µf 16v	1	1	other
+passive:capacitor 6.8µf 160v	1	1	passive:capacitor polymer 6.8µf 160v	1	1	other
+passive:capacitor 22µf 63v	2	1	passive:capacitor polymer 22µf 63v	1	1	other
+passive:capacitor 220µf 50v	4	1	passive:capacitor polymer 220µf 50v	1	1	other
+passive:capacitor 180µf 63v	1	1	passive:capacitor polymer 180µf 63v	1	1	other
+passive:capacitor 330µf 25v	9	1	passive:capacitor polymer 330µf 25v	1	1	other
+passive:capacitor 47µf 63v	3	1	passive:capacitor polymer 47µf 63v	1	1	other
+passive:capacitor 1500µf 16v	3	1	passive:capacitor polymer 1500µf 16v	1	1	other
+passive:capacitor 1200µf 16v	1	1	passive:capacitor polymer 1200µf 16v	1	1	other
+passive:capacitor 220µf 25v	6	1	passive:capacitor polymer 220µf 25v	1	1	other
+passive:capacitor 68µf 35v	1	1	passive:capacitor polymer 68µf 35v	1	1	other
+passive:capacitor 22µf 100v	2	1	passive:capacitor polymer 22µf 100v	1	1	other
+passive:capacitor 1.5µf 50v	2	1	passive:capacitor polymer 1.5µf 50v	1	1	other
+passive:capacitor 220µf 10v	1	1	passive:capacitor polymer 220µf 10v	1	1	other
+passive:capacitor 180µf 6.3v	1	1	passive:capacitor polymer 180µf 6.3v	1	1	other
+passive:capacitor 450µf 6.3v	1	1	passive:capacitor polymer 450µf 6.3v	1	1	other
+passive:capacitor 820µf 2.5v	1	1	passive:capacitor polymer 820µf 2.5v	1	1	other
+passive:capacitor 330µf 10v	1	1	passive:capacitor polymer 330µf 10v	1	1	other
+passive:capacitor 180µf 16v	1	1	passive:capacitor polymer 180µf 16v	1	1	other
+passive:capacitor 1500µf 6.3v	2	1	passive:capacitor polymer 1500µf 6.3v	1	1	other
+passive:capacitor 820µf 6.3v	1	1	passive:capacitor polymer 820µf 6.3v	1	1	other
+passive:capacitor 100µf 35v	1	1	passive:capacitor polymer 100µf 35v	1	1	other
+passive:capacitor 820µf 16v	1	1	passive:capacitor polymer 820µf 16v	1	1	other
+passive:capacitor 100µf 25v	8	1	passive:capacitor polymer 100µf 25v	1	1	other
+passive:capacitor 100µf 63v	6	1	passive:capacitor polymer 100µf 63v	1	1	other
+passive:capacitor 470µf 25v	4	1	passive:capacitor polymer 470µf 25v	1	1	other
+passive:capacitor 560µf 25v	2	1	passive:capacitor polymer 560µf 25v	1	1	other
+passive:capacitor 470µf 16v	4	1	passive:capacitor polymer 470µf 16v	1	1	other
+passive:capacitor 220µf 16v	14	1	passive:capacitor polymer 220µf 16v	1	1	other
+passive:capacitor 100µf 16v	10	1	passive:capacitor polymer 100µf 16v	1	1	other
+chip:KCD3:	1	1	chip:KCD3 13.5X30:	1	1	D1B series keyed with its spec
+chip:PZT4 5X10X25:	1	1	chip:PZT4 25X10X5:	1	2	other
+chip:KCD3 2PIN:	1	1	chip:KCD3 2PIN 13.5X30:	1	1	D1B series keyed with its spec
+chip:KCD1 3PIN:	3	1	chip:KCD1 3PIN 10.4X15:	1	1	D1B series keyed with its spec
+chip:MG996R:	2	1	chip:MG996R 120D:	1	1	D1B series keyed with its spec
