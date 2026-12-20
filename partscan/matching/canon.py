@@ -766,8 +766,14 @@ _FA_COUNT_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, 
                    "دوازده": 12}
 
 
+def _decimals(text: str) -> str:
+    """6,35 and 6٫35 are 6.35, and giga's 0/5 is 0.5 (a lone fraction like 1/4 is left alone)."""
+    return re.sub(r"(?<![\d./])0/(?=\d)", "0.", re.sub(r"(?<=\d)[,٫](?=\d)", ".", text))
+
+
 def _pulley_spec(text: str) -> str:
     """GT2 pulleys: the shaft bore and a smooth idler (no teeth) are different parts of one model code."""
+    text = _decimals(text)
     bore = re.search(r"شفت\s*(\d+(?:\.\d+)?)", text)
     smooth = re.search(r"فاقد دندانه|بدون دندانه|smooth", text, re.I)
     idler = re.search(r"هرز ?گرد|idler", text, re.I)
@@ -794,7 +800,7 @@ def _selector_spec(text: str) -> str:
 def _fuse_spec(text: str) -> str:
     """PTC and glass fuses: the current decides the part. The voltage rating is left out on purpose: shops that omit it
     would otherwise be split from the ones that state it (an 8 A 125 V and an 8 A 250 V fuse share a page)."""
-    amp = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", text, re.I)
+    amp = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", _decimals(text), re.I)
     return f"{float(amp.group(1)):g}A" if amp else ""
 
 
@@ -1056,14 +1062,15 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
         if len(matrix) == 1:
             out["MATRIX"] = next(iter(matrix))
     if _ROCKER.search(text):
+        rtext = _decimals(text)  # local: the rest of the signature reads the title as written
         # Rocker switches (KCD series): round diameter, body size (written either way round) and current.
-        found = {"RDIA": {f"D{float(m.group(1)):g}" for m in re.finditer(r"قطر\s*(\d+(?:\.\d+)?)", text)},
+        found = {"RDIA": {f"D{float(m.group(1)):g}" for m in re.finditer(r"قطر\s*(\d+(?:\.\d+)?)", rtext)},
                  "RSIZE": {"X".join(f"{n:g}" for n in sorted((float(m.group(1)), float(m.group(2)))))
-                           for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?![\d.])", text, re.I)},
+                           for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?![\d.])", rtext, re.I)},
                  # A title that quotes a voltage gives a dual rating (6A 250V, 10A 125V), not the switch's one current.
                  "RAMP": {f"{float(m.group(1)):g}A"
-                          for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", text, re.I)}
-                 if not re.search(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I) else set()}
+                          for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", rtext, re.I)}
+                 if not re.search(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت)(?![a-z])", rtext, re.I) else set()}
         for name, values in found.items():
             if len(values) == 1:
                 out[name] = next(iter(values))
