@@ -24,14 +24,18 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Intent, spec
 - [x] Worklist script; 366 pages (score 5 or more of 13,154 multi-offer pages) read by eight reader agents (model readings, not ground truth): 224 OK, 87 SPLIT, 25 MINOR, 30 UNSURE
 - [x] Tests first (18 of 28 fail against the unchanged code, the other 10 are guards), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
-- [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,762 parts; evaluation identical to a rebuild with the old code; key-move audit, all 189 moved offers read, 0 clear wrong splits, 2 ambiguous
-- [x] Full suite with the candidate as `data/parts.db`: 1,230 passed; the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
+- [x] Verifier run 1 on `e1b9bf1`: CONDITIONAL (7 latent false splits, 0 clear false splits in the snapshot); fixed in `409031b`, 6 new tests (each failed first)
+- [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,761 parts; evaluation identical to a rebuild with the old code; key-move audit, all 187 moved offers read, 0 clear wrong splits, 2 ambiguous
+- [x] Full suite with the candidate as `data/parts.db`: 1,236 passed (commit `409031b`); the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
 - [ ] Independent verifier run
 - [ ] `REVIEW.md` walk-through, owner decision on a rebuilt snapshot
 
 ## 3. Verification Gate (Verifier Agent)
 
-Pending. No verdict recorded yet.
+- **Run 1**, commit `e1b9bf1`, tree clean at start and end: full suite on a rebuilt copy 1,230 passed (`python -m pytest -q`, 87 s); new tests on the old code 18 failed, 10 passed; rebuild 72,664 to 72,762 parts; evaluation 185 metrics, 0 differ; key moves 189 offers (all read); OK and MINOR verdict pages unchanged 249 of 249; no data file, `.env` or price code in the diff; no test removed or skipped. Failure taxonomy: 7 PRODUCT_FAILURE (latent, found with constructed titles, 0 offers in the snapshot), 1 HARNESS_FAILURE (the LFS pointer fails DB-backed tests, handled by a rebuilt copy). Verdict: **CONDITIONAL**. Conditions: V1 to V7 fixed or pinned, report corrections, authorization evidence and the verifier verdict recorded here.
+- **Fixes** in `409031b`; implementer's own run: 1,236 passed, evaluation unchanged, 72,761 parts, 187 offers moved (all read).
+- **Run 2** (narrow re-check of `409031b`): pending.
+- Authorization evidence stays second-hand (the brief of the parent session); the owner's own message was not read by this session.
 
 ---
 

@@ -113,7 +113,7 @@ chip:10SL-4S:	SPLIT	cable+connector vs connector only	all	کابل و کانکت
 chip:A2212:	MINOR			holder+coupling vs coupling only; both accessories, no motor	UNCHANGED	
 chip:AT090TN10:	OK			same 9 inch LCD, no touch	UNCHANGED	
 chip:CLAG070NQ01:	OK			same 7 inch LCD, no touch	UNCHANGED	
-chip:FRD1.25-156:	SPLIT	female terminal only vs male+female pair	some	مادگی بسته100 vs جفتی MPD1.25-156	SPLIT_INTO_2	
+chip:FRD1.25-156:	SPLIT	female terminal only vs male+female pair	some	مادگی بسته100 vs جفتی MPD1.25-156	UNCHANGED	stated by some titles only; silent offers cannot be placed
 chip:GT911 10.1IN:	UNSURE			6 pin touch vs 16:9 with I2C,USB driver; price 1.7M vs 4.5M	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
 chip:HDE-20:	SPLIT	socket vs plug	all	SOCKET vs Plug in titles	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
 chip:HLS-4120-S-CE:	UNSURE			one says بدون کاور (no cover), other silent; price 343k vs 905k	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
@@ -130,7 +130,7 @@ passive:capacitor 820µf 25v	UNSURE			one says جامد – پلیمری solid p
 passive:capacitor ceramic 1nf	MINOR			عدسی vs مولتی لایر wording, same 1nF value	UNCHANGED	
 passive:capacitor ceramic 33nf	MINOR			عدسی vs مولتی لایر wording; pk1000 pack priced per piece	UNCHANGED	
 passive:capacitor electrolytic 1µf 450v	UNSURE			TAICON AQ electrolytic vs title electrolytic but MKP (film), price 6.6k vs 39k	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts
-chip:GT2-16:	SPLIT	toothed pulley vs smooth idler; bore 3/5mm	all	هرز گرد فاقد دندانه vs 16 دندانه, شفت 3/5 میلی	SPLIT_INTO_3	
+chip:GT2-16:	SPLIT	toothed pulley vs smooth idler; bore 3/5mm	all	هرز گرد فاقد دندانه vs 16 دندانه, شفت 3/5 میلی	SPLIT_INTO_4	
 chip:RS-365:	SPLIT	shaft length 8/13/17mm or with coupling	all	شفت 8mm, شفت 13mm, شفت 17mm, کوپلینگ	SPLIT_INTO_4	
 chip:RS26:	SPLIT	selector switch positions/poles 6x2, 12x1, 4x3, 3x4	all	شش حالته 2 پل, 12 حالته 1 پل	SPLIT_INTO_4	
 chip:UP5135:	SPLIT	voltmeter vs ammeter, range 20V-1000V DC/AC, 5A/10A	all	ولتمتر 300V AC, آمپرمتر 5A AC, 20V DC	UNCHANGED	one page; voltmeter against ammeter with their own ranges; a one-off rule
@@ -258,7 +258,7 @@ passive:capacitor polyester 470nf 100v	OK			same value; polyester/MKT, tolerance
 passive:resistor 270kω 1/4w tht	OK			same value; tolerance 1%/5% wording	UNCHANGED	
 passive:resistor 3.9kω 1/4w tht	OK			same value; tolerance 1/2/5% wording	UNCHANGED	
 passive:resistor 4.7mω 1/4w tht	OK			same value; tolerance wording	UNCHANGED	
-chip:61TS:	SPLIT	fuse current/voltage 7A/8A/9A/15A, 125V/250V	all	آمپر 7A-125V 8A-250V 15A-125V 9A-125V in every title	SPLIT_INTO_5	
+chip:61TS:	SPLIT	fuse current/voltage 7A/8A/9A/15A, 125V/250V	all	آمپر 7A-125V 8A-250V 15A-125V 9A-125V in every title	SPLIT_INTO_4	
 chip:KCD3 3PIN:	SPLIT	rocker size 13.5x30 vs 13.5x16	most	13.5*30 vs 13.5*16; last title silent on size	SPLIT_INTO_3	
 chip:SM140:	SPLIT	heating element vs complete soldering iron	all	المنت هویه vs هویه قلمی	UNCHANGED	different product types under one model code (accessory, cable, cover, holder, converter, board): no title word reliably separates them from the genuine part
 chip:SS26:SMD	UNSURE			one title says 100V 3A vs SS26 2A-60V; may be mislabel	UNCHANGED	reader unsure: the titles do not settle whether the offers are different parts

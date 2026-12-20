@@ -31,17 +31,16 @@ chip:TY-V866:	7	7	chip:TY-V866 0.6MM:	1	1	D1B series keyed with its spec
 chip:TY-V866:	7	7	chip:TY-V866 0.2MM:	1	1	D1B series keyed with its spec
 chip:TY-V866:	7	7	chip:TY-V866 0.5MM:	1	1	D1B series keyed with its spec
 chip:TY-V866:	7	7	chip:TY-V866 0.3MM:	1	1	D1B series keyed with its spec
-chip:61TS:	5	5	chip:61TS 7A 125V:	1	1	D1B series keyed with its spec
-chip:61TS:	5	5	chip:61TS 8A 250V:	1	1	D1B series keyed with its spec
-chip:61TS:	5	5	chip:61TS 15A 125V:	1	1	D1B series keyed with its spec
-chip:61TS:	5	5	chip:61TS 8A 125V:	1	1	D1B series keyed with its spec
-chip:61TS:	5	5	chip:61TS 9A 125V:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 8A:	2	2	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 7A:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 15A:	1	1	D1B series keyed with its spec
+chip:61TS:	5	5	chip:61TS 9A:	1	1	D1B series keyed with its spec
 chip:KCD4 4PIN:	6	5	chip:KCD4 4PIN 16A:	3	3	D1B series keyed with its spec
 chip:KCD4 4PIN:	6	5	chip:KCD4 4PIN 30A:	2	2	D1B series keyed with its spec
 chip:GT2-20:	5	5	chip:GT2-20 5MM:	1	1	D3 voltage version
 chip:GT2-20:	5	5	chip:GT2-20 3MM IDLER:	1	1	D3 voltage version
 chip:GT2-20:	5	5	chip:GT2-20 6.35MM:	1	1	D3 voltage version
-chip:GT2-20:	5	5	chip:GT2-20 5MM IDLER:	1	1	D3 voltage version
+chip:GT2-20:	5	5	chip:GT2-20 5MM SMOOTH:	1	1	D3 voltage version
 chip:GT2-20:	5	5	chip:GT2-20 8MM:	1	1	D3 voltage version
 chip:RS26:	4	4	chip:RS26 6POS 2POLE:	1	1	D1B series keyed with its spec
 chip:RS26:	4	4	chip:RS26 3POS 4POLE:	1	1	D1B series keyed with its spec
@@ -51,14 +50,15 @@ chip:RS-365:	4	4	chip:RS-365 COUPLING:	1	1	D3 voltage version
 chip:RS-365:	4	4	chip:RS-365 8MM:	1	1	D3 voltage version
 chip:RS-365:	4	4	chip:RS-365 17MM:	1	1	D3 voltage version
 chip:RS-365:	4	4	chip:RS-365 13MM:	1	1	D3 voltage version
-chip:TRF250:	4	4	chip:TRF250 1A 250V:	1	1	D1B series keyed with its spec
-chip:TRF250:	4	4	chip:TRF250 0.5A 250V:	1	1	D1B series keyed with its spec
-chip:TRF250:	4	4	chip:TRF250 2A 250V:	1	1	D1B series keyed with its spec
-chip:TRF250:	4	4	chip:TRF250 0.1A 250V:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 1A:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 0.5A:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 2A:	1	1	D1B series keyed with its spec
+chip:TRF250:	4	4	chip:TRF250 0.1A:	1	1	D1B series keyed with its spec
 chip:KCD3 3PIN:	5	4	chip:KCD3 3PIN 13.5X30:	3	3	D1B series keyed with its spec
 chip:KCD3 3PIN:	5	4	chip:KCD3 3PIN 13.5X16:	1	1	D1B series keyed with its spec
-chip:GT2-16:	4	4	chip:GT2-16 3MM IDLER:	2	2	D3 voltage version
+chip:GT2-16:	4	4	chip:GT2-16 3MM SMOOTH:	1	1	D3 voltage version
 chip:GT2-16:	4	4	chip:GT2-16 3MM:	1	1	D3 voltage version
+chip:GT2-16:	4	4	chip:GT2-16 3MM IDLER:	1	1	D3 voltage version
 chip:GT2-16:	4	4	chip:GT2-16 5MM:	1	1	D3 voltage version
 chip:KCD1 2PIN:	4	4	chip:KCD1 2PIN 10.5X15:	4	4	D1B series keyed with its spec
 chip:HX-T100:	3	3	chip:HX-T100 0.5MM:	1	1	D1B series keyed with its spec
@@ -88,8 +88,6 @@ passive:capacitor 560µf 6.3v	2	2	passive:capacitor polymer 560µf 6.3v	2	2	othe
 passive:capacitor 270µf 16v	2	2	passive:capacitor polymer 270µf 16v	2	2	other
 passive:capacitor 220µf 6.3v	2	2	passive:capacitor polymer 220µf 6.3v	2	2	other
 passive:capacitor 330µf 16v	8	2	passive:capacitor polymer 330µf 16v	2	2	other
-chip:FRD1.25-156:	2	2	chip:FRD1.25-156 FEMALE:	1	1	D3 voltage version
-chip:FRD1.25-156:	2	2	chip:FRD1.25-156 SET:	1	1	D3 voltage version
 passive:capacitor 68µf 25v	2	2	passive:capacitor polymer 68µf 25v	2	2	other
 passive:capacitor 47µf 6.3v	2	2	passive:capacitor polymer 47µf 6.3v	2	2	other
 chip:FGG-0B-307:	2	2	chip:FGG-0B-307 SET:	1	1	D3 voltage version

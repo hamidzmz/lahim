@@ -36,20 +36,20 @@ and a price spread of 5 or more.
 Of the 87 SPLIT pages the reader judged that the titles state the distinguishing fact in every offer for 45, in most for 7, and in
 only some for 35. The pages of the first group are the ones where a rule does not have to guess.
 
-## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 28 tests)
+## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 34 tests)
 
 | Family | Pages in the list | Rule |
 |---|---|---|
-| GT2 timing pulleys | 6 | bore (`شفت N`) and smooth idler |
+| GT2 timing pulleys (`GT2-10` and up; belts `GT2-6` are not pulleys) | 6 | bore (`شفت N`), smooth idler (no teeth) and toothed idler apart |
 | `RS-365` motors | 1 | shaft length, coupling |
 | KCD rocker switches | 4 | round diameter, size `W*H` (either way round), current; generic split: only when two different values are stated on one page. Current is kept for rockers because the prices separate it (30 A KCD4 425,000 and 436,000 toman against 116,000 and 267,520 for 16 A) |
 | `RS16`, `RS26` selector switches | 2 | positions (digits or Persian number words) and poles |
-| `TRF` PTC fuses, `61TS` glass fuses | 2 | current, and voltage for `61TS` |
+| `TRF` PTC fuses, `61TS` glass fuses | 2 | current only; the voltage is left out because shops that omit it would split from those that state it (so 8 A 125 V and 8 A 250 V share a page) |
 | `KSD-9700`, `KSD-302`, `KSD-01F` | 2 | trip temperature, NC/NO, also written `45C` |
 | Servos (`MG995`, `MG996R`) | 2 | rotation 90, 120 or 270 degrees; 180 stays the plain part |
 | Solder wire | 2 | wire diameter in mm, only on titles with a solder-wire word |
 | Capacitors | 10 | solid or polymer kind (`جامد`, `پلیمر`, `سالید`, `SOLID STATE`), after electrolytic and tantalum so those keep their kind |
-| Connectors | 4 | a complete male-and-female set (`Complete Set`, `ست کامل`, `جفتی`) is not a single gender |
+| Connectors | 4 | a complete male-and-female set (`Complete Set`, `ست کامل`) is not a single gender; `جفتی` was dropped (it can mean a two-pack) |
 | Piezo plates `PZT8` | 1 | size, longest side first (also fixes `PZT4` plates written both ways round) |
 
 A rule for the SMD can size of electrolytic capacitors was written, run on the rebuilt copy, and **removed**: it moved about 70
@@ -63,21 +63,22 @@ snapshot exactly: 72,664 parts).
 
 | | Pages |
 |---|---|
-| SPLIT pages now split into two or more pages | 32 of 87 |
-| of those, **fully fixed** (every page that results is one part as far as the titles show) | 24 |
-| of those, partly fixed (the stated offers are separated; silent offers or locks stay on a bare page) | 8 |
-| SPLIT pages left unchanged | 55 |
+| SPLIT pages now split into two or more pages | 31 of 87 |
+| of those, **fully fixed** (every page that results is one part as far as the titles show) | 22 |
+| of those, partly fixed (the stated offers are separated; silent offers, locks or one voltage stay on a bare page) | 9 |
+| SPLIT pages left unchanged | 56 |
 | UNSURE pages that split as a side effect (read as correct) | 4 of 30 |
 | OK and MINOR pages that changed | 0 of 249 |
 
 "Partly fixed" are 7 capacitor pages (an offer that says solid or polymer is now apart; silent offers of the same value stay together and
-may still hide polymer parts) and `chip:KSD9700` (the thermoswitches are apart, the one-sided and two-sided locks remain on the
-bare page). The count of fixed pages, by the readers' own verdicts and my reading of the 103 resulting pages, is therefore
-**24 of the 87 pages read as wrong merges**, 8 more are partly fixed, and 55 remain mixed.
+may still hide polymer parts), `chip:KSD9700` (the thermoswitches are apart, the one-sided and two-sided locks remain on the
+bare page) and `chip:61TS` (the currents are apart, an 8 A 125 V and an 8 A 250 V fuse still share a page). The count of fixed
+pages, by the readers' own verdicts and my reading of the resulting pages, is therefore **22 of the 87 pages read as wrong
+merges**, 9 more are partly fixed, and 56 remain mixed.
 
-Parts: 72,664 to 72,762 (+98). Offers whose part key changed: 189 (68 into polymer capacitor pages, 121 into the other families), in 93 old keys, into 159 new keys.
+Parts: 72,664 to 72,761 (+97). Flagged offers 884 to 881 (price-flag membership follows the page; no price code changed). Offers whose part key changed: 187 (68 into polymer capacitor pages, 119 into the other families), in 92 old keys, into 157 new keys.
 
-**Still mixed: 55 of the 87 read SPLIT pages (plus 8 partly fixed), and 26 UNSURE pages.** `disposition.tsv` gives the reason per page. In short:
+**Still mixed: 56 of the 87 read SPLIT pages (plus 9 partly fixed), and 26 UNSURE pages.** `disposition.tsv` gives the reason per page. In short:
 
 - About 21 pages are different product types under one model code (a steel cover or a cable next to the sensor or connector, a
   heater element next to the soldering station, a USB cable next to the converter module). No title word separates them from the
@@ -95,10 +96,10 @@ Parts: 72,664 to 72,762 (+98). Offers whose part key changed: 189 (68 into polym
 ## 5. Checks run
 
 Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 new tests run against the unchanged code
-(`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards). Against the new code all 28 pass.
+(`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards; the 28 tests of commit e1b9bf1, the verifier reproduced it). Six more tests came with the verifier fixes (section 7); each failed on the code of e1b9bf1 before the fix.
 
 - Full suite with the rebuilt copy placed as
-  `data/parts.db`: **1,230 passed, 0 failed** in 99 s (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
+  `data/parts.db`: **1,236 passed, 0 failed** in 88 s (commit 409031b) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
   pointer (sha256 `4febb113d214...`); it was backed up, replaced by the candidate for the run, and restored (same sha256). The
   real snapshot in the main checkout was only read (`sha256sum` at the end of the work: `14ae93b2ded34ccd56f27622037356b59e8c240702dda92f04b1e819c4494266`, the same as at the start).
 - Evaluation (`partscan.matching.evaluate`) on the old-code rebuild and on the new-code rebuild: **every metric identical**
@@ -109,15 +110,36 @@ Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 
   difference. `docs/MATCHING.md` quotes held-out 1 in one table;
   the measured value is 0 from titles and 2 by shop fields, before and after this change alike. `data/eval/report.json` (older
   than the snapshot) was not overwritten.
-- Key-move audit (`scripts/grouping_keymove.py`, old against new): all 189 moved offers were read by hand, not a sample. **Wrong
+- Key-move audit (`scripts/grouping_keymove.py`, old against new): all 187 moved offers were read by hand, not a sample (189 on e1b9bf1; the difference was read as a diff). **Wrong
   splits: 0 clear, 2 ambiguous.** The ambiguous ones: a `KCD1` 3-pin rocker written `10.4*15` is separated from two silent
   oval rockers, and the `KCD3` offer written `30x13.5` was re-keyed with the 13.5 by 30 size (correct) while its silent
   siblings stay bare. Polymer capacitors moved off silent pages were all titled solid or polymer in the offer itself. One move is a merge: a `PZT4` plate written `5*10*25` joined the page of `25*10*5`.
-- Verifier: see `plan.md`.
+- Verifier run 1 on `e1b9bf1`: CONDITIONAL, see section 7.
+
+## 7. Independent verification (run 1, commit e1b9bf1)
+
+The `verifier` agent rebuilt from the commit and reproduced: 72,664 to 72,762 parts, 189 moved offers, an identical evaluation (185 metrics, 0 differ),
+1,230 passed, 18 failed and 10 passed for the new tests on the old code, the 366-page worklist and the verdict counts. It read all 189 moved offers
+(no clear false split in the snapshot). It did not reproduce the "fully fixed" count (a reading, not a measurement). Verdict **CONDITIONAL**, with seven
+latent false splits found with constructed titles (none present in the snapshot), all fixed in `409031b` with a failing test first:
+
+| Finding | Fix |
+|---|---|
+| V1 a ceramic, film or mylar title with a solid or polymer word became polymer | polymer is checked last in `_CAP_KINDS` |
+| V2 servo `تا 90 درجه سانتیگراد`, `90°C`, `90 درجه در ثانیه` read as a rotation | temperature and speed contexts skipped |
+| V3 a fuse or selector that omits one of two values split from siblings that state both | fuse keyed by current only; selector needs both positions and poles |
+| V4 rocker with a dual rating (`6A 250V`, `10A 125V`) split by current | rocker current ignored when the title quotes a voltage |
+| V5 `جفتی` (two-pack) read as a male-and-female set | word dropped; `FRD1.25-156` stays one page |
+| V6 `GT2-6` belts read as pulleys | pulley rule starts at `GT2-10` |
+| V7 smooth and toothed idlers of one bore merged | `SMOOTH` and `IDLER` are separate |
+
+Also noted by the verifier and kept as known limits: `KCD4-102N 10A` (giga, no price) is apart from two silent offers; `KSD-01F` offers lose the
+`TO-220` package word; a silent offer stays on the bare page and is not merged with a sibling that states a value. A narrow re-check of `409031b` is
+recorded in `plan.md`.
 
 ## 6. Not done
 
-- No redeploy and no committed snapshot; a rebuilt snapshot is the owner's call. Part keys changed for 189 offers, so saved
+- No redeploy and no committed snapshot; a rebuilt snapshot is the owner's call. Part keys changed for 187 offers, so saved
   links to those keys stop resolving after the next build, as in earlier rounds.
 - The 1,311 pages of score 3 to 4 and all untagged pages were not read.
 - Pages left mixed were not touched; they are listed with a reason in `disposition.tsv`.
