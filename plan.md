@@ -23,7 +23,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 - [x] Intent, spec
 - [x] Worklist script; 366 pages (score 5 or more of 13,154 multi-offer pages) read by eight reader agents (model readings, not ground truth): 224 OK, 87 SPLIT, 25 MINOR, 30 UNSURE
-- [x] Tests first (17 of the first 25 failed before the rules), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
+- [x] Tests first (18 of 28 fail against the unchanged code, the other 10 are guards), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
 - [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,762 parts; evaluation identical to a rebuild with the old code; key-move audit, all 189 moved offers read, 0 clear wrong splits, 2 ambiguous
 - [x] Full suite with the candidate as `data/parts.db`: 1,230 passed; the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
 - [ ] Independent verifier run

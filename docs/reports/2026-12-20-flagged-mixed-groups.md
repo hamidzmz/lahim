@@ -42,7 +42,7 @@ only some for 35. The pages of the first group are the ones where a rule does no
 |---|---|---|
 | GT2 timing pulleys | 6 | bore (`شفت N`) and smooth idler |
 | `RS-365` motors | 1 | shaft length, coupling |
-| KCD rocker switches | 4 | round diameter, size `W*H` (either way round), current; generic split: only when two different values are stated on one page |
+| KCD rocker switches | 4 | round diameter, size `W*H` (either way round), current; generic split: only when two different values are stated on one page. Current is kept for rockers because the prices separate it (30 A KCD4 425,000 and 436,000 toman against 116,000 and 267,520 for 16 A) |
 | `RS16`, `RS26` selector switches | 2 | positions (digits or Persian number words) and poles |
 | `TRF` PTC fuses, `61TS` glass fuses | 2 | current, and voltage for `61TS` |
 | `KSD-9700`, `KSD-302`, `KSD-01F` | 2 | trip temperature, NC/NO, also written `45C` |
@@ -64,13 +64,20 @@ snapshot exactly: 72,664 parts).
 | | Pages |
 |---|---|
 | SPLIT pages now split into two or more pages | 32 of 87 |
+| of those, **fully fixed** (every page that results is one part as far as the titles show) | 24 |
+| of those, partly fixed (the stated offers are separated; silent offers or locks stay on a bare page) | 8 |
 | SPLIT pages left unchanged | 55 |
 | UNSURE pages that split as a side effect (read as correct) | 4 of 30 |
 | OK and MINOR pages that changed | 0 of 249 |
 
+"Partly fixed" are 7 capacitor pages (an offer that says solid or polymer is now apart; silent offers of the same value stay together and
+may still hide polymer parts) and `chip:KSD9700` (the thermoswitches are apart, the one-sided and two-sided locks remain on the
+bare page). The count of fixed pages, by the readers' own verdicts and my reading of the 103 resulting pages, is therefore
+**24 of the 87 pages read as wrong merges**, 8 more are partly fixed, and 55 remain mixed.
+
 Parts: 72,664 to 72,762 (+98). Offers whose part key changed: 189 (68 into polymer capacitor pages, 121 into the other families), in 93 old keys, into 159 new keys.
 
-**Still mixed: 55 of the 87 read SPLIT pages, plus 26 UNSURE pages.** `disposition.tsv` gives the reason per page. In short:
+**Still mixed: 55 of the 87 read SPLIT pages (plus 8 partly fixed), and 26 UNSURE pages.** `disposition.tsv` gives the reason per page. In short:
 
 - About 21 pages are different product types under one model code (a steel cover or a cable next to the sensor or connector, a
   heater element next to the soldering station, a USB cable next to the converter module). No title word separates them from the
@@ -87,13 +94,19 @@ Parts: 72,664 to 72,762 (+98). Offers whose part key changed: 189 (68 into polym
 
 ## 5. Checks run
 
-- New tests: 28 (fail before the rules: 17 of the first 25; guards pass). Full suite with the rebuilt copy placed as
+Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 new tests run against the unchanged code
+(`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards). Against the new code all 28 pass.
+
+- Full suite with the rebuilt copy placed as
   `data/parts.db`: **1,230 passed, 0 failed** in 99 s (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
   pointer (sha256 `4febb113d214...`); it was backed up, replaced by the candidate for the run, and restored (same sha256). The
-  real snapshot in the main checkout was only read (sha256 `14ae93b2ded3...` before and after).
+  real snapshot in the main checkout was only read (`sha256sum` at the end of the work: `14ae93b2ded34ccd56f27622037356b59e8c240702dda92f04b1e819c4494266`, the same as at the start).
 - Evaluation (`partscan.matching.evaluate`) on the old-code rebuild and on the new-code rebuild: **every metric identical**
   (flattened JSON diff empty). From titles: dev 4 wrong merges (precision 0.980, recall 0.970), held-out 0; Torob titles 10 wrong
-  (precision 0.971, recall 0.923); our sample by shop fields: dev 8, held-out 2. `docs/MATCHING.md` quotes held-out 1 in one table;
+  (precision 0.971, recall 0.923); our sample by shop fields: dev 8, held-out 2. The committed `data/eval/report.json` is older than the
+  snapshot and records Torob-title recall 0.928 and 18 dev wrong merges by shop fields; the old-code rebuild of the current
+  snapshot already gives 0.923 and 8, so the comparison that matters (old code against new code, same snapshot) shows no
+  difference. `docs/MATCHING.md` quotes held-out 1 in one table;
   the measured value is 0 from titles and 2 by shop fields, before and after this change alike. `data/eval/report.json` (older
   than the snapshot) was not overwritten.
 - Key-move audit (`scripts/grouping_keymove.py`, old against new): all 189 moved offers were read by hand, not a sample. **Wrong

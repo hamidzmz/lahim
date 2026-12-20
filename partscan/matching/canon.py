@@ -936,7 +936,7 @@ _SPEC_CLASSES = {
     "UH": r"(\d+(?:\.\d+)?)\s*(?:uh|µh)(?![a-z])",
     "ML": r"(\d+(?:\.\d+)?)\s*(?:ml|میلی ?لیتر)(?![a-z])",
     "PX": r"(?<![\w.])(\d+)\s*(?:pixels?|پیکسل|led|ال ?ای ?دی)(?![a-z])",
-    "WMM": r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:mm|میلی ?متر|میلیمتر)(?![a-z])",  # wire diameter, only on solder wire
+    "MM": r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:mm|میلی ?متر|میلیمتر)(?![a-z])",  # wire diameter, only on solder wire
 }
 _ROCKER = re.compile(r"راکر|rocker", re.I)
 _SOLDER_WIRE = re.compile(r"سیم لحیم|solder wire|solder-wire", re.I)
@@ -1005,7 +1005,7 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
     for name, pattern in _SPEC_COMPILED.items():
         if name == "PX" and not _RATED_BY_PIXELS.search(text):
             continue
-        if name == "WMM" and not _SOLDER_WIRE.search(text):
+        if name == "MM" and not _SOLDER_WIRE.search(text):
             continue
         if name == "V" and not (_RATED_BY_VOLTS.search(text) or (form == "chip" and _RATED_BY_VOLTS_CHIP.search(text))):
             continue

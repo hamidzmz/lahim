@@ -1,6 +1,8 @@
 """Rules from the 2026-12-20 hand check of the still-mixed pages (docs/specs/2026-12-20-flagged-mixed-groups-spec.md).
 
-Every title is a real listing title read in docs/reports/2026-12-20-flagged-groups/. Titles only: no snapshot, no shop.
+The split cases are real listing titles read in docs/reports/2026-12-20-flagged-groups/. The guard cases that say nothing
+about a real listing (an unrelated "ZX-1" connector, "solid electrolytic", "tantalum polymer", a jumper cable, a bare
+KCD1-11) are written for this file and are marked as such. Titles only: no snapshot, no shop.
 Each family has a split case and a guard: a title that states nothing, or states the same value in another spelling, stays
 on the bare page (nothing is guessed).
 """
@@ -68,6 +70,9 @@ def test_a_size_written_the_other_way_round_is_the_same_rocker_and_one_stated_va
     assert len(set(k)) == 1
 
 
+# Why the current counts for a rocker although a relay's contact current does not: the stated currents of one KCD4 page are
+# 16 A and 30 A, and the 30 A switches cost 425,000 and 436,000 toman against 116,000 and 267,520 for the 16 A ones; the 30 A
+# KCD4-102N costs 306,596 against 45,665 and 54,583 for the silent ones. Shops do not round 16 to 30.
 def test_rockers_of_different_current_are_different_parts_but_one_current_in_two_spellings_is_one_part():
     k = keys(["کلید راکر دو حالته 4 پین چراغ دار 16 آمپری KCD4", "راکر 2حالته قرمز4پین KCD4(16آمپر)",
               "کلید راکر دو حالته 4 پین چراغ دار 30 آمپری"], mpn="KCD4")
