@@ -487,12 +487,13 @@ _CAP_KINDS = [
     (re.compile(r"\batc ?100|high[- ]?q\b|\brf capacitor|خازن rf"), "rf"),
     (re.compile(r"الکترولیت|electrolytic"), "electrolytic"),
     (re.compile(r"تانتال|tantal"), "tantalum"),
-    (re.compile(r"جامد|پلیمر|polymer|solid|سالید"), "polymer"),  # after the words above: "solid electrolytic" keeps its kind
     (re.compile(r"مایلار|mylar"), "mylar"),
     (re.compile(r"پلی ?استر|polyester|\bmkt\b"), "polyester"),
     (re.compile(r"پلی ?پروپیلن|polypropylene|\bmkp\b"), "polypropylene"),
     (re.compile(r"سرامیک|عدسی|ceramic|mlcc|مولتی"), "ceramic"),
     (re.compile(r"film|فیلم|\becw-|\bmmk\b|\bc4aq"), "film"),
+    # Last: a ceramic, film or electrolytic title that also says "solid" or "polymer" keeps the kind it names.
+    (re.compile(r"جامد|پلیمر|polymer|solid|سالید"), "polymer"),
 ]
 _OSCILLATOR = re.compile(r"اسیلاتور|oscillator|\bosc\b|tcxo|vcxo|ocxo|اسکیلاتور", re.I)
 _RES = re.compile(r"(\d+(?:\.\d+)?)\s*(K|M|R|کیلو|مگا|اهم|Ω|OHM)?\s*(?:اهم|Ω|ohm)?", re.I)
@@ -718,7 +719,14 @@ def _servo_spec(text: str) -> str:
     turn = "360" if re.search(r"360|continuous|چرخش کامل|مداوم|پیوسته", text, re.I) else ""
     gear = "METAL" if re.search(r"متال|فلزی|metal", text, re.I) else ""
     # 180 degrees is what a servo is when its title says nothing, so only the other angles name a different part.
-    angle = re.search(r"(?<![\d.])(90|120|270)\s*(?:°|درجه|deg|d(?![a-z]))", text, re.I)
+    angle = None
+    for m in re.finditer(r"(?<![\d.])(90|120|270)\s*(?:°|درجه|deg|d(?![a-z]))", text, re.I):
+        # A temperature ("90 درجه سانتیگراد", "90°C", "تا 90 درجه") or a speed ("90 درجه در ثانیه") is not the rotation.
+        if re.match(r"\s*(?:سانتی|c(?![a-z])|celsius|در ثانیه|/\s*s\b|per )", text[m.end():], re.I) or re.search(
+                r"(?:تا|to|[-~–])\s*$", text[:m.start()], re.I):
+            continue
+        angle = m
+        break
     return " ".join(x for x in (turn, f"{angle.group(1)}D" if angle and not turn else "", gear) if x)
 
 
@@ -759,8 +767,10 @@ _FA_COUNT_WORDS = {"یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, 
 def _pulley_spec(text: str) -> str:
     """GT2 pulleys: the shaft bore and a smooth idler (no teeth) are different parts of one model code."""
     bore = re.search(r"شفت\s*(\d+(?:\.\d+)?)", text)
-    idler = re.search(r"هرز ?گرد|idler|فاقد دندانه|بدون دندانه", text, re.I)
-    return " ".join(x for x in ((f"{float(bore.group(1)):g}MM" if bore else ""), ("IDLER" if idler else "")) if x)
+    smooth = re.search(r"فاقد دندانه|بدون دندانه|smooth", text, re.I)
+    idler = re.search(r"هرز ?گرد|idler", text, re.I)
+    kind = "SMOOTH" if smooth else ("IDLER" if idler else "")
+    return " ".join(x for x in ((f"{float(bore.group(1)):g}MM" if bore else ""), kind) if x)
 
 
 def _shaft_spec(text: str) -> str:
@@ -774,14 +784,15 @@ def _selector_spec(text: str) -> str:
     pos = re.search(r"(\d+)\s*حالته|(?<![؀-ۿ])(دوازده|یازده|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\s*حالته", text)
     pole = re.search(r"(\d+)\s*پل", text)
     n = (pos.group(1) or str(_FA_COUNT_WORDS[pos.group(2)])) if pos else ""
-    return " ".join(x for x in ((f"{n}POS" if n else ""), (f"{pole.group(1)}POLE" if pole else "")) if x)
+    # Both or nothing: a title that gives only the positions would split from siblings that also give the poles.
+    return f"{n}POS {pole.group(1)}POLE" if n and pole else ""
 
 
 def _fuse_spec(text: str) -> str:
-    """PTC and glass fuses: the current (and the voltage rating) decide the part."""
+    """PTC and glass fuses: the current decides the part. The voltage rating is left out on purpose: shops that omit it
+    would otherwise be split from the ones that state it (an 8 A 125 V and an 8 A 250 V fuse share a page)."""
     amp = re.search(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", text, re.I)
-    volt = re.search(r"(?<![\d.])(\d{2,3})\s*(?:v(?![a-z])|ولت)", text, re.I)
-    return " ".join(x for x in ((f"{float(amp.group(1)):g}A" if amp else ""), (f"{volt.group(1)}V" if volt else "")) if x)
+    return f"{float(amp.group(1)):g}A" if amp else ""
 
 
 def _first(pattern: str, suffix: str):
@@ -795,7 +806,7 @@ def _relay_spec(text: str) -> str:
 _SERIES_SPECS: list[tuple[re.Pattern[str], callable]] = [
     (re.compile(r"^(?:ZG[AB]\d+[A-Z]*|25GA|[A-Z]?\d+KTYZ)$"), _motor_spec),
     (re.compile(r"^KSD-?(?:301|302|9700|01F)$"), _temperature_spec),
-    (re.compile(r"^GT2-\d+$"), _pulley_spec),
+    (re.compile(r"^GT2-(?:1\d|[2-9]\d)$"), _pulley_spec),
     (re.compile(r"^RS-365$"), _shaft_spec),
     (re.compile(r"^RS(?:16|26)$"), _selector_spec),
     (re.compile(r"^(?:TRF\d+|61TS)$"), _fuse_spec),
@@ -948,7 +959,7 @@ _SPEC_COMPILED = {name: re.compile(pattern, re.I) for name, pattern in _SPEC_CLA
 # Variant words: each class has two or more spellings that name different parts of one model code.
 _WORD_CLASSES = {
     "MALE": [("MALE", r"(?<![a-z])male(?![a-z])|\bنر\b|نری|نرو"), ("FEMALE", r"female|مادگی|\bماده\b"),
-             ("SET", r"complete ?set|compelete ?set|ست کامل|جفتی")],  # a male-and-female pair is neither single gender
+             ("SET", r"complete ?set|compelete ?set|ست کامل")],  # a male-and-female pair is neither single gender
     "ANGLE": [("RIGHT-ANGLE", r"right[- ]?angle|خوابیده|زاویه ?دار|\bra\b"), ("STRAIGHT", r"straight|ایستاده|عمودی")],
     "SWITCH": [("MOMENTARY", r"momentary|لحظه ?ای|بدون قفل"), ("LATCHING", r"latching|self-?lock|قفل ?شو|قفل دار")],
     "TOUCH": [("TOUCH", r"(?<!non-)(?<!non )\btouch\b|لمسی"), ("NO-TOUCH", r"non-?touch|بدون ?تاچ|بدون لمسی")],
@@ -1043,8 +1054,10 @@ def _spec_signature(text: str, form: str = "chip") -> dict:
         found = {"RDIA": {f"D{float(m.group(1)):g}" for m in re.finditer(r"قطر\s*(\d+(?:\.\d+)?)", text)},
                  "RSIZE": {"X".join(f"{n:g}" for n in sorted((float(m.group(1)), float(m.group(2)))))
                            for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*[*x×]\s*(\d+(?:\.\d+)?)(?![\d.])", text, re.I)},
+                 # A title that quotes a voltage gives a dual rating (6A 250V, 10A 125V), not the switch's one current.
                  "RAMP": {f"{float(m.group(1)):g}A"
-                          for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", text, re.I)}}
+                          for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:a(?![a-z])|amp|آمپر)", text, re.I)}
+                 if not re.search(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:vdc|vac|v|ولت)(?![a-z])", text, re.I) else set()}
         for name, values in found.items():
             if len(values) == 1:
                 out[name] = next(iter(values))

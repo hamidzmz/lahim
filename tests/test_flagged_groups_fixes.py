@@ -102,11 +102,11 @@ def test_resettable_fuses_of_different_hold_current_are_different_parts():
     assert len(set(k)) == 3
 
 
-def test_glass_fuses_61ts_differ_by_current_and_voltage():
+def test_glass_fuses_61ts_differ_by_current_and_not_by_the_voltage_some_shops_omit():
     k = keys(["فیوز شیشه ای7A-125V سایز 6.35X31 سری 61TS", "فیوز شیشه ای 8A-250V سایز 6.35X31 سری 61TS",
-              "فیوز شیشه ای 8A-125V سایز 6.35X31 سری 61TS", "فیوز شیشه ای 8A-125V سایز 6.35X31 سری 61TS"])
-    assert len(set(k)) == 3
-    assert k[2] == k[3]
+              "فیوز شیشه ای 9A-125V سایز 6.35X31 سری 61TS", "فیوز شیشه ای 8A-125V سایز 6.35X31 سری 61TS"])
+    assert len({k[0], k[1], k[2]}) == 3
+    assert k[1] == k[3]
 
 
 # --- 6. KSD thermoswitches beyond KSD-301 -----------------------------------------------------------------------
@@ -208,3 +208,42 @@ def test_a_male_plug_and_a_complete_set_differ_and_two_complete_sets_do_not():
 def test_a_male_to_female_cable_is_not_read_as_a_set():
     k = keys(["کابل جامپر نر به ماده 20 سانتی متر", "کابل جامپر نر به ماده 20 سانتی متر"])
     assert k[0] == k[1]
+
+
+# --- verifier run 1 (commit e1b9bf1): latent false splits, found with constructed titles ----------------------------
+def test_a_solid_word_does_not_make_a_ceramic_mylar_or_film_capacitor_a_polymer_one():
+    for title in ["خازن سرامیکی 100nF 50V جامد", "خازن سرامیکی پلیمر 100nF 50V", "خازن مایلار 100nF 63V جامد",
+                  "خازن فیلم پلیمری 100nF 63V"]:
+        assert "polymer" not in keys([title])[0]
+
+
+def test_a_servo_temperature_range_or_speed_is_not_a_rotation_angle():
+    plain = keys(["سروو موتور SG90 9g"])[0]
+    for title in ["سروو موتور SG90 9g دمای کار تا 90 درجه سانتیگراد", "سروو SG90 -30 to 90°C",
+                  "سروو موتور SG90 سرعت 90 درجه در ثانیه"]:
+        assert keys([title])[0] == plain
+    assert keys(["سروو موتور SG90 زاویه 90 درجه"])[0] != plain
+
+
+def test_a_fuse_or_selector_that_leaves_out_one_of_two_values_is_not_split_from_its_siblings():
+    k = keys(["فیوز شیشه ای 5A سایز 6.35X31 سری 61TS", "فیوز شیشه ای 5A-250V سایز 6.35X31 سری 61TS"])
+    assert k[0] == k[1]
+    # positions without poles stay on the bare page instead of opening a page of their own
+    assert keys(["کلید سلکتور RS16 4 حالته"]) == keys(["کلید سلکتور RS16"]) == ["chip:RS16:"]
+
+
+def test_a_rocker_with_a_dual_rating_is_not_split_by_the_current_it_happens_to_quote():
+    k = keys(["کلید راکر KCD1-11 6A 250V", "کلید راکر KCD1-11 10A 125V", "کلید راکر KCD1-11 250VAC/3A"], mpn="KCD1-11")
+    assert len(set(k)) == 1
+
+
+def test_gt2_belts_and_the_word_pair_are_not_pulley_or_set_splits():
+    assert keys(["تسمه GT2-6 دور شفت 3 میلیمتر"])[0] == keys(["تسمه GT2-6"])[0]
+    k = keys(["کانکتور XH2.54 نری جفتی", "کانکتور XH2.54 نری"])
+    assert k[0] == k[1]
+
+
+def test_a_smooth_idler_is_not_the_toothed_idler_of_the_same_bore():
+    k = keys(["پولی هرز گرد 16 دندانه GT2-16 شفت 3 میلی متر مخصوص پرینتر سه بعدی",
+              "پولی هرز گرد GT2-16 شفت 3 میلیمتری فاقد دندانه (مخصوص پرینتر سه بعدی)"])
+    assert k[0] != k[1]
