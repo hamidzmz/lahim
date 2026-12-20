@@ -131,7 +131,7 @@ def live_section(base: str) -> list[dict]:
     st = get(base, "/api/stats")
     rows += [
         dict(scene="0:30 why this market", claim="Prices on the home page line", value=f"{st['offers']:,} from {st['shops']} shops", expected="103,313 from 7 shops", source="GET /api/stats"),
-        dict(scene="3:50 proof", claim="Parts (groups) in the snapshot", value=f"{st['parts']:,}", expected="56,585", source="GET /api/stats"),
+        dict(scene="3:50 proof", claim="Parts (groups) in the snapshot", value=f"{st['parts']:,}", expected="56,682", source="GET /api/stats"),
         dict(scene="3:50 proof", claim="Last crawl date shown on the site", value=st["last_crawl"][:10], expected="2026-12-19", source="GET /api/stats"),
     ]
 

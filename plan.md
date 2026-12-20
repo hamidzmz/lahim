@@ -6,14 +6,14 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 # Hand check of the still-mixed part pages and rules for the stated families — Implementation Plan
 
-- **Branch**: `fix/flagged-mixed-groups` (cut from `feat/excel-bom-import` at `bc79282`)
+- **Branch**: `fix/flagged-mixed-groups` (cut from `feat/excel-bom-import` at `bc79282`); merged as PR #10, merge commit `6709fc3`; deployed 2026-12-20 (see the production deploy entry)
 - **Intent Record**: `docs/intent/2026-12-20-flagged-mixed-groups.md`
 - **Spec**: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`
 - **Report**: `docs/reports/2026-12-20-flagged-mixed-groups.md` (evidence in `docs/reports/2026-12-20-flagged-groups/`)
-- **Status**: IN_PROGRESS
+- **Status**: MERGED (verifier verdict CONDITIONAL)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-20
-- **Authorization Evidence**: second-hand: the brief of the parent session says the owner asked in chat on 2026-12-20 to hand-check the remaining flagged groups and fix them. I did not read the owner's own message.
+- **Authorization Evidence**: for the push, merge and deploy, the owner's direct chat answer "Yes, all three" to my question of 2026-12-20; for the rest, second-hand: the brief of the parent session says the owner asked in chat on 2026-12-20 to hand-check the remaining flagged groups and fix them. I did not read the owner's own message.
 
 ## 1. Scope
 
@@ -47,6 +47,8 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 # Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
 
 - **Deploy of 2026-12-19 (snapshot with the full hand check):** deployed by the owner's instruction ("push and deploy if everything is sound") at tag 7c29a5b250; images lahim-api sha256:c31acf6ef1ca, lahim-web sha256:4b44e7fcb603; database sha256 14ae93b2ded34ccd (103,313 offers, 72,664 parts). Live checks: /api/health ok, /api/stats 103,313 offers, home and part page render without console errors; demo evidence regenerated against the live site, 34 claims, 0 CHANGED (commit bda35e0).
+
+- **Deploy of 2026-12-20 (snapshot with the flagged-mixed-groups rules):** PR #10 (`fix/flagged-mixed-groups`) merged into `feat/excel-bom-import` as merge commit `6709fc3` (snapshot via Git LFS, sha256 `ca580633df9f44cd...`); deployed from the clean tree of that commit with `deploy/deploy.sh` at tag `6709fc35c4`, server log time 2026-12-20T11:48:37Z. Image ids: lahim-api sha256:7550f0592e305609674a2cbfcd82fa1a72147ac732afe8b05adeddf983fa4482, lahim-web sha256:6bd3dc4c3be9416b4322996794cf4972211f126157ad147a1a31e2710f2cb7fb; database sha256 ca580633df9f44cdd87b78c4fd3b76fbac05b33c75e8381560e2d2d96e4733ae. Rollback material kept: server `/opt/lahim/data/parts.db.prev-14ae93b2` (sha256 14ae93b2ded34ccd...), `/opt/lahim/.env.prev-a195fecd3e` (previous tag `a195fecd3e`, its images remain on the server), and `data/backup/parts.2026-12-19-14ae93b2.db` in the main checkout. Live counts: `/api/stats` 103,313 offers, 7 shops, parts 56,682 (`form <> 'unknown'`; 72,761 pages in total), 2,133 parts in 3+ shops. Smoke from outside (https): `/api/health` ok; home 200; `/api/search?q=GT2-20` gives the new pages (`GT2-20 5MM`, `8MM`, `6.35MM`, `5MM SMOOTH`, `3MM IDLER`); the new key page 200; the old key `chip:GT2-20:` gives API 404 and the web page 404 with the Persian "این صفحه پیدا نشد"; `POST /api/bom` 200 and `POST /api/bom/import` (CSV) 200; containers healthy, memory 553 of 967 MiB. No rollback needed. Demo evidence regenerated: 34 claims, 1 CHANGED (parts 56,585 to 56,682), the constant in `scripts/demo_evidence.py` updated, `docs/demo/2026-12-18-demo-video-plan.md` cites only the unchanged 103,313 prices line. Authorization: the owner's direct chat answer "Yes, all three" (push, merge, deploy) of 2026-12-20, after relayed requests from the parent session. The grouping rules ship with a verifier verdict of **CONDITIONAL** (four runs, no PASS; the fifth was declined by the owner).
 
 - **Branch**: `claude/deploy-nginx-docker-74b5c4` (from `feat/excel-bom-import` at `5d38f95`)
 - **Intent Record**: `docs/intent/2026-12-19-production-deploy.md`

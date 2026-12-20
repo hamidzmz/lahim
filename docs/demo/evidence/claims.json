@@ -103,8 +103,8 @@
     {
       "scene": "3:50 proof",
       "claim": "Parts (groups) in the snapshot",
-      "value": "56,585",
-      "expected": "56,585",
+      "value": "56,682",
+      "expected": "56,682",
       "source": "GET /api/stats",
       "status": "OK"
     },
