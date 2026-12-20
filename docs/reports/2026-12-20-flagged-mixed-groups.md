@@ -36,7 +36,7 @@ and a price spread of 5 or more.
 Of the 87 SPLIT pages the reader judged that the titles state the distinguishing fact in every offer for 45, in most for 7, and in
 only some for 35. The pages of the first group are the ones where a rule does not have to guess.
 
-## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 34 tests)
+## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 36 tests)
 
 | Family | Pages in the list | Rule |
 |---|---|---|
@@ -99,7 +99,7 @@ Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 
 (`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards; the 28 tests of commit e1b9bf1, the verifier reproduced it). Six more tests came with the verifier fixes (section 7); each failed on the code of e1b9bf1 before the fix.
 
 - Full suite with the rebuilt copy placed as
-  `data/parts.db`: **1,236 passed, 0 failed** in 88 s (commit 409031b) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
+  `data/parts.db`: **1,238 passed, 0 failed** in 93 s (commit 8c8cbab) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
   pointer (sha256 `4febb113d214...`); it was backed up, replaced by the candidate for the run, and restored (same sha256). The
   real snapshot in the main checkout was only read (`sha256sum` at the end of the work: `14ae93b2ded34ccd56f27622037356b59e8c240702dda92f04b1e819c4494266`, the same as at the start).
 - Evaluation (`partscan.matching.evaluate`) on the old-code rebuild and on the new-code rebuild: **every metric identical**
@@ -129,13 +129,27 @@ latent false splits found with constructed titles (none present in the snapshot)
 | V2 servo `تا 90 درجه سانتیگراد`, `90°C`, `90 درجه در ثانیه` read as a rotation | temperature and speed contexts skipped |
 | V3 a fuse or selector that omits one of two values split from siblings that state both | fuse keyed by current only; selector needs both positions and poles |
 | V4 rocker with a dual rating (`6A 250V`, `10A 125V`) split by current | rocker current ignored when the title quotes a voltage |
-| V5 `جفتی` (two-pack) read as a male-and-female set | word dropped; `FRD1.25-156` stays one page |
+| V5 `جفتی` (two-pack) read as a male-and-female set | word dropped; this **gives up a genuine fix**: `FRD1.25-156` (a female lug pack and a male-and-female pair offer) is one page again |
 | V6 `GT2-6` belts read as pulleys | pulley rule starts at `GT2-10` |
 | V7 smooth and toothed idlers of one bore merged | `SMOOTH` and `IDLER` are separate |
 
 Also noted by the verifier and kept as known limits: `KCD4-102N 10A` (giga, no price) is apart from two silent offers; `KSD-01F` offers lose the
-`TO-220` package word; a silent offer stays on the bare page and is not merged with a sibling that states a value. A narrow re-check of `409031b` is
-recorded in `plan.md`.
+`TO-220` package word; a silent offer stays on the bare page and is not merged with a sibling that states a value. The narrow re-check of `5e1d21f` (run 2) is below.
+
+### Run 2 (commit 5e1d21f): CONDITIONAL, then fixed in 8c8cbab
+
+The verifier closed V1 to V7 and reproduced every deterministic number (72,761 parts, 187 moved offers, evaluation identical, 249 of 249 OK/MINOR pages
+unchanged, 1,236 passed, the six new tests failing on e1b9bf1). It found two latent regressions of the fixes and one wording issue:
+
+- **N1** a dash before a servo angle (`توان 13 کیلو - 90 درجه`, the ECA title style) was read as a range, so a 90 or 120 degree ECA servo would have
+  merged into the plain page. Fixed: only `digit-digit` and `تا` are ranges; test added (failed first).
+- **N2** any voltage in a rocker title disables the current split, so `KCD4 16A 250V` and `30A 250V` are one page. **Kept as a known limit**, pinned by a
+  test: a dual rating (`6A 250V`, `10A 125V`) cannot be told apart from a single one inside one title. The KCD4 titles in the snapshot give the current
+  without a voltage, so no snapshot page is affected.
+- **N3** the `FRD1.25-156` wording (above).
+
+One existing test of this branch was edited, not loosened in silence: the 61TS test asserted a voltage split and now asserts that the voltage is ignored
+(rule change, V3). No test of `bc79282` was changed.
 
 ## 6. Not done
 

@@ -26,7 +26,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Tests first (18 of 28 fail against the unchanged code, the other 10 are guards), then rules for 11 families; an SMD can-size rule was tried and removed (weak evidence)
 - [x] Verifier run 1 on `e1b9bf1`: CONDITIONAL (7 latent false splits, 0 clear false splits in the snapshot); fixed in `409031b`, 6 new tests (each failed first)
 - [x] Rebuild of a copy (`partscan.matching.build`, `partscan.search.index`): 72,664 to 72,761 parts; evaluation identical to a rebuild with the old code; key-move audit, all 187 moved offers read, 0 clear wrong splits, 2 ambiguous
-- [x] Full suite with the candidate as `data/parts.db`: 1,236 passed (commit `409031b`); the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
+- [x] Full suite with the candidate as `data/parts.db`: 1,238 passed (commit `8c8cbab`); the pointer file was restored (sha256 `4febb113d214...`); the snapshot in the main checkout is unchanged (`14ae93b2ded3...`)
 - [ ] Independent verifier run
 - [ ] `REVIEW.md` walk-through, owner decision on a rebuilt snapshot
 
@@ -34,7 +34,8 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 - **Run 1**, commit `e1b9bf1`, tree clean at start and end: full suite on a rebuilt copy 1,230 passed (`python -m pytest -q`, 87 s); new tests on the old code 18 failed, 10 passed; rebuild 72,664 to 72,762 parts; evaluation 185 metrics, 0 differ; key moves 189 offers (all read); OK and MINOR verdict pages unchanged 249 of 249; no data file, `.env` or price code in the diff; no test removed or skipped. Failure taxonomy: 7 PRODUCT_FAILURE (latent, found with constructed titles, 0 offers in the snapshot), 1 HARNESS_FAILURE (the LFS pointer fails DB-backed tests, handled by a rebuilt copy). Verdict: **CONDITIONAL**. Conditions: V1 to V7 fixed or pinned, report corrections, authorization evidence and the verifier verdict recorded here.
 - **Fixes** in `409031b`; implementer's own run: 1,236 passed, evaluation unchanged, 72,761 parts, 187 offers moved (all read).
-- **Run 2** (narrow re-check of `409031b`): pending.
+- **Run 2**, commit `5e1d21f`, tree clean at start and end: V1 to V7 closed; rebuild 72,761 parts, 187 moved offers, evaluation 185 metrics 0 differ, OK and MINOR pages 249 of 249 unchanged, flagged offers 884 to 881, full suite 1,236 passed (85 s), the six new tests fail on `e1b9bf1` (7 failed there including the edited 61TS test). Verdict: **CONDITIONAL**: N1 servo dash read as a range (latent, 0 snapshot offers), N2 rocker current ignored when a voltage is quoted (latent, limit), N3 report wording on `FRD1.25-156`. Taxonomy: 2 PRODUCT_FAILURE (latent), 1 HARNESS_FAILURE (LFS pointer).
+- **Fixes** in `8c8cbab`: N1 fixed with a failing test first; N2 pinned as a known limit with a test; N3 wording corrected. Implementer's run: 1,238 passed, evaluation unchanged, 72,761 parts, 187 offers moved. **Run 3** of the verifier on `8c8cbab`: not run; the verdict above stays CONDITIONAL until it is.
 - Authorization evidence stays second-hand (the brief of the parent session); the owner's own message was not read by this session.
 
 ---

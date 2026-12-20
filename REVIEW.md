@@ -119,7 +119,7 @@ Add one dated entry per reviewed change below. Keep the checklist above unchange
 ### 2026-12-20 — Hand check of the still-mixed part pages (`fix/flagged-mixed-groups`)
 
 - Intent: `docs/intent/2026-12-20-flagged-mixed-groups.md`; spec: `docs/specs/2026-12-20-flagged-mixed-groups-spec.md`; plan entry in `plan.md`; report `docs/reports/2026-12-20-flagged-mixed-groups.md`.
-- Commits: `b251ad3` (rules, tests, evidence), `093467b`, `e1b9bf1`, `409031b` (verifier fixes).
-- Verifier run 1 on `e1b9bf1`: CONDITIONAL; conditions fixed in `409031b`. Run 2: pending (see `plan.md`).
+- Commits: `b251ad3` (rules, tests, evidence), `093467b`, `e1b9bf1`, `409031b`, `8c8cbab` (verifier fixes).
+- Verifier run 1 on `e1b9bf1`: CONDITIONAL, fixed in `409031b`. Run 2 on `5e1d21f`: CONDITIONAL (two latent items), addressed in `8c8cbab`. Run 3: not run (see `plan.md`).
 - Checked and applicable: L2 (only page membership changes), L5, L6, L7, L12, S1 to S5. Not applicable: L1, L3, L4, L8 to L11 (no API, web or request-path change); web lint, typecheck, build and browser (no web diff).
 - Authorized-By: the Product Owner, second-hand through the parent session's brief (2026-12-20). Merge and any new snapshot: only on the owner's instruction.
