@@ -26,11 +26,11 @@ chip:RS16:	7	7	chip:RS16 6POS 1POLE:	2	2	D1B series keyed with its spec
 chip:RS16:	7	7	chip:RS16 4POS 2POLE:	1	1	D1B series keyed with its spec
 chip:RS16:	7	7	chip:RS16 4POS 1POLE:	1	1	D1B series keyed with its spec
 chip:RS16:	7	7	chip:RS16 2POS 2POLE:	1	1	D1B series keyed with its spec
-chip:TY-V866:	7	7	chip:TY-V866 0.4WMM:	3	3	D1B series keyed with its spec
-chip:TY-V866:	7	7	chip:TY-V866 0.6WMM:	1	1	D1B series keyed with its spec
-chip:TY-V866:	7	7	chip:TY-V866 0.2WMM:	1	1	D1B series keyed with its spec
-chip:TY-V866:	7	7	chip:TY-V866 0.5WMM:	1	1	D1B series keyed with its spec
-chip:TY-V866:	7	7	chip:TY-V866 0.3WMM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.4MM:	3	3	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.6MM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.2MM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.5MM:	1	1	D1B series keyed with its spec
+chip:TY-V866:	7	7	chip:TY-V866 0.3MM:	1	1	D1B series keyed with its spec
 chip:61TS:	5	5	chip:61TS 7A 125V:	1	1	D1B series keyed with its spec
 chip:61TS:	5	5	chip:61TS 8A 250V:	1	1	D1B series keyed with its spec
 chip:61TS:	5	5	chip:61TS 15A 125V:	1	1	D1B series keyed with its spec
@@ -61,9 +61,9 @@ chip:GT2-16:	4	4	chip:GT2-16 3MM IDLER:	2	2	D3 voltage version
 chip:GT2-16:	4	4	chip:GT2-16 3MM:	1	1	D3 voltage version
 chip:GT2-16:	4	4	chip:GT2-16 5MM:	1	1	D3 voltage version
 chip:KCD1 2PIN:	4	4	chip:KCD1 2PIN 10.5X15:	4	4	D1B series keyed with its spec
-chip:HX-T100:	3	3	chip:HX-T100 0.5WMM:	1	1	D1B series keyed with its spec
-chip:HX-T100:	3	3	chip:HX-T100 0.6WMM:	1	1	D1B series keyed with its spec
-chip:HX-T100:	3	3	chip:HX-T100 0.3WMM:	1	1	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.5MM:	1	1	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.6MM:	1	1	D1B series keyed with its spec
+chip:HX-T100:	3	3	chip:HX-T100 0.3MM:	1	1	D1B series keyed with its spec
 chip:XS12K4P:	3	3	chip:XS12K4P FEMALE:	2	2	D1B series keyed with its spec
 chip:XS12K4P:	3	3	chip:XS12K4P SET:	1	1	D1B series keyed with its spec
 chip:YC8-6P:	3	3	chip:YC8-6P SET:	2	2	D3 voltage version

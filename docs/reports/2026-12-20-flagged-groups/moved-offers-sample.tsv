@@ -2,7 +2,7 @@ shop	old_key	new_key	cause	title
 eca	chip:TRF250:	chip:TRF250 0.5A 250V:	D1B series keyed with its spec	فیوز قابل برگشت - ریستی 250 ولت 0.5 آمپر کد TRF250
 voltatech	passive:capacitor 1000µf 35v	passive:capacitor polymer 1000µf 35v	other	خازن جامد-پلیمری 1000uF/35V سایز 17*10 مدل DIP اورجینال
 eca	passive:capacitor 220µf 25v	passive:capacitor polymer 220µf 25v	other	خازن جامد - سالید 220uF / 25V ژاپنی
-eca	chip:TY-V866:	chip:TY-V866 0.5WMM:	D1B series keyed with its spec	سیم لحیم 0.5mm 40gr مارک Mechanic مدل TY-V866
+eca	chip:TY-V866:	chip:TY-V866 0.5MM:	D1B series keyed with its spec	سیم لحیم 0.5mm 40gr مارک Mechanic مدل TY-V866
 roboeq	chip:KCD1 2PIN:	chip:KCD1 2PIN 10.5X15:	D1B series keyed with its spec	کلید راکر دو حالته 2 پین 10.5*15
 eca	chip:TRF250:	chip:TRF250 0.1A 250V:	D1B series keyed with its spec	فیوز قابل برگشت - ریستی 250 ولت 0.1 آمپر کد TRF250
 eca	passive:capacitor 68µf 35v	passive:capacitor polymer 68µf 35v	other	خازن جامد - سالید 68uF / 35V ژاپنی
@@ -18,7 +18,7 @@ voltatech	passive:capacitor 10µf 35v smd	passive:capacitor polymer 10µf 35v sm
 roboeq	chip:KCD3:	chip:KCD3 13.5X30:	D1B series keyed with its spec	کلید راکر سه حالته 30x13.5 میلی متر
 roboeq	chip:GT2-20:	chip:GT2-20 5MM IDLER:	D3 voltage version	پولی هرز گرد بدون دندانه GT2-20 مخصوص پرینتر سه بعدی شفت 5 میلی متر
 eca	chip:KSD-9700:	chip:KSD-9700 40C NO:	D3 voltage version	ترموسوئیچ حرارتی 40 درجه 5 آمپر NO کد KSD-9700
-eca	chip:HX-T100:	chip:HX-T100 0.6WMM:	D1B series keyed with its spec	سیم لحیم 0.6mm 55gr مارک Mechanic مدل HX-T100
+eca	chip:HX-T100:	chip:HX-T100 0.6MM:	D1B series keyed with its spec	سیم لحیم 0.6mm 55gr مارک Mechanic مدل HX-T100
 roboeq	chip:PZT8:	chip:PZT8 35X15X5:	D1B series keyed with its spec	پیزو الکتریک سرامیکی PZT8 35*15*5
 eca	chip:KSD-9700:	chip:KSD-9700 80C NC:	D3 voltage version	ترموسوئیچ حرارتی 80 درجه 5 آمپر NC کد KSD-9700
 roboeq	chip:KCD4 4PIN:	chip:KCD4 4PIN 16A:	D1B series keyed with its spec	کلید راکر دو حالته 4 پین 16 آمپری
@@ -32,7 +32,7 @@ eca	chip:KSD-9700:	chip:KSD-9700 50C NC:	D3 voltage version	ترموسوئیچ �
 eca	passive:capacitor 330µf 16v	passive:capacitor polymer 330µf 16v	other	خازن جامد - سالید 330uF / 16V
 voltatech	passive:capacitor 100µf 35v smd	passive:capacitor polymer 100µf 35v smd	other	خازن جامد – پلیمری 100uF / 35V سایز 7.7*6.3 مدل SMD
 eca	passive:capacitor 100µf 63v	passive:capacitor polymer 100µf 63v	other	خازن جامد - سالید 100uF / 63V ژاپنی
-eca	chip:TY-V866:	chip:TY-V866 0.6WMM:	D1B series keyed with its spec	سیم لحیم 0.6mm 40gr مارک Mechanic مدل TY-V866
+eca	chip:TY-V866:	chip:TY-V866 0.6MM:	D1B series keyed with its spec	سیم لحیم 0.6mm 40gr مارک Mechanic مدل TY-V866
 roboeq	chip:KSD-01F:TO-220	chip:KSD-01F 70C:	D3 voltage version	سوئیچ حرارتی 70 درجه (ترموستات) KSD-01F
 eca	passive:capacitor 68µf 25v	passive:capacitor polymer 68µf 25v	other	خازن جامد - سالید 68uF / 25V ژاپنی
 skytech	chip:PZT8:	chip:PZT8 50X17X6.5:	D1B series keyed with its spec	پیزوالکتریک PZT8 PIEZO PZT8 50*17*6.5MM
@@ -64,7 +64,7 @@ eca	chip:KSD-9700:	chip:KSD-9700 95C NC:	D3 voltage version	ترموسوئیچ �
 eca	passive:capacitor 1200µf 6.3v	passive:capacitor polymer 1200µf 6.3v	other	خازن جامد - سالید 1200uF / 6.3V ژاپنی
 eca	passive:capacitor 100µf 35v	passive:capacitor polymer 100µf 35v	other	خازن جامد - سالید 100uF / 35V ژاپنی
 eca	chip:KSD-9700:	chip:KSD-9700 90C NC:	D3 voltage version	ترموسوئیچ حرارتی 90 درجه 5 آمپر NC کد KSD-9700
-eca	chip:TY-V866:	chip:TY-V866 0.2WMM:	D1B series keyed with its spec	سیم لحیم 0.2mm 40gr مارک Mechanic مدل TY-V866
+eca	chip:TY-V866:	chip:TY-V866 0.2MM:	D1B series keyed with its spec	سیم لحیم 0.2mm 40gr مارک Mechanic مدل TY-V866
 roboeq	chip:KCD1-2:	chip:KCD1-2 D16:	D3 voltage version	کلید راکر گرد دو حالته 3 پین چراغ دار قطر 16 میلی متر
 eca	chip:KSD-9700:	chip:KSD-9700 70C NC:	D3 voltage version	ترموسوئیچ حرارتی 70 درجه 5 آمپر NC کد KSD-9700
 ickala	chip:YC8-6P:	chip:YC8-6P SET:	D3 voltage version	YC8-6P MINSOO Complete Set (نرو ماده) رو پنلی قفلی Push/Pull 6-pin
@@ -87,7 +87,7 @@ eca	chip:KSD-9700:	chip:KSD-9700 60C NC:	D3 voltage version	ترموسوئیچ �
 eca	passive:capacitor 1000µf 10v	passive:capacitor polymer 1000µf 10v	other	خازن جامد - سالید 1000uF / 10V ژاپنی
 roboeq	chip:GT2-60:	chip:GT2-60 5MM:	D3 voltage version	پولی 60 دندانه GT2-60 شفت 5 میلی متر مخصوص پرینتر سه بعدی
 eca	passive:capacitor 22µf 63v	passive:capacitor polymer 22µf 63v	other	خازن جامد - سالید 22uF / 63V ژاپنی
-eca	chip:TY-V866:	chip:TY-V866 0.4WMM:	D1B series keyed with its spec	سیم لحیم 0.4mm 40gr مارک Mechanic مدل TY-V866
+eca	chip:TY-V866:	chip:TY-V866 0.4MM:	D1B series keyed with its spec	سیم لحیم 0.4mm 40gr مارک Mechanic مدل TY-V866
 roboeq	chip:GT2-40:	chip:GT2-40 8MM:	D3 voltage version	پولی 40 دندانه GT2-40 شفت 8 میلی متر مخصوص پرینتر سه بعدی
 eca	chip:TRF250:	chip:TRF250 2A 250V:	D1B series keyed with its spec	فیوز قابل برگشت - ریستی 250 ولت 2 آمپر کد TRF250
 voltatech	passive:capacitor 1000µf 25v	passive:capacitor polymer 1000µf 25v	other	خازن جامد-پلیمری 1000uF/25V سایز 17*10 مدل DIP
@@ -102,7 +102,7 @@ roboeq	chip:GT2-30:	chip:GT2-30 5MM:	D3 voltage version	پولی 30 دندانه
 roboeq	chip:KCD1-2:	chip:KCD1-2 D23:	D3 voltage version	کلید راکر گرد دو حالته 3 پین چراغ دار قطر 23 میلی متر KCD1-2
 roboeq	chip:PZT8:	chip:PZT8 50X17X6.5:	D1B series keyed with its spec	پیزو الکتریک سرامیکی 6.5*17*50 PZT8
 voltatech	passive:capacitor 330µf 16v smd	passive:capacitor polymer 330µf 16v smd	other	خازن جامد – پلیمری 330uF/16V سایز 10.5*8 مدل SMD
-eca	chip:TY-V866:	chip:TY-V866 0.3WMM:	D1B series keyed with its spec	سیم لحیم 0.3mm 40gr مارک Mechanic مدل TY-V866
+eca	chip:TY-V866:	chip:TY-V866 0.3MM:	D1B series keyed with its spec	سیم لحیم 0.3mm 40gr مارک Mechanic مدل TY-V866
 voltatech	chip:KCD4-102N:	chip:KCD4-102N 30A:	D3 voltage version	کلید راکر دوحالته 4 پین بزرگ چراغدار 30 آمپر KCD4-102N
 roboeq	chip:MG996R:	chip:MG996R 120D:	D1B series keyed with its spec	سرو موتور 120 درجه MG996R
 roboeq	chip:GT2-20:	chip:GT2-20 5MM:	D3 voltage version	پولی 20 دندانه GT2-20 مخصوص پرینتر سه بعدی شفت 5 میلی متری
@@ -131,7 +131,7 @@ voltatech	chip:RS26:	chip:RS26 4POS 3POLE:	D1B series keyed with its spec	کلی
 voltatech	chip:MG995:	chip:MG995 90D:	D1B series keyed with its spec	سروو موتور MG995 با زاویه چرخش 90 درجه
 voltatech	passive:capacitor 1000µf 16v smd	passive:capacitor polymer 1000µf 16v smd	other	خازن جامد – پلیمری 1000uF / 16V سایز 10*10 مدل SMD
 roboeq	chip:KCD4:	chip:KCD4 16A:	D1B series keyed with its spec	کلید راکر بزرگ چراغ دار 16 آمپر
-roboeq	chip:TY-V866:	chip:TY-V866 0.4WMM:	D1B series keyed with its spec	سیم لحیم 0.4 میلی متر 40 گرمی مدل TY-V866
+roboeq	chip:TY-V866:	chip:TY-V866 0.4MM:	D1B series keyed with its spec	سیم لحیم 0.4 میلی متر 40 گرمی مدل TY-V866
 voltatech	passive:capacitor 330µf 25v smd	passive:capacitor polymer 330µf 25v smd	other	خازن جامد – پلیمری 330uF/25V سایز 8×10.5 مدل SMD
 roboeq	chip:GT2-36:	chip:GT2-36 8MM:	D3 voltage version	پولی 36 دندانه GT2-36 شفت 8 میلی متر مخصوص پرینتر سه بعدی
 roboeq	chip:GT2-20:	chip:GT2-20 6.35MM:	D3 voltage version	پولی 20 دندانه GT2-20 شفت 6.35 میلی متر مخصوص پرینتر سه بعدی
