@@ -247,3 +247,19 @@ def test_a_smooth_idler_is_not_the_toothed_idler_of_the_same_bore():
     k = keys(["پولی هرز گرد 16 دندانه GT2-16 شفت 3 میلی متر مخصوص پرینتر سه بعدی",
               "پولی هرز گرد GT2-16 شفت 3 میلیمتری فاقد دندانه (مخصوص پرینتر سه بعدی)"])
     assert k[0] != k[1]
+
+
+# --- verifier run 2 (commit 5e1d21f) -----------------------------------------------------------------------------
+def test_a_dash_before_the_angle_is_a_title_separator_not_a_range():
+    plain = keys(["سروو موتور دنده فلزی MG995 توان 13 کیلو - 180 درجه"])[0]
+    assert keys(["سروو موتور دنده فلزی MG995 توان 13 کیلو - 90 درجه"])[0] != plain
+    assert keys(["سروو موتور دنده پلاستیکی MG996R - 120 درجه"])[0] != keys(["سروو موتور MG996R"])[0]
+    # a real range is still not an angle
+    assert keys(["سروو SG90 دمای کار 0-90 درجه"])[0] == keys(["سروو SG90"])[0]
+
+
+def test_known_limit_a_rocker_title_that_quotes_a_voltage_is_not_split_by_its_current():
+    # Pinned, not wanted: a dual rating (6A 250V, 10A 125V) cannot be told from "16A 250V" in one title, so the current is
+    # ignored whenever a voltage is quoted. KCD4 titles in the snapshot state the current without a voltage.
+    k = keys(["کلید راکر KCD4 16A 250V", "کلید راکر KCD4 30A 250V"], mpn="KCD4")
+    assert k[0] == k[1]

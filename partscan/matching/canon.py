@@ -723,7 +723,7 @@ def _servo_spec(text: str) -> str:
     for m in re.finditer(r"(?<![\d.])(90|120|270)\s*(?:°|درجه|deg|d(?![a-z]))", text, re.I):
         # A temperature ("90 درجه سانتیگراد", "90°C", "تا 90 درجه") or a speed ("90 درجه در ثانیه") is not the rotation.
         if re.match(r"\s*(?:سانتی|c(?![a-z])|celsius|در ثانیه|/\s*s\b|per )", text[m.end():], re.I) or re.search(
-                r"(?:تا|to|[-~–])\s*$", text[:m.start()], re.I):
+                r"(?:تا|to|\d\s*[-~–])\s*$", text[:m.start()], re.I):  # "0-90", not the title dash of "13 کیلو - 90"
             continue
         angle = m
         break
