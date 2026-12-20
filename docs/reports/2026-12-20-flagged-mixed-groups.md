@@ -36,7 +36,7 @@ and a price spread of 5 or more.
 Of the 87 SPLIT pages the reader judged that the titles state the distinguishing fact in every offer for 45, in most for 7, and in
 only some for 35. The pages of the first group are the ones where a rule does not have to guess.
 
-## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 39 tests)
+## 3. Rules added (all tests first, `tests/test_flagged_groups_fixes.py`, 40 tests)
 
 | Family | Pages in the list | Rule |
 |---|---|---|
@@ -99,7 +99,7 @@ Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 
 (`git archive` of `bc79282`, `partscan.__file__` checked): **18 fail, 10 pass** (the 10 are guards; the 28 tests of commit e1b9bf1, the verifier reproduced it). Six more tests came with the verifier fixes (section 7); each failed on the code of e1b9bf1 before the fix.
 
 - Full suite with the rebuilt copy placed as
-  `data/parts.db`: **1,241 passed, 0 failed** in 86 s (commit 2cbd6ae) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
+  `data/parts.db`: **1,242 passed, 0 failed** in 86 s (commit 4458ae2) (`python -m pytest -q`). The checkout's `data/parts.db` is a Git LFS
   pointer (sha256 `4febb113d214...`); it was backed up, replaced by the candidate for the run, and restored (same sha256). The
   real snapshot in the main checkout was only read (`sha256sum` at the end of the work: `14ae93b2ded34ccd56f27622037356b59e8c240702dda92f04b1e819c4494266`, the same as at the start).
 - Evaluation (`partscan.matching.evaluate`) on the old-code rebuild and on the new-code rebuild: **every metric identical**
@@ -111,7 +111,7 @@ Commit `b251ad3` holds the rules, tests and evidence (no database file). The 28 
   the measured value is 0 from titles and 2 by shop fields, before and after this change alike. `data/eval/report.json` (older
   than the snapshot) was not overwritten.
 - Key-move audit (`scripts/grouping_keymove.py`, old against new): all 187 moved offers were read by hand, not a sample (189 on e1b9bf1; the difference was read as a diff). **Wrong
-  splits: 0 clear, 2 ambiguous.** The ambiguous ones: a `KCD1` 3-pin rocker written `10.4*15` is separated from two silent
+  splits: 0 clear, 4 ambiguous.** The ambiguous ones: a `KCD1` 3-pin rocker written `10.4*15` is separated from two silent
   oval rockers, and the `KCD3` offer written `30x13.5` was re-keyed with the 13.5 by 30 size (correct) while its silent
   siblings stay bare. Polymer capacitors moved off silent pages were all titled solid or polymer in the offer itself. One move is a merge: a `PZT4` plate written `5*10*25` joined the page of `25*10*5`.
 - Verifier run 1 on `e1b9bf1`: CONDITIONAL, see section 7.
@@ -165,7 +165,16 @@ come from this branch. Three more latent false splits on constructed titles (0 s
 | F2 selector poles in words (`دو پل`, `تک پل`) not read; `12 پلاستیکی` read as 12 poles | pole words read; a pole count may not run into a letter |
 | F3 PZT8 sizes with units (`50mm*17mm*6.5mm`) or a pack count in front (`10*20`) | three sides preferred, units allowed |
 
-`docs/MATCHING.md` now says the fuse voltage is not keyed. A fourth verifier run on `2cbd6ae` was not made.
+`docs/MATCHING.md` now says the fuse voltage is not keyed. 
+### Run 4 (commit 438d3cc, code 2cbd6ae): CONDITIONAL, then fixed in 4458ae2
+
+Reproduced from the commit: 72,664 and 72,761 parts, flagged 884 and 881, evaluation old vs new 185 metrics 0 differ (the only metric worse than the older committed
+`report.json`, Torob-title recall 0.928 to 0.923, is the same on the old code), 187 moved offers (92 old keys, 157 new keys; all read, 0 clear wrong splits, 4 ambiguous),
+1,241 passed, the 39 tests on `bc79282` 23 failed, on `e1b9bf1` 12 failed, on `aa0950f` the last 3 failed, no data file or test deletion in the diff. F1 to F3, N1, V1 to V7 closed.
+New latent findings (0 snapshot offers): **G1** the decimal separators (`6,35`, `6٫35`, `0/5`) were read for solder wire only, so `0,5 آمپر` on a TRF fuse keyed as 5 A and `6,35`
+on a GT2 bore as 6 mm: fixed in `4458ae2` with one shared helper and a failing test first (applies to pulley bore, fuse current and rocker size). **G2** bore as `1/4 اینچ` or in
+words, `500mA`, pole words above four; **G3** PZT8 with two sides only, or a `2x` pack prefix: both kept as known limits. Documentation mismatches fixed: "2 ambiguous"
+in `plan.md` and in section 5 of this report now say 4. A fifth verifier run on `4458ae2` was not made.
 
 ## 6. Not done
 
