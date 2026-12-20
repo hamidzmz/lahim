@@ -176,6 +176,11 @@ on a GT2 bore as 6 mm: fixed in `4458ae2` with one shared helper and a failing t
 words, `500mA`, pole words above four; **G3** PZT8 with two sides only, or a `2x` pack prefix: both kept as known limits. Documentation mismatches fixed: "2 ambiguous"
 in `plan.md` and in section 5 of this report now say 4. A fifth verifier run on `4458ae2` was not made.
 
+**Verification status: the verdict stays CONDITIONAL after four verifier runs; none returned PASS.** A fifth run was started on `a13d251`, then stopped and discarded because the
+owner declined it; that is recorded second-hand from the message of the parent session ("Owner says: do not run the fifth verifier."). Commit `4458ae2` (decimal separators) and the docs
+after it are covered only by the implementer's own run (1,242 passed, evaluation unchanged), not by a verifier run. Known limits: G2 and G3 above, N2 (rocker current ignored when a
+voltage is quoted), the ambiguous KCD cases, and the readings of the 366 pages being model readings.
+
 ## 6. Not done
 
 - No redeploy and no committed snapshot; a rebuilt snapshot is the owner's call. Part keys changed for 187 offers, so saved
