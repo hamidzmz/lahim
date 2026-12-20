@@ -12,3 +12,8 @@ data/eval/*.tsv
 data/torob_baseline
 tests
 data/imgcache
+graft
+graphify-out
+artifacts
+deploy
+docs

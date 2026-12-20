@@ -51,17 +51,25 @@ export function PriceField({
       </div>
     );
   }
+  // The card is half of a 24rem column, so a 7 or 8 digit price must shrink to fit instead of running past the
+  // card edge: the number gets its own line (unit below it) and its size follows the card's inner width.
+  const text = formatToman(price);
+  const digits = (text.match(/[۰-۹0-9]/g) ?? []).length;
+  const em = digits * 0.7 + (text.length - digits) * 0.35; // width of the number in em, measured on Yekan Bakh ExtraBold
   return (
-    <div className={`rounded-[var(--radius-control)] border ${b.line} ${b.tint} px-3.5 py-2.5`}>
+    <div className={`@container min-w-0 rounded-[var(--radius-control)] border ${b.line} ${b.tint} px-3.5 py-2.5`}>
       <div className={`flex items-center gap-1.5 text-xs font-bold ${b.text}`}>
         <AuthIcon band={band} className="size-4" />
         {b.name}
       </div>
-      <div className="mt-0.5 leading-9">
-        <span className="num text-[1.75rem] font-extrabold text-ink">
-          {formatToman(price)}
-          <span className="ms-1 text-xs font-semibold text-ink-3">تومان</span>
-        </span>
+      <div className="mt-0.5">
+        <div
+          className="num whitespace-nowrap font-extrabold leading-9 text-ink"
+          style={{ fontSize: `min(1.75rem, calc(96cqw /${em.toFixed(2)}))` }}
+        >
+          {text}
+        </div>
+        <div className="text-xs font-semibold leading-5 text-ink-3">تومان</div>
         {caption && <div className="text-xs leading-5 text-ink-3">{caption}</div>}
       </div>
     </div>

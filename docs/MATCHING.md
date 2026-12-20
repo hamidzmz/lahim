@@ -49,11 +49,20 @@ as interchangeable on a BOM line without re-checking the design.
 
 ## Evaluation data
 
-- **Torob**: only the pages saved during research (9 component queries: search results plus the full
-  offer list of the top group per query). No new Torob requests (it serves a bot captcha).
-  Reported with its real size ("N groups, M offers"), not as a broad statistic.
+- **Torob**: only the pages saved during research in `data/torob_baseline/` (No new Torob requests: it
+  serves a bot captcha; `d_4b.json` is that captcha page, not data). The nine searches are `ATMEGA328P`,
+  `LM2596`, `ESP32`, `NE555`, `IRF540N`, `آردوینو`, `ماژول`, `1N4007` and `مقاومت 10k` (the query text is stored in
+  each `s_*_p0.json`); of each, the first three result pages (26 cards a page; Torob reported 595 to 920
+  results per query) are saved. The nine product pages `d_0` to `d_8` are the second result of each search,
+  except `d_4` (IRF3205PBF), which is result 18 of the `IRF540N` search; each page's full offer list is
+  saved (798 offers). Reported with its real size ("N groups, M offers"), not as a broad statistic.
+  Every number in this file and on the site is recounted from the raw JSON by `scripts/verify_torob_numbers.py`.
+- **What is counted**: of the 798 offers, 668 carry a hand label (`gold_key`); the 130 with a blank or `?`
+  label (for example an ESP32 board whose title gives no pin count) are not counted either way.
 - **Apples to apples**: our matcher is also run on Torob's own offer titles, so the comparison is not
-  "Torob's 373 shops vs our 7".
+  "Torob's shops vs our 7" (coverage is not measured; the nine saved product pages list 315 different shops).
+  The matcher's rules were tuned while looking at these titles, so its result on them is not a held-out result;
+  only the 125-offer held-out split of our own data was never used for tuning.
 - **Our data**: a stratified sample of our offers, weighted toward hard cases (boards, modules, copies,
   packs, passives).
 - Labels are fixed before the matcher is tuned; a held-out part is never used for tuning; the user

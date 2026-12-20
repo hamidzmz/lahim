@@ -539,6 +539,35 @@ async function main() {
       check("Quantity preset toggles aria-pressed", (await c.ev(`document.querySelectorAll('section button[aria-pressed=true]').length`)) >= 1);
     }
 
+    // Click-out and the row actions: every offer row and every calculator row has one link to the shop's page
+    // (new tab, noopener noreferrer), and the row buttons are evenly spaced, equally tall and aligned at every width.
+    const geometry = `(()=>{const rows=[...document.querySelectorAll('table tbody tr')];const out=rows.map(r=>{const buy=r.querySelector('a[data-offer-link]');const sheet=[...r.querySelectorAll('a[href^=http]')].find(a=>a!==buy);const b=buy?.getBoundingClientRect();const s=sheet?.getBoundingClientRect();return {buy:!!buy,ok:!!buy&&buy.target==='_blank'&&/noopener/.test(buy.rel)&&/noreferrer/.test(buy.rel)&&/^https?:/.test(buy.href),w:b?Math.round(b.width):0,h:b?Math.round(b.height):0,left:b?Math.round(b.left):0,sheetH:s?Math.round(s.height):null,gap:s&&b?Math.round(Math.min(Math.abs(s.left-b.right),Math.abs(b.left-s.right))):null,overlap:!!(s&&b)&&!(s.right<=b.left||b.right<=s.left)}});return {rows:rows.length,noLink:out.filter(o=>!o.ok).length,withSheet:out.filter(o=>o.sheetH!=null).length,tightGap:out.filter(o=>o.gap!=null&&o.gap<8).length,unequalHeight:out.filter(o=>o.sheetH!=null&&o.sheetH!==o.h).length,overlap:out.filter(o=>o.overlap).length,buyLeftEdges:new Set(out.map(o=>o.left)).size,buyWidths:new Set(out.map(o=>o.w)).size,small:out.filter(o=>o.h<40).length}})()`;
+    for (const vp of VIEWPORTS) {
+      await setVp(vp);
+      await new Promise((r) => setTimeout(r, 400));
+      const g = await c.ev(geometry);
+      const wide = vp.width >= 640; // on a phone the buy button stretches, so only its spacing and height are checked
+      check(`Offer rows: one click-out link each, 8px+ between buttons, equal heights${wide ? ", aligned column" : ""} (${vp.name ?? vp.width})`,
+        g.rows > 0 && g.noLink === 0 && g.tightGap === 0 && g.unequalHeight === 0 && g.overlap === 0 && g.small === 0 && (!wide || (g.buyLeftEdges === 1 && g.buyWidths === 1)), g);
+    }
+    await setVp(VIEWPORTS[2]);
+    const calc = await c.ev(`(()=>{const li=[...document.querySelectorAll('ol.divide-y li')];return {rows:li.length,withLink:li.filter(x=>x.querySelector('a[data-offer-link]')).length}})()`);
+    check("Every quantity-calculator row links to the shop's page", calc.rows > 0 && calc.rows === calc.withLink, calc);
+
+    // Price spread chart: lanes per class, one tab stop, 24px targets, arrow keys, readout, Escape.
+    const chart = await c.ev(`(()=>{const s=document.getElementById('spread-h')?.closest('section');if(!s)return null;const b=[...s.querySelectorAll('button')];return {dots:b.length,stops:b.filter(x=>x.tabIndex===0).length,small:b.filter(x=>{const r=x.getBoundingClientRect();return r.width<24||r.height<24}).length,lanes:s.querySelectorAll('[role=group] > div.mb-2').length,noLabel:b.filter(x=>!x.getAttribute('aria-label')).length}})()`);
+    if (chart) {
+      check("Spread chart: dots are buttons with an accessible name, 24px targets, one tab stop", chart.dots >= 3 && chart.noLabel === 0 && chart.small === 0 && chart.stops === 1, chart);
+      // The idle text is read before the first dot is focused (focusing a dot fills the readout).
+      const idle = await c.ev(`document.getElementById('spread-h').closest('section').querySelector('[aria-live]').textContent`);
+      await c.ev(`document.getElementById('spread-h').closest('section').querySelector('button').focus()`);
+      await press("ArrowLeft");
+      const moved = await c.ev(`(()=>{const s=document.getElementById('spread-h').closest('section');return {label:document.activeElement.getAttribute('aria-label'),readout:s.querySelector('[aria-live]').textContent,pressed:document.activeElement.getAttribute('aria-pressed')}})()`);
+      check("Spread chart: arrow key moves focus and the readout names the shop and price", !!moved.label && moved.pressed === "true" && moved.readout !== idle && /تومان/.test(moved.readout), moved);
+      await press("Escape");
+      check("Spread chart: Escape clears the readout", (await c.ev(`document.getElementById('spread-h').closest('section').querySelector('[aria-live]').textContent`)) === idle);
+    } else record("interactive", "Price spread chart", "warn", "part has fewer than three prices or a spread under 5%");
+
     // Offers table: filters, sort dropdown, out-of-stock checkbox.
     const rowsAll = await c.ev(`document.querySelectorAll('#offers-h ~ div table tbody tr, #offers-h ~ * tbody tr').length||document.querySelectorAll('table tbody tr').length`);
     await click(`[...document.querySelectorAll('[role=group][aria-label="اصالت"] button')].find(b=>b.textContent.includes('اصل'))`);
@@ -693,7 +722,7 @@ async function main() {
       }
       check("Upload: removing the bad lines enables the build" + tag, (await buildDisabled()) === false);
       // refusals are in Persian, never a code
-      for (const [id, word] of [["F-06", "رمزدار"], ["F-01x", "پشتیبانی نمی‌شود"], ["F-03", "خالی"], ["F-07", "ایمن نیست"], ["F-05", "خراب"]]) {
+      for (const [id, word] of [["F-06", "رمزدار"], ["F-11", "پشتیبانی نمی‌شود"], ["F-03", "خالی"], ["F-07", "ایمن نیست"], ["F-05", "خراب"]]) {
         await upload(id, "en");
         const t = await alertText();
         check(`Upload: ${id} is refused in Persian` + tag, t.includes(word) && !/import_|[A-Za-z]{5,}/.test(t), t);

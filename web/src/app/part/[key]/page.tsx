@@ -191,7 +191,7 @@ export default async function PartPage({ params, searchParams }: { params: Param
           <PriceSpread offers={part.offers} />
         </div>
 
-        <OffersTable offers={part.offers} />
+        <OffersTable offers={part.offers} partDatasheet={datasheet} />
 
         {(part.related ?? []).length > 0 && (
           <section aria-labelledby="related-h" className="mt-10">

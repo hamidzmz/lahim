@@ -4,6 +4,37 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Production deploy: nginx and Docker Compose on one Debian server — Implementation Plan
+
+- **Deploy of 2026-12-19 (snapshot with the full hand check):** deployed by the owner's instruction ("push and deploy if everything is sound") at tag 7c29a5b250; images lahim-api sha256:c31acf6ef1ca, lahim-web sha256:4b44e7fcb603; database sha256 14ae93b2ded34ccd (103,313 offers, 72,664 parts). Live checks: /api/health ok, /api/stats 103,313 offers, home and part page render without console errors; demo evidence regenerated against the live site, 34 claims, 0 CHANGED (commit bda35e0).
+
+- **Branch**: `claude/deploy-nginx-docker-74b5c4` (from `feat/excel-bom-import` at `5d38f95`)
+- **Intent Record**: `docs/intent/2026-12-19-production-deploy.md`
+- **Status**: IN_PROGRESS
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "let's deploy the project on this server using ngnix and docker and docker compose", then "run everything I authorize that enter the server and setup the project please"
+
+## 1. Scope
+
+`deploy/` (production compose file, nginx template, server bootstrap, deploy script, README); the API image drops `apt-get` and `curl` (Python health probe in the Dockerfile and both compose files); `.dockerignore` extended. No application code change. CDN, TLS and the final domain name are a later step.
+
+## 2. Steps
+
+- [x] Production compose, nginx template, `server-setup.sh`, `deploy.sh`
+- [x] Both images build locally (`lahim-web` 278 MB, `lahim-api` 254 MB); the API container started against the real snapshot answered `/api/health` and `/api/search?q=ESP32` (127 results) and reported healthy
+- [x] Server bootstrapped (Docker 26.1.5, Compose 2.26.1, nginx 1.26.3, 2 GB swap, ufw 22/80/443)
+- [x] Commit, then run `deploy/deploy.sh` from the committed tree. First deploy (`27e98728cd`) served the pages but `/api/search` returned 500 (`unable to open database file`): the snapshot is in WAL mode, which SQLite cannot open from a `:ro` mount. `deploy.sh` now ships a rollback-journal copy (same pages, header only). Redeployed as `3ffca1960a` (shipped database sha256 `34a03e564dda68465397a4ba4c5b5614bb7b3e6eb3366f6d27c6386aaa20a0dc`; source snapshot `5bef05fb4c8b...`); image ids are in `/opt/lahim/deploy.log` on the server.
+- [x] Smoke test from outside over plain HTTP on the bare IP: `/` 200, `/search?q=ESP32` 200, `/list` 200, `/api/search?q=ESP32` 127 results, `/api/search?q=IRF3205` 8, `/api/suggest`, `/api/stats` (51,115 offers, 7 shops). Server memory after start: web 94 MiB, api 52 MiB of 967 MiB.
+- [x] DNS live (A `lahim` to the server, seen from 8.8.8.8 and 1.1.1.1); nginx switched to the domain with a catch-all that refuses other names; Let's Encrypt certificate for `lahim.hirasatech.ir` issued with `certbot certonly --nginx` (no email, expires 2027-03-18, renewal by `certbot.timer`); nginx rendered by `deploy/render-nginx.sh` (HTTP to HTTPS redirect, HSTS one day). Deployed as `cda96700b3`. From outside: `https://lahim.hirasatech.ir/` 200 with a valid chain, `/search?q=ESP32` 200, `/api/search?q=IRF3205` 8 results, `http://` answers 301 to https.
+- [ ] Parspack CDN in front; key-only ssh; verifier run
+
+## 3. Verification Gate (Verifier Agent)
+
+Pending. Not yet run; no verdict recorded.
+
+---
+
 # Grouping fixes from the 2026-12-19 review: non-part keys, splits, voltage versions, thermistors, packages, pack price — Implementation Plan
 
 - **Branch**: `fix/grouping-review-defects` (cut from `docs/grouping-fixes-spec`, where the intent, spec and this entry were drafted)
@@ -265,10 +296,10 @@ pending (waits for verifier run 2 and the owner)
 - **Branch**: `feat/price-spread-chart` (not yet created)
 - **Intent Record**: `docs/intent/2026-12-18-price-spread-chart.md`
 - **Spec Reference**: `docs/specs/2026-12-18-price-spread-chart-spec.md`
-- **Status**: DESIGN VALIDATED on 2026-12-18 (owner chose the recommended option for Q1 to Q5; recorded in the spec, section 10). Implementation waits for the owner's explicit go-ahead.
-- **Authorized-By**: pending
-- **Authorization-Date**: pending
-- **Authorization Evidence**: pending. The owner asked on 2026-12-18 for a researched plan and spec first, to validate before implementation.
+- **Status**: DEPLOYED (`e2bf071477`, 2026-12-19) and VERIFIED by verifier run on `e2bf071` (PASS with findings F1 to F8); fixes for F1, F2, F5, F6 follow in the next commit (see section 4)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "Build it", answering "Build the approved lane-based price chart now?" after the assistant recommended option B (hand-built, no Recharts) for the 1 GB server. The spec's Q1 had chosen Recharts through shadcn with option B as the fallback; the owner's "Build it" followed that stated deviation.
 
 ## 1. Business Intent and Scope
 
@@ -281,17 +312,17 @@ Reuses the part endpoint and `Offer` type, the offers table, the authenticity to
 ## 3. Implementation Steps
 
 - [x] Owner validated the spec and chose the recommended option for Q1 to Q5 (2026-12-18).
-- [ ] Prototype: Recharts scatter with the shadcn wrapper; confirm keyboard behavior and measure the bundle against the budget (fall back to option B if it fails).
-- [ ] `layoutSpread` pure function and tests (per-lane median and range, flagged excluded, dodge, 1-2-5 ticks, log or linear rule).
-- [ ] Chart component, tooltip, legend, summary lines, caption with crawl date, empty and small states.
-- [ ] Offers-table linking (anchors, highlight, filter sync).
-- [ ] Palette validation with the dataviz script; record the result.
-- [ ] Extend `scripts/ui-ux-audit.mjs` with the chart checks.
+- [x] Option B chosen instead of a Recharts prototype (hand-built, no new runtime dependency; `/part/[key]` is 9.85 kB, 177 kB first load in `next build`).
+- [x] `web/src/lib/spread-layout.ts` (`buildSpread`, `niceTicks`, `dodgeRows`, `fraction`, `median`) and `formatTickToman`; `vitest@3` added as a dev dependency (vitest 5 needs `@types/node` 22+); 17 unit tests pass (`npx vitest run`). The log-axis rule uses the span of all drawn dots, flagged included, not only trusted ones, so a placeholder price far away cannot crush the trusted dots.
+- [x] `web/src/components/price-spread.tsx`: lanes per class plus flagged lane, trusted range bar, median tick, ring on the cheapest, per-lane summary text, crawl-date caption, one tab stop with arrow keys (right arrow = cheaper, in RTL), Home/End, Escape, 24px hit targets, a readout panel instead of a floating tooltip. Simplifications against the spec: lane labels sit above each lane on every width; the cheapest is named in the lane's summary line instead of a label beside the dot; no floating tooltip (the readout is the touch-friendly equivalent).
+- [ ] Offers-table linking (anchors, highlight, filter sync). NOT DONE; a follow-up change.
+- [ ] Palette validation with the dataviz script; record the result. NOT DONE (the dots reuse the existing authenticity mark tokens).
+- [x] `scripts/ui-ux-audit.mjs` has four chart checks in phase 2 (syntax checked with `node --check`; the full audit has NOT been run).
 - [ ] Independent verifier run; `REVIEW.md` entry; merge only on the owner's instruction.
 
 ## 4. Verification Gate (Verifier Agent)
 
-pending (nothing implemented)
+Verifier agent, commit `e2bf071`, 2026-12-19: **PASS**, no blocking failure. `npx tsc --noEmit` 0, `npx eslint src` 0, `npx vitest run` 17 passed, `npm run build` 0, `node --check scripts/ui-ux-audit.mjs` 0; scripted Chrome run at 1280x800 and 390x844, 0 console errors; mark contrast on white 3.53 to 3.74 (flag 6.23). Findings: F1 refurbished blended into the unknown lane (PRODUCT_FAILURE); F2 overlapping hit areas on phones, and the global 44px button rule shifted dots about 10px (PRODUCT_FAILURE); F3 class marks differ by hue only (accepted: lane, label and icon carry the class); F4 more than 4 rows or identical prices overlap exactly (accepted); F5 a hard-coded colour; F6 all-flagged part drew a chart, equal-price lane named one shop, duplicate ticks on a tiny range; F7 one layout shift after mount (accepted); F8 plan text stale. Taxonomy: 2 PRODUCT_FAILURE, 1 INFRA_FAILURE (browser MCP servers timed out, worked around with a CDP script), 1 TOOLING_ARTIFACT. Fixes after the run (next commit): refurbished gets its own lane; dots are selected by nearest point and centred exactly; token for the ring; all-flagged returns no chart; equal-price wording; tick dedupe; 20 unit tests pass. Full `scripts/ui-ux-audit.mjs` on a local production build of the fixed tree (headless Chrome, 3 viewports, 2026-12-19): 147 checks, 138 passed, 9 warnings, 0 failed; the 3 failures of the first run were an audit check that still expected `.xls` to be refused (now accepted; the check uses F-11), an Escape check that read the idle text after focusing a dot, and the home page's clipped part description (fixed with a `title`). The 9 warnings are Latin digits in shop titles (owner decision), Latin digits in the upload page's sample text (not addressed here), and one dead shop image (502 from `/api/img`). The independent verifier has not re-run on the fixes. Earlier local evidence, not a verdict: `npx tsc --noEmit` ok, `npx eslint src` clean, `npx vitest run` 17 passed, `npm run build` ok; browser check of `/part/board:Arduino Uno` at 1280 and 390 wide (28 dots in four lanes, arrow keys move focus, readout updates, no overflow inside the chart, no hydration error on a fresh load). Known unrelated finding: a fixed-position hidden text input from the offers sort select sits at left -29px and gives the page 29px of horizontal scroll at 390 wide.
 
 ## 5. Review and Merge Readiness
 

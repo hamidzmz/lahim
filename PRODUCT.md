@@ -35,8 +35,10 @@ by Torob's reviewers.
 
 General price-comparison engines group components badly: different chips merged into one product
 (30- and 38-pin ESP32 boards, ATmega328P with 328PB), the same part split across dozens of products
-(one 1N4007 diode as 32 separate products on Torob), copy and original prices mixed, per-pack and
-per-piece prices mixed, placeholder prices (498 toman) shown as "cheapest". This product groups by
+(one 1N4007 diode as 32 single-piece cards, 48 counting its pack listings, in the first three Torob result
+pages saved), copy and original prices mixed, per-pack and per-piece prices mixed, placeholder headline
+prices ("from 498 toman" on a saved ATmega328P-AU product whose median offer is 546,000) shown as the
+price. This product groups by
 **part number + package**, keeps **original and copy prices separate**, compares **per piece**, flags
 **untrustworthy prices**, and optimizes a whole **BOM** across shops including shipping.
 
@@ -69,7 +71,10 @@ per-piece prices mixed, placeholder prices (498 toman) shown as "cheapest". This
 
 - Crawled data: `data/parts.db` (51,115 offers, 30,892 parts).
 - Grouping evaluation vs Torob: `data/eval/report.json` (Torob 3.9–4.5% wrong merges vs ours 0.9–1.5%
-  on 668 labeled offers; 47% of Torob search cards are same-part, same-pack duplicates).
+  on 668 labeled offers inside nine saved Torob products, 130 more offers unlabeled and not counted; 47% of
+  the 548 labeled cards in the first three result pages of nine saved searches repeat a part and pack size
+  already shown). Recounted from the raw saved JSON by `scripts/verify_torob_numbers.py`. Our result on those
+  titles is not a held-out result (the rules were tuned while looking at them); see `docs/MATCHING.md`.
 - Demo BOMs: `data/seeds/boms/*.csv`.
 - No testimonials, users, or traffic exist; never invent them.
 

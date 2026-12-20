@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-20",
+  "base": "https://lahim.hirasatech.ir",
+  "torob": [
+    {
+      "scene": "0:00 problem; 3:50 proof",
+      "claim": "Offers labelled inside nine Torob products",
+      "value": 668,
+      "expected": 668,
+      "source": "data/eval/report.json: torob_clusters.torob.labelled",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Torob wrong merges (strict)",
+      "value": "30 of 668 = 4.5%",
+      "expected": "30 of 668 = 4.5%",
+      "source": "report.json torob_clusters.torob",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Torob wrong merges (lenient)",
+      "value": "26 of 668 = 3.9%",
+      "expected": "26 of 668 = 3.9%",
+      "source": "report.json torob_clusters.torob",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Lahim rules on the same Torob titles (strict)",
+      "value": "10 of 668 = 1.5%",
+      "expected": "10 of 668 = 1.5%",
+      "source": "report.json torob_clusters.ours_on_torob_titles",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Lahim rules on the same Torob titles (lenient)",
+      "value": "6 of 668 = 0.9%",
+      "expected": "6 of 668 = 0.9%",
+      "source": "report.json torob_clusters.ours_on_torob_titles",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Torob search cards that repeat a part with the same pack size",
+      "value": "257 of 548",
+      "expected": "257 of 548",
+      "source": "report.json torob_search_splits.total",
+      "status": "OK"
+    },
+    {
+      "scene": "4:20 decisions",
+      "claim": "Held-out set wrong merges (labels never edited to fit a rule)",
+      "value": "2 of 125; B-cubed precision 0.984",
+      "expected": "see report.json",
+      "source": "report.json our_data.heldout",
+      "status": "check by eye"
+    },
+    {
+      "scene": "0:00 problem",
+      "claim": "Torob ESP32 WROOM-32 product («ماژول ESP32 WROOM-32 دارای بلوتوث و وای فا»): offers by what they really are",
+      "value": "board:ESP32 dev board ?-pin x31; board:ESP32 dev board 38-pin x14; board:ESP32 dev board 30-pin x10; module:ESP32-WROOM-32D wifi module x2; module:ESP32-WROOM-32E wifi module x1; module:ESP32-WROOM-32U wifi module x1",
+      "expected": "see script",
+      "source": "data/eval/torob_cluster_offers.tsv, cluster d_2 (saved page data/torob_baseline/d_2.json)",
+      "status": "check by eye"
+    },
+    {
+      "scene": "0:00 problem",
+      "claim": "Torob ATMEGA328P-AU product («میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32»): offers by what they really are",
+      "value": "chip:ATMEGA328P:TQFP x29; chip:ATMEGA328A:TQFP x1; chip:ATMEGA328PB:TQFP x1; chip:ATMEGA328:TQFP x1; chip:ATMEGA328P:? x1; chip:ATMEGA328A:? x1",
+      "expected": "see script",
+      "source": "data/eval/torob_cluster_offers.tsv, cluster d_0 (saved page data/torob_baseline/d_0.json)",
+      "status": "check by eye"
+    },
+    {
+      "scene": "0:00 problem",
+      "claim": "Torob NE555P product («آی سی NE555 مدل NE555P»): offers by what they really are",
+      "value": "chip:555:DIP x70; chip:555:? x21; chip:BTS555:? x1",
+      "expected": "see script",
+      "source": "data/eval/torob_cluster_offers.tsv, cluster d_3 (saved page data/torob_baseline/d_3.json)",
+      "status": "check by eye"
+    },
+    {
+      "scene": "0:00 problem",
+      "claim": "Torob search for 1N4007 (first 3 result pages): distinct cards for the same diode",
+      "value": "48 of 73 distinct cards are chip:1N4007:DO-41; 32 of them single-piece listings",
+      "expected": "48 of 73; 32 single-piece",
+      "source": "data/eval/torob_search_cards.tsv, query 7, deduplicated by (title, price)",
+      "status": "OK"
+    }
+  ],
+  "live": [
+    {
+      "scene": "0:30 why this market",
+      "claim": "Prices on the home page line",
+      "value": "103,313 from 7 shops",
+      "expected": "103,313 from 7 shops",
+      "source": "GET /api/stats",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Parts (groups) in the snapshot",
+      "value": "56,585",
+      "expected": "56,585",
+      "source": "GET /api/stats",
+      "status": "OK"
+    },
+    {
+      "scene": "3:50 proof",
+      "claim": "Last crawl date shown on the site",
+      "value": "2026-12-19",
+      "expected": "2026-12-19",
+      "source": "GET /api/stats",
+      "status": "OK"
+    },
+    {
+      "scene": "1:00 search and part page",
+      "claim": "Search IRF3205: top group",
+      "value": "chip:IRF3205:TO-220 (22 offers)",
+      "expected": "chip:IRF3205:TO-220",
+      "source": "GET /api/search?q=IRF3205",
+      "status": "OK"
+    },
+    {
+      "scene": "1:00 search and part page",
+      "claim": "IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece)",
+      "value": "104208 / 54200",
+      "expected": "104208 / 54200",
+      "source": "same result",
+      "status": "OK"
+    },
+    {
+      "scene": "1:00 search and part page",
+      "claim": "IRF3205 TO-220 page: offers by class; flagged offers",
+      "value": "{'unknown': 17, 'copy': 3, 'original': 2}; flagged 0",
+      "expected": "a flagged offer exists",
+      "source": "GET /api/parts/chip:IRF3205:TO-220",
+      "status": "check by eye"
+    },
+    {
+      "scene": "1:00 flagged price",
+      "claim": "Flagged offers on chip:555:DIP (the 555 story from the Torob scene)",
+      "value": "5 flagged: giga 8,030 (too_low); voltatech 8,165 (too_low); giga 8,800 (too_low); median trusted in stock 46,590",
+      "expected": "present",
+      "source": "GET /api/parts/chip:555:DIP",
+      "status": "check by eye"
+    },
+    {
+      "scene": "1:00 flagged price",
+      "claim": "Flagged offers on board:Arduino Uno (also shows the chart's four rows)",
+      "value": "1 flagged: giga 9,845,000 (too_high); median trusted in stock 1,149,287",
+      "expected": "present",
+      "source": "GET /api/parts/board:Arduino Uno",
+      "status": "check by eye"
+    },
+    {
+      "scene": "1:00 flagged price",
+      "claim": "Flagged offers on chip:7805:TO-220 (a classic part)",
+      "value": "3 flagged: ickala 9,691 (too_low); ickala 10,780 (too_low); ickala 15,840 (too_low); median trusted in stock 69,100",
+      "expected": "present",
+      "source": "GET /api/parts/chip:7805:TO-220",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:00 grouping",
+      "claim": "ESP32: pin count and silicon variants are separate groups",
+      "value": "{'38-pin': True, '30-pin': True, 'ESP32-S3': True, 'ESP32-C3': True}; 100 groups, top: board:ESP32 dev board (pin count unknown) (16)",
+      "expected": "38-pin, S3, C3 present; 30-pin unchecked in the script",
+      "source": "GET /api/search?q=ESP32",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:00 grouping",
+      "claim": "ATMEGA328P: DIP and TQFP are separate pages",
+      "value": "{':DIP': True, ':TQFP': True}; 21 groups, top: chip:ATMEGA328P:DIP (8)",
+      "expected": "both present",
+      "source": "GET /api/search?q=ATMEGA328P",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:00 grouping",
+      "claim": "LM2596: module, HV module and chip are separate",
+      "value": "{'module:LM2596 BUCK': True, 'LM2596HV': True, 'chip:LM2596': True}; 34 groups, top: module:LM2596 BUCK CONVERTER (27)",
+      "expected": "all three present",
+      "source": "GET /api/search?q=LM2596",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:00 grouping",
+      "claim": "1N4007: through-hole and surface-mount are two pages",
+      "value": "{':THT': True, ':SMD': True}; 4 groups, top: chip:1N4007:THT (31)",
+      "expected": "both present",
+      "source": "GET /api/search?q=1N4007",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:30 parts list",
+      "claim": "Example «تعمیر منبع تغذیه» (9 lines): every item at its cheapest shop",
+      "value": "725,400 toman over 3 shops",
+      "expected": "725,400 over 3 shops",
+      "source": "POST /api/bom policy=any, baselines",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list",
+      "claim": "Same list, Lahim's plan (any class)",
+      "value": "516,600 toman, shops ['roboeq'], shipping 110,000",
+      "expected": "516,600 from one shop",
+      "source": "POST /api/bom policy=any",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list",
+      "claim": "Same list, originals only",
+      "value": "661,884 toman, shops ['roboeq', 'skytech'], unavailable lines 1",
+      "expected": "661,884 over two shops; one line unavailable",
+      "source": "POST /api/bom policy=original",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list",
+      "claim": "Same list, no copies",
+      "value": "536,500 toman, shops ['roboeq']",
+      "expected": "",
+      "source": "POST /api/bom policy=no_copy",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:30 parts list",
+      "claim": "Assumptions the plan states",
+      "value": "shipping 110,000 toman per shop unless data/shops.yaml says otherwise; free above the shop; marketplace sellers inside one shop (ickala, roboeq) ship as one parcel; each BOM line is bought from a single offer",
+      "expected": "shipping labelled as an assumption",
+      "source": "POST /api/bom assumptions",
+      "status": "check by eye"
+    },
+    {
+      "scene": "2:30 parts list (upload)",
+      "claim": "Upload 01_fa_invoice.xlsx",
+      "value": "header row 3, 6 lines",
+      "expected": "header row 3; 6 lines",
+      "source": "POST /api/bom/import",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list (upload)",
+      "claim": "Upload F-01x_plain_fa.xls",
+      "value": "header row 1, 10 lines",
+      "expected": "10 lines",
+      "source": "POST /api/bom/import",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list (upload)",
+      "claim": "Upload E-01_kicad-default-csv_en.csv",
+      "value": "header row 1, 12 lines",
+      "expected": "12 lines",
+      "source": "POST /api/bom/import",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list (upload)",
+      "claim": "Upload F-01o_plain_en.ods",
+      "value": "header row 1, 10 lines",
+      "expected": "10 lines",
+      "source": "POST /api/bom/import",
+      "status": "OK"
+    },
+    {
+      "scene": "2:30 parts list (upload)",
+      "claim": "Upload F-11_not-a-spreadsheet_en.xlsx",
+      "value": "refused 400",
+      "expected": "refused (unsupported type)",
+      "source": "POST /api/bom/import",
+      "status": "OK"
+    }
+  ],
+  "notes": [
+    "Placeholder headline, saved product page `data/torob_baseline/d_0.json`: «میکروکنترلر ATMEGA328P-AU پکیج SMD TQFP-32» shows \"از ۴۹۸ تومان\" (در ۲۸ فروشگاه); the median of its 29 priced offers is 546,000 toman.",
+    "Placeholder headline, saved product page `data/torob_baseline/d_4.json`: «ماسفت IRF3205PBF N-Channel 55 ولت 110 آمپر» shows \"از ۱۱۱ تومان\" (در ۶۶ فروشگاه); the median of its 67 priced offers is 99,700 toman.",
+    "Wrong merges noted per cluster (from gold notes): d_7: 1"
+  ]
+}
