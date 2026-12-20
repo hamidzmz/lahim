@@ -83,3 +83,12 @@ def test_used_suffix_is_refurbished_and_stripped_from_mpn():
     o = parse_product("https://ickala.com/x/1-x.html", html)[0]
     assert o.authenticity == "refurbished"
     assert o.authenticity_raw == "used"
+
+
+def test_page_without_a_json_ld_name_takes_its_title_from_the_heading():
+    html = (FIX / "ickala_atmega.html").read_text(encoding="utf-8")
+    html = html.replace('"name": "ATMEGA328P-PU"', '"name": ""').replace('"name":"ATMEGA328P-PU"', '"name":""')
+    html = html.replace("var productName = ", "var removedProductName = ")
+    offers = parse_product("https://ickala.com/x/1-x.html", html)
+    assert len(offers) == 1
+    assert offers[0].title  # never an empty title: the pipeline would drop the offer

@@ -4,6 +4,70 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Grouping fixes from the 2026-12-19 review: non-part keys, splits, voltage versions, thermistors, packages, pack price — Implementation Plan
+
+- **Branch**: `fix/grouping-review-defects` (cut from `docs/grouping-fixes-spec`, where the intent, spec and this entry were drafted)
+- **Intent Record**: `docs/intent/2026-12-19-grouping-fixes.md`
+- **Spec Reference**: `docs/specs/2026-12-19-grouping-fixes-spec.md`
+- **Evidence**: `docs/reports/2026-12-19-grouping-review.md` and `docs/reports/2026-12-19-grouping-review/`
+- **Status**: IN_PROGRESS (verifier runs 1 to 4 FAIL, the last only latent items; fixes applied; no run 5)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-19
+- **Authorization Evidence**: chat of 2026-12-19: "Yes, fix them", answering "Do you want me to list them for you?" after the draft chain was reported with six open decisions. Relayed to this session by the session that talks to the owner; I checked the wording in that session's transcript. Defaults for the six decisions are the spec's recommended options (spec section 9); decisions 1 and 2 (LM2596 and ESP32 variants) stay as today. No rebuild or commit of `data/parts.db`, no push, no merge until the owner says so (a full crawl is still running).
+
+## 1. Scope
+
+`partscan/normalize.py` (`_NOT_MPN`, `_PACKAGES`, `pack_qty`) and `partscan/matching/canon.py` (`_PKG_ALIASES`, `_CHIP_RULES`, `chip_identity`, `passive_identity`, `module_core`, `resolve_packages`), tests in `tests/test_matching_grouping.py`, and `docs/MATCHING.md`. No API, web, schema, price-flag or `data/eval` change; no shop contact; no committed snapshot.
+
+## 2. Steps (nothing started)
+
+- [x] Owner decisions: defaults taken from "Yes, fix them" (spec section 9).
+- [x] D5 unknown packages (TO-126, TO-263, SOT-223, SOT-89, TO-3P, TO-39, TO-251): table entries and tests.
+- [x] D4 thermistors, arrays, pots, LDR, varistors, shunts out of the resistor key.
+- [x] D6 `pack_qty` guard for "N تایی" next to position and element nouns; decide re-derivation of stored `pack_qty` and `unit_price_toman` versus waiting for the next crawl.
+- [x] D2 splits: resistor `tht`/`axial`, generic `SMD` to the family's specific package, `LQFP`/`TQFP`, module hyphen (word-order keys deliberately not done).
+- [x] D3 voltage versions: `LM2575/76/96`, `AMS1117`, `LM1117`; `chip_identity` takes the title.
+- [x] D1 non-part keys: Option A spec tokens, plus Option B series table if approved.
+- [x] Scratch rebuild and the acceptance matrix (spec section 6); results into `docs/MATCHING.md`.
+- [x] Hand check of the final snapshot candidate (groupings and duplicates): `docs/reports/2026-12-19-final-snapshot-check.md`.
+- [x] Independent verifier run 5 on commit `5d0072c`: conditional FAIL (F1 relay suffix voltage, F2 dedupe blended original and copy); both fixed with tests that fail without the fix, 1,148 tests pass with the rebuilt candidate. Other findings (F3 giga pack, F4 SMD guess, F5 shorthand) recorded in `docs/reports/2026-12-19-final-snapshot-check.md`. Narrow re-check on `d508f67`: PASS (1,148 tests; F2 removed rows all match the kept row's authenticity; one low residual: `SRD-12VDC-SL-C` with the voltage in the middle of the model name is still split from its titled twin, 1+1 offers).
+- [x] Full hand check of every multi-offer group (13,337 groups, reviewer agents) and the rules it led to; verifier run 6 on those rules: FAIL on four false-split families (CH340, model-code amps, plus pin counts, marketing ratings), fixed in `6af7f32`; narrow re-check: PASS (1,176 tests, 29 of 30 sampled splits correct, 1 ambiguous).
+- [x] Third round after the owner asked for the remaining flagged groups to be fixed first: new rules for special capacitors, variant words, relay families, headers, cables, display sizes and LED rings; reviewers found 26 false splits in 107 changed pages and the noisy classes (amplifier wattage, mono/stereo, NPN/PNP, body material, dual-port from the Persian word for double) were removed. **Decision recorded:** this deliberately accepts that amplifier modules of one chip with different power share a page again, and removes the test test_amplifier_modules_of_one_chip_differ_by_power_and_channels together with the feature it pinned (not to hide a failure). Verifier runs 7: FAIL on four false-split families, fixed in 5683c82; narrow re-check: PASS (1,202 tests, evaluation unchanged, 36 of 40 sampled splits correct, 4 questionable, 0 definite false). 389 of 654 traceable flagged wrong-merge pages changed, 265 untouched (report).
+- [x] Third snapshot committed (LFS) after that round; merged locally into `feat/excel-bom-import` on the owner's earlier instruction "Yes, merge locally"; local API restarted. No push, no production deploy: those need a further explicit go-ahead.
+- [ ] `REVIEW.md` walk; merge only on the owner's instruction; snapshot release is a separate owner decision.
+
+## 3. Verification Gate (Verifier Agent)
+
+Implementation notes: the rules deviate from the spec in the ways listed in spec section 10 (D6 guard nouns narrowed; corpus-aware module hyphen merge; a specific case in the title beats a generic `SMD` field; `S` = TO-263; LQFP/TQFP one key). Owner decisions are the defaults of spec section 9. No rebuild or commit of `data/parts.db`, no push, no merge.
+
+Run 1, commit `f7ee10c`, verifier agent: **FAIL (narrow)**. Rebuild from the committed snapshot copy (sha256 `5bef05fb…bdcd`, never written), `scripts/rederive_pack_qty.py --apply` (85 offers), `partscan.matching.build`, `partscan.search.index`: all exit 0. Evaluation identical to the implementer's: dev 5 wrong merges (0.977 / 0.970), held-out 1, Torob titles 10 (0.971 / 0.923). Audit: copy dearer 6, mixed package 4, outlier 1. `git diff 5d38f95..HEAD -- data/eval` empty; `tests/test_matching_grouping.py` unchanged. Pytest: targeted 355 passed; full suite with the rebuilt copy as `data/parts.db` 1045 passed (the file was restored, sha256 `5bef05fb…bdcd`). Findings (all PRODUCT_FAILURE unless noted): F1 RPM decimals truncated (7.5 read as 5); F2 `thermistor ntc 10kΩ` had no Persian label (L4); F3 thermistor key merged sizes and waterproof probes (L2); F4 `_pick_mpn` preferred `LM2596` over a module's own model (`HW411`) and put two new wrong merges into `module:LM2596 BUCK CONVERTER`; F5 generic `SMD` guessed SOIC for `LM317`; F6 gear motors of one speed and different voltage merged; F7 spec section 6 thresholds not met (acceptance); F8 plan and spec still DRAFT at HEAD (process); F9 residual spec tokens (`4KG.CM`, `6P4C`, `G5V-1` relays merged); F10 old keys return an English 404 (pre-existing gap, not this change).
+
+Fixes after run 1 (see spec section 10): thermistors keep title keys; `_VOLTAGE_RULES` separate from `_CHIP_RULES`; D2b denominator includes all specific SMD cases; motor key carries decimal RPM and stated voltage; `G5V-1` relay series; `4KG.CM`, `6P4C` spec tokens; this plan and the spec committed with the authorization.
+
+Run 2, commit `0da0335`, verifier agent: **FAIL (narrow)**. Rebuild and numbers reproduce the implementer's (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923, audit copy dearer 6 / mixed package 4 / outlier 1, 3,712 offers moved in 1,334 old keys); targeted pytest `362 passed`; full suite with the rebuilt copy `1052 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `git diff 5d38f95..HEAD -- data/eval` and `-- tests/test_matching_grouping.py` empty; 214 moved offers read by hand, 0 wrong; F1 to F6 and F9 confirmed fixed. Findings: V2-1 (medium, latent) the relay spec read `5V` from the model `G5V-1` when the title put the model first; V2-2 (low) shared voltage table (`AMS1117 12V`); V2-3 (low) `chip:BD140:TO-220` kept by roboeq's own package field; V2-4 (low) 5 package-less titles guessed SOIC after the SMD move inflated the count; V2-5 (tooling) two cause labels in `grouping_keymove.py`.
+
+Fixes after run 2 (spec section 10): family token stripped before the series spec; per-family voltage versions; package counts taken before the generic `SMD` move; V2-3 and V2-5 recorded as known gaps. New tests fail on `0da0335` and pass after (5 failed, 144 passed on the old code).
+
+Run 3, commit `1b4aad0`, verifier agent: **FAIL (narrow)**. Numbers reproduce (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923, audit copy dearer 6 / mixed package 4 / outlier 1 / pack sizes mixed 258, Torob cards 45 wrong merges of 513 with precision 0.889 and recall 0.929, 3,691 offers moved in 1,321 old keys); targeted pytest `369 passed`; full suite with the rebuilt copy `1059 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `git diff 5d38f95..HEAD -- data/eval` and `-- tests/test_matching_grouping.py` empty; two new test files only, 0 lines deleted; about 150 offers read plus all 277 D1B, 201 D3 and 142 D2b offers, 0 wrong except V3-2. Findings: V3-1 (medium, latent) relay contact rating read as coil voltage; V3-2 (low, 1 offer) PIC16F1829 `SS` merged into SOIC; V3-3 display font and terminal height read as the spec (latent); V3-4 `6-12V` picked as part number (latent); V3-5 stale doc sentences; V3-6 tooling (my invocation). Pre-existing siblings not in the series table (`25GA-370`, `KSD-9700`, `HLS6-4100H`) noted as non-blocking.
+
+Fixes after run 3 (spec section 10): coil-voltage set, SSOP/`SS` guard on the SMD move, font and pitch guards, `6-12V` token, stale text corrected. The new tests fail on `1b4aad0` (7 failed, 149 passed on the old code) and pass after.
+
+Run 4, commit `7ccc13d`, verifier agent: **FAIL (narrow, latent only)**. Reproduced exactly: rederive 85 offers, 32,294 parts, evaluation JSON byte-identical to the committed one (dev 4 wrong merges 0.981 / 0.970, held-out 1, Torob titles 10 with recall 0.923), audit 6 / 4 / 1 / 258, Torob cards 45 of 513 merged (0.889 / 0.929), keymove 3,701 offers in 1,327 old keys; targeted pytest `376 passed`; full suite with the rebuilt copy `1066 passed` (`data/parts.db` restored, sha256 `5bef05fb…bdcd`); `data/eval` and `tests/test_matching_grouping.py` diffs empty; 192 new-seed moves, all 235 D4 moves and the 12 offers that differ from `1b4aad0` read, 0 wrong; run-3 findings V3-1, V3-4 closed, V3-2 closed for the live offer. Remaining findings, all latent (0 real offers): V4-1 the MSOP claim in the spec was not true of the regex; V4-2 pitch regex had no left boundary; V4-3 stale "130 titles"; V4-4 Latin unit words in new key names (L4 observation); V4-5 to V4-8 contrived titles. The verifier judged nothing remaining to be blocking for the snapshot rebuild.
+
+Fixes after run 4 (spec section 10): MSOP, VSSOP and QSOP join the SSOP guard; the pitch needs a left boundary; the test count corrected. The rebuild on the snapshot is identical before and after these three fixes (the cases are latent). **No fifth independent run was done**; the fixes are pinned by tests (`382 passed` in the three matching files) and the full suite passed again. Status therefore stays `IN_PROGRESS`, not `VERIFIED`: the last independent verdict on record is FAIL (narrow, latent, judged non-blocking), and the owner decides whether to accept it, to ask for a run 5, or to take the open latent items (spec section 10) into a follow-up.
+
+Owner decision (chat of 2026-12-19, answering "Accept the last verifier verdict and take the open items later?"): **"Accept"**. Recorded as: the run 4 verdict (FAIL, latent items only, judged non-blocking) is accepted, and the open latent items go to a follow-up intent. No fifth run. The status stays `IN_PROGRESS`, not `VERIFIED`, because no independent run passed; nothing is merged, pushed or rebuilt. The owner's answer did not separately name the spec section 6 thresholds or the saved-link churn below, so they are listed as open for the owner.
+
+After run 4 and the owner's acceptance, the owner asked for the new crawl (run 2026-12-19) to be added to the product and the grouping hand-checked. A provisional build on a scratch copy found and fixed defects specific to the new data (ickala shorthand resistors, standards and cable types read as chips, `A60KTYZ` motors, more relay models); see `docs/reports/2026-12-19-new-crawl-grouping-check.md`. **Those changes have had no independent verifier run.** Skytech is still crawling, so no snapshot was committed, pushed or deployed.
+
+Owner instructions after run 4 (chat of 2026-12-19): wait for skytech to finish before publishing; then hand-check everything for grouping and duplicates (wrong merges, wrong splits, the same product in several groups or offered twice) on the final build before any release. Crawl status at 18:35: ickala, giga, eca and roboeq finished cleanly; skytech about 2 hours from done for seven shards, `skytech-s7` finished (complete, no products above id 29,033; see `docs/reports/2026-12-19-new-crawl-grouping-check.md`).
+
+Owner waivers wanted (not separately answered): spec section 6 thresholds not met (audit copy dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups); the open latent items above; the 698 resistor `axial` to `tht` key renames and the 1,271 old keys that no longer exist (saved links).
+
+Owner waivers wanted for F7 (spec section 10): audit copy-dearer 6 against 5; non-part chip groups 212 against under 100; word-order variants of `unknown:` keys 263 groups.
+
+---
+
 # Snapshot release 2 (ESP32, 1N4007, BOM upload merged) — Implementation Plan
 
 - **Branch**: `chore/data-snapshot-showcase` (from `feat/excel-bom-import` at `9c56825`)

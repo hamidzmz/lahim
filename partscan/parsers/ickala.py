@@ -100,6 +100,15 @@ def _datasheet(sel: Selector) -> str:
     return ""
 
 
+_HEADING_PREFIX = re.compile(r"^\s*مشخصات،?\s*دیتاشیت،?\s*قیمت\s*و\s*خرید\s*")
+
+
+def _heading_title(sel: Selector) -> str:
+    """Title of the few pages that carry no JSON-LD name: the page heading without the shop's boilerplate prefix."""
+    heading = clean_text(sel.css("h1::text").get()) or clean_text(sel.xpath("//meta[@property='og:title']/@content").get())
+    return clean_text(_HEADING_PREFIX.sub("", heading))
+
+
 def parse_product(url: str, body: bytes | str) -> list[Offer]:
     html = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
     sel = Selector(text=html)
@@ -109,7 +118,7 @@ def parse_product(url: str, body: bytes | str) -> list[Offer]:
     if not ld and _js_var(html, "id_product") is None:
         return []
 
-    title = clean_text(ld.get("name")) or clean_text(_js_var(html, "productName"))
+    title = clean_text(ld.get("name")) or clean_text(_js_var(html, "productName")) or _heading_title(sel)
     sku = clean_text(ld.get("sku") or _js_var(html, "productReference"))
     offers = ld.get("offers") or {}
 
