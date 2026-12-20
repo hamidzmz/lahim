@@ -28,7 +28,7 @@ Torob figures come from the saved measurements in `data/eval` and `data/torob_ba
 | Scene | Claim | Value now | The script says | Status | Source |
 |---|---|---|---|---|---|
 | 0:30 why this market | Prices on the home page line | 103,313 from 7 shops | 103,313 from 7 shops | OK | `GET /api/stats` |
-| 3:50 proof | Parts (groups) in the snapshot | 56,585 | 56,585 | OK | `GET /api/stats` |
+| 3:50 proof | Parts (groups) in the snapshot | 56,682 | 56,682 | OK | `GET /api/stats` |
 | 3:50 proof | Last crawl date shown on the site | 2026-12-19 | 2026-12-19 | OK | `GET /api/stats` |
 | 1:00 search and part page | Search IRF3205: top group | chip:IRF3205:TO-220 (22 offers) | chip:IRF3205:TO-220 | OK | `GET /api/search?q=IRF3205` |
 | 1:00 search and part page | IRF3205 TO-220 cheapest original / cheapest copy (toman, per piece) | 104208 / 54200 | 104208 / 54200 | OK | `same result` |
