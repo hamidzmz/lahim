@@ -49,3 +49,11 @@ Non-goals: no new header menu on phones (a locked-shell change), no change to th
 ## 6. Evidence Plan
 
 Production build, `tsc`, lint, vitest, the audit at five viewports, before and after screenshots in `artifacts/qa/`, an independent verifier run, and a post-deploy check of the live site at the same widths.
+
+---
+
+## 7. Follow-up of the same day: phone redesign of two components
+
+Authorization evidence: chat of 2026-12-22, with a phone screenshot of the quantity calculator: "these are so bad on some parts you should fix that", "this is on mobile view", "maybe you should change the design entirely for the mobile about these components", then "proceed based on the best practices about this".
+
+Scope: below their breakpoint, the rows of the quantity calculator (`quantity-calculator.tsx`) and of the offers list (`offers-table.tsx`) become small cards (shop and badge, note or terms, price, full-width buy button). Same data, same order, same tokens; the table from 1024 px and the one-line calculator row from 32 rem of card width are unchanged. The audit selector for calculator rows moved from `ol.divide-y li` to `ol[data-quote-list] li`. Report: `docs/reports/2026-12-22-responsive.md`.

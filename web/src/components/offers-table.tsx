@@ -14,7 +14,7 @@ import { PartImage } from "./part-image";
 type Filter = "all" | AuthBand;
 type Sort = "price" | "stock" | "shop";
 
-/** Every offer for one part. Rows on phones, a table from the sm breakpoint; same data, same order. */
+/** Every offer for one part. Cards below 1024 px, a table from 1024 px; same data, same order. */
 export function OffersTable({ offers, partDatasheet }: { offers: Offer[]; partDatasheet?: string }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("price");
@@ -123,29 +123,31 @@ export function OffersTable({ offers, partDatasheet }: { offers: Offer[]; partDa
 function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boolean; partDatasheet?: string }) {
   const shop = SHOP_NAMES[o.shop] ?? o.shop;
   const breaks = o.price_breaks.filter((b) => b.min_qty > 1);
+  // Below 1024 px a row is a small card (shop and badge; price and order terms; stock; buttons), laid out on a two
+  // column grid whose placement is spelled out per cell. From 1024 px it is a table row.
   return (
-    <tr className={`grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 border-t border-line p-3 first:border-t-0 lg:table-row lg:p-0 ${o.in_stock ? "" : "bg-ground/60"}`}>
-      <td className="lg:px-4 lg:py-3">
+    <tr className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 border-t border-line p-3.5 first:border-t-0 lg:table-row lg:p-0 ${o.in_stock ? "" : "bg-ground/60"}`}>
+      <td className="col-start-1 row-start-1 lg:px-4 lg:py-3">
         <div className="flex items-center gap-3">
         <span className="hidden lg:block"><PartImage src={o.image_url} size="sm" /></span>
         <div className="min-w-0">
         <div className="font-bold text-ink">{shop}</div>
         {o.seller && <div className="text-xs text-ink-3">فروشنده: {o.seller}</div>}
-        <div className="mt-0.5 line-clamp-1 max-w-[34ch] text-xs text-ink-3" title={o.title}>
+        <div className="mt-0.5 line-clamp-2 text-xs leading-5 text-ink-3 lg:line-clamp-1 lg:max-w-[34ch]" title={o.title}>
           {o.title}
         </div>
         </div>
         </div>
       </td>
-      <td className="row-start-2 lg:row-auto lg:px-3 lg:py-3">
+      <td className="col-start-2 row-start-1 lg:px-3 lg:py-3">
         <AuthBadge authenticity={o.authenticity} />
       </td>
-      <td className="col-start-2 row-start-1 text-end lg:col-auto lg:row-auto lg:px-3 lg:py-3 lg:text-start">
+      <td className="col-start-1 row-start-2 lg:px-3 lg:py-3">
         {o.unit_price_toman == null ? (
           <span className="text-ink-3">بدون قیمت</span>
         ) : o.price_flag ? (
-          <span className="flex flex-col items-end lg:items-start">
-            <s className="num font-bold text-flag decoration-2">{formatToman(o.unit_price_toman)}</s>
+          <span className="flex flex-col items-start">
+            <s className="num text-lg font-bold text-flag decoration-2 lg:text-base">{formatToman(o.unit_price_toman)}</s>
             <span className="flex items-center gap-1 text-xs font-semibold text-flag">
               <TriangleAlert className="size-3.5" aria-hidden />
               {o.price_flag === "too_low" ? "قیمت مشکوک" : "قیمت غیرعادی"}
@@ -153,11 +155,11 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
             <span className="sr-only">{PRICE_FLAG_TEXT[o.price_flag]}</span>
           </span>
         ) : (
-          <span className="flex flex-col items-end lg:items-start">
-            <span className="num text-base font-extrabold text-ink">
-              {formatToman(o.unit_price_toman)}
+          <span className="flex flex-col items-start">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="num text-lg font-extrabold leading-6 text-ink lg:text-base">{formatToman(o.unit_price_toman)}</span>
+              {best && <span className="rounded-[4px] bg-brand px-1.5 text-xs font-bold leading-5 text-white">ارزان‌ترین</span>}
             </span>
-            {best && <span className="rounded-[4px] bg-brand px-1.5 text-xs font-bold leading-5 text-white">ارزان‌ترین</span>}
             {breaks.length > 0 && (
               <span className="text-xs text-ink-3">
                 از {toFaDigits(breaks[0].min_qty)} عدد: <span className="num">{formatToman(breaks[0].unit_price_toman)}</span>
@@ -166,15 +168,15 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
           </span>
         )}
       </td>
-      <td className="row-start-2 text-xs text-ink-2 lg:row-auto lg:px-3 lg:py-3 lg:text-sm">
+      <td className="col-start-2 row-start-2 text-end text-xs leading-5 text-ink-2 lg:px-3 lg:py-3 lg:text-start lg:text-sm">
         {o.pack_qty > 1 && <div>بستهٔ {toFaDigits(o.pack_qty)} عددی</div>}
         <div>{o.min_qty > 1 ? `حداقل ${toFaDigits(o.min_qty)} عدد` : "تک‌فروشی"}</div>
       </td>
-      <td className="col-start-2 row-start-2 text-end text-xs text-ink-2 lg:col-auto lg:row-auto lg:px-3 lg:py-3 lg:text-start lg:text-sm">
-        {o.in_stock ? (o.stock_qty != null ? `${toFaDigits(o.stock_qty)} عدد` : "موجود") : "ناموجود"}
-        <div className="text-xs text-ink-3">{formatAgo(o.fetched_at)}</div>
+      <td className="col-span-2 row-start-3 flex flex-wrap items-center gap-x-2 text-xs text-ink-2 lg:table-cell lg:px-3 lg:py-3 lg:text-sm">
+        <span>{o.in_stock ? (o.stock_qty != null ? `${toFaDigits(o.stock_qty)} عدد موجود` : "موجود") : "ناموجود"}</span>
+        <span className="text-ink-3 lg:block">{formatAgo(o.fetched_at)}</span>
       </td>
-      <td className="col-span-2 lg:px-4 lg:py-3">
+      <td className="col-span-2 row-start-4 lg:px-4 lg:py-3">
         {/* The layout lives in this wrapper, not on the cell: a table cell ignores flex and gap. In RTL,
             justify-end puts the buy button on the left edge of every row, so the column lines up. */}
         <div className="flex items-center justify-end gap-2">

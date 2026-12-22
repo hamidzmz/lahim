@@ -559,7 +559,7 @@ async function main() {
         g.rows > 0 && g.noLink === 0 && g.tightGap === 0 && g.unequalHeight === 0 && g.overlap === 0 && g.small === 0 && (!wide || (g.buyLeftEdges === 1 && g.buyWidths === 1)), g);
     }
     await setVp(VIEWPORTS[2]);
-    const calc = await c.ev(`(()=>{const li=[...document.querySelectorAll('ol.divide-y li')];return {rows:li.length,withLink:li.filter(x=>x.querySelector('a[data-offer-link]')).length}})()`);
+    const calc = await c.ev(`(()=>{const li=[...document.querySelectorAll('ol[data-quote-list] li')];return {rows:li.length,withLink:li.filter(x=>x.querySelector('a[data-offer-link]')).length}})()`);
     check("Every quantity-calculator row links to the shop's page", calc.rows > 0 && calc.rows === calc.withLink, calc);
 
     // Price spread chart: lanes per class, one tab stop, 24px targets, arrow keys, readout, Escape.
