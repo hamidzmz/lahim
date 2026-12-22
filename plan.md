@@ -4,6 +4,34 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Responsive layout on every screen width — Implementation Plan
+
+- **Branch**: `fix/responsive-layout` (cut from `main` at `3218572`)
+- **Intent Record**: `docs/intent/2026-12-22-responsive-layout.md`
+- **Spec**: not separate; the intent record carries the scope (web layout only, no contract change)
+- **Status**: IN_PROGRESS
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-22
+- **Authorization Evidence**: chat of 2026-12-22 (quoted in the intent record)
+
+## 1. Scope
+
+`web/src` layout classes only, plus `scripts/ui-ux-audit.mjs`. No API, data, token or shell change.
+
+## 2. Steps
+
+- [x] Reproduce on the live site: 130 page-width pairs (10 routes x 13 widths) and 24 screenshots, saved in `artifacts/qa/responsive-before-2026-12-22/`
+- [x] Fix: result rows by list width, offers and shops tables as cards below 1024 px, part-number cap, footer grid, card footer wrap, titles on clipped text
+- [x] Audit script: viewports 320 and 1024 px, route `/search?q=ESP32&in_stock=1`, row-overlap check; stale fixture `chip:LM2596S-ADJ:SMD` (the key no longer exists since the 2026-12-20 grouping) replaced by `chip:555:DIP`
+- [x] Own run: `tsc --noEmit` clean, `npm run lint` clean, `npm test` 20 passed, `npm run build` exit 0, audit 180 checks, 0 failed, 18 warnings (shop-title Latin digits, a dead shop image)
+- [ ] Independent verifier run
+- [ ] PR, merge, deploy through `deploy/deploy.sh`, live check at the same widths
+
+## 3. Verification Gate
+
+pending (the verifier has not run).
+---
+
 # Hand check of the still-mixed part pages and rules for the stated families — Implementation Plan
 
 - **Branch**: `fix/flagged-mixed-groups` (cut from `feat/excel-bom-import` at `bc79282`); merged as PR #10, merge commit `6709fc3`; deployed 2026-12-20 (see the production deploy entry)

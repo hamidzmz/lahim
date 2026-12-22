@@ -155,7 +155,7 @@ export default async function Home() {
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <span className="min-w-0">
-                        <span className="line-clamp-2 font-bold leading-6 text-ink">{c.name}</span>
+                        <span className="line-clamp-2 font-bold leading-6 text-ink [overflow-wrap:anywhere]" title={c.name}>{c.name}</span>
                         <span className="block text-xs text-ink-3">
                           <span className="num">{toFaDigits(c.in_stock)}</span> قطعهٔ موجود
                         </span>
