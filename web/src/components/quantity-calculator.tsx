@@ -73,30 +73,36 @@ export function QuantityCalculator({
       {top.length === 0 ? (
         <p className="mt-3 text-sm text-ink-2">برای این تعداد هیچ فروشگاهی موجودی کافی ندارد.</p>
       ) : (
-        <ol className="mt-3 divide-y divide-line">
+        // Rows follow the width of this card, not the screen. Narrow (a phone): each shop is its own small card, top to
+        // bottom: rank + shop + badge, the note, then the total with the per-piece price beside a full-width buy button.
+        // From 32 rem it is one plain line: rank, shop and note, total, button.
+        <ol data-quote-list="" aria-label="قیمت در فروشگاه‌ها" className="@container mt-3 flex flex-col gap-2.5 @lg:gap-0 @lg:divide-y @lg:divide-line">
           {top.map((q, i) => {
             return (
-              <li key={`${q.offer.url}-${q.offer.seller}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
-                <span className={`num flex size-6 items-center justify-center rounded-full text-xs font-bold ${i === 0 ? "bg-brand text-white" : "bg-ground text-ink-2"}`}>
+              <li
+                key={`${q.offer.url}-${q.offer.seller}`}
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 rounded-[var(--radius-control)] border border-line bg-ground/50 p-3 @lg:grid-cols-[auto_minmax(0,1fr)_auto_auto] @lg:rounded-none @lg:border-0 @lg:bg-transparent @lg:px-0 @lg:py-2.5"
+              >
+                <span className={`num flex size-7 items-center justify-center rounded-full text-xs font-bold @lg:size-6 ${i === 0 ? "bg-brand text-white" : "bg-label text-ink-2 ring-1 ring-line @lg:bg-ground @lg:ring-0"}`}>
                   {toFaDigits(i + 1)}
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="font-bold text-ink">{SHOP_NAMES[q.offer.shop] ?? q.offer.shop}</span>
-                  {q.offer.seller && <span className="text-xs text-ink-3"> · {q.offer.seller}</span>}
-                  <span className="ms-2 align-middle">
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-bold text-ink">{SHOP_NAMES[q.offer.shop] ?? q.offer.shop}</span>
+                    {q.offer.seller && <span className="text-xs text-ink-3">· {q.offer.seller}</span>}
                     <AuthBadge authenticity={q.offer.authenticity} />
                   </span>
-                  <span className="block text-xs text-ink-3">
-                    {notes(q, qty)}
-                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-ink-3">{notes(q, qty)}</span>
                 </span>
-                <span className="text-end">
-                  <span className="num block font-extrabold text-ink">{formatToman(q.total)}</span>
-                  <span className="text-xs text-ink-3">
-                    هر عدد <span className="num">{formatToman(q.unitPrice)}</span>
+                <span className="col-span-2 flex flex-col gap-2.5 @lg:contents">
+                  <span className="flex items-baseline justify-between gap-3 @lg:block @lg:text-end">
+                    <span className="num text-lg font-extrabold leading-6 text-ink @lg:block @lg:text-base">{formatToman(q.total)}</span>
+                    <span className="whitespace-nowrap text-xs text-ink-3 @lg:block">
+                      هر عدد <span className="num">{formatToman(q.unitPrice)}</span>
+                    </span>
                   </span>
+                  <OfferLink offer={q.offer} className="!w-full @lg:!w-28" />
                 </span>
-                <OfferLink offer={q.offer} />
               </li>
             );
           })}
