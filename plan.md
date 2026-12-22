@@ -4,6 +4,48 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 
 ---
 
+# Part page density, search rows at 1024 px, Latin value alignment — Implementation Plan
+
+- **Branch**: `fix/part-page-density` (cut from `main` at `71592f8`)
+- **Intent Record**: `docs/intent/2026-12-22-part-page-density.md`
+- **Spec**: not separate; the intent record carries the scope (web layout and one list merge, no contract change)
+- **Review that led here**: `docs/reports/2026-12-22-responsive/second-opinion-review.md` (items 1 to 5)
+- **Status**: VERIFIED (verifier verdict CONDITIONAL, findings fixed; not committed)
+- **Authorized-By**: the Product Owner (the user)
+- **Authorization-Date**: 2026-12-22
+- **Authorization Evidence**: chat of 2026-12-22, "Yes, do 1 to 5"; for the commit, push, merge and deploy, the owner's answer "yes carry on with that go ahead" to my proposal (commit, push, PR, merge into `main`, deploy with `deploy/deploy.sh`, live check)
+
+## 1. Scope
+
+`web/src` components and the part page, plus `scripts/ui-ux-audit.mjs`. No API, data, token or shell change.
+
+## 2. Steps
+
+- [x] Merge the quantity calculator into the offers list (stepper, presets on phones too, add N to my list, totals per quantity through `quote()`); `quantity-calculator.tsx` removed
+- [x] Compact offer rows: two lines below 44 rem, one line from a 44 rem table width, table from 1024 px; the phone buy button is 6 rem, the datasheet button is icon-only below 1024 px; "قیمت ۳ روز پیش" instead of a bare age on phones; stock counts through `formatNumber`
+- [x] Part page order: offers right after the price decision, then the price spread
+- [x] Search rows one line from a 40 rem list width (20 rem price strip); `PartName oneLine` keeps the name on one line at every width
+- [x] `ltr text-start` to `ltr text-right` in the part facts, the facet panel and the shops cards
+- [x] Audit script: calculator-row check replaced by "Quantity 10 shows totals in the offers list and sorts by them"
+- [x] Own run (local build, API on :8000, web on :3001): `npx tsc --noEmit` exit 0, `npm run lint` exit 0, `npm test` 20 passed, `npm run build` exit 0. Audit run 1: `Checks: 180 Passed: 161 Warnings: 18 Failed: 1` (facet option click, `lastClickHit=SPAN`; the same click works by hand, navigation in 250 ms); run 2 on the same build: `Checks: 180 Passed: 162 Warnings: 18 Failed: 0` (flaky, both logs in `artifacts/`); final build after the last wording fix: `Checks: 180 Passed: 162 Warnings: 18 Failed: 0`. Measurements (same-origin iframe sweep, 7 routes x 10 widths, 320 to 1920 px): no sideways page scroll; part page offers heading at y = 1170 px at 390 (live before: 3043); offer rows 122 to 139 px at 390 (live: 189 to 231), about 72 px at 768 and 900 (live: 209 to 231); search rows one line at 768 and 1024 (106 to 123 px; at a 1024x1024 viewport 5 full rows above the fold against 3 to 4 live, 166 px rows; at 1024x768 the verifier measured 3 full rows of 124 px). Screenshots: `artifacts/qa/part-density-2026-12-22/`
+- [x] Independent verifier run (section 3); findings F1 to F4 fixed, own re-check below
+
+## 3. Verification Gate
+
+Run 1, uncommitted working tree on `fix/part-page-density` (base `71592f8`), verifier agent (its first attempt stopped on an API authentication error and was resumed): **CONDITIONAL**, 2 PRODUCT_FAILURE (both low), 0 TEST_FAILURE, 0 HARNESS_FAILURE, 0 INFRA_FAILURE, 2 TOOLING_ARTIFACT (Playwright browser locked by another session, a heredoc quoting error). `.venv/Scripts/python -m pytest -q` exit 0, `1242 passed, 1 warning in 136.64s`; `npm run lint` exit 0; `npx tsc --noEmit` exit 0; `npm test` 20 passed; `npm run build` exit 0; `node scripts/ui-ux-audit.mjs` exit 0 with `Checks: 180   Passed: 162   Warnings: 18   Failed: 0`. L2: at qty 50 on `/part/chip%3A555%3ADIP` the verifier ran `quote.ts` on the 29 API offers and compared with the 25 rendered in-stock rows: 0 mismatches in order, total or per-piece price; "ارزان‌ترین" on row 0 only; 0 flagged rows with a total or the cheapest mark; out-of-stock rows show no total. L4: Latin facts aligned with their labels at 390 (`DIP` right edge 190 = label 190, `555` 357 = 357). L10: no control under 44 px in the offers section at 390; four full rows at 390x844 on IRF3205; no sideways scroll at 320/390/768/1024/1440 on the part and search routes; offers table 972 px in a 974 px card at 1024. Screenshots: `artifacts/qa/part-density-verifier-2026-12-22/`.
+
+Findings and what was done:
+1. F1 (low, docs) "5 full rows at 1024" did not state the viewport height; the verifier measured 3 at 1024x768. Fixed: the step now says 5 at 1024x1024 and quotes the verifier's 3 at 1024x768.
+2. F2 (low, PRODUCT_FAILURE, accessibility) the quantity input's `aria-label="تعداد"` did not contain the visible label "تعداد مورد نیاز" (WCAG 2.5.3). Fixed: the visible label is now "تعداد", the same as the accessible name (the audit selects the input by that name).
+3. F3 (low, PRODUCT_FAILURE, cosmetic) at 1024 the stock column wrapped word by word (rows 90 to 125 px). Fixed: the datasheet button is icon-only up to 1280 px and the stock count and age do not wrap; own measurement at 1024: stock column 141 px, rows 76 to 114 px, table not wider than its card.
+4. F4 (low, test gap) the new audit check only looked for "هر عدد" in the first row. Fixed: it now parses the totals of every row that can fill the order and asserts they are in ascending order, that "ارزان‌ترین" is on the first row only, and that no flagged row has a total or the mark.
+5. F5 (info) ESP32 with the in-stock chip shows 3 full rows at 390x844; below 40 rem the row layout is unchanged by this diff (known limit, report of 2026-12-22).
+6. S5: no separate spec (the intent record carries the scope); the intent record and the review are untracked until the owner asks for a commit.
+
+Own re-check after the fixes (rebuilt tree): `tsc` and lint exit 0, `npm test` 20 passed, `npm run build` exit 0. Audit run A: `Checks: 180 Passed: 161 Warnings: 18 Failed: 1`, the facet-option click (`lastClickHit=SPAN.min-w-0 flex-1 truncate`, a category item, not touched by this change; the same click by hand navigates in 250 ms). Run B: the local web server died mid-run when the agent session restarted (pages did not load), INFRA_FAILURE. Run C, server and audit in one process: `Checks: 180   Passed: 162   Warnings: 18   Failed: 0`. The facet-click check failed in 2 of 6 audit runs on this branch, always the same step; I classify it as a HARNESS_FAILURE (the click probably lands before hydration). Logs in `artifacts/audit-density*.log`. These fixes were re-checked by me only, not by a second verifier run.
+
+---
+
 # Responsive layout on every screen width — Implementation Plan
 
 - **Branch**: `fix/responsive-layout` (cut from `main` at `3218572`)

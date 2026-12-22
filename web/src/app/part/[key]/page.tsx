@@ -11,7 +11,6 @@ import { PartCard } from "@/components/part-card";
 import { PartName } from "@/components/part-name";
 import { PriceField } from "@/components/price-field";
 import { PriceSpread } from "@/components/price-spread";
-import { QuantityCalculator } from "@/components/quantity-calculator";
 import { SiteHeader } from "@/components/site-header";
 import { ApiError, getPart, partHref, type Offer, type PartDetail } from "@/lib/api";
 import { formatDate, toFaDigits } from "@/lib/format";
@@ -186,12 +185,12 @@ export default async function PartPage({ params, searchParams }: { params: Param
           </div>
         </section>
 
-        <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
-          <QuantityCalculator offers={part.offers} part={listItem} />
+        {/* The full list comes right after the price decision; the spread summarises it below. */}
+        <OffersTable offers={part.offers} partDatasheet={datasheet} part={listItem} />
+
+        <div className="mt-8">
           <PriceSpread offers={part.offers} />
         </div>
-
-        <OffersTable offers={part.offers} partDatasheet={datasheet} />
 
         {(part.related ?? []).length > 0 && (
           <section aria-labelledby="related-h" className="mt-10">
@@ -222,7 +221,7 @@ function Fact({ label, value, ltr = false }: { label: string; value: string; ltr
   return (
     <div>
       <dt className="text-xs text-ink-3">{label}</dt>
-      <dd className={`mt-0.5 font-bold text-ink ${ltr ? "ltr text-start" : ""}`}>{value}</dd>
+      <dd className={`mt-0.5 font-bold text-ink ${ltr ? "ltr text-right" : ""}`}>{value}</dd>
     </div>
   );
 }

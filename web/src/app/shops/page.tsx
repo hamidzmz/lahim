@@ -73,7 +73,7 @@ export default async function ShopsPage() {
                     <Link href={`/search?shop=${s.shop}&in_stock=1`} className="inline-flex min-h-11 items-center font-bold text-ink transition-colors duration-150 hover:text-brand sm:min-h-0">
                       {SHOP_NAMES[s.shop] ?? s.shop}
                     </Link>
-                    <div className="ltr text-start text-xs text-ink-3">{SITES[s.shop]}</div>
+                    <div className="ltr text-right text-xs text-ink-3">{SITES[s.shop]}</div>
                   </td>
                   <td className="px-3 py-3">
                     <div className="num font-bold text-ink">{formatNumber(s.offers)}</div>

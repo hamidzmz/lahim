@@ -4,7 +4,7 @@
 //            fonts, contrast, Persian digits, console and network errors.
 //   Phase 2  every interactive control exercised for real: header search, category menu, example chips,
 //            sort dropdown, segmented filter, facets, filter sheet, pagination, row -> part -> BackLink,
-//            gallery, add to list, quantity calculator, offers table filters and sort, my list, pasted BOM,
+//            gallery, add to list, quantity totals in the offers list, offers table filters and sort, my list, pasted BOM,
 //            CSV export escaping, keyboard focus, reduced motion.
 // Needs: the API on :8000, a built web app on LAHIM_URL (default http://127.0.0.1:3001), Chrome, Node 22+.
 // No dependency is added: it speaks CDP over the WebSocket built into Node.
@@ -547,20 +547,24 @@ async function main() {
       check("Quantity preset toggles aria-pressed", (await c.ev(`document.querySelectorAll('section button[aria-pressed=true]').length`)) >= 1);
     }
 
-    // Click-out and the row actions: every offer row and every calculator row has one link to the shop's page
+    // Click-out and the row actions: every offer row has one link to the shop's page
     // (new tab, noopener noreferrer), and the row buttons are evenly spaced, equally tall and aligned at every width.
     const geometry = `(()=>{const rows=[...document.querySelectorAll('table tbody tr')];const out=rows.map(r=>{const buy=r.querySelector('a[data-offer-link]');const sheet=[...r.querySelectorAll('a[href^=http]')].find(a=>a!==buy);const b=buy?.getBoundingClientRect();const s=sheet?.getBoundingClientRect();return {buy:!!buy,ok:!!buy&&buy.target==='_blank'&&/noopener/.test(buy.rel)&&/noreferrer/.test(buy.rel)&&/^https?:/.test(buy.href),w:b?Math.round(b.width):0,h:b?Math.round(b.height):0,left:b?Math.round(b.left):0,sheetH:s?Math.round(s.height):null,gap:s&&b?Math.round(Math.min(Math.abs(s.left-b.right),Math.abs(b.left-s.right))):null,overlap:!!(s&&b)&&!(s.right<=b.left||b.right<=s.left)}});return {rows:rows.length,noLink:out.filter(o=>!o.ok).length,withSheet:out.filter(o=>o.sheetH!=null).length,tightGap:out.filter(o=>o.gap!=null&&o.gap<8).length,unequalHeight:out.filter(o=>o.sheetH!=null&&o.sheetH!==o.h).length,overlap:out.filter(o=>o.overlap).length,buyLeftEdges:new Set(out.map(o=>o.left)).size,buyWidths:new Set(out.map(o=>o.w)).size,small:out.filter(o=>o.h<40).length}})()`;
     for (const vp of VIEWPORTS) {
       await setVp(vp);
       await new Promise((r) => setTimeout(r, 400));
       const g = await c.ev(geometry);
-      const wide = vp.width >= 1024; // below the laptop width the rows are stacked cards; on a phone the buy button stretches, so only its spacing and height are checked
+      const wide = vp.width >= 1024; // below the laptop width the rows sit on a grid; their buy buttons are checked for spacing and height
       check(`Offer rows: one click-out link each, 8px+ between buttons, equal heights${wide ? ", aligned column" : ""} (${vp.name ?? vp.width})`,
         g.rows > 0 && g.noLink === 0 && g.tightGap === 0 && g.unequalHeight === 0 && g.overlap === 0 && g.small === 0 && (!wide || (g.buyLeftEdges === 1 && g.buyWidths === 1)), g);
     }
     await setVp(VIEWPORTS[2]);
-    const calc = await c.ev(`(()=>{const li=[...document.querySelectorAll('ol[data-quote-list] li')];return {rows:li.length,withLink:li.filter(x=>x.querySelector('a[data-offer-link]')).length}})()`);
-    check("Every quantity-calculator row links to the shop's page", calc.rows > 0 && calc.rows === calc.withLink, calc);
+    // Quantity and offers are one list: a quantity above 1 turns the price cell into the total for that quantity
+    // (with the per-piece price under it) and the "cheapest" sort into a sort by that total; flagged rows never get one.
+    await click(`[...document.querySelectorAll('[role=group][aria-label="تعدادهای آماده"] button')].find(b=>b.textContent.trim()==='۱۰')`);
+    const tot = await c.ev(`(()=>{const fa=(t)=>Number((t||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g,''));const rows=[...document.querySelectorAll('table tbody tr')];const quoted=rows.filter(r=>!r.querySelector('s')&&r.children[2]&&r.children[2].textContent.includes('هر عدد')&&!r.children[2].textContent.includes('کافی نیست'));const totals=quoted.map(r=>fa(r.children[2].querySelector('.num')?.textContent));return {rows:rows.length,quoted:quoted.length,totals:totals.slice(0,6),sorted:totals.every((t,i)=>i===0||totals[i-1]<=t),cheapestOnFirst:quoted.length>0&&quoted[0]===rows[0]&&rows[0].textContent.includes('ارزان‌ترین'),cheapestCount:rows.filter(r=>r.textContent.includes('ارزان‌ترین')).length,sortLabel:document.querySelector('section[aria-labelledby=offers-h] [role=combobox]')?.textContent.trim(),flaggedWithTotal:rows.filter(r=>r.querySelector('s')&&(r.textContent.includes('ارزان‌ترین')||r.children[2].textContent.includes('هر عدد'))).length,oldCalc:document.querySelectorAll('[data-quote-list]').length}})()`);
+    check("Quantity 10 shows totals in the offers list, sorted by total, cheapest on the first row only", tot.quoted > 0 && tot.sorted && tot.totals[0] > 0 && tot.cheapestOnFirst && tot.cheapestCount === 1 && /۱۰/.test(tot.sortLabel ?? "") && tot.flaggedWithTotal === 0 && tot.oldCalc === 0, tot);
+    await click(`[...document.querySelectorAll('[role=group][aria-label="تعدادهای آماده"] button')].find(b=>b.textContent.trim()==='۱')`);
 
     // Price spread chart: lanes per class, one tab stop, 24px targets, arrow keys, readout, Escape.
     const chart = await c.ev(`(()=>{const s=document.getElementById('spread-h')?.closest('section');if(!s)return null;const b=[...s.querySelectorAll('button')];return {dots:b.length,stops:b.filter(x=>x.tabIndex===0).length,small:b.filter(x=>{const r=x.getBoundingClientRect();return r.width<24||r.height<24}).length,lanes:s.querySelectorAll('[role=group] > div.mb-2').length,noLabel:b.filter(x=>!x.getAttribute('aria-label')).length}})()`);

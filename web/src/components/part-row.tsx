@@ -23,12 +23,12 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
     <li>
       <Link
         href={href}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label @[37.5rem]:p-3 @3xl:grid-cols-[auto_minmax(0,1fr)_minmax(0,24rem)_auto] @3xl:gap-x-4"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label @[37.5rem]:p-3 @[40rem]:grid-cols-[auto_minmax(0,1fr)_minmax(0,20rem)_auto] @[40rem]:gap-x-4"
       >
         <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
         <div className="min-w-0">
-          <div className="flex min-w-0 flex-nowrap items-center gap-x-2 gap-y-1 @3xl:flex-wrap">
+          <div className="flex min-w-0 flex-nowrap items-center gap-x-2 gap-y-1">
             <PartName name={hit.name} form={hit.form} oneLine />
             {hit.form === "chip" && hit.package && (
               <span className="ltr shrink-0 rounded-md border border-line bg-ground px-1.5 text-xs font-bold leading-6 text-ink-2">
@@ -37,7 +37,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
             )}
           </div>
           {/* Captioned field strip, like the fields on a reel label. */}
-          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 @[37.5rem]:gap-y-1 @3xl:mt-2">
+          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 @[37.5rem]:gap-y-1 @[40rem]:mt-2">
             <div className="flex items-baseline gap-1">
               <dt className="sr-only">موجودی</dt>
               <dd>
@@ -69,7 +69,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
           </dl>
         </div>
 
-        <div className="col-span-2 @3xl:col-span-1">
+        <div className="col-span-2 @[40rem]:col-span-1">
           {nothingInStock ? (
             <p className="text-sm text-ink-3">فعلاً در هیچ فروشگاهی موجود نیست.</p>
           ) : (
@@ -82,7 +82,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
         </div>
 
         <ChevronLeft
-          className="hidden size-5 text-ink-3 transition-transform duration-200 group-hover:-translate-x-0.5 @3xl:block"
+          className="hidden size-5 text-ink-3 transition-transform duration-200 group-hover:-translate-x-0.5 @[40rem]:block"
           aria-hidden
         />
       </Link>
