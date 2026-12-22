@@ -98,7 +98,7 @@ export function OffersTable({ offers, partDatasheet }: { offers: Offer[]; partDa
       ) : (
         <div className="mt-3 overflow-hidden rounded-[var(--radius-label)] border border-line bg-label">
           <table className="w-full border-collapse text-sm">
-            <thead className="hidden bg-ground text-xs text-ink-3 sm:table-header-group">
+            <thead className="hidden bg-ground text-xs text-ink-3 lg:table-header-group">
               <tr>
                 <th scope="col" className="px-4 py-2.5 text-start font-semibold">فروشگاه</th>
                 <th scope="col" className="px-3 py-2.5 text-start font-semibold">اصالت</th>
@@ -124,10 +124,10 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
   const shop = SHOP_NAMES[o.shop] ?? o.shop;
   const breaks = o.price_breaks.filter((b) => b.min_qty > 1);
   return (
-    <tr className={`grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 border-t border-line p-3 first:border-t-0 sm:table-row sm:p-0 ${o.in_stock ? "" : "bg-ground/60"}`}>
-      <td className="sm:px-4 sm:py-3">
+    <tr className={`grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 border-t border-line p-3 first:border-t-0 lg:table-row lg:p-0 ${o.in_stock ? "" : "bg-ground/60"}`}>
+      <td className="lg:px-4 lg:py-3">
         <div className="flex items-center gap-3">
-        <span className="hidden sm:block"><PartImage src={o.image_url} size="sm" /></span>
+        <span className="hidden lg:block"><PartImage src={o.image_url} size="sm" /></span>
         <div className="min-w-0">
         <div className="font-bold text-ink">{shop}</div>
         {o.seller && <div className="text-xs text-ink-3">فروشنده: {o.seller}</div>}
@@ -137,14 +137,14 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
         </div>
         </div>
       </td>
-      <td className="row-start-2 sm:row-auto sm:px-3 sm:py-3">
+      <td className="row-start-2 lg:row-auto lg:px-3 lg:py-3">
         <AuthBadge authenticity={o.authenticity} />
       </td>
-      <td className="col-start-2 row-start-1 text-end sm:col-auto sm:row-auto sm:px-3 sm:py-3 sm:text-start">
+      <td className="col-start-2 row-start-1 text-end lg:col-auto lg:row-auto lg:px-3 lg:py-3 lg:text-start">
         {o.unit_price_toman == null ? (
           <span className="text-ink-3">بدون قیمت</span>
         ) : o.price_flag ? (
-          <span className="flex flex-col items-end sm:items-start">
+          <span className="flex flex-col items-end lg:items-start">
             <s className="num font-bold text-flag decoration-2">{formatToman(o.unit_price_toman)}</s>
             <span className="flex items-center gap-1 text-xs font-semibold text-flag">
               <TriangleAlert className="size-3.5" aria-hidden />
@@ -153,7 +153,7 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
             <span className="sr-only">{PRICE_FLAG_TEXT[o.price_flag]}</span>
           </span>
         ) : (
-          <span className="flex flex-col items-end sm:items-start">
+          <span className="flex flex-col items-end lg:items-start">
             <span className="num text-base font-extrabold text-ink">
               {formatToman(o.unit_price_toman)}
             </span>
@@ -166,15 +166,15 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
           </span>
         )}
       </td>
-      <td className="row-start-2 text-xs text-ink-2 sm:row-auto sm:px-3 sm:py-3 sm:text-sm">
+      <td className="row-start-2 text-xs text-ink-2 lg:row-auto lg:px-3 lg:py-3 lg:text-sm">
         {o.pack_qty > 1 && <div>بستهٔ {toFaDigits(o.pack_qty)} عددی</div>}
         <div>{o.min_qty > 1 ? `حداقل ${toFaDigits(o.min_qty)} عدد` : "تک‌فروشی"}</div>
       </td>
-      <td className="col-start-2 row-start-2 text-end text-xs text-ink-2 sm:col-auto sm:row-auto sm:px-3 sm:py-3 sm:text-start sm:text-sm">
+      <td className="col-start-2 row-start-2 text-end text-xs text-ink-2 lg:col-auto lg:row-auto lg:px-3 lg:py-3 lg:text-start lg:text-sm">
         {o.in_stock ? (o.stock_qty != null ? `${toFaDigits(o.stock_qty)} عدد` : "موجود") : "ناموجود"}
         <div className="text-xs text-ink-3">{formatAgo(o.fetched_at)}</div>
       </td>
-      <td className="col-span-2 sm:px-4 sm:py-3">
+      <td className="col-span-2 lg:px-4 lg:py-3">
         {/* The layout lives in this wrapper, not on the cell: a table cell ignores flex and gap. In RTL,
             justify-end puts the buy button on the left edge of every row, so the column lines up. */}
         <div className="flex items-center justify-end gap-2">
@@ -184,7 +184,7 @@ function OfferRow({ offer: o, best, partDatasheet }: { offer: Offer; best: boole
               دیتاشیت
             </a>
           )}
-          <OfferLink offer={o} className="max-sm:flex-1" />
+          <OfferLink offer={o} className="max-lg:flex-1" />
         </div>
       </td>
     </tr>

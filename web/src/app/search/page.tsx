@@ -125,7 +125,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             {result.results.length > 0 ? (
               <>
                 <p className="mt-2.5 text-xs text-ink-3 sm:hidden">قیمت هر عدد به تومان</p>
-                <ol className="mt-1.5 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
+                <ol className="@container mt-1.5 flex flex-col gap-2 sm:mt-4 sm:gap-2.5" aria-label="قطعه‌ها">
                   {result.results.map((hit) => (
                     <PartRow key={hit.part_key} hit={hit} from={searchHref(state)} />
                   ))}

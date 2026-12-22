@@ -25,7 +25,7 @@ export function PartCard({ part }: { part: PartSummary }) {
           <span className="ltr rounded border border-line px-1 text-xs text-ink-3">{part.package}</span>
         )}
       </div>
-      <div className="mt-auto flex items-end justify-between gap-2 border-t border-line pt-2">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 border-t border-line pt-2">
         <span className="shrink-0 whitespace-nowrap text-xs text-ink-3">{toFaDigits(part.in_stock_shops)} فروشگاه</span>
         {head ? (
           <span className="flex flex-col items-end text-xs leading-5 text-ink-3">

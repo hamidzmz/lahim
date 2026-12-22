@@ -11,8 +11,8 @@ export async function SiteFooter() {
   ]);
   return (
     <footer className="mt-12 border-t border-line bg-label">
-      <div className="mx-auto grid max-w-[1360px] gap-8 px-4 py-10 sm:px-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 sm:px-5 md:grid-cols-4 md:gap-x-8">
+        <div className="col-span-2 md:col-span-1">
           <div className="text-lg font-black text-ink">لحیم</div>
           <p className="mt-2 text-sm leading-7 text-ink-2">
             جست‌وجو و مقایسهٔ قیمت قطعات الکترونیکی؛ برای هر قطعه یک صفحه، با قیمت هر عدد و اصل و کپی جدا از هم.
@@ -63,7 +63,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="inline-flex min-h-11 min-w-11 items-center text-sm leading-7 sm:min-h-9 text-ink-2 transition-colors duration-150 hover:text-brand">
+      <Link href={href} className="inline-flex min-h-11 min-w-11 items-center text-sm leading-6 sm:min-h-9 text-ink-2 transition-colors duration-150 hover:text-brand">
         {children}
       </Link>
     </li>

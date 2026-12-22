@@ -34,10 +34,15 @@ const VIEWPORTS = [
   { name: "phone", width: 390, height: 844, mobile: true },
   { name: "tablet", width: 768, height: 1024, mobile: true },
   { name: "desktop", width: 1440, height: 900, mobile: false },
+  // Appended (not inserted) because phase 2 addresses VIEWPORTS[0] and [2]. 320 is the smallest phone, 1024 the laptop width
+  // where the filter sidebar first narrows the result list.
+  { name: "small phone", width: 320, height: 640, mobile: true },
+  { name: "laptop", width: 1024, height: 768, mobile: false },
 ];
 const ROUTES = [
   { path: "/", name: "Home" },
   { path: "/search?q=LM2596", name: "Search results" },
+  { path: "/search?q=ESP32&in_stock=1", name: "Search long names" },
   { path: "/search?category=mcu", name: "Search by category" },
   { path: "/search?q=zzzqqq", name: "Search empty" },
   { path: PART, name: "Part page" },
@@ -166,6 +171,8 @@ true;`;
 const STATIC_AUDIT = `(() => {
   const A = window.__a, vw = innerWidth, out = { path: location.pathname + location.search, vw };
   out.sideways = document.documentElement.scrollWidth > vw + 1;
+  // Result rows lay out by the width of their list: no two cells of one row may overlap at any screen width.
+  out.rowOverlap = [...document.querySelectorAll('ol[aria-label] > li > a')].filter(a => { const k = [...a.children].map(c => c.getBoundingClientRect()); return k.some((x, i) => k.slice(i + 1).some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2)); }).length;
   out.langDir = { lang: document.documentElement.lang, dir: document.documentElement.dir };
   const inScroll = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (['auto','scroll','hidden','clip'].includes(o)) return true; } return false; };
   out.leaks = [...document.querySelectorAll('body *')].filter(e => {
@@ -334,6 +341,7 @@ async function main() {
       const issues = [];
       const warns = [];
         if (a.sideways) issues.push("horizontal scroll");
+        if (a.rowOverlap) issues.push(`${a.rowOverlap} result row(s) with overlapping cells`);
         if (a.leaks.length) issues.push("leaks: " + a.leaks.join(", "));
         if (a.small.length) issues.push(`${a.small.length} small target(s): ${a.small.slice(0, 4).join("; ")}`);
         if (a.noName.length) issues.push(`${a.noName.length} control(s) without an accessible name: ${a.noName.slice(0, 3).join(", ")}`);
@@ -546,7 +554,7 @@ async function main() {
       await setVp(vp);
       await new Promise((r) => setTimeout(r, 400));
       const g = await c.ev(geometry);
-      const wide = vp.width >= 640; // on a phone the buy button stretches, so only its spacing and height are checked
+      const wide = vp.width >= 1024; // below the laptop width the rows are stacked cards; on a phone the buy button stretches, so only its spacing and height are checked
       check(`Offer rows: one click-out link each, 8px+ between buttons, equal heights${wide ? ", aligned column" : ""} (${vp.name ?? vp.width})`,
         g.rows > 0 && g.noLink === 0 && g.tightGap === 0 && g.unequalHeight === 0 && g.overlap === 0 && g.small === 0 && (!wide || (g.buyLeftEdges === 1 && g.buyWidths === 1)), g);
     }
@@ -588,7 +596,7 @@ async function main() {
       check("'Out of stock too' checkbox adds rows", n1 > n0, { n0, n1 });
     }
     // Flagged prices are never the cheapest.
-    await go("/part/chip%3ALM2596S-ADJ%3ASMD");
+    await go("/part/chip%3A555%3ADIP"); // a page with flagged prices in the 2026-12-20 snapshot (5 of 29 offers); keys change when grouping changes
     const flagged = await c.ev(`(()=>{const rows=[...document.querySelectorAll('table tbody tr')];const bad=rows.filter(r=>r.textContent.includes('مشکوک')&&r.textContent.includes('ارزان‌ترین'));return {flaggedRows:rows.filter(r=>r.textContent.includes('مشکوک')).length,flaggedCheapest:bad.length}})()`);
     check("Flagged prices are never labelled cheapest (page has flagged rows)", flagged.flaggedRows > 0 && flagged.flaggedCheapest === 0, flagged);
 

@@ -26,8 +26,8 @@ export default async function ShopsPage() {
         <p className="mt-1 max-w-[70ch] text-sm leading-7 text-ink-2">
           قیمت‌ها را مستقیم از صفحهٔ محصول هر فروشگاه برمی‌داریم. خرید همیشه در سایت خود فروشگاه انجام می‌شود.
         </p>
-        {/* Phones: one stacked label per shop, every field visible without sideways scrolling. */}
-        <ul className="mt-5 flex flex-col gap-2.5 sm:hidden">
+        {/* Phones and tablets: one stacked label per shop (two columns on a tablet), every field visible without sideways scrolling. The table needs the 1024px laptop width. */}
+        <ul className="mt-5 grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:hidden">
           {shops.map((s) => (
             <li key={s.shop} className="rounded-[var(--radius-label)] border border-line bg-label p-3">
               <div className="flex items-baseline justify-between gap-2">
@@ -53,7 +53,7 @@ export default async function ShopsPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-5 hidden overflow-x-auto rounded-[var(--radius-label)] border border-line bg-label sm:block">
+        <div className="mt-5 hidden overflow-x-auto rounded-[var(--radius-label)] border border-line bg-label lg:block">
           <table className="w-full min-w-[44rem] border-collapse text-sm">
             <thead className="bg-ground text-xs text-ink-3">
               <tr>
