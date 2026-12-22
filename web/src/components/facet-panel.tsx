@@ -107,7 +107,7 @@ function Option({
         >
           {on && <Check className="size-3 text-white" strokeWidth={3} />}
         </span>
-        <span className={`min-w-0 flex-1 truncate ${ltr ? "ltr text-start" : ""}`} title={typeof children === "string" ? children : undefined}>
+        <span className={`min-w-0 flex-1 truncate ${ltr ? "ltr text-right" : ""}`} title={typeof children === "string" ? children : undefined}>
           {children}
         </span>
         {count != null && <span className={`num text-xs ${on ? "text-brand" : "text-ink-3"}`}>{toFaDigits(count)}</span>}
