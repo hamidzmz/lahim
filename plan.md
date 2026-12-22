@@ -25,7 +25,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Audit script: viewports 320 and 1024 px, route `/search?q=ESP32&in_stock=1`, row-overlap check; stale fixture `chip:LM2596S-ADJ:SMD` (the key no longer exists since the 2026-12-20 grouping) replaced by `chip:555:DIP`
 - [x] Own run: `tsc --noEmit` clean, `npm run lint` clean, `npm test` 20 passed, `npm run build` exit 0, audit 180 checks, 0 failed, 18 warnings (shop-title Latin digits, a dead shop image)
 - [x] Independent verifier run on `c9e77a0`: CONDITIONAL (details in section 3); findings 1 and 2 fixed in the follow-up commit, own re-check below
-- [ ] PR, merge, deploy through `deploy/deploy.sh`, live check at the same widths
+- [x] PR #14 merged into `main` (merge commit `8cbe0de`); deployed 2026-12-22T17:34Z from the clean tree with `deploy/deploy.sh` at tag `8cbe0de052`: api image `sha256:7550f0592e30...` (unchanged code), web image `sha256:6e8e19e2ee3e...`, database `ca580633df9f...` (unchanged, not swapped); live check on https://lahim.hirasatech.ir at 320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1440 and 1920 px on 7 routes (77 pairs): no sideways page scroll, no overlapping cells, no clipped table; `/api/health` ok
 
 ## 3. Verification Gate
 
