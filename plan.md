@@ -10,7 +10,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Intent Record**: `docs/intent/2026-12-22-part-page-density.md`
 - **Spec**: not separate; the intent record carries the scope (web layout and one list merge, no contract change)
 - **Review that led here**: `docs/reports/2026-12-22-responsive/second-opinion-review.md` (items 1 to 5)
-- **Status**: VERIFIED (verifier verdict CONDITIONAL, findings fixed; not committed)
+- **Status**: MERGED and deployed (verifier verdict CONDITIONAL, findings fixed)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-22
 - **Authorization Evidence**: chat of 2026-12-22, "Yes, do 1 to 5"; for the commit, push, merge and deploy, the owner's answer "yes carry on with that go ahead" to my proposal (commit, push, PR, merge into `main`, deploy with `deploy/deploy.sh`, live check)
@@ -29,6 +29,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Audit script: calculator-row check replaced by "Quantity 10 shows totals in the offers list and sorts by them"
 - [x] Own run (local build, API on :8000, web on :3001): `npx tsc --noEmit` exit 0, `npm run lint` exit 0, `npm test` 20 passed, `npm run build` exit 0. Audit run 1: `Checks: 180 Passed: 161 Warnings: 18 Failed: 1` (facet option click, `lastClickHit=SPAN`; the same click works by hand, navigation in 250 ms); run 2 on the same build: `Checks: 180 Passed: 162 Warnings: 18 Failed: 0` (flaky, both logs in `artifacts/`); final build after the last wording fix: `Checks: 180 Passed: 162 Warnings: 18 Failed: 0`. Measurements (same-origin iframe sweep, 7 routes x 10 widths, 320 to 1920 px): no sideways page scroll; part page offers heading at y = 1170 px at 390 (live before: 3043); offer rows 122 to 139 px at 390 (live: 189 to 231), about 72 px at 768 and 900 (live: 209 to 231); search rows one line at 768 and 1024 (106 to 123 px; at a 1024x1024 viewport 5 full rows above the fold against 3 to 4 live, 166 px rows; at 1024x768 the verifier measured 3 full rows of 124 px). Screenshots: `artifacts/qa/part-density-2026-12-22/`
 - [x] Independent verifier run (section 3); findings F1 to F4 fixed, own re-check below
+- [x] Committed as `64831e2`, PR #18 merged into `main` (merge commit `6b42901`); deployed 2026-12-22T20:01:56Z from the clean tree with `deploy/deploy.sh` at tag `6b42901c3d`: web image `sha256:aaa10ab267f9...`, api image unchanged `sha256:7550f0592e30...`, database `ca580633df9f...` unchanged (local shipped copy and server file hashed equal before the deploy, so no swap). Live check on https://lahim.hirasatech.ir: `/api/health` ok; `/`, `/search?q=IRF3205`, `/shops`, `/how`, `/list?mode=paste` and `/part/chip%3A555%3ADIP` HTTP 200; the part page carries the quantity presets and no `data-quote-list`; width sweep on 4 routes at 320, 390, 768, 1024 and 1440 px (20 pairs): no sideways page scroll; offers heading at y = 1170 px at 390; offer rows 122 to 139 px at 390, 72 to 89 px at 768, 76 to 114 px at 1024; search rows one line at 768 and 1024 (106 to 123 px); four full rows at 390x844 for IRF3205.
 
 ## 3. Verification Gate
 
