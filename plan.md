@@ -9,7 +9,7 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - **Branch**: `fix/responsive-layout` (cut from `main` at `3218572`)
 - **Intent Record**: `docs/intent/2026-12-22-responsive-layout.md`
 - **Spec**: not separate; the intent record carries the scope (web layout only, no contract change)
-- **Status**: IN_PROGRESS
+- **Status**: VERIFIED (verifier verdict CONDITIONAL, findings fixed)
 - **Authorized-By**: the Product Owner (the user)
 - **Authorization-Date**: 2026-12-22
 - **Authorization Evidence**: chat of 2026-12-22 (quoted in the intent record)
@@ -24,12 +24,21 @@ One entry per change, newest first. See `.claude/rules/plan-mode.md` for the lif
 - [x] Fix: result rows by list width, offers and shops tables as cards below 1024 px, part-number cap, footer grid, card footer wrap, titles on clipped text
 - [x] Audit script: viewports 320 and 1024 px, route `/search?q=ESP32&in_stock=1`, row-overlap check; stale fixture `chip:LM2596S-ADJ:SMD` (the key no longer exists since the 2026-12-20 grouping) replaced by `chip:555:DIP`
 - [x] Own run: `tsc --noEmit` clean, `npm run lint` clean, `npm test` 20 passed, `npm run build` exit 0, audit 180 checks, 0 failed, 18 warnings (shop-title Latin digits, a dead shop image)
-- [ ] Independent verifier run
+- [x] Independent verifier run on `c9e77a0`: CONDITIONAL (details in section 3); findings 1 and 2 fixed in the follow-up commit, own re-check below
 - [ ] PR, merge, deploy through `deploy/deploy.sh`, live check at the same widths
 
 ## 3. Verification Gate
 
-pending (the verifier has not run).
+Run 1, commit `c9e77a0`, verifier agent (its first attempt died on an authentication error and was resumed; no result from the first attempt): **CONDITIONAL**, 0 PRODUCT_FAILURE, 0 TEST_FAILURE, 0 HARNESS_FAILURE, 0 INFRA_FAILURE, 1 TOOLING_ARTIFACT (its web server died after the audit). `tsc --noEmit` exit 0, `npm run lint` exit 0, `npm test` 20 passed, `npm run build` exit 0, `node scripts/ui-ux-audit.mjs` exit 0 with `Checks: 180   Passed: 162   Warnings: 18   Failed: 0`. Own browser measurements at 320, 360, 390, 768, 1024 and 1440 px on 7 routes: no sideways page scroll, 0 overlapping cells in result rows (8 rows IRF3205, 24 rows ESP32 in stock), 0 cut-off buy buttons in the offers list (25 rows), shops as cards below 1024 px and a table from 1024 px, four full rows at 390x844 for IRF3205, only Yekan Bakh. Screenshots: `artifacts/qa/responsive-verifier-2026-12-22/`.
+
+Findings and what was done:
+1. (medium) The intent record said the phone layout is unchanged, but the footer is now two columns on phones (859 px instead of 1237 px tall at 390 px), related-part cards grow from 192 to 217 px at 320 px (the stock count wraps above the price) and a result row with a wrapped flag line was 4 px taller. Fixed: the intent record now states the footer and card changes as intended, and the row gap is applied only from the wider layout, so phone rows are identical to `main`.
+2. (medium) Result rows took the wider padding and the "N قیمت" count from a 576 px list width (about 608 px screen) instead of 640 px. Fixed: the switch is now `@[37.5rem]` (600 px list width). Own check on the rebuilt tree: first row heights 138, 113, 138 px at 390, 560, 600 and 639 px (the verifier measured 138 px for `main` at 639 px), then 158 at 640 px; 0 overlaps and no sideways scroll at 390, 560, 600, 639, 640, 768 and 1024 px.
+3. (low, note) With an active filter chip (`/search?q=ESP32&in_stock=1`) the first phone screen shows three full rows, because the chip row adds 56 px. Present on `main` too; not changed here.
+4. (info, tooling) Server died after the audit; the run was repeated. No effect on the result.
+5. (info) The row-overlap check in the audit compares only the four direct cells of a row; the verifier's deeper check found none. A deeper audit check is a later change.
+
+The fixes for findings 1 and 2 were re-checked by me only (`tsc`, lint and build exit 0, row measurements above), not by a second verifier run.
 ---
 
 # Hand check of the still-mixed part pages and rules for the stated families — Implementation Plan

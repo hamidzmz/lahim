@@ -27,7 +27,7 @@
 - [x] **L10**: no horizontal page scroll at any width; 44 px targets kept; every clipped text now has a title (tooltip).
 - [x] **L12**: evidence is the audit run, tsc, lint, vitest and the production build (see `plan.md`).
 - [x] **S1 to S5**: no third-party writes; no protected paths touched; no test removed; deploy through `deploy/deploy.sh`; this record is the artifact chain.
-- Design foundation (locked): no token, colour, radius, font, shell or phone-contract change. The phone layout (four rows per screen) is unchanged. Only the width at which layouts switch changed.
+- Design foundation (locked): no token, colour, radius, font, shell or phone-contract change. The phone result rows (four rows per screen at 390x844) are unchanged. The width at which layouts switch changed, and on phones two things changed on purpose: the footer is two columns (about 380 px shorter at 390 px) and the stock count in a related-part card wraps above the price at 320 px so the card no longer overflows. The result rows keep the old 640 px switch (`@[37.5rem]`, the list width at that screen width).
 
 ## 3. Reused Mechanisms
 

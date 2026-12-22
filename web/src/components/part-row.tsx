@@ -23,7 +23,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
     <li>
       <Link
         href={href}
-        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label @xl:p-3 @3xl:grid-cols-[auto_minmax(0,1fr)_minmax(0,24rem)_auto] @3xl:gap-x-4"
+        className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-[var(--radius-label)] border border-line bg-label p-2 transition-[box-shadow,transform,border-color] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-px hover:border-brand-line hover:shadow-label @[37.5rem]:p-3 @3xl:grid-cols-[auto_minmax(0,1fr)_minmax(0,24rem)_auto] @3xl:gap-x-4"
       >
         <PartImage src={hit.image_url} fallback={hit.package} form={hit.form} size="md" />
 
@@ -37,7 +37,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
             )}
           </div>
           {/* Captioned field strip, like the fields on a reel label. */}
-          <dl className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3 @3xl:mt-2">
+          <dl className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-ink-3 @[37.5rem]:gap-y-1 @3xl:mt-2">
             <div className="flex items-baseline gap-1">
               <dt className="sr-only">موجودی</dt>
               <dd>
@@ -54,7 +54,7 @@ export function PartRow({ hit, from }: { hit: SearchHit; from?: string }) {
                 )}
               </dd>
             </div>
-            <div className="hidden items-baseline gap-1 @xl:flex">
+            <div className="hidden items-baseline gap-1 @[37.5rem]:flex">
               <dt className="sr-only">تعداد قیمت</dt>
               <dd className="text-sm text-ink-2">
                 <span className="num">{toFaDigits(hit.offers)}</span> قیمت
